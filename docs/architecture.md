@@ -59,7 +59,7 @@ flowchart LR
 
 - `config/` 管理接口环境和 mock 开关。
 - `tests/` 包含 Mock 路由、主题和 i18n 检查。
-- 后端字段变更时，先更新 `docs/openapi.yaml`，再更新服务层、页面和契约测试。
+- 后端字段变更时，先在后端仓库更新 [`docs/openapi.yaml`](https://github.com/GdeiAssistant/GdeiAssistant/blob/master/docs/openapi.yaml)，再更新本端服务层、页面和契约测试。
 
 ## 7. 构建与发布
 
