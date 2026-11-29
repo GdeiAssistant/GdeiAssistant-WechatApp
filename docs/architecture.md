@@ -53,7 +53,7 @@ flowchart LR
 - 文案存放于 `locales/*.json`，通过脚本生成 `locales/messages.generated.js`；修改后运行 `npm run locales:generate` 和 `npm run locales:check`。
 - 支持 `zh-CN`、`zh-HK`、`zh-TW`、`en`、`ja`、`ko`。
 - 明暗模式和 4 套校园主题色由 `theme.json`、`styles/theme.wxss` 和 `utils/theme.js` 驱动，不要硬编码颜色。
-- 设计令牌由后端 `design/tokens.json` 生成 `design-tokens.wxss`，不要手改生成产物。
+- 主题变量直接维护在 `theme.json`、`styles/theme.wxss` 和 `utils/theme.js`；主仓设计令牌只作为视觉参考，本端没有生成 `design-tokens.wxss` 的脚本。
 
 ## 6. 契约
 
