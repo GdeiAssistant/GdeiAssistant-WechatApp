@@ -70,11 +70,16 @@ page,
   --duration-press: 0.12s;
   --scale-press: 0.98;
 
-  --font-display: 44rpx;
-  --font-title: 34rpx;
-  --font-body: 30rpx;
-  --font-meta: 26rpx;
-  --font-caption: 22rpx;
+}
+
+page,
+.theme-light,
+.theme-dark {
+  --font-display: calc(44rpx * var(--font-scale, 1));
+  --font-title: calc(34rpx * var(--font-scale, 1));
+  --font-body: calc(30rpx * var(--font-scale, 1));
+  --font-meta: calc(26rpx * var(--font-scale, 1));
+  --font-caption: calc(22rpx * var(--font-scale, 1));
 }
 
 /* Light theme campus accents (explicit classes before .theme-dark). */

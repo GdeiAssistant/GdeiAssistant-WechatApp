@@ -39,7 +39,7 @@ function getStoredFontScaleStep() {
 function buildFontStyle(step) {
   var scale = FONT_SCALES[step] || 1.0
   if (scale === 1.0) return ''
-  return 'font-size:' + Math.round(scale * 32) + 'rpx;'
+  return '--font-scale:' + scale + ';font-size:' + Math.round(scale * 32) + 'rpx;'
 }
 
 var ACCENT_KEY = 'themeAccent'
