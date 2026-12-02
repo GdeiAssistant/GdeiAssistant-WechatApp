@@ -66,11 +66,10 @@
   "darkmode": true,
   "themeLocation": "theme.json",
   "window": {
-    "backgroundColor": "@backgroundColor",
-    "backgroundTextStyle": "@backgroundTextStyle",
-    "navigationBarBackgroundColor": "@navigationBarBackgroundColor",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#F7F6F2",
     "navigationBarTitleText": "广东二师助手",
-    "navigationBarTextStyle": "@navigationBarTextStyle"
+    "navigationBarTextStyle": "black"
   },
   "tabBar": {
     "custom": true,

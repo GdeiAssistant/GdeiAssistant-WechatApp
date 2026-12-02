@@ -70,6 +70,11 @@ page,
   --duration-press: 0.12s;
   --scale-press: 0.98;
 
+}
+
+page,
+.theme-light,
+.theme-dark {
   --font-display: calc(44rpx * var(--font-scale, 1));
   --font-title: calc(34rpx * var(--font-scale, 1));
   --font-body: calc(30rpx * var(--font-scale, 1));
