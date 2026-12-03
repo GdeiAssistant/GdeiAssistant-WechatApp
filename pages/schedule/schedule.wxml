@@ -13,44 +13,89 @@
   };
 </wxs>
 
-<view class="page__bd schedule-page {{themeClass}}" style="{{fontStyle}}">
-
-  <view class="weui-navbar schedule-navbar">
-    <block wx:for="{{tabs}}" wx:key="*this">
-      <view id="{{index}}" class="weui-navbar__item {{activeIndex == index ? 'weui-bar__item_on' : ''}}" bindtap="tabClick">
-        <view class="weui-navbar__title">{{item}}</view>
+<view class="page__bd schedule-page {{themeClass}} {{langClass}}" style="{{fontStyle}}">
+  <view class="schedule_header">
+    <text class="schedule_title">{{t.title}}</text>
+    <picker bindchange="bindPickerChange" value="{{index}}" range="{{array}}">
+      <view class="schedule_week_button">
+        {{scheduleHelper.formatWeekButton(week, t.weekLabel)}}
       </view>
-    </block>
+    </picker>
   </view>
 
-  <view wx:if="{{week}}">
-    <view class="schedule-toolbar">
-      <picker bindchange="bindPickerChange" value="{{index}}" range="{{array}}">
-        <button class="schedule-week-button" type="default" plain="true">
-          {{scheduleHelper.formatWeekButton(week, t.weekLabel)}}
-        </button>
-      </picker>
+  <view class="schedule_week_ruler" wx:if="{{weekKnown && weekRuler.length}}">
+    <view class="week_ruler" role="img" aria-label="{{weekRulerLabel}}">
+      <view
+        class="week_ruler__col week_ruler__col--{{item.state}}"
+        wx:for="{{weekRuler}}"
+        wx:key="week"
+      >
+        <view class="week_ruler__bar"></view>
+        <text class="week_ruler__label tabular-num" wx:if="{{item.label}}">{{item.label}}</text>
+      </view>
     </view>
   </view>
 
-  <view class="schedule-panel" wx:if="{{scheduleList}}">
+  <!-- Seven-day strip: weekday label, Beijing date number and a class dot. -->
+  <view class="schedule_day_strip">
+    <view
+      id="{{index}}"
+      class="schedule_day {{activeIndex == index ? 'schedule_day--active' : ''}}"
+      wx:for="{{days}}"
+      wx:key="index"
+      bindtap="tabClick"
+    >
+      <text class="schedule_day_week">{{item.weekday}}</text>
+      <text class="schedule_day_date tabular-num" wx:if="{{item.date}}">{{item.date}}</text>
+      <view class="schedule_day_dot {{item.hasClasses ? 'schedule_day_dot--on' : ''}}"></view>
+    </view>
+  </view>
 
-    <view class="schedule-day" hidden="{{activeIndex != k}}" wx:for-index="k" wx:for="{{tabs}}" wx:key="k_key">
-      <block wx:for="{{scheduleList[k]}}" wx:for-item="i" wx:key="index">
-        <view class="schedule-card">
-          <view class="schedule-card__topline">
-            <text class="schedule-card__lesson">{{i.scheduleLesson}}</text>
-            <text class="schedule-card__week">{{scheduleHelper.formatWeekRange(i.minScheduleWeek, i.maxScheduleWeek, t.weekRange)}}</text>
+  <view class="schedule_panel">
+    <view class="schedule_skeleton" wx:if="{{loading}}">
+      <view class="schedule_skeleton_card" wx:for="{{skeletonRows}}" wx:key="*this">
+        <view class="schedule_skeleton_lesson"></view>
+        <view class="schedule_skeleton_line schedule_skeleton_line--wide"></view>
+        <view class="schedule_skeleton_line"></view>
+      </view>
+    </view>
+
+    <view class="schedule_state" wx:elif="{{loadFailed}}">
+      <text class="schedule_state_text">{{t.loadFailed}}</text>
+      <view class="schedule_retry" bindtap="retryLoad" hover-class="schedule_retry_active">{{t.retry}}</view>
+    </view>
+
+    <view class="schedule_state" wx:elif="{{unavailable}}">
+      <text class="schedule_state_text">{{t.unavailable}}</text>
+      <view class="schedule_retry" bindtap="retryLoad" hover-class="schedule_retry_active">{{t.retry}}</view>
+    </view>
+
+    <view class="schedule_list" wx:else>
+      <view
+        class="schedule_row {{item.isFirst ? 'schedule_row--first' : ''}}"
+        wx:for="{{dayItems}}"
+        wx:key="rowKey"
+      >
+        <view class="schedule_row_lesson">
+          <view class="schedule_row_range tabular-num">
+            <text class="schedule_row_value">{{item.sectionRange}}</text>
+            <text class="schedule_row_unit" wx:if="{{item.sectionUnit}}">{{item.sectionUnit}}</text>
           </view>
-          <view class="schedule-card__name">{{i.scheduleName}}</view>
-          <view class="schedule-card__details">
-            <view class="schedule-card__detail schedule-card__teacher">{{i.scheduleTeacher}}</view>
-            <view class="schedule-card__detail schedule-card__location">{{i.scheduleLocation}}</view>
+          <text class="schedule_first_label" wx:if="{{item.isFirst}}">{{t.firstClassToday}}</text>
+        </view>
+        <view class="schedule_row_body">
+          <text class="schedule_row_name">{{item.scheduleName}}</text>
+          <text class="schedule_row_teacher" wx:if="{{item.scheduleTeacher}}">{{item.scheduleTeacher}}</text>
+          <view class="room_plate" wx:if="{{item.roomPlate}}">
+            <text class="room_plate_label">{{item.roomPlate.label}}</text>
+            <text class="room_plate_code">{{item.roomPlate.code}}</text>
           </view>
         </view>
-      </block>
+      </view>
+
+      <view class="schedule_state schedule_state--empty" wx:if="{{!dayItems.length}}">
+        <text class="schedule_state_text">{{t.noClassesToday}}</text>
+      </view>
     </view>
-
   </view>
-
 </view>

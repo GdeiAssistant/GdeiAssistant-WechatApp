@@ -71,7 +71,15 @@ module.exports = {
         "周日"
       ],
       "currentWeek": "当前查询的周数：第{{week}}周",
-      "weekRange": "第{{min}}周至第{{max}}周"
+      "weekRange": "第{{min}}周至第{{max}}周",
+      "sectionUnit": "节",
+      "room": "教室",
+      "weekRulerLabel": "第 {{week}} 周，共 {{total}} 周",
+      "firstClassToday": "今天第一节",
+      "noClassesToday": "今天没有课",
+      "retry": "重试",
+      "unavailable": "课表暂时无法获取",
+      "today": "今天"
     },
     "index": {
       "navTitle": "广东二师助手",
@@ -95,7 +103,18 @@ module.exports = {
       "viewFullSchedule": "整周课表",
       "noticeLabel": "公告",
       "inboxLabel": "消息",
-      "footerNote": "广东第二师范学院 · 岭南书院校园助手"
+      "footerNote": "广东第二师范学院 · 岭南书院校园助手",
+      "headlineWithRoom": "今天 {{count}} 节课，第一节在{{room}}",
+      "headlineOneWithRoom": "今天 {{count}} 节课，第一节在{{room}}",
+      "headlineNoRoom": "今天 {{count}} 节课",
+      "headlineOneNoRoom": "今天 {{count}} 节课",
+      "headlineNoClasses": "今天没有课",
+      "firstClassToday": "今天第一节",
+      "weekRulerLabel": "第 {{week}} 周，共 {{total}} 周",
+      "todayDateFormat": "{{month}} 月 {{day}} 日 · {{weekday}}",
+      "scheduleUnavailable": "课表暂时无法获取",
+      "retry": "重试",
+      "sectionUnit": "节"
     },
     "grade": {
       "navTitle": "成绩查询",
@@ -1324,7 +1343,15 @@ module.exports = {
         "週日"
       ],
       "currentWeek": "而家查緊嘅週數：第{{week}}週",
-      "weekRange": "第{{min}}週至第{{max}}週"
+      "weekRange": "第{{min}}週至第{{max}}週",
+      "sectionUnit": "節",
+      "room": "教室",
+      "weekRulerLabel": "第 {{week}} 週，共 {{total}} 週",
+      "firstClassToday": "今天第一節",
+      "noClassesToday": "今天沒有課",
+      "retry": "重試",
+      "unavailable": "課表暫時無法獲取",
+      "today": "今天"
     },
     "index": {
       "navTitle": "廣東二師助手",
@@ -1348,7 +1375,18 @@ module.exports = {
       "viewFullSchedule": "整週課表",
       "noticeLabel": "公告",
       "inboxLabel": "消息",
-      "footerNote": "廣東第二師範學院 · 嶺南書院校園助手"
+      "footerNote": "廣東第二師範學院 · 嶺南書院校園助手",
+      "headlineWithRoom": "今天 {{count}} 節課，第一節在{{room}}",
+      "headlineOneWithRoom": "今天 {{count}} 節課，第一節在{{room}}",
+      "headlineNoRoom": "今天 {{count}} 節課",
+      "headlineOneNoRoom": "今天 {{count}} 節課",
+      "headlineNoClasses": "今天沒有課",
+      "firstClassToday": "今天第一節",
+      "weekRulerLabel": "第 {{week}} 週，共 {{total}} 週",
+      "todayDateFormat": "{{month}} 月 {{day}} 日 · {{weekday}}",
+      "scheduleUnavailable": "課表暫時無法獲取",
+      "retry": "重試",
+      "sectionUnit": "節"
     },
     "grade": {
       "navTitle": "成績查詢",
@@ -2577,7 +2615,15 @@ module.exports = {
         "週日"
       ],
       "currentWeek": "目前查詢的週數：第{{week}}週",
-      "weekRange": "第{{min}}週至第{{max}}週"
+      "weekRange": "第{{min}}週至第{{max}}週",
+      "sectionUnit": "節",
+      "room": "教室",
+      "weekRulerLabel": "第 {{week}} 週，共 {{total}} 週",
+      "firstClassToday": "今天第一節",
+      "noClassesToday": "今天沒有課",
+      "retry": "重試",
+      "unavailable": "課表暫時無法取得",
+      "today": "今天"
     },
     "index": {
       "navTitle": "廣東二師助手",
@@ -2601,7 +2647,18 @@ module.exports = {
       "viewFullSchedule": "整週課表",
       "noticeLabel": "公告",
       "inboxLabel": "訊息",
-      "footerNote": "廣東第二師範學院 · 嶺南書院校園助手"
+      "footerNote": "廣東第二師範學院 · 嶺南書院校園助手",
+      "headlineWithRoom": "今天 {{count}} 節課，第一節在{{room}}",
+      "headlineOneWithRoom": "今天 {{count}} 節課，第一節在{{room}}",
+      "headlineNoRoom": "今天 {{count}} 節課",
+      "headlineOneNoRoom": "今天 {{count}} 節課",
+      "headlineNoClasses": "今天沒有課",
+      "firstClassToday": "今天第一節",
+      "weekRulerLabel": "第 {{week}} 週，共 {{total}} 週",
+      "todayDateFormat": "{{month}} 月 {{day}} 日 · {{weekday}}",
+      "scheduleUnavailable": "課表暫時無法取得",
+      "retry": "重試",
+      "sectionUnit": "節"
     },
     "grade": {
       "navTitle": "成績查詢",
@@ -3830,7 +3887,15 @@ module.exports = {
         "Sun"
       ],
       "currentWeek": "Current week: Week {{week}}",
-      "weekRange": "Week {{min}} to Week {{max}}"
+      "weekRange": "Week {{min}} to Week {{max}}",
+      "sectionUnit": "sec.",
+      "room": "Room",
+      "weekRulerLabel": "Week {{week}} of {{total}}",
+      "firstClassToday": "First class today",
+      "noClassesToday": "No classes today",
+      "retry": "Retry",
+      "unavailable": "Timetable is temporarily unavailable",
+      "today": "Today"
     },
     "index": {
       "navTitle": "GdeiAssistant",
@@ -3854,7 +3919,18 @@ module.exports = {
       "viewFullSchedule": "Full Schedule",
       "noticeLabel": "Notice",
       "inboxLabel": "Inbox",
-      "footerNote": "Guangdong University of Education · Campus Helper"
+      "footerNote": "Guangdong University of Education · Campus Helper",
+      "headlineWithRoom": "{{count}} classes today, the first in {{room}}",
+      "headlineOneWithRoom": "{{count}} class today, the first in {{room}}",
+      "headlineNoRoom": "{{count}} classes today",
+      "headlineOneNoRoom": "{{count}} class today",
+      "headlineNoClasses": "No classes today",
+      "firstClassToday": "First class today",
+      "weekRulerLabel": "Week {{week}} of {{total}}",
+      "todayDateFormat": "{{weekday}}, {{month}}/{{day}}",
+      "scheduleUnavailable": "Timetable is temporarily unavailable",
+      "retry": "Retry",
+      "sectionUnit": "sec."
     },
     "grade": {
       "navTitle": "Grades",
@@ -5083,7 +5159,15 @@ module.exports = {
         "日"
       ],
       "currentWeek": "現在の週：第{{week}}週",
-      "weekRange": "第{{min}}週〜第{{max}}週"
+      "weekRange": "第{{min}}週〜第{{max}}週",
+      "sectionUnit": "限",
+      "room": "教室",
+      "weekRulerLabel": "第{{week}}週（全{{total}}週）",
+      "firstClassToday": "今日の1限",
+      "noClassesToday": "今日の授業はありません",
+      "retry": "再試行",
+      "unavailable": "時間割を取得できません",
+      "today": "今日"
     },
     "index": {
       "navTitle": "GdeiAssistant",
@@ -5107,7 +5191,18 @@ module.exports = {
       "viewFullSchedule": "週間時間割",
       "noticeLabel": "お知らせ",
       "inboxLabel": "通知",
-      "footerNote": "広東第二師範学院 · キャンパスアシスタント"
+      "footerNote": "広東第二師範学院 · キャンパスアシスタント",
+      "headlineWithRoom": "今日は{{count}}限、最初は{{room}}",
+      "headlineOneWithRoom": "今日は{{count}}限、最初は{{room}}",
+      "headlineNoRoom": "今日は{{count}}限",
+      "headlineOneNoRoom": "今日は{{count}}限",
+      "headlineNoClasses": "今日の授業はありません",
+      "firstClassToday": "今日の1限",
+      "weekRulerLabel": "第{{week}}週（全{{total}}週）",
+      "todayDateFormat": "{{month}}月{{day}}日（{{weekday}}）",
+      "scheduleUnavailable": "時間割を取得できません",
+      "retry": "再試行",
+      "sectionUnit": "限"
     },
     "grade": {
       "navTitle": "成績照会",
@@ -6336,7 +6431,15 @@ module.exports = {
         "일"
       ],
       "currentWeek": "현재 주: {{week}}주차",
-      "weekRange": "{{min}}주~{{max}}주"
+      "weekRange": "{{min}}주~{{max}}주",
+      "sectionUnit": "교시",
+      "room": "강의실",
+      "weekRulerLabel": "{{week}}주차 / 총 {{total}}주",
+      "firstClassToday": "오늘 첫 수업",
+      "noClassesToday": "오늘은 수업이 없습니다",
+      "retry": "다시 시도",
+      "unavailable": "시간표를 불러올 수 없습니다",
+      "today": "오늘"
     },
     "index": {
       "navTitle": "GdeiAssistant",
@@ -6360,7 +6463,18 @@ module.exports = {
       "viewFullSchedule": "전체 시간표",
       "noticeLabel": "공지",
       "inboxLabel": "알림",
-      "footerNote": "광둥제2사범학원 · 캠퍼스 도우미"
+      "footerNote": "광둥제2사범학원 · 캠퍼스 도우미",
+      "headlineWithRoom": "오늘 {{count}}개 수업, 첫 수업은 {{room}}",
+      "headlineOneWithRoom": "오늘 {{count}}개 수업, 첫 수업은 {{room}}",
+      "headlineNoRoom": "오늘 {{count}}개 수업",
+      "headlineOneNoRoom": "오늘 {{count}}개 수업",
+      "headlineNoClasses": "오늘은 수업이 없습니다",
+      "firstClassToday": "오늘 첫 수업",
+      "weekRulerLabel": "{{week}}주차 / 총 {{total}}주",
+      "todayDateFormat": "{{month}}월 {{day}}일 {{weekday}}",
+      "scheduleUnavailable": "시간표를 불러올 수 없습니다",
+      "retry": "다시 시도",
+      "sectionUnit": "교시"
     },
     "grade": {
       "navTitle": "성적 조회",

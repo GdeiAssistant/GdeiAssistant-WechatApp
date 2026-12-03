@@ -69,7 +69,15 @@
       "周日"
     ],
     "currentWeek": "当前查询的周数：第{{week}}周",
-    "weekRange": "第{{min}}周至第{{max}}周"
+    "weekRange": "第{{min}}周至第{{max}}周",
+    "sectionUnit": "节",
+    "room": "教室",
+    "weekRulerLabel": "第 {{week}} 周，共 {{total}} 周",
+    "firstClassToday": "今天第一节",
+    "noClassesToday": "今天没有课",
+    "retry": "重试",
+    "unavailable": "课表暂时无法获取",
+    "today": "今天"
   },
   "index": {
     "navTitle": "广东二师助手",
@@ -93,7 +101,18 @@
     "viewFullSchedule": "整周课表",
     "noticeLabel": "公告",
     "inboxLabel": "消息",
-    "footerNote": "广东第二师范学院 · 岭南书院校园助手"
+    "footerNote": "广东第二师范学院 · 岭南书院校园助手",
+    "headlineWithRoom": "今天 {{count}} 节课，第一节在{{room}}",
+    "headlineOneWithRoom": "今天 {{count}} 节课，第一节在{{room}}",
+    "headlineNoRoom": "今天 {{count}} 节课",
+    "headlineOneNoRoom": "今天 {{count}} 节课",
+    "headlineNoClasses": "今天没有课",
+    "firstClassToday": "今天第一节",
+    "weekRulerLabel": "第 {{week}} 周，共 {{total}} 周",
+    "todayDateFormat": "{{month}} 月 {{day}} 日 · {{weekday}}",
+    "scheduleUnavailable": "课表暂时无法获取",
+    "retry": "重试",
+    "sectionUnit": "节"
   },
   "grade": {
     "navTitle": "成绩查询",

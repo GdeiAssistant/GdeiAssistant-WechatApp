@@ -69,7 +69,15 @@
       "Sun"
     ],
     "currentWeek": "Current week: Week {{week}}",
-    "weekRange": "Week {{min}} to Week {{max}}"
+    "weekRange": "Week {{min}} to Week {{max}}",
+    "sectionUnit": "sec.",
+    "room": "Room",
+    "weekRulerLabel": "Week {{week}} of {{total}}",
+    "firstClassToday": "First class today",
+    "noClassesToday": "No classes today",
+    "retry": "Retry",
+    "unavailable": "Timetable is temporarily unavailable",
+    "today": "Today"
   },
   "index": {
     "navTitle": "GdeiAssistant",
@@ -93,7 +101,18 @@
     "viewFullSchedule": "Full Schedule",
     "noticeLabel": "Notice",
     "inboxLabel": "Inbox",
-    "footerNote": "Guangdong University of Education · Campus Helper"
+    "footerNote": "Guangdong University of Education · Campus Helper",
+    "headlineWithRoom": "{{count}} classes today, the first in {{room}}",
+    "headlineOneWithRoom": "{{count}} class today, the first in {{room}}",
+    "headlineNoRoom": "{{count}} classes today",
+    "headlineOneNoRoom": "{{count}} class today",
+    "headlineNoClasses": "No classes today",
+    "firstClassToday": "First class today",
+    "weekRulerLabel": "Week {{week}} of {{total}}",
+    "todayDateFormat": "{{weekday}}, {{month}}/{{day}}",
+    "scheduleUnavailable": "Timetable is temporarily unavailable",
+    "retry": "Retry",
+    "sectionUnit": "sec."
   },
   "grade": {
     "navTitle": "Grades",

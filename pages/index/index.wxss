@@ -46,7 +46,7 @@
 
 .editorial_app_name {
   color: var(--color-text-primary);
-  font-size: 40rpx;
+  font-size: calc(40rpx * var(--font-scale, 1));
   font-weight: 700;
   line-height: 1.25;
 }
@@ -96,7 +96,7 @@
   border: 2rpx solid var(--color-bg-primary);
   background: var(--color-danger);
   color: #ffffff;
-  font-size: 18rpx;
+  font-size: calc(18rpx * var(--font-scale, 1));
   font-weight: 700;
   text-align: center;
   line-height: 1.3;
@@ -119,7 +119,7 @@
   border-radius: var(--radius-full);
   background: var(--color-primary-soft);
   color: var(--color-primary-ink);
-  font-size: 20rpx;
+  font-size: calc(20rpx * var(--font-scale, 1));
   font-weight: 700;
   flex-shrink: 0;
 }
@@ -137,8 +137,53 @@
 
 .notice_arrow {
   color: var(--color-text-tertiary);
-  font-size: 28rpx;
+  font-size: calc(28rpx * var(--font-scale, 1));
   line-height: 1;
+}
+
+/* 20-tick teaching-week ruler: 10px bars, 4px gaps, 2px radius. */
+.week_ruler_block {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8rpx var(--gutter) 0;
+}
+
+.week_ruler {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  gap: 8rpx;
+  margin-top: 20rpx;
+}
+
+.week_ruler__col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.week_ruler__bar {
+  width: 100%;
+  height: 20rpx;
+  border-radius: 4rpx;
+  background-color: var(--color-border);
+  box-sizing: border-box;
+}
+
+.week_ruler__col--past .week_ruler__bar {
+  background-color: var(--color-primary);
+  opacity: 0.55;
+}
+
+.week_ruler__col--current .week_ruler__bar {
+  background-color: var(--color-primary);
+}
+
+.week_ruler__label {
+  margin-top: 8rpx;
+  color: var(--color-text-tertiary);
+  font-size: calc(24rpx * var(--font-scale, 1));
+  line-height: 1.1;
 }
 
 /* Single tactile Campus Pass / Today Status focal card */
@@ -179,7 +224,7 @@
   border-radius: var(--radius-full);
   background: var(--color-band-chip);
   color: var(--color-on-band);
-  font-size: 20rpx;
+  font-size: calc(20rpx * var(--font-scale, 1));
   font-weight: 600;
 }
 
@@ -215,13 +260,13 @@
 
 .pass_currency {
   color: var(--color-on-band);
-  font-size: 30rpx;
+  font-size: var(--font-body);
   font-weight: 600;
 }
 
 .pass_balance {
   color: var(--color-on-band);
-  font-size: 56rpx;
+  font-size: calc(56rpx * var(--font-scale, 1));
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.5rpx;
@@ -275,62 +320,234 @@
   background: rgba(255, 255, 255, 0.22);
 }
 
-/* Hairlined Today Agenda directly on warm canvas */
+/* Today: headline sentence plus hairline room-plate rows on the warm canvas. */
 .agenda_section {
   width: 100%;
 }
 
-.agenda_list,
-.agenda_empty {
-  margin: 0 var(--gutter);
+.agenda_heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  margin: 40rpx var(--gutter) 0;
+}
+
+.agenda_eyebrow {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-meta);
+  font-weight: 600;
+  letter-spacing: 0.5rpx;
+  line-height: 1.4;
+}
+
+.agenda_date {
+  color: var(--color-text-secondary);
+  font-size: calc(32rpx * var(--font-scale, 1));
+  line-height: 1.7;
+}
+
+.agenda_headline_row {
+  min-height: 64rpx;
+}
+
+.agenda_headline {
+  color: var(--color-text-primary);
+  font-size: calc(48rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.agenda_headline--failed {
+  color: var(--color-text-secondary);
+  font-size: calc(36rpx * var(--font-scale, 1));
+}
+
+.agenda_headline_skeleton {
+  width: 70%;
+  height: 48rpx;
+  border-radius: 8rpx;
+  background-color: var(--color-bg-tertiary);
+}
+
+.agenda_link {
+  align-self: flex-end;
+  color: var(--color-link);
+  font-size: var(--font-meta);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.agenda_list {
+  margin: 18rpx var(--gutter) 0;
 }
 
 .agenda_row {
-  display: flex;
-  align-items: center;
-  gap: 20rpx;
-  padding: 20rpx 4rpx;
+  display: grid;
+  grid-template-columns: 144rpx 1fr;
+  column-gap: 24rpx;
+  align-items: start;
+  padding: 36rpx 8rpx;
+  box-sizing: border-box;
+  border-bottom: 1rpx solid var(--color-divider);
+}
+
+.agenda_row--first {
+  padding-left: 20rpx;
+  padding-right: 20rpx;
+  border-bottom-color: transparent;
+  border-radius: 20rpx;
+  background-color: var(--color-primary-soft);
 }
 
 .agenda_lesson {
-  padding: 6rpx 14rpx;
-  border-radius: var(--radius-compact);
-  background: var(--color-primary-soft);
-  color: var(--color-primary-ink);
-  font-size: 22rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6rpx;
+}
+
+.agenda_lesson_range {
+  display: flex;
+  align-items: baseline;
+  gap: 6rpx;
+  color: var(--color-text-primary);
+}
+
+.agenda_lesson_value {
+  font-size: calc(40rpx * var(--font-scale, 1));
   font-weight: 600;
-  flex-shrink: 0;
+  line-height: 1.2;
+}
+
+.agenda_lesson_unit {
+  color: var(--color-text-secondary);
+  font-size: var(--font-body);
+  line-height: 1.3;
+}
+
+.agenda_first_label {
+  color: var(--color-primary-ink);
+  font-size: var(--font-meta);
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .agenda_meta {
   display: flex;
   flex-direction: column;
+  gap: 4rpx;
   min-width: 0;
-  flex: 1;
 }
 
 .agenda_name {
   color: var(--color-text-primary);
-  font-size: var(--font-meta);
+  font-size: calc(36rpx * var(--font-scale, 1));
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.4;
+  word-break: break-word;
 }
 
-.agenda_sub {
-  margin-top: 4rpx;
+.agenda_teacher {
   color: var(--color-text-secondary);
-  font-size: var(--font-caption);
-  line-height: 1.35;
+  font-size: var(--font-body);
+  line-height: 1.5;
+}
+
+.room_plate {
+  display: flex;
+  flex-direction: column;
+  align-self: flex-start;
+  margin-top: 8rpx;
+  padding: 6rpx 20rpx;
+  border: 1rpx solid var(--color-text-secondary);
+  border-radius: 12rpx;
+  background-color: transparent;
+}
+
+.room_plate_label {
+  color: var(--color-text-secondary);
+  font-size: var(--font-meta);
+  line-height: 1.3;
+}
+
+.room_plate_code {
+  color: var(--color-text-primary);
+  font-size: calc(36rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.agenda_row--first .room_plate {
+  border-color: var(--color-primary);
+  background-color: var(--color-surface);
+}
+
+.agenda_skeleton {
+  margin: 18rpx var(--gutter) 0;
+}
+
+.agenda_skeleton_row {
+  display: grid;
+  grid-template-columns: 144rpx 1fr;
+  column-gap: 24rpx;
+  padding: 36rpx 8rpx;
+  border-bottom: 1rpx solid var(--color-divider);
+}
+
+.agenda_skeleton_period {
+  width: 80rpx;
+  height: 40rpx;
+  border-radius: 8rpx;
+  background-color: var(--color-bg-tertiary);
+}
+
+.agenda_skeleton_body {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.agenda_skeleton_line {
+  width: 45%;
+  height: 24rpx;
+  border-radius: 6rpx;
+  background-color: var(--color-bg-tertiary);
+}
+
+.agenda_skeleton_line--wide {
+  width: 70%;
+  height: 30rpx;
 }
 
 .agenda_empty {
-  padding: 20rpx 4rpx;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin: 18rpx var(--gutter) 0;
+  padding: 32rpx 8rpx;
 }
 
 .agenda_empty_text {
+  flex: 1;
   color: var(--color-text-tertiary);
-  font-size: var(--font-caption);
+  font-size: var(--font-meta);
   line-height: 1.5;
+}
+
+.agenda_retry {
+  flex-shrink: 0;
+  padding: 10rpx 28rpx;
+  border: 1rpx solid var(--color-primary);
+  border-radius: var(--radius-full);
+  color: var(--color-primary-ink);
+  font-size: var(--font-meta);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.agenda_retry_active {
+  opacity: 0.78;
 }
 
 /* Anti-cardification borderless quick-access grid on canvas */
@@ -385,7 +602,7 @@
 .editorial_grid_label {
   margin-top: 12rpx;
   color: var(--color-text-primary);
-  font-size: 24rpx;
+  font-size: calc(24rpx * var(--font-scale, 1));
   line-height: 1.35;
   text-align: center;
   word-break: break-word;
@@ -425,7 +642,7 @@
 
 .editorial_action_chevron {
   color: var(--color-text-tertiary);
-  font-size: 32rpx;
+  font-size: calc(32rpx * var(--font-scale, 1));
   line-height: 1;
 }
 

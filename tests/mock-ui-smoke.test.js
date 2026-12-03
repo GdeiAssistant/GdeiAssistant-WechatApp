@@ -148,6 +148,9 @@ function stubCommonModules(options) {
     getCurrentLocale() {
       return 'zh-CN'
     },
+    normalizeLocale(locale) {
+      return locale || 'zh-CN'
+    },
     setLocale() {},
     t(key) {
       return Object.prototype.hasOwnProperty.call(translations, key) ? translations[key] : key
