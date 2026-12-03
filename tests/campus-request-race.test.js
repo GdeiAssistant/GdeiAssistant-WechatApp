@@ -5,6 +5,9 @@ const fs = require('node:fs')
 const path = require('node:path')
 const { setImmediate } = require('node:timers')
 
+const i18nUtils = require('../utils/i18n.js')
+const scheduleUtils = require('../utils/schedule.js')
+
 function deferred() {
   let resolve
   const promise = new Promise((done) => {
@@ -37,7 +40,12 @@ for (const name of ['grade', 'schedule']) {
         definition = page
       },
       wx: { showNavigationBarLoading() {}, hideNavigationBarLoading() {} },
-      require: (module) => (module.includes('/apis/') ? api : { showModal() {}, t: () => '' })
+      require: (module) => {
+        if (module.includes('/apis/')) return api
+        if (module.includes('utils/i18n')) return i18nUtils
+        if (module.includes('utils/schedule')) return scheduleUtils
+        return { showModal() {}, t: () => '' }
+      }
     }
     vm.runInNewContext(
       fs.readFileSync(path.join(__dirname, `../pages/${name}/${name}.js`), 'utf8'),
