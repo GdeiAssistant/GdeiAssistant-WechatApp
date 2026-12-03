@@ -69,7 +69,15 @@
       "日"
     ],
     "currentWeek": "現在の週：第{{week}}週",
-    "weekRange": "第{{min}}週〜第{{max}}週"
+    "weekRange": "第{{min}}週〜第{{max}}週",
+    "sectionUnit": "限",
+    "room": "教室",
+    "weekRulerLabel": "第{{week}}週（全{{total}}週）",
+    "firstClassToday": "今日の1限",
+    "noClassesToday": "今日の授業はありません",
+    "retry": "再試行",
+    "unavailable": "時間割を取得できません",
+    "today": "今日"
   },
   "index": {
     "navTitle": "GdeiAssistant",
@@ -93,7 +101,18 @@
     "viewFullSchedule": "週間時間割",
     "noticeLabel": "お知らせ",
     "inboxLabel": "通知",
-    "footerNote": "広東第二師範学院 · キャンパスアシスタント"
+    "footerNote": "広東第二師範学院 · キャンパスアシスタント",
+    "headlineWithRoom": "今日は{{count}}限、最初は{{room}}",
+    "headlineOneWithRoom": "今日は{{count}}限、最初は{{room}}",
+    "headlineNoRoom": "今日は{{count}}限",
+    "headlineOneNoRoom": "今日は{{count}}限",
+    "headlineNoClasses": "今日の授業はありません",
+    "firstClassToday": "今日の1限",
+    "weekRulerLabel": "第{{week}}週（全{{total}}週）",
+    "todayDateFormat": "{{month}}月{{day}}日（{{weekday}}）",
+    "scheduleUnavailable": "時間割を取得できません",
+    "retry": "再試行",
+    "sectionUnit": "限"
   },
   "grade": {
     "navTitle": "成績照会",

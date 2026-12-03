@@ -126,6 +126,8 @@ var GRADE_REPORTS = [
 var SCHEDULE_TEMPLATE = [
   {
     column: 0,
+    row: 0,
+    length: 2,
     scheduleLesson: '第 1-2 节',
     scheduleName: '移动应用开发',
     minScheduleWeek: 1,
@@ -135,6 +137,8 @@ var SCHEDULE_TEMPLATE = [
   },
   {
     column: 1,
+    row: 2,
+    length: 2,
     scheduleLesson: '第 3-4 节',
     scheduleName: '软件测试',
     minScheduleWeek: 1,
@@ -144,6 +148,8 @@ var SCHEDULE_TEMPLATE = [
   },
   {
     column: 2,
+    row: 0,
+    length: 2,
     scheduleLesson: '第 1-2 节',
     scheduleName: '数据库原理',
     minScheduleWeek: 1,
@@ -153,6 +159,8 @@ var SCHEDULE_TEMPLATE = [
   },
   {
     column: 3,
+    row: 4,
+    length: 2,
     scheduleLesson: '第 5-6 节',
     scheduleName: '编译原理',
     minScheduleWeek: 1,
@@ -162,6 +170,8 @@ var SCHEDULE_TEMPLATE = [
   },
   {
     column: 4,
+    row: 0,
+    length: 2,
     scheduleLesson: '第 1-2 节',
     scheduleName: '计算机网络',
     minScheduleWeek: 1,
@@ -171,6 +181,8 @@ var SCHEDULE_TEMPLATE = [
   },
   {
     column: 4,
+    row: 6,
+    length: 2,
     scheduleLesson: '第 7-8 节',
     scheduleName: '就业指导',
     minScheduleWeek: 1,

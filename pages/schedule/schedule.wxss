@@ -7,114 +7,329 @@
   background-color: var(--color-bg-primary);
 }
 
-/* Seven weekdays share one segmented track; labels stay on one line at phone width. */
-.schedule-navbar {
-  position: relative;
+.schedule_header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 32rpx var(--gutter) 0;
 }
 
-.schedule-navbar .weui-navbar__item {
-  padding-left: 0;
-  padding-right: 0;
-}
-
-.schedule-navbar .weui-navbar__title {
-  font-size: var(--font-caption);
-  white-space: nowrap;
+.schedule_title {
+  min-width: 0;
+  color: var(--color-text-primary);
+  font-size: 44rpx;
+  font-weight: 600;
   line-height: 1.3;
 }
 
-.schedule-toolbar {
-  padding: 24rpx var(--gutter) 0;
-}
-
-.schedule-week-button {
-  width: 100%;
-  min-height: 80rpx;
-  margin: 0;
-  border-radius: var(--radius-full);
-  background: var(--color-primary-soft);
-  color: var(--color-primary-ink);
-  font-size: var(--font-meta);
-  font-weight: 600;
-  line-height: 80rpx;
-}
-
-.schedule-week-button::after {
-  border-color: transparent;
-}
-
-.schedule-panel {
-  padding: 8rpx var(--gutter) 24rpx;
-}
-
-/* Each lesson: period chip and week range on top, course name as the headline. */
-.schedule-card {
-  margin-top: 20rpx;
-  padding: 28rpx 32rpx;
+.schedule_week_button {
+  max-width: 420rpx;
+  overflow: hidden;
+  padding: 10rpx 26rpx;
   border: 1rpx solid var(--color-border);
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-full);
   background-color: var(--color-surface);
-  color: var(--color-text-primary);
-  box-shadow: var(--shadow-card);
+  color: var(--color-text-secondary);
+  font-size: 26rpx;
+  font-weight: 600;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 20-tick teaching-week ruler, matching the home page. */
+.schedule_week_ruler {
+  padding: 20rpx var(--gutter) 0;
+}
+
+.week_ruler {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  gap: 8rpx;
+}
+
+.week_ruler__col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.week_ruler__bar {
+  width: 100%;
+  height: 20rpx;
+  border-radius: 4rpx;
+  background-color: var(--color-border);
   box-sizing: border-box;
 }
 
-.schedule-card__topline {
+.week_ruler__col--past .week_ruler__bar {
+  background-color: var(--color-primary);
+  opacity: 0.55;
+}
+
+.week_ruler__col--current .week_ruler__bar {
+  background-color: var(--color-primary);
+}
+
+.week_ruler__label {
+  margin-top: 8rpx;
+  color: var(--color-text-tertiary);
+  font-size: 24rpx;
+  line-height: 1.1;
+}
+
+/* Seven-day strip: at least 58px tall, dates tabular, class dot below. */
+.schedule_day_strip {
   display: flex;
+  gap: 8rpx;
+  padding: 28rpx var(--gutter) 0;
+}
+
+.schedule_day {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  padding-bottom: 14rpx;
-  margin-bottom: 16rpx;
+  justify-content: center;
+  min-width: 0;
+  min-height: 116rpx;
+  padding: 10rpx 2rpx;
+  box-sizing: border-box;
+  border-radius: 12rpx;
+  background-color: transparent;
+}
+
+.schedule_day--active {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.schedule_day_week {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  font-size: 26rpx;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.schedule_day--active .schedule_day_week {
+  color: var(--color-on-primary);
+  opacity: 0.86;
+}
+
+.schedule_day_date {
+  color: var(--color-text-primary);
+  font-size: 36rpx;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.schedule_day--active .schedule_day_date {
+  color: var(--color-on-primary);
+}
+
+.schedule_day_dot {
+  width: 10rpx;
+  height: 10rpx;
+  margin-top: 8rpx;
+  border-radius: 50%;
+  background-color: transparent;
+}
+
+.schedule_day_dot--on {
+  background-color: var(--color-primary);
+}
+
+.schedule_day--active .schedule_day_dot--on {
+  background-color: var(--color-on-primary);
+}
+
+.schedule_panel {
+  padding: 8rpx var(--gutter) 24rpx;
+}
+
+.schedule_list {
+  padding-top: 18rpx;
+}
+
+/* Selected day rows reuse the home today-row rhythm. */
+.schedule_row {
+  display: grid;
+  grid-template-columns: 144rpx 1fr;
+  column-gap: 24rpx;
+  align-items: start;
+  padding: 36rpx 8rpx;
+  box-sizing: border-box;
   border-bottom: 1rpx solid var(--color-divider);
 }
 
-.schedule-card__lesson {
-  min-width: 0;
-  margin-right: 20rpx;
-  padding: 4rpx 16rpx;
-  border-radius: var(--radius-full);
-  background: var(--color-primary-soft);
-  color: var(--color-primary-ink);
-  font-size: var(--font-caption);
+.schedule_row--first {
+  padding-left: 20rpx;
+  padding-right: 20rpx;
+  border-bottom-color: transparent;
+  border-radius: 20rpx;
+  background-color: var(--color-primary-soft);
+}
+
+.schedule_row_lesson {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6rpx;
+}
+
+.schedule_row_range {
+  display: flex;
+  align-items: baseline;
+  gap: 6rpx;
+  color: var(--color-text-primary);
+}
+
+.schedule_row_value {
+  font-size: 40rpx;
   font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.schedule_row_unit {
+  color: var(--color-text-secondary);
+  font-size: 30rpx;
+  line-height: 1.3;
+}
+
+.schedule_first_label {
+  color: var(--color-primary-ink);
+  font-size: 26rpx;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.schedule_row_body {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+  min-width: 0;
+}
+
+.schedule_row_name {
+  color: var(--color-text-primary);
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.schedule--en .schedule_row_name {
+  font-size: 28rpx;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.schedule_row_teacher {
+  color: var(--color-text-secondary);
+  font-size: 30rpx;
   line-height: 1.5;
 }
 
-.schedule-card__week {
-  flex-shrink: 0;
-  max-width: 50%;
-  color: var(--color-text-tertiary);
-  font-size: var(--font-caption);
-  font-variant-numeric: tabular-nums;
-  line-height: 1.4;
-  text-align: right;
-  white-space: normal;
-}
-
-.schedule-card__name {
-  color: var(--color-text-primary);
-  font-family: var(--font-serif);
-  font-size: var(--font-title);
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-.schedule-card__details {
+.room_plate {
   display: flex;
-  flex-wrap: wrap;
-  margin-top: 12rpx;
+  flex-direction: column;
+  align-self: flex-start;
+  margin-top: 8rpx;
+  padding: 6rpx 20rpx;
+  border: 1rpx solid var(--color-text-secondary);
+  border-radius: 12rpx;
+  background-color: transparent;
 }
 
-.schedule-card__detail {
-  max-width: 100%;
-  margin-top: 4rpx;
+.room_plate_label {
   color: var(--color-text-secondary);
-  font-size: var(--font-meta);
-  line-height: 1.45;
-  word-break: break-all;
+  font-size: 26rpx;
+  line-height: 1.3;
 }
 
-.schedule-card__teacher {
-  margin-right: 24rpx;
+.room_plate_code {
+  color: var(--color-text-primary);
+  font-size: 36rpx;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.schedule_row--first .room_plate {
+  border-color: var(--color-primary);
+  background-color: var(--color-surface);
+}
+
+/* Loading placeholders, not fake course copy. */
+.schedule_skeleton {
+  padding-top: 18rpx;
+}
+
+.schedule_skeleton_card {
+  margin-top: 20rpx;
+  padding: 28rpx 24rpx;
+  border-radius: 12rpx;
+  background-color: var(--color-surface-sunken);
+}
+
+.schedule_skeleton_lesson {
+  width: 96rpx;
+  height: 36rpx;
+  border-radius: 8rpx;
+  background-color: var(--color-bg-tertiary);
+}
+
+.schedule_skeleton_line {
+  width: 45%;
+  height: 24rpx;
+  margin-top: 16rpx;
+  border-radius: 6rpx;
+  background-color: var(--color-bg-tertiary);
+}
+
+.schedule_skeleton_line--wide {
+  width: 70%;
+  height: 30rpx;
+}
+
+.schedule_state {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 40rpx 8rpx;
+}
+
+.schedule_state--empty {
+  justify-content: center;
+}
+
+.schedule_state_text {
+  flex: 1;
+  color: var(--color-text-tertiary);
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+
+.schedule_state--empty .schedule_state_text {
+  flex: 0 1 auto;
+  text-align: center;
+}
+
+.schedule_retry {
+  flex-shrink: 0;
+  padding: 10rpx 28rpx;
+  border: 1rpx solid var(--color-primary);
+  border-radius: var(--radius-full);
+  color: var(--color-primary-ink);
+  font-size: 26rpx;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.schedule_retry_active {
+  opacity: 0.78;
 }

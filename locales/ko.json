@@ -69,7 +69,15 @@
       "일"
     ],
     "currentWeek": "현재 주: {{week}}주차",
-    "weekRange": "{{min}}주~{{max}}주"
+    "weekRange": "{{min}}주~{{max}}주",
+    "sectionUnit": "교시",
+    "room": "강의실",
+    "weekRulerLabel": "{{week}}주차 / 총 {{total}}주",
+    "firstClassToday": "오늘 첫 수업",
+    "noClassesToday": "오늘은 수업이 없습니다",
+    "retry": "다시 시도",
+    "unavailable": "시간표를 불러올 수 없습니다",
+    "today": "오늘"
   },
   "index": {
     "navTitle": "GdeiAssistant",
@@ -93,7 +101,18 @@
     "viewFullSchedule": "전체 시간표",
     "noticeLabel": "공지",
     "inboxLabel": "알림",
-    "footerNote": "광둥제2사범학원 · 캠퍼스 도우미"
+    "footerNote": "광둥제2사범학원 · 캠퍼스 도우미",
+    "headlineWithRoom": "오늘 {{count}}개 수업, 첫 수업은 {{room}}",
+    "headlineOneWithRoom": "오늘 {{count}}개 수업, 첫 수업은 {{room}}",
+    "headlineNoRoom": "오늘 {{count}}개 수업",
+    "headlineOneNoRoom": "오늘 {{count}}개 수업",
+    "headlineNoClasses": "오늘은 수업이 없습니다",
+    "firstClassToday": "오늘 첫 수업",
+    "weekRulerLabel": "{{week}}주차 / 총 {{total}}주",
+    "todayDateFormat": "{{month}}월 {{day}}일 {{weekday}}",
+    "scheduleUnavailable": "시간표를 불러올 수 없습니다",
+    "retry": "다시 시도",
+    "sectionUnit": "교시"
   },
   "grade": {
     "navTitle": "성적 조회",

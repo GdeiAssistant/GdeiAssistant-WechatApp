@@ -25,6 +25,20 @@
     </view>
   </view>
 
+  <!-- 20-tick teaching-week ruler: past, current and future weeks at a glance. -->
+  <view class="week_ruler_block" wx:if="{{weekKnown && weekRuler.length}}">
+    <view class="week_ruler" role="img" aria-label="{{weekRulerLabel}}">
+      <view
+        class="week_ruler__col week_ruler__col--{{item.state}}"
+        wx:for="{{weekRuler}}"
+        wx:key="week"
+      >
+        <view class="week_ruler__bar"></view>
+        <text class="week_ruler__label tabular-num" wx:if="{{item.label}}">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
   <!-- Single tactile Campus Pass / Today Status focal card -->
   <view class="pass_wrap">
     <view class="pass_card">
@@ -60,33 +74,65 @@
     </view>
   </view>
 
-  <!-- Today's Agenda on hairlined editorial rows -->
+  <!-- Today: one headline sentence and hairline room-plate rows. -->
   <view class="agenda_section">
-    <view class="editorial-section-header">
-      <view class="editorial-section-title-wrap">
-        <view class="editorial-section-bar"></view>
-        <text class="editorial-section-title">{{t.todayAgendaTitle}}</text>
+    <view class="agenda_heading">
+      <text class="agenda_eyebrow">{{t.todayAgendaTitle}}</text>
+      <text class="agenda_date" wx:if="{{todayDateText}}">{{todayDateText}}</text>
+      <view class="agenda_headline_row">
+        <text class="agenda_headline" wx:if="{{scheduleLoaded}}">{{todayHeadline}}</text>
+        <text class="agenda_headline agenda_headline--failed" wx:elif="{{scheduleFailed}}">{{t.scheduleLoadFailed}}</text>
+        <text class="agenda_headline agenda_headline--failed" wx:elif="{{scheduleUnavailable}}">{{t.scheduleUnavailable}}</text>
+        <view class="agenda_headline_skeleton" wx:else></view>
       </view>
-      <text class="editorial-section-action" bindtap="openSchedule">{{t.viewFullSchedule}} ›</text>
+      <text class="agenda_link" bindtap="openSchedule">{{t.viewFullSchedule}} ›</text>
     </view>
 
-    <view class="agenda_list" wx:if="{{todayAgenda.length}}">
-      <view class="agenda_row hairline-bottom" wx:for="{{todayAgenda}}" wx:key="scheduleName" bindtap="openSchedule">
-        <text class="agenda_lesson tabular-num">{{item.scheduleLesson}}</text>
+    <view class="agenda_list" wx:if="{{scheduleLoaded && todayRows.length}}">
+      <view
+        class="agenda_row hairline-bottom {{item.isFirst ? 'agenda_row--first' : ''}}"
+        wx:for="{{todayRows}}"
+        wx:key="rowKey"
+        bindtap="openSchedule"
+      >
+        <view class="agenda_lesson">
+          <view class="agenda_lesson_range tabular-num">
+            <text class="agenda_lesson_value">{{item.sectionRange}}</text>
+            <text class="agenda_lesson_unit">{{item.sectionUnit}}</text>
+          </view>
+          <text class="agenda_first_label" wx:if="{{item.isFirst}}">{{t.firstClassToday}}</text>
+        </view>
         <view class="agenda_meta">
           <text class="agenda_name">{{item.scheduleName}}</text>
-          <text class="agenda_sub">{{item.scheduleLocation}}{{item.scheduleTeacher ? ' · ' + item.scheduleTeacher : ''}}</text>
+          <text class="agenda_teacher" wx:if="{{item.scheduleTeacher}}">{{item.scheduleTeacher}}</text>
+          <view class="room_plate" wx:if="{{item.roomPlate}}">
+            <text class="room_plate_label">{{item.roomPlate.label}}</text>
+            <text class="room_plate_code">{{item.roomPlate.code}}</text>
+          </view>
         </view>
       </view>
     </view>
-    <view class="agenda_empty hairline-bottom" wx:elif="{{scheduleFailed}}" bindtap="openSchedule">
+
+    <view class="agenda_skeleton" wx:elif="{{scheduleLoading}}">
+      <view class="agenda_skeleton_row" wx:for="{{skeletonRows}}" wx:key="*this">
+        <view class="agenda_skeleton_period"></view>
+        <view class="agenda_skeleton_body">
+          <view class="agenda_skeleton_line agenda_skeleton_line--wide"></view>
+          <view class="agenda_skeleton_line"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="agenda_empty" wx:elif="{{scheduleFailed}}">
       <text class="agenda_empty_text">{{t.scheduleLoadFailed}}</text>
+      <view class="agenda_retry" bindtap="retrySchedule" hover-class="agenda_retry_active">{{t.retry}}</view>
     </view>
-    <view class="agenda_empty hairline-bottom" wx:elif="{{scheduleLoaded}}" bindtap="openSchedule">
+    <view class="agenda_empty" wx:elif="{{scheduleUnavailable}}">
+      <text class="agenda_empty_text">{{t.scheduleUnavailable}}</text>
+      <view class="agenda_retry" bindtap="retrySchedule" hover-class="agenda_retry_active">{{t.retry}}</view>
+    </view>
+    <view class="agenda_empty" wx:elif="{{scheduleLoaded}}" bindtap="openSchedule">
       <text class="agenda_empty_text">{{t.noAgendaToday}}</text>
-    </view>
-    <view class="agenda_empty hairline-bottom" wx:else bindtap="openSchedule">
-      <text class="agenda_empty_text">{{t.loadingText}}</text>
     </view>
   </view>
 

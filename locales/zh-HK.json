@@ -69,7 +69,15 @@
       "週日"
     ],
     "currentWeek": "而家查緊嘅週數：第{{week}}週",
-    "weekRange": "第{{min}}週至第{{max}}週"
+    "weekRange": "第{{min}}週至第{{max}}週",
+    "sectionUnit": "節",
+    "room": "教室",
+    "weekRulerLabel": "第 {{week}} 週，共 {{total}} 週",
+    "firstClassToday": "今天第一節",
+    "noClassesToday": "今天沒有課",
+    "retry": "重試",
+    "unavailable": "課表暫時無法獲取",
+    "today": "今天"
   },
   "index": {
     "navTitle": "廣東二師助手",
@@ -93,7 +101,18 @@
     "viewFullSchedule": "整週課表",
     "noticeLabel": "公告",
     "inboxLabel": "消息",
-    "footerNote": "廣東第二師範學院 · 嶺南書院校園助手"
+    "footerNote": "廣東第二師範學院 · 嶺南書院校園助手",
+    "headlineWithRoom": "今天 {{count}} 節課，第一節在{{room}}",
+    "headlineOneWithRoom": "今天 {{count}} 節課，第一節在{{room}}",
+    "headlineNoRoom": "今天 {{count}} 節課",
+    "headlineOneNoRoom": "今天 {{count}} 節課",
+    "headlineNoClasses": "今天沒有課",
+    "firstClassToday": "今天第一節",
+    "weekRulerLabel": "第 {{week}} 週，共 {{total}} 週",
+    "todayDateFormat": "{{month}} 月 {{day}} 日 · {{weekday}}",
+    "scheduleUnavailable": "課表暫時無法獲取",
+    "retry": "重試",
+    "sectionUnit": "節"
   },
   "grade": {
     "navTitle": "成績查詢",
