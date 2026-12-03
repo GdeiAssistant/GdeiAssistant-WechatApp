@@ -113,9 +113,13 @@ Page({
     const generation = (this.requestGeneration = (this.requestGeneration || 0) + 1)
     const page = this
     const locale = i18n.getCurrentLocale()
+    // Only an unscoped request reports the server's current week; a response to
+    // a request made with a week parameter must never become the week baseline.
+    const requestedWeek = this.data.week
+    const unscopedRequest = !requestedWeek
     wx.showNavigationBarLoading()
     campusApi
-      .getSchedule(this.data.week)
+      .getSchedule(requestedWeek)
       .then((result) => {
         if (page.unloaded || generation !== page.requestGeneration) return
         wx.hideNavigationBarLoading()
@@ -149,10 +153,10 @@ Page({
         const rawWeek = result.data.week
         const weekKnown = rawWeek !== undefined && rawWeek !== null && Number(rawWeek) > 0
         const weekValue = weekKnown ? Number(rawWeek) : null
-        if (page.serverWeek === undefined && weekKnown) {
+        if (unscopedRequest && page.serverWeek === undefined && weekKnown) {
           page.serverWeek = weekValue
         }
-        const rulerWeek = page.serverWeek || weekValue
+        const rulerWeek = page.serverWeek || 0
         const highlightedWeek = weekValue !== null && rulerWeek === weekValue ? weekValue : null
         const days = scheduleLogic.buildScheduleDays(list, highlightedWeek, locale)
         const dayItems = page.buildDayItems(list, page.data.activeIndex, locale)

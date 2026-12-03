@@ -20,6 +20,52 @@ async function flush() {
   await new Promise((done) => setImmediate(done))
 }
 
+function createSchedulePage() {
+  let definition
+  const requests = []
+  const api = new Proxy(
+    {},
+    {
+      get: () => () => {
+        const pending = deferred()
+        requests.push(pending)
+        return pending.promise
+      }
+    }
+  )
+  const context = {
+    Page: (page) => {
+      definition = page
+    },
+    wx: { showNavigationBarLoading() {}, hideNavigationBarLoading() {} },
+    require: (module) => {
+      if (module.includes('/apis/')) return api
+      if (module.includes('utils/i18n')) return i18nUtils
+      if (module.includes('utils/schedule')) return scheduleUtils
+      return { showModal() {}, t: () => '' }
+    }
+  }
+  vm.runInNewContext(
+    fs.readFileSync(path.join(__dirname, '../pages/schedule/schedule.js'), 'utf8'),
+    context
+  )
+  const page = {
+    ...definition,
+    data: { ...definition.data },
+    setData(value) {
+      Object.assign(this.data, value)
+    }
+  }
+  return { page, requests }
+}
+
+function scheduleResult(week) {
+  return {
+    success: true,
+    data: { week, scheduleList: [{ column: 0, scheduleName: String(week) }] }
+  }
+}
+
 for (const name of ['grade', 'schedule']) {
   test(`${name} ignores stale responses and responses after unload`, async () => {
     let definition
@@ -88,3 +134,33 @@ for (const name of ['grade', 'schedule']) {
     assert.equal(updates, confirmedUpdates)
   })
 }
+
+test('schedule records the server week from unscoped requests only', async () => {
+  const first = createSchedulePage()
+  first.page.getDataList()
+  first.page.bindPickerChange({ detail: { value: 4 } })
+  assert.equal(first.requests.length, 2)
+
+  // The selected week (5) answers first; it must not become the week baseline.
+  first.requests[1].resolve(scheduleResult(5))
+  await flush()
+  assert.equal(first.page.data.week, 5)
+  assert.equal(first.page.data.weekKnown, false)
+  assert.equal(first.page.data.weekRuler.length, 0)
+  assert.equal(first.page.data.days.map((day) => day.date).join(','), ',,,,,,')
+
+  // The stale unscoped response stays ignored, so the dates remain hidden.
+  first.requests[0].resolve(scheduleResult(3))
+  await flush()
+  assert.equal(first.page.data.weekKnown, false)
+
+  // A fresh unscoped success reveals the server week and its dates.
+  const second = createSchedulePage()
+  second.page.getDataList()
+  second.requests[0].resolve(scheduleResult(3))
+  await flush()
+  assert.equal(second.page.data.currentWeek, 3)
+  assert.equal(second.page.data.weekKnown, true)
+  assert.equal(second.page.data.days.length, 7)
+  second.page.data.days.forEach((day) => assert.notEqual(day.date, ''))
+})
