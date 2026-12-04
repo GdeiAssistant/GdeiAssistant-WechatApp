@@ -326,6 +326,7 @@ Page({
       typeof dataSource.isMockMode === 'function' &&
       (dataSource.isMockMode() || typeof wx.request === 'function')
     if (!canFetchCampus) {
+      this.applyScheduleUnavailable()
       return
     }
 
@@ -355,12 +356,12 @@ Page({
         .catch(function () {})
     }
 
-    if (typeof campusApi.getSchedule === 'function') {
-      this.setData({
-        scheduleFailed: false,
-        scheduleUnavailable: false,
-        scheduleLoading: true
-      })
+    this.setData({
+      scheduleFailed: false,
+      scheduleUnavailable: false,
+      scheduleLoading: true
+    })
+    try {
       campusApi
         .getSchedule()
         .then(function (res) {
@@ -377,6 +378,8 @@ Page({
         .catch(function () {
           page.applyScheduleFailure()
         })
+    } catch (error) {
+      page.applyScheduleFailure()
     }
 
     if (typeof messagesApi.getAnnouncementList === 'function') {

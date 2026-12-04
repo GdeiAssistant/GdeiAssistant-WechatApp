@@ -37,7 +37,11 @@ function createSchedulePage() {
     Page: (page) => {
       definition = page
     },
-    wx: { showNavigationBarLoading() {}, hideNavigationBarLoading() {} },
+    wx: {
+      showNavigationBarLoading() {},
+      hideNavigationBarLoading() {},
+      setNavigationBarTitle() {}
+    },
     require: (module) => {
       if (module.includes('/apis/')) return api
       if (module.includes('utils/i18n')) return i18nUtils
@@ -85,7 +89,11 @@ for (const name of ['grade', 'schedule']) {
       Page: (page) => {
         definition = page
       },
-      wx: { showNavigationBarLoading() {}, hideNavigationBarLoading() {} },
+      wx: {
+        showNavigationBarLoading() {},
+        hideNavigationBarLoading() {},
+        setNavigationBarTitle() {}
+      },
       require: (module) => {
         if (module.includes('/apis/')) return api
         if (module.includes('utils/i18n')) return i18nUtils
@@ -163,4 +171,57 @@ test('schedule records the server week from unscoped requests only', async () =>
   assert.equal(second.page.data.weekKnown, true)
   assert.equal(second.page.data.days.length, 7)
   second.page.data.days.forEach((day) => assert.notEqual(day.date, ''))
+})
+
+test('failed retry after a success clears the dates and the ruler', async () => {
+  const { page, requests } = createSchedulePage()
+  page.getDataList()
+  requests[0].resolve(scheduleResult(3))
+  await flush()
+
+  assert.equal(page.data.weekKnown, true)
+  assert.equal(page.data.weekRuler.length, 20)
+  assert.equal(page.data.days.length, 7)
+  page.data.days.forEach((day) => assert.notEqual(day.date, ''))
+  assert.ok(page.data.scheduleList)
+
+  page.retryLoad()
+  assert.equal(page.data.loading, true)
+  assert.equal(requests.length, 2)
+  requests[1].resolve({ success: false, message: 'network timeout' })
+  await flush()
+
+  assert.equal(page.data.loading, false)
+  assert.equal(page.data.loadFailed, true)
+  assert.equal(page.data.scheduleList, null)
+  assert.equal(page.data.days.length, 0)
+  assert.equal(page.data.weekRuler.length, 0)
+  assert.equal(page.data.weekRulerLabel, '')
+  assert.equal(page.data.dayItems.length, 0)
+  assert.equal(page.data.index, 0)
+  assert.equal(page.serverWeek, 3)
+
+  // A locale/theme refresh must not rebuild the strip from the old week.
+  page.refreshI18n()
+  assert.equal(page.data.days.length, 0)
+  assert.equal(page.data.dayItems.length, 0)
+})
+
+test('an unavailable retry clears the dates and the ruler too', async () => {
+  const { page, requests } = createSchedulePage()
+  page.getDataList()
+  requests[0].resolve(scheduleResult(3))
+  await flush()
+  assert.equal(page.data.weekRuler.length, 20)
+
+  page.retryLoad()
+  requests[1].resolve({ success: true, data: null })
+  await flush()
+
+  assert.equal(page.data.unavailable, true)
+  assert.equal(page.data.scheduleList, null)
+  assert.equal(page.data.days.length, 0)
+  assert.equal(page.data.weekRuler.length, 0)
+  assert.equal(page.data.dayItems.length, 0)
+  assert.equal(page.data.index, 0)
 })

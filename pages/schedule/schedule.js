@@ -42,8 +42,13 @@ Page({
     var locale = i18n.getCurrentLocale()
     var rulerWeek = this.serverWeek || this.data.currentWeek
     var displayWeek = this.data.week !== null && this.data.week !== rulerWeek ? null : rulerWeek
-    var days = scheduleLogic.buildScheduleDays(this.data.scheduleList, displayWeek, locale)
-    var dayItems = this.buildDayItems(this.data.scheduleList, this.data.activeIndex, locale)
+    var scheduleCleared = this.data.loadFailed || this.data.unavailable
+    var days = scheduleCleared
+      ? []
+      : scheduleLogic.buildScheduleDays(this.data.scheduleList, displayWeek, locale)
+    var dayItems = scheduleCleared
+      ? []
+      : this.buildDayItems(this.data.scheduleList, this.data.activeIndex, locale)
     this.setData({
       tabs: tabs,
       langClass: locale === 'en' ? 'schedule--en' : '',
@@ -127,6 +132,11 @@ Page({
           page.setData({
             loading: false,
             loadFailed: true,
+            days: [],
+            weekRuler: [],
+            weekRulerLabel: '',
+            scheduleList: null,
+            index: 0,
             dayItems: []
           })
           utils.showModal(i18n.t('common.queryFailed'), result.message)
@@ -136,7 +146,11 @@ Page({
           page.setData({
             loading: false,
             unavailable: true,
+            days: [],
+            weekRuler: [],
+            weekRulerLabel: '',
             scheduleList: null,
+            index: 0,
             dayItems: []
           })
           return
@@ -187,6 +201,11 @@ Page({
         page.setData({
           loading: false,
           loadFailed: true,
+          days: [],
+          weekRuler: [],
+          weekRulerLabel: '',
+          scheduleList: null,
+          index: 0,
           dayItems: []
         })
         utils.showModal(i18n.t('common.queryFailed'), error.message)
