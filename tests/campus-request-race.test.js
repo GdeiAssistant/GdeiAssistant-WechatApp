@@ -198,7 +198,9 @@ test('failed retry after a success clears the dates and the ruler', async () => 
   assert.equal(page.data.weekRuler.length, 0)
   assert.equal(page.data.weekRulerLabel, '')
   assert.equal(page.data.dayItems.length, 0)
-  assert.equal(page.data.index, 0)
+  // The picker stays on the week the retry will request again.
+  assert.equal(page.data.index, 2)
+  assert.equal(page.data.week, 3)
   assert.equal(page.serverWeek, 3)
 
   // A locale/theme refresh must not rebuild the strip from the old week.
@@ -223,5 +225,7 @@ test('an unavailable retry clears the dates and the ruler too', async () => {
   assert.equal(page.data.days.length, 0)
   assert.equal(page.data.weekRuler.length, 0)
   assert.equal(page.data.dayItems.length, 0)
-  assert.equal(page.data.index, 0)
+  // The picker stays on the week the retry will request again.
+  assert.equal(page.data.index, 2)
+  assert.equal(page.data.week, 3)
 })

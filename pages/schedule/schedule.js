@@ -136,7 +136,6 @@ Page({
             weekRuler: [],
             weekRulerLabel: '',
             scheduleList: null,
-            index: 0,
             dayItems: []
           })
           utils.showModal(i18n.t('common.queryFailed'), result.message)
@@ -150,7 +149,6 @@ Page({
             weekRuler: [],
             weekRulerLabel: '',
             scheduleList: null,
-            index: 0,
             dayItems: []
           })
           return
@@ -205,7 +203,6 @@ Page({
           weekRuler: [],
           weekRulerLabel: '',
           scheduleList: null,
-          index: 0,
           dayItems: []
         })
         utils.showModal(i18n.t('common.queryFailed'), error.message)
