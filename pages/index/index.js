@@ -3,6 +3,7 @@ const storageKeys = require('../../constants/storage.js')
 const auth = require('../../services/auth.js')
 const dataSource = require('../../services/data-source.js')
 const campusApi = require('../../services/apis/campus.js')
+const communityApi = require('../../services/apis/community.js')
 const messagesApi = require('../../services/apis/messages.js')
 const socialApi = require('../../services/apis/social.js')
 const socialRealtime = require('../../services/social-realtime.js')
@@ -12,6 +13,14 @@ var themeUtil = require('../../utils/theme')
 var tabBarUtil = require('../../utils/tab-bar')
 var i18n = require('../../utils/i18n')
 var homeSchedule = require('../../utils/schedule.js')
+var homeChecklist = require('../../utils/home-checklist.js')
+
+var CHECKLIST_TARGETS = {
+  delivery: '/pages/communityCenter/communityCenter?module=delivery',
+  interaction: '/pages/inbox/inbox',
+  service: '/pages/inbox/inbox',
+  announcement: '/pages/inbox/inbox'
+}
 
 function formatInboxBadge(unreadCount) {
   const count = Number(unreadCount || 0)
@@ -19,6 +28,45 @@ function formatInboxBadge(unreadCount) {
     return ''
   }
   return count > 99 ? '99+' : String(count)
+}
+
+function resolved(result) {
+  return result && typeof result === 'object' ? result : { success: false }
+}
+
+function settle(promise) {
+  if (!promise || typeof promise.then !== 'function') {
+    return Promise.resolve({ success: false })
+  }
+  return promise.then(resolved).catch(function () {
+    return { success: false }
+  })
+}
+
+function invoke(method, context, args) {
+  if (typeof method !== 'function') {
+    return Promise.resolve({ success: false })
+  }
+  try {
+    return settle(method.apply(context, args || []))
+  } catch (error) {
+    return Promise.resolve({ success: false })
+  }
+}
+
+function successCount(result) {
+  if (!result || !result.success) return 0
+  var value = Number(result.data)
+  return Number.isFinite(value) && value > 0 ? value : 0
+}
+
+function unreadAnnouncementCount(list) {
+  if (!Array.isArray(list)) return 0
+  return list.filter(function (item) {
+    if (!item || typeof item !== 'object') return false
+    if (item.isRead === false || item.read === false || item.unread === true) return true
+    return false
+  }).length
 }
 
 Page({
@@ -49,6 +97,7 @@ Page({
     todayRows: [],
     todayHeadline: '',
     todayDateText: '',
+    todayWeekText: '',
     todayClassCount: 0,
     todayClassCountText: '',
     scheduleLoaded: false,
@@ -56,7 +105,26 @@ Page({
     scheduleFailed: false,
     scheduleUnavailable: false,
     skeletonRows: [1, 2],
-    latestNotice: null
+    latestNotice: null,
+    searchQuery: '',
+    activeCategory: 'all',
+    categories: [],
+    homeEntries: [],
+    entries: [],
+    entrySections: [],
+    entriesCountText: '',
+    entriesEmpty: false,
+    todoLoading: true,
+    checklist: [],
+    showChecklist: true,
+    todoCountText: '',
+    checklistCounts: {
+      interaction: 0,
+      service: 0,
+      announcement: 0,
+      deliveryPending: 0
+    },
+    checklistErrors: {}
   },
 
   refreshI18n: function () {
@@ -73,8 +141,10 @@ Page({
       : scheduleStateText
     var locale = i18n.getCurrentLocale()
     var weekRulerLabel = ''
+    var todayWeekText = ''
     if (this.data.weekKnown && this.data.currentWeek > 0) {
       weekRulerLabel = homeSchedule.getWeekRulerLabel(this.data.currentWeek, 20, locale)
+      todayWeekText = weekRulerLabel
     }
     var todayDateText = homeSchedule.formatHomeDate(locale)
     var todayRows = this.data.todayRows
@@ -107,16 +177,40 @@ Page({
         inboxLabel: i18n.t('index.inboxLabel'),
         footerNote: i18n.t('index.footerNote'),
         copyright: i18n.t('common.copyright'),
-        rightsReserved: i18n.t('common.rightsReserved')
+        rightsReserved: i18n.t('common.rightsReserved'),
+        searchLabel: i18n.t('home.searchLabel'),
+        searchPlaceholder: i18n.t('home.searchPlaceholder'),
+        searchClear: i18n.t('home.searchClear'),
+        categoryLabel: i18n.t('home.categoryLabel'),
+        categoryAll: i18n.t('home.categoryAll'),
+        categoryService: i18n.t('home.categoryService'),
+        categoryLife: i18n.t('home.categoryLife'),
+        nextClassTitle: i18n.t('home.nextClassTitle'),
+        openWeek: i18n.t('home.openWeek'),
+        todayUnavailable: i18n.t('home.todayUnavailable'),
+        todoTitle: i18n.t('home.todoTitle'),
+        todoOpen: i18n.t('home.todoOpen'),
+        entriesTitle: i18n.t('home.entriesTitle'),
+        entriesEmpty: i18n.t('home.entriesEmpty'),
+        sectionService: i18n.t('home.sectionService'),
+        sectionLife: i18n.t('home.sectionLife')
       },
+      categories: [
+        { id: 'all', label: i18n.t('home.categoryAll') },
+        { id: 'service', label: i18n.t('home.categoryService') },
+        { id: 'life', label: i18n.t('home.categoryLife') }
+      ],
       weekBadgeText: weekBadgeText,
       weekRulerLabel: weekRulerLabel,
       todayClassCountText: todayClassCountText,
       todayDateText: todayDateText,
+      todayWeekText: todayWeekText,
       todayRows: todayRows,
       todayHeadline: todayHeadline,
       systemActions: getSystemActions()
     })
+    this.refreshEntries()
+    this.refreshChecklist()
     wx.setNavigationBarTitle({ title: this.data.t.navTitle })
   },
 
@@ -181,7 +275,9 @@ Page({
         navigationTitle: i18n.t('info.announcement')
       })
       wx.navigateTo({
-        url: '/pages/newsDetail/newsDetail?mode=announcement&id=' + encodeURIComponent(String(notice.id))
+        url:
+          '/pages/newsDetail/newsDetail?mode=announcement&id=' +
+          encodeURIComponent(String(notice.id))
       })
       return
     }
@@ -190,10 +286,161 @@ Page({
     })
   },
 
+  onSearchInput: function (event) {
+    this.setData({
+      searchQuery: event && event.detail ? event.detail.value || '' : ''
+    })
+    this.refreshEntries()
+  },
+
+  clearSearch: function () {
+    this.setData({ searchQuery: '' })
+    this.refreshEntries()
+  },
+
+  selectCategory: function (event) {
+    var category =
+      event && event.currentTarget && event.currentTarget.dataset
+        ? event.currentTarget.dataset.category
+        : ''
+    this.setData({ activeCategory: category || 'all' })
+    this.refreshEntries()
+  },
+
+  refreshEntries: function () {
+    var t = this.data.t || {}
+    var list = homeChecklist.filterEntries(
+      this.data.homeEntries,
+      this.data.activeCategory,
+      this.data.searchQuery
+    )
+    var sections = [
+      {
+        id: 'service',
+        title: t.sectionService || '',
+        items: list.filter(function (entry) {
+          return entry.category === 'service'
+        })
+      },
+      {
+        id: 'life',
+        title: t.sectionLife || '',
+        items: list.filter(function (entry) {
+          return entry.category === 'life'
+        })
+      }
+    ].filter(function (section) {
+      return section.items.length > 0
+    })
+    this.setData({
+      entries: list,
+      entrySections: sections,
+      entriesCountText: i18n.tReplace('home.entriesCount', { count: list.length }),
+      entriesEmpty: list.length === 0
+    })
+  },
+
+  refreshChecklist: function () {
+    var page = this
+    var counts = this.data.checklistCounts || {}
+    var items = homeChecklist.selectChecklistItems(
+      {
+        interaction: counts.interaction,
+        service: counts.service,
+        announcement: counts.announcement,
+        deliveryPending: counts.deliveryPending,
+        errors: this.data.checklistErrors || {}
+      },
+      function (key, params) {
+        return i18n.tReplace(key, params)
+      }
+    )
+    items.forEach(function (item) {
+      item.to = CHECKLIST_TARGETS[item.key] || item.to || '/pages/inbox/inbox'
+    })
+    this.setData({
+      checklist: items,
+      showChecklist: Boolean(this.data.todoLoading) || items.length > 0,
+      todoCountText: items.length ? i18n.tReplace('home.todoCount', { count: items.length }) : ''
+    })
+  },
+
+  loadChecklist: function () {
+    var page = this
+    var counts = {
+      interaction: 0,
+      service: 0,
+      announcement: 0,
+      deliveryPending: 0
+    }
+    var errors = {}
+
+    this.setData({
+      todoLoading: true,
+      checklist: [],
+      showChecklist: true,
+      todoCountText: ''
+    })
+
+    var interactionTask = invoke(messagesApi.getUnreadCount, messagesApi).then(function (result) {
+      counts.interaction = successCount(result)
+      errors.interaction = !result.success
+    })
+
+    // Service notices have their own counter on hosts that expose one; older
+    // hosts simply return no data and the row stays hidden.
+    var serviceMethod =
+      typeof messagesApi.getServiceUnreadCount === 'function'
+        ? messagesApi.getServiceUnreadCount
+        : messagesApi.getUnreadServiceCount
+    var serviceTask = invoke(serviceMethod, messagesApi).then(function (result) {
+      counts.service = successCount(result)
+      if (result && result.success === false) errors.service = true
+    })
+
+    // Announcements do not always carry a read flag. Count only items the
+    // server explicitly marks unread and never infer a count from the list.
+    var announcementTask = invoke(messagesApi.getAnnouncementList, messagesApi, [0, 50]).then(
+      function (result) {
+        if (!result.success) {
+          errors.announcement = true
+          return
+        }
+        counts.announcement = unreadAnnouncementCount(result.data)
+      }
+    )
+
+    var deliveryTask = invoke(communityApi && communityApi.getCenter, communityApi, [
+      'delivery',
+      {}
+    ]).then(function (result) {
+      if (result.success) {
+        counts.deliveryPending = homeChecklist.countPendingDelivery(result.data)
+      }
+    })
+
+    Promise.all([interactionTask, serviceTask, announcementTask, deliveryTask])
+      .then(function () {
+        page.setData({
+          checklistCounts: counts,
+          checklistErrors: errors,
+          todoLoading: false
+        })
+        page.refreshChecklist()
+      })
+      .catch(function () {
+        page.setData({ todoLoading: false })
+        page.refreshChecklist()
+      })
+  },
+
   loadHomeSections: function () {
     const hiddenFeatureIds = this.data.hiddenFeatureIds || []
-    const homeSections = featureConfig
-      .getHomeSections()
+    const sourceSections =
+      featureConfig && typeof featureConfig.getHomeSections === 'function'
+        ? featureConfig.getHomeSections()
+        : []
+    const homeSections = sourceSections
       .map(function (section) {
         return {
           id: section.id,
@@ -207,9 +454,26 @@ Page({
         return section.features.length > 0
       })
 
-    this.setData({
-      homeSections: homeSections
+    const entries = []
+    homeSections.forEach(function (section) {
+      section.features.forEach(function (feature) {
+        entries.push({
+          id: feature.id,
+          title: feature.title,
+          description: feature.description || '',
+          icon: feature.icon,
+          page: feature.page,
+          section: section.id,
+          category: feature.category || (section.id === 'community' ? 'life' : 'service')
+        })
+      })
     })
+
+    this.setData({
+      homeSections: homeSections,
+      homeEntries: entries
+    })
+    this.refreshEntries()
   },
 
   loadProfile: function () {
@@ -260,6 +524,7 @@ Page({
       weekKnown: false,
       weekRuler: [],
       weekRulerLabel: '',
+      todayWeekText: '',
       todayClassCount: 0,
       weekBadgeText: failedText,
       todayClassCountText: failedText
@@ -279,6 +544,7 @@ Page({
       weekKnown: false,
       weekRuler: [],
       weekRulerLabel: '',
+      todayWeekText: '',
       todayClassCount: 0,
       weekBadgeText: '',
       todayClassCountText: ''
@@ -305,6 +571,7 @@ Page({
       weekKnown: weekKnown,
       weekRuler: ruler,
       weekRulerLabel: rulerLabel,
+      todayWeekText: rulerLabel,
       weekBadgeText: weekKnown ? i18n.tReplace('index.weekBadge', { week: week }) : '',
       todayAgenda: todayClasses.slice(0, 3),
       todayClasses: todayClasses,
@@ -450,6 +717,7 @@ Page({
     this.loadInboxStatus()
     this.loadHomeSections()
     this.loadEditorialSummary()
+    this.loadChecklist()
     if (auth.getSessionToken()) {
       socialRealtime.ensureConnected()
     }

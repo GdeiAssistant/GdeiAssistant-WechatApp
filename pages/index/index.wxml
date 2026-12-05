@@ -1,178 +1,203 @@
 <view class="container {{themeClass}}" style="{{fontStyle}}">
   <official-account></official-account>
 
-  <!-- Capsule-safe editorial masthead directly on warm paper canvas -->
-  <view class="editorial_header">
-    <view class="editorial_brand_row">
-      <view class="editorial_profile_trigger" bindtap="openProfile">
-        <image class="editorial_avatar" src="{{avatar || '../../image/default.png'}}" mode="aspectFill"></image>
-        <view class="editorial_title_block">
-          <text class="editorial_app_name editorial-serif">{{t.appName}}</text>
-          <text class="editorial_tagline">{{nickname ? nickname + ' · ' : ''}}{{t.campusTagline}}</text>
+  <view class="home_page">
+    <!-- Compact brand row: identity and the way into messages stay one tap away. -->
+    <view class="home_header">
+      <view class="home_brand" bindtap="openProfile">
+        <image class="home_avatar" src="{{avatar || '../../image/default.png'}}" mode="aspectFill"></image>
+        <view class="home_brand_text">
+          <text class="home_app_name">{{t.appName}}</text>
+          <text class="home_tagline">{{nickname ? nickname + ' · ' : ''}}{{t.campusTagline}}</text>
         </view>
       </view>
-      <view class="editorial_inbox_btn" bindtap="openInbox">
-        <image class="editorial_inbox_icon" src="/image/mono/inbox.png" mode="aspectFit"></image>
-        <text class="editorial_inbox_badge tabular-num" wx:if="{{inboxBadgeText}}">{{inboxBadgeText}}</text>
+      <view class="home_inbox" bindtap="openInbox" aria-label="{{t.inboxLabel}}">
+        <image class="home_inbox_icon" src="/image/mono/inbox.png" mode="aspectFit"></image>
+        <text class="home_inbox_badge tabular-num" wx:if="{{inboxBadgeText}}">{{inboxBadgeText}}</text>
       </view>
     </view>
 
-    <!-- Notice ticker strip -->
-    <view class="notice_ticker" wx:if="{{latestNotice}}" bindtap="openAnnouncement">
-      <text class="notice_tag">{{t.noticeLabel}}</text>
-      <text class="notice_title">{{latestNotice.title}}</text>
-      <text class="notice_arrow">›</text>
+    <!-- Search filters the campus entries below. -->
+    <view class="home_search" role="search">
+      <image class="home_search_icon" src="/image/mono/spare.png" mode="aspectFit"></image>
+      <input
+        class="home_search_input"
+        type="text"
+        value="{{searchQuery}}"
+        placeholder="{{t.searchPlaceholder}}"
+        placeholder-class="home_search_placeholder"
+        aria-label="{{t.searchLabel}}"
+        confirm-type="search"
+        bindinput="onSearchInput"
+      />
+      <view class="home_search_clear" wx:if="{{searchQuery}}" bindtap="clearSearch" aria-label="{{t.searchClear}}">×</view>
     </view>
-  </view>
 
-  <!-- 20-tick teaching-week ruler: past, current and future weeks at a glance. -->
-  <view class="week_ruler_block" wx:if="{{weekKnown && weekRuler.length}}">
-    <view class="week_ruler" role="img" aria-label="{{weekRulerLabel}}">
+    <view class="home_tabs" role="tablist" aria-label="{{t.categoryLabel}}">
       <view
-        class="week_ruler__col week_ruler__col--{{item.state}}"
-        wx:for="{{weekRuler}}"
-        wx:key="week"
-      >
-        <view class="week_ruler__bar"></view>
-        <text class="week_ruler__label tabular-num" wx:if="{{item.label}}">{{item.label}}</text>
-      </view>
+        wx:for="{{categories}}"
+        wx:key="id"
+        class="home_tab {{activeCategory == item.id ? 'home_tab--active' : ''}}"
+        data-category="{{item.id}}"
+        bindtap="selectCategory"
+        role="tab"
+        aria-selected="{{activeCategory == item.id}}"
+      >{{item.label}}</view>
     </view>
-  </view>
 
-  <!-- Single tactile Campus Pass / Today Status focal card -->
-  <view class="pass_wrap">
-    <view class="pass_card">
-      <view class="pass_top">
-        <text class="pass_label">{{t.campusCardTitle}}</text>
-        <text class="pass_status {{cardStatusNormal ? '' : 'pass_status--alert'}}">{{cardStatusText || t.cardStatusNormal}}</text>
-      </view>
-
-      <view class="pass_main">
-        <view class="pass_balance_col" bindtap="openCard">
-          <text class="pass_balance_label">{{t.cardBalanceLabel}}</text>
-          <view class="pass_balance_row">
-            <text class="pass_currency">¥</text>
-            <text class="pass_balance tabular-num">{{cardBalance}}</text>
-          </view>
+    <!-- Next class: headline, date and teaching week, ruler, today's rows. -->
+    <view class="home_next">
+      <view class="agenda_heading">
+        <view class="agenda_title_row">
+          <text class="agenda_eyebrow">{{t.nextClassTitle}}</text>
+          <text class="agenda_link" bindtap="openSchedule">{{t.openWeek}} ›</text>
         </view>
-        <view class="pass_cta" bindtap="openCard" hover-class="pass_cta_hover">{{t.cardDetailBtn}}</view>
-      </view>
-
-      <view class="pass_footer">
-        <view class="pass_footer_item" bindtap="openSchedule">
-          <text class="pass_footer_text tabular-num">{{weekBadgeText}}</text>
+        <view class="agenda_headline_row">
+          <text class="agenda_headline" wx:if="{{scheduleLoaded}}">{{todayHeadline}}</text>
+          <text class="agenda_headline agenda_headline--failed" wx:elif="{{scheduleFailed}}">{{t.scheduleLoadFailed}}</text>
+          <text class="agenda_headline agenda_headline--failed" wx:elif="{{scheduleUnavailable}}">{{t.todayUnavailable}}</text>
+          <view class="agenda_headline_skeleton" wx:else></view>
         </view>
-        <view class="pass_footer_divider"></view>
-        <view class="pass_footer_item" bindtap="openSchedule">
-          <text class="pass_footer_text tabular-num">{{todayClassCountText}}</text>
-        </view>
-        <view class="pass_footer_divider"></view>
-        <view class="pass_footer_item" bindtap="openProfile">
-          <text class="pass_footer_text">{{t.viewProfile}}</text>
+        <view class="agenda_date_line" wx:if="{{todayDateText || todayWeekText}}">
+          <text class="agenda_date" wx:if="{{todayDateText}}">{{todayDateText}}</text>
+          <text class="agenda_date_dot" wx:if="{{todayDateText && todayWeekText}}">·</text>
+          <text class="agenda_week" wx:if="{{todayWeekText}}">{{todayWeekText}}</text>
         </view>
       </view>
-    </view>
-  </view>
 
-  <!-- Today: one headline sentence and hairline room-plate rows. -->
-  <view class="agenda_section">
-    <view class="agenda_heading">
-      <text class="agenda_eyebrow">{{t.todayAgendaTitle}}</text>
-      <text class="agenda_date" wx:if="{{todayDateText}}">{{todayDateText}}</text>
-      <view class="agenda_headline_row">
-        <text class="agenda_headline" wx:if="{{scheduleLoaded}}">{{todayHeadline}}</text>
-        <text class="agenda_headline agenda_headline--failed" wx:elif="{{scheduleFailed}}">{{t.scheduleLoadFailed}}</text>
-        <text class="agenda_headline agenda_headline--failed" wx:elif="{{scheduleUnavailable}}">{{t.scheduleUnavailable}}</text>
-        <view class="agenda_headline_skeleton" wx:else></view>
-      </view>
-      <text class="agenda_link" bindtap="openSchedule">{{t.viewFullSchedule}} ›</text>
-    </view>
-
-    <view class="agenda_list" wx:if="{{scheduleLoaded && todayRows.length}}">
-      <view
-        class="agenda_row hairline-bottom {{item.isFirst ? 'agenda_row--first' : ''}}"
-        wx:for="{{todayRows}}"
-        wx:key="rowKey"
-        bindtap="openSchedule"
-      >
-        <view class="agenda_lesson">
-          <view class="agenda_lesson_range tabular-num">
-            <text class="agenda_lesson_value">{{item.sectionRange}}</text>
-            <text class="agenda_lesson_unit">{{item.sectionUnit}}</text>
-          </view>
-          <text class="agenda_first_label" wx:if="{{item.isFirst}}">{{t.firstClassToday}}</text>
-        </view>
-        <view class="agenda_meta">
-          <text class="agenda_name">{{item.scheduleName}}</text>
-          <text class="agenda_teacher" wx:if="{{item.scheduleTeacher}}">{{item.scheduleTeacher}}</text>
-          <view class="room_plate" wx:if="{{item.roomPlate}}">
-            <text class="room_plate_label">{{item.roomPlate.label}}</text>
-            <text class="room_plate_code">{{item.roomPlate.code}}</text>
-          </view>
-        </view>
-      </view>
-    </view>
-
-    <view class="agenda_skeleton" wx:elif="{{scheduleLoading}}">
-      <view class="agenda_skeleton_row" wx:for="{{skeletonRows}}" wx:key="*this">
-        <view class="agenda_skeleton_period"></view>
-        <view class="agenda_skeleton_body">
-          <view class="agenda_skeleton_line agenda_skeleton_line--wide"></view>
-          <view class="agenda_skeleton_line"></view>
-        </view>
-      </view>
-    </view>
-
-    <view class="agenda_empty" wx:elif="{{scheduleFailed}}">
-      <text class="agenda_empty_text">{{t.scheduleLoadFailed}}</text>
-      <view class="agenda_retry" bindtap="retrySchedule" hover-class="agenda_retry_active">{{t.retry}}</view>
-    </view>
-    <view class="agenda_empty" wx:elif="{{scheduleUnavailable}}">
-      <text class="agenda_empty_text">{{t.scheduleUnavailable}}</text>
-      <view class="agenda_retry" bindtap="retrySchedule" hover-class="agenda_retry_active">{{t.retry}}</view>
-    </view>
-    <view class="agenda_empty" wx:elif="{{scheduleLoaded}}" bindtap="openSchedule">
-      <text class="agenda_empty_text">{{t.noAgendaToday}}</text>
-    </view>
-  </view>
-
-  <!-- Anti-cardification borderless quick-access service grids -->
-  <view class="page-body">
-    <view class="page__bd" wx:if="{{homeSections.length}}">
-      <block wx:for="{{homeSections}}" wx:key="id" wx:for-item="section">
-        <view class="editorial-section-header">
-          <view class="editorial-section-title-wrap">
-            <view class="editorial-section-bar"></view>
-            <text class="editorial-section-title">{{section.title}}</text>
-          </view>
-        </view>
-
-        <view class="editorial_grid">
-          <navigator
-            wx:for="{{section.features}}"
-            wx:key="id"
-            wx:for-item="feature"
-            open-type="navigate"
-            url="{{feature.page}}"
-            class="editorial_grid_item"
-            hover-class="editorial_grid_item_active"
+      <view class="week_ruler_block" wx:if="{{weekKnown && weekRuler.length}}">
+        <view class="week_ruler" role="img" aria-label="{{weekRulerLabel}}">
+          <view
+            class="week_ruler__col week_ruler__col--{{item.state}}"
+            wx:for="{{weekRuler}}"
+            wx:key="week"
           >
-            <view class="editorial_grid_icon_wrap">
-              <image class="editorial_grid_icon" src="{{feature.icon}}" mode="aspectFit" />
+            <view class="week_ruler__bar"></view>
+            <text class="week_ruler__label tabular-num" wx:if="{{item.label}}">{{item.label}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="agenda_list" wx:if="{{scheduleLoaded && todayRows.length}}">
+        <view
+          class="agenda_row {{item.isFirst ? 'agenda_row--first' : ''}}"
+          wx:for="{{todayRows}}"
+          wx:key="rowKey"
+          bindtap="openSchedule"
+        >
+          <view class="agenda_lesson">
+            <view class="agenda_lesson_range tabular-num">
+              <text class="agenda_lesson_value">{{item.sectionRange}}</text>
+              <text class="agenda_lesson_unit">{{item.sectionUnit}}</text>
             </view>
-            <text class="editorial_grid_label">{{feature.title}}</text>
+            <text class="agenda_first_label" wx:if="{{item.isFirst}}">{{t.firstClassToday}}</text>
+          </view>
+          <view class="agenda_meta">
+            <text class="agenda_name">{{item.scheduleName}}</text>
+            <text class="agenda_teacher" wx:if="{{item.scheduleTeacher}}">{{item.scheduleTeacher}}</text>
+            <view class="room_plate" wx:if="{{item.roomPlate}}">
+              <text class="room_plate_label">{{item.roomPlate.label}}</text>
+              <text class="room_plate_code">{{item.roomPlate.code}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="agenda_skeleton" wx:elif="{{scheduleLoading}}">
+        <view class="agenda_skeleton_row" wx:for="{{skeletonRows}}" wx:key="*this">
+          <view class="agenda_skeleton_period"></view>
+          <view class="agenda_skeleton_body">
+            <view class="agenda_skeleton_line agenda_skeleton_line--wide"></view>
+            <view class="agenda_skeleton_line"></view>
+          </view>
+        </view>
+      </view>
+
+      <view class="agenda_empty" wx:elif="{{scheduleFailed}}">
+        <text class="agenda_empty_text">{{t.scheduleLoadFailed}}</text>
+        <view class="agenda_retry" bindtap="retrySchedule" hover-class="agenda_retry_active">{{t.retry}}</view>
+      </view>
+      <view class="agenda_empty" wx:elif="{{scheduleUnavailable}}">
+        <text class="agenda_empty_text">{{t.todayUnavailable}}</text>
+        <view class="agenda_retry" bindtap="retrySchedule" hover-class="agenda_retry_active">{{t.retry}}</view>
+      </view>
+      <view class="agenda_empty" wx:elif="{{scheduleLoaded}}" bindtap="openSchedule">
+        <text class="agenda_empty_text">{{t.noAgendaToday}}</text>
+      </view>
+    </view>
+
+    <!-- Still to do: only real pending counts; the section disappears at zero. -->
+    <view class="home_todo" wx:if="{{showChecklist}}">
+      <view class="home_section_head">
+        <text class="home_section_title">{{t.todoTitle}}</text>
+        <text class="home_section_count" wx:if="{{!todoLoading && checklist.length}}">{{todoCountText}}</text>
+      </view>
+
+      <view class="todo_skeletons" wx:if="{{todoLoading}}">
+        <view class="todo_row todo_row--skeleton" wx:for="{{skeletonRows}}" wx:key="*this">
+          <view class="todo_ring todo_ring--skeleton"></view>
+          <view class="todo_skeleton_body">
+            <view class="todo_skeleton_line todo_skeleton_line--wide"></view>
+            <view class="todo_skeleton_line"></view>
+          </view>
+        </view>
+      </view>
+
+      <view class="todo_list" wx:else>
+        <navigator
+          wx:for="{{checklist}}"
+          wx:key="key"
+          url="{{item.to}}"
+          class="todo_row"
+          hover-class="todo_row_active"
+        >
+          <view class="todo_ring"></view>
+          <view class="todo_body">
+            <text class="todo_title">{{item.title}}</text>
+            <view class="todo_meta">
+              <text class="todo_tag">{{item.tag}}</text>
+              <text class="todo_meta_text">{{item.meta}}</text>
+            </view>
+          </view>
+          <text class="todo_action">{{t.todoOpen}}</text>
+        </navigator>
+      </view>
+    </view>
+
+    <!-- Campus entries: compact cards with a small icon tile on the left. -->
+    <view class="home_entries">
+      <view class="home_section_head">
+        <text class="home_section_title">{{t.entriesTitle}}</text>
+        <text class="home_section_count">{{entriesCountText}}</text>
+      </view>
+
+      <view class="home_entries_empty" wx:if="{{entriesEmpty}}">{{t.entriesEmpty}}</view>
+
+      <block wx:for="{{entrySections}}" wx:key="id" wx:for-item="section">
+        <view class="home_group_title">{{section.title}}</view>
+        <view class="home_entry_grid">
+          <navigator
+            wx:for="{{section.items}}"
+            wx:key="id"
+            wx:for-item="entry"
+            url="{{entry.page}}"
+            class="home_entry"
+            hover-class="home_entry_active"
+          >
+            <view class="home_entry_plate">
+              <image class="home_entry_icon" src="{{entry.icon}}" mode="aspectFit" />
+            </view>
+            <view class="home_entry_body">
+              <text class="home_entry_name">{{entry.title}}</text>
+              <text class="home_entry_desc" wx:if="{{entry.description}}">{{entry.description}}</text>
+            </view>
+            <text class="home_entry_arrow">›</text>
           </navigator>
         </view>
       </block>
 
-      <view class="editorial-section-header">
-        <view class="editorial-section-title-wrap">
-          <view class="editorial-section-bar"></view>
-          <text class="editorial-section-title">{{t.settingsSection}}</text>
-        </view>
-      </view>
-
-      <view class="editorial_action_list">
+      <view class="editorial_action_list" wx:if="{{systemActions.length}}">
+        <view class="home_group_title">{{t.settingsSection}}</view>
         <block wx:for="{{systemActions}}" wx:key="id" wx:for-item="actionItem">
           <navigator
             wx:if="{{actionItem.page}}"
@@ -199,11 +224,11 @@
         </block>
       </view>
     </view>
-  </view>
 
-  <view class="copyright_info">
-    <text>{{t.footerNote}}</text>
-    <text>{{t.copyright}} {{t.rightsReserved}}</text>
+    <view class="copyright_info">
+      <text>{{t.footerNote}}</text>
+      <text>{{t.copyright}} {{t.rightsReserved}}</text>
+    </view>
   </view>
   <privacy-popup />
 </view>
