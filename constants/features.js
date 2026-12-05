@@ -235,6 +235,15 @@ const SYSTEM_ACTION_DEFS = [
   }
 ]
 
+/**
+ * Home entries use the same service / life split as the web client. The
+ * existing section ids stay untouched so feature settings and navigation keep
+ * working exactly as before.
+ */
+function featureCategory(def) {
+  return def.section === 'community' ? 'life' : 'service'
+}
+
 function resolveFeature(def) {
   return {
     id: def.id,
@@ -242,7 +251,8 @@ function resolveFeature(def) {
     description: i18n.t(def.descKey),
     icon: def.icon,
     page: def.page,
-    section: def.section
+    section: def.section,
+    category: featureCategory(def)
   }
 }
 
@@ -295,6 +305,7 @@ module.exports = {
   getFeatureMap,
   getFeatureSections,
   getSystemActions,
+  featureCategory,
   getMockCredentialsHint,
   getDefaultFeatureVisibility
 }
