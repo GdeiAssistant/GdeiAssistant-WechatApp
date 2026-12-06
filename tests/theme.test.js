@@ -23,7 +23,6 @@ function setupThemeEnv(options) {
   const appInstance = {
     globalData: {
       theme: 'light',
-      themeAccent: 'banyan',
       fontScaleStep: 1
     }
   }
@@ -35,6 +34,9 @@ function setupThemeEnv(options) {
     },
     setStorageSync(key, value) {
       storage[key] = value
+    },
+    removeStorageSync(key) {
+      delete storage[key]
     },
     getAppBaseInfo() {
       return { theme: systemTheme }
@@ -99,13 +101,14 @@ function setupThemeEnv(options) {
   }
 }
 
-test('theme defaults to light mode and banyan accent with warm paper chrome', function (t) {
+test('theme defaults to light mode with the single Lingnan palette and paper chrome', function (t) {
   const env = setupThemeEnv()
   t.after(env.restore)
 
-  assert.equal(env.themeUtil.getThemeAccent(), 'banyan')
-  assert.equal(env.themeUtil.getThemeClass(), 'theme-light accent-banyan')
-  assert.equal(env.themeUtil.getThemeColor(), '#0E7C61')
+  assert.equal(env.themeUtil.getThemeClass(), 'theme-light')
+  assert.equal(env.themeUtil.getThemeColor(), '#2F6B4F')
+  assert.equal(typeof env.themeUtil.getThemeAccent, 'undefined')
+  assert.equal(typeof env.themeUtil.setThemeAccent, 'undefined')
 
   const pageData = {}
   const mockPage = {
@@ -115,60 +118,46 @@ test('theme defaults to light mode and banyan accent with warm paper chrome', fu
   }
   env.themeUtil.applyTheme(mockPage)
 
-  assert.equal(pageData.themeClass, 'theme-light accent-banyan')
-  assert.equal(pageData.themeAccent, 'banyan')
-  assert.equal(pageData.themeColor, '#0E7C61')
+  assert.equal(pageData.themeClass, 'theme-light')
+  assert.equal('themeAccent' in pageData, false)
+  assert.equal(pageData.themeColor, '#2F6B4F')
   assert.equal(pageData.isDarkTheme, false)
-  assert.equal(env.navCalls[0].backgroundColor, '#F7F6F2')
+  assert.equal(env.navCalls[0].backgroundColor, '#FBF4EC')
   assert.equal(env.navCalls[0].frontColor, '#000000')
-  assert.equal(env.bgCalls[0].backgroundColor, '#F7F6F2')
+  assert.equal(env.bgCalls[0].backgroundColor, '#FBF4EC')
 })
 
-test('setThemeAccent persists all 4 campus accents across light and dark modes', function (t) {
+test('light, dark and system modes resolve to the Lingnan primary and background', function (t) {
   const env = setupThemeEnv({ storage: { themeMode: 'light' } })
   t.after(env.restore)
 
-  const expected = {
-    banyan: { light: '#0E7C61', dark: '#2DD4BF' },
-    kapok: { light: '#C85A32', dark: '#FB923C' },
-    haizhu: { light: '#1D4ED8', dark: '#60A5FA' },
-    bauhinia: { light: '#6D28D9', dark: '#A78BFA' }
-  }
-
-  Object.keys(expected).forEach(function (accent) {
-    env.themeUtil.setThemeMode('light')
-    const saved = env.themeUtil.setThemeAccent(accent)
-    assert.equal(saved, accent)
-    assert.equal(env.storage.themeAccent, accent)
-    assert.equal(env.appInstance.globalData.themeAccent, accent)
-
-    const lightData = {}
-    env.themeUtil.applyTheme({
-      setData(patch) {
-        Object.assign(lightData, patch)
-      }
-    })
-    assert.equal(lightData.themeClass, 'theme-light accent-' + accent)
-    assert.equal(lightData.themeColor, expected[accent].light)
-    assert.equal(lightData.isDarkTheme, false)
-
-    env.themeUtil.setThemeMode('dark')
-    const darkData = {}
-    env.pageUtil.applyTheme({
-      setData(patch) {
-        Object.assign(darkData, patch)
-      }
-    })
-    assert.equal(darkData.themeClass, 'theme-dark accent-' + accent)
-    assert.equal(darkData.themeColor, expected[accent].dark)
-    assert.equal(darkData.isDarkTheme, true)
-    assert.equal(env.navCalls[env.navCalls.length - 1].backgroundColor, '#0D1311')
-    assert.equal(env.navCalls[env.navCalls.length - 1].frontColor, '#ffffff')
-    assert.equal(env.bgCalls[env.bgCalls.length - 1].backgroundColor, '#0D1311')
+  env.themeUtil.setThemeMode('light')
+  const lightData = {}
+  env.themeUtil.applyTheme({
+    setData(patch) {
+      Object.assign(lightData, patch)
+    }
   })
+  assert.equal(lightData.themeClass, 'theme-light')
+  assert.equal(lightData.themeColor, '#2F6B4F')
+  assert.equal(lightData.isDarkTheme, false)
+
+  env.themeUtil.setThemeMode('dark')
+  const darkData = {}
+  env.pageUtil.applyTheme({
+    setData(patch) {
+      Object.assign(darkData, patch)
+    }
+  })
+  assert.equal(darkData.themeClass, 'theme-dark')
+  assert.equal(darkData.themeColor, '#7DBF9E')
+  assert.equal(darkData.isDarkTheme, true)
+  assert.equal(env.navCalls[env.navCalls.length - 1].backgroundColor, '#15130F')
+  assert.equal(env.navCalls[env.navCalls.length - 1].frontColor, '#ffffff')
+  assert.equal(env.bgCalls[env.bgCalls.length - 1].backgroundColor, '#15130F')
 })
 
-test('invalid accent falls back to banyan and system theme listener preserves active accent', function (t) {
+test('a stored legacy accent is cleared and never affects the theme', function (t) {
   const pageData = {}
   const activePage = {
     setData(patch) {
@@ -182,15 +171,18 @@ test('invalid accent falls back to banyan and system theme listener preserves ac
   })
   t.after(env.restore)
 
-  assert.equal(env.themeUtil.normalizeThemeAccent('unknown-color'), 'banyan')
-  assert.equal(env.themeUtil.setThemeAccent('invalid'), 'banyan')
-  assert.equal(env.storage.themeAccent, 'banyan')
+  assert.equal(env.themeUtil.getThemeClass(), 'theme-light')
+  assert.equal(env.themeUtil.getThemeColor(), '#2F6B4F')
 
-  env.themeUtil.setThemeAccent('haizhu')
+  env.themeUtil.clearLegacyAccent()
+  assert.equal('themeAccent' in env.storage, false)
+  env.themeUtil.clearLegacyAccent()
+  assert.equal(env.storage.themeMode, 'system')
+
   env.themeUtil.initThemeListener()
   env.triggerThemeChange('dark')
 
   assert.equal(env.appInstance.globalData.theme, 'dark')
-  assert.equal(pageData.themeClass, 'theme-dark accent-haizhu')
-  assert.equal(pageData.themeColor, '#60A5FA')
+  assert.equal(pageData.themeClass, 'theme-dark')
+  assert.equal(pageData.themeColor, '#7DBF9E')
 })

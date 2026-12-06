@@ -42,46 +42,35 @@ function buildFontStyle(step) {
   return '--font-scale:' + scale + ';font-size:' + Math.round(scale * 32) + 'rpx;'
 }
 
-var ACCENT_KEY = 'themeAccent'
-var DEFAULT_ACCENT = 'banyan'
-var ACCENTS = ['banyan', 'kapok', 'haizhu', 'bauhinia']
-var ACCENT_COLORS = {
-  banyan: { light: '#0E7C61', dark: '#2DD4BF' },
-  kapok: { light: '#C85A32', dark: '#FB923C' },
-  haizhu: { light: '#1D4ED8', dark: '#60A5FA' },
-  bauhinia: { light: '#6D28D9', dark: '#A78BFA' }
+// Single Lingnan palette (styles/design-tokens.wxss); values mirror --c-primary and --c-bg.
+var THEME_COLORS = {
+  light: { primary: '#2F6B4F', background: '#FBF4EC' },
+  dark: { primary: '#7DBF9E', background: '#15130F' }
+}
+// The campus accent picker was removed; drop the value an older version may have saved.
+var LEGACY_ACCENT_KEY = 'themeAccent'
+
+function paletteFor(effectiveTheme) {
+  return effectiveTheme === 'dark' ? THEME_COLORS.dark : THEME_COLORS.light
 }
 
-function normalizeThemeAccent(accent) {
-  return ACCENTS.indexOf(accent) !== -1 ? accent : DEFAULT_ACCENT
+function buildThemeClass(effectiveTheme) {
+  return effectiveTheme === 'dark' ? 'theme-dark' : 'theme-light'
 }
 
-function getStoredThemeAccent() {
+function clearLegacyAccent() {
   try {
-    return normalizeThemeAccent(wx.getStorageSync(ACCENT_KEY))
+    wx.removeStorageSync(LEGACY_ACCENT_KEY)
   } catch (_e) {
-    return DEFAULT_ACCENT
+    // Best effort; a lingering unused value is harmless.
   }
-}
-
-function buildThemeClass(effectiveTheme, accent) {
-  var themeToken = effectiveTheme === 'dark' ? 'theme-dark' : 'theme-light'
-  return themeToken + ' accent-' + normalizeThemeAccent(accent)
-}
-
-function resolveThemeColor(effectiveTheme, accent) {
-  var normalized = normalizeThemeAccent(accent)
-  var palette = ACCENT_COLORS[normalized] || ACCENT_COLORS[DEFAULT_ACCENT]
-  return effectiveTheme === 'dark' ? palette.dark : palette.light
 }
 
 module.exports = {
   FONT_SCALES: FONT_SCALES,
-  ACCENTS: ACCENTS,
-  ACCENT_COLORS: ACCENT_COLORS,
-  DEFAULT_ACCENT: DEFAULT_ACCENT,
-  normalizeThemeAccent: normalizeThemeAccent,
+  THEME_COLORS: THEME_COLORS,
   buildThemeClass: buildThemeClass,
+  clearLegacyAccent: clearLegacyAccent,
 
   getThemeMode: getStoredThemeMode,
 
@@ -97,24 +86,12 @@ module.exports = {
     }
   },
 
-  getThemeAccent: getStoredThemeAccent,
-
-  setThemeAccent: function (accent) {
-    var normalized = normalizeThemeAccent(accent)
-    wx.setStorageSync(ACCENT_KEY, normalized)
-    var app = typeof getApp === 'function' ? getApp() : null
-    if (app && app.globalData) {
-      app.globalData.themeAccent = normalized
-    }
-    return normalized
-  },
-
   getThemeClass: function () {
-    return buildThemeClass(resolveEffective(getStoredThemeMode()), getStoredThemeAccent())
+    return buildThemeClass(resolveEffective(getStoredThemeMode()))
   },
 
   getThemeColor: function () {
-    return resolveThemeColor(resolveEffective(getStoredThemeMode()), getStoredThemeAccent())
+    return paletteFor(resolveEffective(getStoredThemeMode())).primary
   },
 
   getFontScaleStep: getStoredFontScaleStep,
@@ -135,13 +112,11 @@ module.exports = {
 
   applyTheme: function (pageInstance) {
     var effective = resolveEffective(getStoredThemeMode())
-    var accent = getStoredThemeAccent()
     var step = getStoredFontScaleStep()
     var isDark = effective === 'dark'
     pageInstance.setData({
-      themeClass: buildThemeClass(effective, accent),
-      themeAccent: accent,
-      themeColor: resolveThemeColor(effective, accent),
+      themeClass: buildThemeClass(effective),
+      themeColor: paletteFor(effective).primary,
       isDarkTheme: isDark,
       fontStyle: buildFontStyle(step)
     })
@@ -149,12 +124,12 @@ module.exports = {
     if (typeof wx.setNavigationBarColor === 'function') {
       wx.setNavigationBarColor({
         frontColor: isDark ? '#ffffff' : '#000000',
-        backgroundColor: isDark ? '#0D1311' : '#F7F6F2',
+        backgroundColor: paletteFor(effective).background,
         animation: { duration: 200, timingFunc: 'easeIn' }
       })
     }
     if (typeof wx.setBackgroundColor === 'function') {
-      var windowBackground = isDark ? '#0D1311' : '#F7F6F2'
+      var windowBackground = paletteFor(effective).background
       wx.setBackgroundColor({
         backgroundColor: windowBackground,
         backgroundColorTop: windowBackground,

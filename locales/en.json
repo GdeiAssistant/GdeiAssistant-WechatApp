@@ -370,13 +370,6 @@
       "light": "Light Mode",
       "dark": "Dark Mode"
     },
-    "accent": {
-      "label": "Theme Accent",
-      "banyan": "Banyan Green",
-      "kapok": "Kapok Red",
-      "haizhu": "Haizhu Blue",
-      "bauhinia": "Bauhinia Violet"
-    },
     "font": {
       "label": "Font Size",
       "small": "Small",

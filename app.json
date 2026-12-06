@@ -67,15 +67,15 @@
   "themeLocation": "theme.json",
   "window": {
     "backgroundTextStyle": "dark",
-    "navigationBarBackgroundColor": "#F7F6F2",
+    "navigationBarBackgroundColor": "#FBF4EC",
     "navigationBarTitleText": "广东二师助手",
     "navigationBarTextStyle": "black"
   },
   "tabBar": {
     "custom": true,
-    "color": "#5C6662",
-    "selectedColor": "#0E7C61",
-    "backgroundColor": "#F7F6F2",
+    "color": "#6F675D",
+    "selectedColor": "#2F6B4F",
+    "backgroundColor": "#FBF4EC",
     "borderStyle": "black",
     "list": [
       {

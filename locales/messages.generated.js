@@ -372,13 +372,6 @@ module.exports = {
         "light": "浅色模式",
         "dark": "深色模式"
       },
-      "accent": {
-        "label": "主题色",
-        "banyan": "榕荫翠",
-        "kapok": "木棉丹",
-        "haizhu": "海珠蓝",
-        "bauhinia": "紫荆紫"
-      },
       "font": {
         "label": "字体大小",
         "small": "小",
@@ -1672,13 +1665,6 @@ module.exports = {
         "system": "跟隨系統",
         "light": "淺色模式",
         "dark": "深色模式"
-      },
-      "accent": {
-        "label": "主題色",
-        "banyan": "榕蔭翠",
-        "kapok": "木棉丹",
-        "haizhu": "海珠藍",
-        "bauhinia": "紫荊紫"
       },
       "font": {
         "label": "字體大小",
@@ -2974,13 +2960,6 @@ module.exports = {
         "light": "淺色模式",
         "dark": "深色模式"
       },
-      "accent": {
-        "label": "主題色",
-        "banyan": "榕蔭翠",
-        "kapok": "木棉丹",
-        "haizhu": "海珠藍",
-        "bauhinia": "紫荊紫"
-      },
       "font": {
         "label": "字體大小",
         "small": "小",
@@ -4274,13 +4253,6 @@ module.exports = {
         "system": "Follow System",
         "light": "Light Mode",
         "dark": "Dark Mode"
-      },
-      "accent": {
-        "label": "Theme Accent",
-        "banyan": "Banyan Green",
-        "kapok": "Kapok Red",
-        "haizhu": "Haizhu Blue",
-        "bauhinia": "Bauhinia Violet"
       },
       "font": {
         "label": "Font Size",
@@ -5576,13 +5548,6 @@ module.exports = {
         "light": "ライトモード",
         "dark": "ダークモード"
       },
-      "accent": {
-        "label": "テーマカラー",
-        "banyan": "ガジュマル翠",
-        "kapok": "キワタ朱",
-        "haizhu": "海珠ブルー",
-        "bauhinia": "ソシンカ紫"
-      },
       "font": {
         "label": "フォントサイズ",
         "small": "小",
@@ -6876,13 +6841,6 @@ module.exports = {
         "system": "시스템 설정 따르기",
         "light": "라이트 모드",
         "dark": "다크 모드"
-      },
-      "accent": {
-        "label": "테마 색상",
-        "banyan": "반얀 그린",
-        "kapok": "카폭 레드",
-        "haizhu": "하이주 블루",
-        "bauhinia": "바우히니아 퍼플"
       },
       "font": {
         "label": "글꼴 크기",
