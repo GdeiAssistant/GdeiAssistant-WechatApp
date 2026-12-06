@@ -307,11 +307,25 @@
   justify-content: center;
 }
 
+.schedule_state--motif {
+  display: block;
+}
+
+.schedule_state_row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
 .schedule_state_text {
   flex: 1;
   color: var(--color-text-tertiary);
   font-size: var(--font-meta);
   line-height: 1.5;
+}
+
+.schedule_state--empty .schedule_state_row {
+  justify-content: center;
 }
 
 .schedule_state--empty .schedule_state_text {

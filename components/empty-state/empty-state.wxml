@@ -1,0 +1,7 @@
+<view class="empty_state {{spot ? 'empty_state--motif' : ''}}">
+  <view class="empty_spot" wx:if="{{spot}}" aria-hidden="true">
+    <view class="empty_arch" style="{{archStyle}}"></view>
+    <view class="empty_art" style="{{artStyle}}"></view>
+  </view>
+  <slot></slot>
+</view>

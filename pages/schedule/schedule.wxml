@@ -60,14 +60,22 @@
       </view>
     </view>
 
-    <view class="schedule_state" wx:elif="{{loadFailed}}">
-      <text class="schedule_state_text">{{t.loadFailed}}</text>
-      <view class="schedule_retry" bindtap="retryLoad" hover-class="schedule_retry_active">{{t.retry}}</view>
+    <view class="schedule_state schedule_state--motif" wx:elif="{{loadFailed}}">
+      <empty-state category="error">
+        <view class="schedule_state_row">
+          <text class="schedule_state_text">{{t.loadFailed}}</text>
+          <view class="schedule_retry" bindtap="retryLoad" hover-class="schedule_retry_active">{{t.retry}}</view>
+        </view>
+      </empty-state>
     </view>
 
-    <view class="schedule_state" wx:elif="{{unavailable}}">
-      <text class="schedule_state_text">{{t.unavailable}}</text>
-      <view class="schedule_retry" bindtap="retryLoad" hover-class="schedule_retry_active">{{t.retry}}</view>
+    <view class="schedule_state schedule_state--motif" wx:elif="{{unavailable}}">
+      <empty-state category="error">
+        <view class="schedule_state_row">
+          <text class="schedule_state_text">{{t.unavailable}}</text>
+          <view class="schedule_retry" bindtap="retryLoad" hover-class="schedule_retry_active">{{t.retry}}</view>
+        </view>
+      </empty-state>
     </view>
 
     <view class="schedule_list" wx:else>
@@ -93,8 +101,12 @@
         </view>
       </view>
 
-      <view class="schedule_state schedule_state--empty" wx:if="{{!dayItems.length}}">
-        <text class="schedule_state_text">{{t.noClassesToday}}</text>
+      <view class="schedule_state schedule_state--empty schedule_state--motif" wx:if="{{!dayItems.length}}">
+        <empty-state category="study">
+          <view class="schedule_state_row">
+            <text class="schedule_state_text">{{t.noClassesToday}}</text>
+          </view>
+        </empty-state>
       </view>
     </view>
   </view>

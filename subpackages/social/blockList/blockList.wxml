@@ -11,5 +11,5 @@
       </view>
     </view>
   </view>
-  <view class="empty" wx:if="{{!loading && !users.length}}">{{t.empty}}</view>
+  <view class="empty" wx:if="{{!loading && !users.length}}"><empty-state category="community">{{t.empty}}</empty-state></view>
 </view>

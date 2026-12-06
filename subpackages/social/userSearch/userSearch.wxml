@@ -29,8 +29,8 @@
     </view>
   </view>
 
-  <view class="empty" wx:if="{{!loading && !searched}}">{{t.searchHint}}</view>
-  <view class="empty" wx:if="{{!loading && searched && !users.length}}">{{t.empty}}</view>
+  <view class="empty" wx:if="{{!loading && !searched}}"><empty-state category="community">{{t.searchHint}}</empty-state></view>
+  <view class="empty" wx:if="{{!loading && searched && !users.length}}"><empty-state category="no-results">{{t.empty}}</empty-state></view>
   <view class="weui-loadmore" wx:if="{{loading}}">
     <i class="weui-loading"></i>
     <view class="weui-loadmore__tips">{{t.loading}}</view>

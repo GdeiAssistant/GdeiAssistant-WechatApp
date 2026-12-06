@@ -42,7 +42,7 @@
       <view class="weui-loadmore__tips">{{t.noMoreNews}}</view>
     </view>
     <view class="weui-loadmore" wx:if="{{!loading && finished && !newsList.length}}">
-      <view class="weui-loadmore__tips">{{t.noNews}}</view>
+      <empty-state category="messages"><view class="weui-loadmore__tips">{{t.noNews}}</view></empty-state>
     </view>
   </view>
 </view>

@@ -14,6 +14,7 @@ var tabBarUtil = require('../../utils/tab-bar')
 var i18n = require('../../utils/i18n')
 var homeSchedule = require('../../utils/schedule.js')
 var homeChecklist = require('../../utils/home-checklist.js')
+var motifs = require('../../utils/motifs.js')
 
 var CHECKLIST_TARGETS = {
   delivery: '/pages/communityCenter/communityCenter?module=delivery',
@@ -72,6 +73,7 @@ function unreadAnnouncementCount(list) {
 Page({
   data: {
     themeClass: 'theme-light',
+    kapokSeason: false,
     themeColor: '#2F6B4F',
     isDarkTheme: false,
     fontStyle: '',
@@ -710,6 +712,7 @@ Page({
 
   onShow: function () {
     themeUtil.applyTheme(this)
+    this.setData({ kapokSeason: motifs.isKapokSeason() })
     tabBarUtil.syncTabBar(this, 0)
     this.refreshI18n()
     this.loadProfile()

@@ -68,7 +68,8 @@
   </view>
 
   <view class="container" wx:if="{{result != null}}">
-    <view class="weui-cells__title">{{result.length ? t.queryResult : t.noResult}}</view>
+    <view class="weui-cells__title" wx:if="{{result.length}}">{{t.queryResult}}</view>
+    <empty-state wx:else category="no-results"><view class="weui-cells__title">{{t.noResult}}</view></empty-state>
     <block wx:for="{{result}}" wx:key="number" wx:for-item="room">
       <view class="weui-form-preview spare_preview">
         <view class="weui-form-preview__hd">

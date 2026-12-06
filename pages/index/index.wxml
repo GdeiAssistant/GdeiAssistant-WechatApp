@@ -47,6 +47,7 @@
 
     <!-- Next class: headline, date and teaching week, ruler, today's rows. -->
     <view class="home_next">
+      <view class="home_next_season" wx:if="{{kapokSeason}}" aria-hidden="true"><motif-art name="kapok" /></view>
       <view class="agenda_heading">
         <view class="agenda_title_row">
           <text class="agenda_eyebrow">{{t.nextClassTitle}}</text>

@@ -1,5 +1,7 @@
 <view class="container {{themeClass}}" style="{{fontStyle}}" wx:if="{{ready}}">
 
+  <view class="login_skyline" aria-hidden="true"><motif-art name="skyline" /></view>
+
   <view class="login_band">
     <view class="userinfo">
       <image class="userinfo-avatar" src="../../image/logo.png" mode="aspectFit"></image>

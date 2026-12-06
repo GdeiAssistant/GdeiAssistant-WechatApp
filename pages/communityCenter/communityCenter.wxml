@@ -38,8 +38,10 @@
   </view>
 
   <view wx:if="{{!loading && activeItems.length === 0}}" class="empty_box">
-    <view class="empty_title">{{t.emptyTitle}}</view>
-    <view class="empty_summary">{{t.emptySummaryCenter}}</view>
+    <empty-state category="community">
+      <view class="empty_title">{{t.emptyTitle}}</view>
+      <view class="empty_summary">{{t.emptySummaryCenter}}</view>
+    </empty-state>
   </view>
 
   <view class="list_section" wx:if="{{!loading && activeItems.length}}">
