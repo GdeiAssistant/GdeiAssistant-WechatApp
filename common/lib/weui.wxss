@@ -1681,7 +1681,7 @@ navigator + navigator.weui-cell:before {
 .weui-msg__title {
     margin-bottom: 16rpx;
     color: var(--color-text-primary);
-    font-size: var(--font-display);
+    font-size: var(--font-size-display);
     font-weight: 700;
     line-height: 1.25;
 }

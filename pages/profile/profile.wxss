@@ -80,7 +80,7 @@
 .profile_name {
   color: var(--color-on-band);
   font-family: var(--font-serif);
-  font-size: var(--font-display);
+  font-size: var(--font-size-display);
   font-weight: 700;
   line-height: 1.2;
   word-break: break-word;

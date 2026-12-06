@@ -37,7 +37,7 @@
 }
 
 .privacy_link {
-  color: var(--color-primary, #0e7c61);
+  color: var(--color-primary, #2f6b4f);
   margin-left: 8rpx;
   text-decoration: underline;
 }

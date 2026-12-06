@@ -71,9 +71,8 @@ function unreadAnnouncementCount(list) {
 
 Page({
   data: {
-    themeClass: 'theme-light accent-banyan',
-    themeAccent: 'banyan',
-    themeColor: '#0E7C61',
+    themeClass: 'theme-light',
+    themeColor: '#2F6B4F',
     isDarkTheme: false,
     fontStyle: '',
     t: {},
