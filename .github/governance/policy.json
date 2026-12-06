@@ -29,6 +29,6 @@
   ],
   "dependabot_template_exemption": false,
   "max_evidence_age_hours": 168,
-  "blocking_severity": "P1",
+  "blocking_severity": "P2",
   "block_unresolved_threads": false
 }
