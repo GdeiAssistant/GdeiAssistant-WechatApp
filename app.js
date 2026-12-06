@@ -71,9 +71,9 @@ App({
     var savedLocale = i18n.getCurrentLocale()
     this.globalData.locale = savedLocale
 
-    // Restore theme, accent and font settings
+    // Restore theme and font settings
+    themeUtil.clearLegacyAccent()
     this.globalData.theme = themeUtil.getEffectiveTheme()
-    this.globalData.themeAccent = themeUtil.getThemeAccent()
     this.globalData.fontScaleStep = themeUtil.getFontScaleStep()
     themeUtil.initThemeListener()
   },
@@ -89,7 +89,6 @@ App({
     userInfo: null,
     locale: 'zh-CN',
     theme: 'light',
-    themeAccent: 'banyan',
     fontScaleStep: 1
   }
 })

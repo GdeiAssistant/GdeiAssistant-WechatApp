@@ -33,7 +33,7 @@
 
 .hero_title {
   color: var(--color-text-primary);
-  font-size: var(--font-display);
+  font-size: var(--font-size-display);
   font-weight: 700;
   line-height: 1.25;
 }

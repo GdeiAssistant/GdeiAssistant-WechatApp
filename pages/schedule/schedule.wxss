@@ -18,7 +18,7 @@
 .schedule_title {
   min-width: 0;
   color: var(--color-text-primary);
-  font-size: var(--font-display);
+  font-size: var(--font-size-display);
   font-weight: 600;
   line-height: 1.3;
 }

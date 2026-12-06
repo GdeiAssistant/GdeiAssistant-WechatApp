@@ -87,7 +87,7 @@
         <view class="weui-cell weui-cell_switch">
           <view class="weui-cell__bd">{{t.autoDelete24h}}</view>
           <view class="weui-cell__ft">
-            <switch checked="{{secretDeleteAfter24Hours}}" color="{{themeColor || '#0E7C61'}}" bindchange="handleSecretTimerChange" />
+            <switch checked="{{secretDeleteAfter24Hours}}" color="{{themeColor || '#2F6B4F'}}" bindchange="handleSecretTimerChange" />
           </view>
         </view>
         <view class="weui-cell" wx:if="{{secretTypeIndex === 0}}">

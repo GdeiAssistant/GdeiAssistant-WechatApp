@@ -28,7 +28,6 @@ function createMockRuntime(options) {
       userInfo: null,
       locale: 'zh-CN',
       theme: 'light',
-      themeAccent: 'banyan',
       fontScaleStep: 1
     }
   }
@@ -211,7 +210,7 @@ async function settleMockCycle(ms) {
   })
 }
 
-test('appearance switches all 4 campus accents and syncs custom-tab-bar across locales', function (t) {
+test('appearance has no accent picker and syncs custom-tab-bar across locales', function (t) {
   const rt = createMockRuntime()
   t.after(rt.restore)
 
@@ -221,32 +220,29 @@ test('appearance switches all 4 campus accents and syncs custom-tab-bar across l
   const appearance = rt.mountPage('pages/appearance/appearance.js')
   appearance.onLoad()
 
-  assert.equal(appearance.data.themeAccent, 'banyan')
-  assert.equal(appearance.data.themeClass, 'theme-light accent-banyan')
-  assert.equal(appearance.data.accents.length, 4)
-  assert.equal(appearance.data.t.accentLabel, '主题色')
+  assert.equal(appearance.data.themeClass, 'theme-light')
+  assert.equal(appearance.data.themeColor, '#2F6B4F')
+  assert.equal('accents' in appearance.data, false)
+  assert.equal('accentLabel' in appearance.data.t, false)
+  assert.equal(typeof appearance.onAccentSelect, 'undefined')
 
   const checks = [
-    { accent: 'kapok', mode: 'light', locale: 'zh-TW', label: '主題色', color: '#C85A32' },
-    { accent: 'haizhu', mode: 'dark', locale: 'en', label: 'Theme Accent', color: '#60A5FA' },
-    { accent: 'bauhinia', mode: 'dark', locale: 'ja', label: 'テーマカラー', color: '#A78BFA' },
-    { accent: 'banyan', mode: 'light', locale: 'ko', label: '테마 색상', color: '#0E7C61' }
+    { mode: 'light', locale: 'zh-TW', color: '#2F6B4F' },
+    { mode: 'dark', locale: 'en', color: '#7DBF9E' },
+    { mode: 'dark', locale: 'ja', color: '#7DBF9E' },
+    { mode: 'light', locale: 'ko', color: '#2F6B4F' }
   ]
 
   checks.forEach(function (item) {
     appearance.onLocaleSelect({ currentTarget: { dataset: { code: item.locale } } })
     appearance.onThemeSelect({ currentTarget: { dataset: { mode: item.mode } } })
-    appearance.onAccentSelect({ currentTarget: { dataset: { accent: item.accent } } })
 
-    const expectedPrefix = item.mode === 'dark' ? 'theme-dark' : 'theme-light'
-    assert.equal(appearance.data.themeAccent, item.accent)
-    assert.equal(appearance.data.themeClass, expectedPrefix + ' accent-' + item.accent)
+    const expectedClass = item.mode === 'dark' ? 'theme-dark' : 'theme-light'
+    assert.equal(appearance.data.themeClass, expectedClass)
     assert.equal(appearance.data.themeColor, item.color)
-    assert.equal(appearance.data.t.accentLabel, item.label)
-    assert.equal(rt.storage.themeAccent, item.accent)
 
     tabBar.update({ selected: 2 })
-    assert.equal(tabBar.data.themeClass, expectedPrefix + ' accent-' + item.accent)
+    assert.equal(tabBar.data.themeClass, expectedClass)
     assert.equal(tabBar.data.selected, 2)
   })
 })
@@ -263,7 +259,6 @@ test('all 12 redesigned pages run end-to-end in Mock Mode with Scheme A tokens',
 
   dataSource.setDataSourceMode('mock')
   themeUtil.setThemeMode('dark')
-  themeUtil.setThemeAccent('kapok')
 
   const tabBar = rt.mountComponent('custom-tab-bar/index.js')
   rt.setTabBar(tabBar)
@@ -273,8 +268,8 @@ test('all 12 redesigned pages run end-to-end in Mock Mode with Scheme A tokens',
   loginPage.onLoad()
   loginPage.onShow()
   await settleMockCycle(220)
-  assert.equal(loginPage.data.themeClass, 'theme-dark accent-kapok')
-  assert.equal(loginPage.data.themeColor, '#FB923C')
+  assert.equal(loginPage.data.themeClass, 'theme-dark')
+  assert.equal(loginPage.data.themeColor, '#7DBF9E')
   loginPage.handleConsentChange({ detail: { value: ['agree'] } })
   loginPage.formSubmit({
     detail: { value: { username: MOCK_ACCOUNT_USERNAME, password: MOCK_ACCOUNT_PASSWORD } }
@@ -296,9 +291,9 @@ test('all 12 redesigned pages run end-to-end in Mock Mode with Scheme A tokens',
     )
   })
 
-  assert.equal(indexPage.data.themeClass, 'theme-dark accent-kapok')
-  assert.equal(indexPage.data.themeColor, '#FB923C')
-  assert.equal(tabBar.data.themeClass, 'theme-dark accent-kapok')
+  assert.equal(indexPage.data.themeClass, 'theme-dark')
+  assert.equal(indexPage.data.themeColor, '#7DBF9E')
+  assert.equal(tabBar.data.themeClass, 'theme-dark')
   assert.equal(indexPage.data.currentWeek, 5)
   assert.equal(indexPage.data.scheduleFailed, false)
   assert.ok(indexPage.data.homeSections.length > 0)
@@ -331,7 +326,7 @@ test('all 12 redesigned pages run end-to-end in Mock Mode with Scheme A tokens',
   await waitFor(function () {
     return Boolean(cardPage.data.card && cardPage.data.card.cardBalance === '128.50')
   })
-  assert.equal(cardPage.data.themeClass, 'theme-dark accent-kapok')
+  assert.equal(cardPage.data.themeClass, 'theme-dark')
   assert.equal(cardPage.data.card.cardNumber, '6217000012345678')
 
   // 4. Schedule page
@@ -341,7 +336,7 @@ test('all 12 redesigned pages run end-to-end in Mock Mode with Scheme A tokens',
   await waitFor(function () {
     return Boolean(schedulePage.data.scheduleList && schedulePage.data.scheduleList.length === 7)
   })
-  assert.equal(schedulePage.data.themeClass, 'theme-dark accent-kapok')
+  assert.equal(schedulePage.data.themeClass, 'theme-dark')
   assert.equal(schedulePage.data.week, 5)
 
   // 5. Grade page
@@ -353,7 +348,7 @@ test('all 12 redesigned pages run end-to-end in Mock Mode with Scheme A tokens',
       gradePage.data.firstTermGradeList && gradePage.data.firstTermGradeList.length > 0
     )
   })
-  assert.equal(gradePage.data.themeClass, 'theme-dark accent-kapok')
+  assert.equal(gradePage.data.themeClass, 'theme-dark')
 
   // 6. Spare classroom query
   const sparePage = rt.mountPage('pages/spare/spare.js')
@@ -362,7 +357,7 @@ test('all 12 redesigned pages run end-to-end in Mock Mode with Scheme A tokens',
   await waitFor(function () {
     return Array.isArray(sparePage.data.result) && sparePage.data.result.length > 0
   })
-  assert.equal(sparePage.data.themeClass, 'theme-dark accent-kapok')
+  assert.equal(sparePage.data.themeClass, 'theme-dark')
 
   // 7. Electricity fee query
   const electricityPage = rt.mountPage('pages/electricity/electricity.js')
@@ -379,14 +374,14 @@ test('all 12 redesigned pages run end-to-end in Mock Mode with Scheme A tokens',
   await waitFor(function () {
     return Boolean(electricityPage.data.result && electricityPage.data.result.totalElectricBill)
   })
-  assert.equal(electricityPage.data.themeClass, 'theme-dark accent-kapok')
+  assert.equal(electricityPage.data.themeClass, 'theme-dark')
 
   // 8. Community Center, List, and Detail (marketplace)
   const centerPage = rt.mountPage('pages/communityCenter/communityCenter.js')
   centerPage.onLoad({ module: 'marketplace' })
   centerPage.onShow()
   await settleMockCycle(240)
-  assert.equal(centerPage.data.themeClass, 'theme-dark accent-kapok')
+  assert.equal(centerPage.data.themeClass, 'theme-dark')
 
   const listPage = rt.mountPage('pages/communityList/communityList.js')
   listPage.onLoad({ module: 'marketplace' })
@@ -394,7 +389,7 @@ test('all 12 redesigned pages run end-to-end in Mock Mode with Scheme A tokens',
   await waitFor(function () {
     return Array.isArray(listPage.data.items) && listPage.data.items.length > 0
   })
-  assert.equal(listPage.data.themeClass, 'theme-dark accent-kapok')
+  assert.equal(listPage.data.themeClass, 'theme-dark')
 
   const detailPage = rt.mountPage('pages/communityDetail/communityDetail.js')
   detailPage.onLoad({ module: 'marketplace', id: String(listPage.data.items[0].id) })
@@ -402,7 +397,7 @@ test('all 12 redesigned pages run end-to-end in Mock Mode with Scheme A tokens',
   await waitFor(function () {
     return Boolean(detailPage.data.detail)
   })
-  assert.equal(detailPage.data.themeClass, 'theme-dark accent-kapok')
+  assert.equal(detailPage.data.themeClass, 'theme-dark')
 
   // 9. Profile page
   const profilePage = rt.mountPage('pages/profile/profile.js')
@@ -413,7 +408,7 @@ test('all 12 redesigned pages run end-to-end in Mock Mode with Scheme A tokens',
       profilePage.data.profile && profilePage.data.profile.nickname && profilePage.data.socialMe
     )
   })
-  assert.equal(profilePage.data.themeClass, 'theme-dark accent-kapok')
+  assert.equal(profilePage.data.themeClass, 'theme-dark')
 
   await settleMockCycle(240)
 })

@@ -370,13 +370,6 @@
       "light": "라이트 모드",
       "dark": "다크 모드"
     },
-    "accent": {
-      "label": "테마 색상",
-      "banyan": "반얀 그린",
-      "kapok": "카폭 레드",
-      "haizhu": "하이주 블루",
-      "bauhinia": "바우히니아 퍼플"
-    },
     "font": {
       "label": "글꼴 크기",
       "small": "작게",

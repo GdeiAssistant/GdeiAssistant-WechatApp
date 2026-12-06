@@ -370,13 +370,6 @@
       "light": "淺色模式",
       "dark": "深色模式"
     },
-    "accent": {
-      "label": "主題色",
-      "banyan": "榕蔭翠",
-      "kapok": "木棉丹",
-      "haizhu": "海珠藍",
-      "bauhinia": "紫荊紫"
-    },
     "font": {
       "label": "字體大小",
       "small": "小",

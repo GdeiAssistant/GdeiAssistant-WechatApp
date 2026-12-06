@@ -370,13 +370,6 @@
       "light": "ライトモード",
       "dark": "ダークモード"
     },
-    "accent": {
-      "label": "テーマカラー",
-      "banyan": "ガジュマル翠",
-      "kapok": "キワタ朱",
-      "haizhu": "海珠ブルー",
-      "bauhinia": "ソシンカ紫"
-    },
     "font": {
       "label": "フォントサイズ",
       "small": "小",

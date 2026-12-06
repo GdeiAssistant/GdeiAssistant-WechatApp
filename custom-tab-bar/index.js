@@ -30,11 +30,7 @@ Component({
   methods: {
     // Called by tab pages on show so labels, theme and selection stay fresh.
     update: function (options) {
-      var isDark = themeUtil.getEffectiveTheme() === 'dark'
-      var themeClass =
-        typeof themeUtil.getThemeClass === 'function'
-          ? themeUtil.getThemeClass()
-          : (isDark ? 'theme-dark' : 'theme-light') + ' accent-banyan'
+      var themeClass = themeUtil.getThemeClass()
       var patch = {
         themeClass: themeClass,
         t: {
