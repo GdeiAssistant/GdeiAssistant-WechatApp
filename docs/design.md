@@ -86,3 +86,23 @@
 - 新增文案同时写入 `locales/zh-CN.json`、`zh-HK.json`、`zh-TW.json`、`en.json`、`ja.json`、`ko.json`。
 - 教室代码不翻译。
 - 纯逻辑位于 `utils/schedule.js`，页面只负责取数、组合与渲染。
+
+## 岭南插画
+
+九张共享线稿（来自设计仓库 `gdei-lingnan/illustrations`，未重绘）以 JSON 字符串存放在 `utils/motif-art/`。小程序里 `<image>` 的 SVG 不能用 `currentColor` 着色，所以运行时由 `utils/motifs.js` 把颜色代入 SVG，再转成 base64 data URI 作背景图，按当前主题缓存；不为每种颜色各存一份 SVG。
+
+| 资源 | 用途 | 着色 |
+| --- | --- | --- |
+| `rams` | 学习类空状态（`study`） | `illustration` |
+| `qilou` | 生活类空状态（`life`） | `illustration` |
+| `frangipani` | 社区类空状态（`community`） | `illustration` |
+| `tower` | 消息、通知、新闻空状态（`messages`） | `illustration` |
+| `chenjiaci` | 搜索无结果（`no-results`） | `illustration` |
+| `diaolou` | 加载或网络失败（`error`） | `illustration` |
+| `lion` | 操作完成（`done`） | `illustration` |
+| `kapok` | 首页下一节课卡片右上角，2 月 1 日至 3 月 31 日 | `kapok`，亮色 16% / 暗色 20% |
+| `skyline` | 登录页底部背景 | 线稿 `#9DB8A6` / `#3E5A4A`，木棉 `#E2A493` / `#7A4436` |
+
+- `empty-state` 组件接收 `category`，在内容上方画 200×170 的骑楼拱形（插画色 13%）和对应线稿（85%）；不传 `category` 时只渲染插槽，与原来的纯文字空状态一致。
+- `motif-art` 组件按 `name` 填满父容器，仅作装饰：不响应触摸，对辅助功能隐藏。
+- 功能图标仍用标准图标，不换成地标。

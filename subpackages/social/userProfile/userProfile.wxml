@@ -49,5 +49,5 @@
     </view>
   </block>
 
-  <view class="empty" wx:if="{{!loading && !user}}">{{t.notFound}}</view>
+  <view class="empty" wx:if="{{!loading && !user}}"><empty-state category="no-results">{{t.notFound}}</empty-state></view>
 </view>

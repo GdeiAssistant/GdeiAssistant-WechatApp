@@ -61,7 +61,9 @@
   ],
   "lazyCodeLoading": "requiredComponents",
   "usingComponents": {
-    "privacy-popup": "/components/privacy-popup/privacy-popup"
+    "privacy-popup": "/components/privacy-popup/privacy-popup",
+    "empty-state": "/components/empty-state/empty-state",
+    "motif-art": "/components/motif-art/motif-art"
   },
   "darkmode": true,
   "themeLocation": "theme.json",

@@ -28,11 +28,11 @@
     </form>
 
     <view class="borrow-empty" wx:if="{{!hasQueriedBorrow && !loading}}">
-      {{t.emptyHint}}
+      <empty-state category="life">{{t.emptyHint}}</empty-state>
     </view>
 
     <view class="borrow-empty" wx:elif="{{hasQueriedBorrow && (!result || result.length === 0)}}">
-      {{t.emptyResult}}
+      <empty-state category="life">{{t.emptyResult}}</empty-state>
     </view>
 
     <view block class="page__bd" wx:elif="{{result && result.length > 0}}">

@@ -188,6 +188,8 @@
 
 /* Next class card */
 .home_next {
+  position: relative;
+  overflow: hidden;
   margin: 24rpx var(--gutter) 0;
   padding: 28rpx 28rpx 18rpx;
   box-sizing: border-box;
@@ -195,6 +197,25 @@
   border-radius: var(--radius-card);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
+}
+
+.home_next > view {
+  position: relative;
+}
+
+/* Spring kapok sprig, cropped by the card's top-right edge (1 Feb to 31 Mar). */
+.home_next > .home_next_season {
+  position: absolute;
+  top: -80rpx;
+  right: -92rpx;
+  width: 380rpx;
+  height: 384rpx;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.theme-dark .home_next > .home_next_season {
+  opacity: 0.2;
 }
 
 .agenda_heading {
