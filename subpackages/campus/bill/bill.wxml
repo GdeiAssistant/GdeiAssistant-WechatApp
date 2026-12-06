@@ -30,7 +30,7 @@
     </view>
 
     <view block class="page__bd" wx:if="{{result}}">
-      <view class="weui-cells__title" wx:if="{{result.length==0}}">{{t.noRecords}}</view>
+      <empty-state wx:if="{{result.length==0}}" category="life"><view class="weui-cells__title">{{t.noRecords}}</view></empty-state>
       <view class="weui-cells__title" wx:if="{{result.length!=0}}">{{t.recordsTitle}}</view>
       <view class="weui-cells weui-cells_after-title">
         <view class="weui-cell" wx:for="{{result}}" wx:for-item="item" wx:key="item-key">

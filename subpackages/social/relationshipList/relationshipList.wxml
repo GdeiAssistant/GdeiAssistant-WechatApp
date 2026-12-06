@@ -17,7 +17,7 @@
       </view>
     </view>
   </view>
-  <view class="empty" wx:if="{{!loading && !users.length}}">{{t.empty}}</view>
+  <view class="empty" wx:if="{{!loading && !users.length}}"><empty-state category="community">{{t.empty}}</empty-state></view>
   <view class="weui-loadmore" wx:if="{{loading}}">
     <i class="weui-loading"></i>
     <view class="weui-loadmore__tips">{{t.loading}}</view>

@@ -42,7 +42,7 @@
         <view class="weui-loadmore__tips">{{t.noMoreAnnouncement}}</view>
       </view>
       <view class="weui-loadmore" wx:if="{{!announcementLoading && announcementFinished && !announcementList.length}}">
-        <view class="weui-loadmore__tips">{{t.noAnnouncement}}</view>
+        <empty-state category="messages"><view class="weui-loadmore__tips">{{t.noAnnouncement}}</view></empty-state>
       </view>
     </view>
   </block>
@@ -126,7 +126,7 @@
         <view class="weui-loadmore__tips">{{t.noMoreInteraction}}</view>
       </view>
       <view class="weui-loadmore" wx:if="{{!interactionLoading && interactionFinished && !interactionList.length}}">
-        <view class="weui-loadmore__tips">{{t.noInteraction}}</view>
+        <empty-state category="messages"><view class="weui-loadmore__tips">{{t.noInteraction}}</view></empty-state>
       </view>
     </view>
   </block>

@@ -5,6 +5,25 @@
   justify-content: flex-start;
 }
 
+/* Faint skyline bleeding off the bottom edge, behind the form and never touchable. */
+.login_skyline {
+  position: fixed;
+  bottom: -16rpx;
+  left: -80rpx;
+  width: 940rpx;
+  height: 230rpx;
+  z-index: 0;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.login_band,
+.page-body,
+.version_info {
+  position: relative;
+  z-index: 1;
+}
+
 /* Brand band: logo, product name and data source, left aligned. */
 .login_band {
   background: var(--color-band);

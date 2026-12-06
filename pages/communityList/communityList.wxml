@@ -155,8 +155,10 @@
     <view class="weui-loadmore__tips">{{t.noMore}}</view>
   </view>
   <view class="empty_panel" wx:if="{{!loading && finished && !items.length}}">
-    <view class="empty_title">{{t.emptyTitle}}</view>
-    <view class="empty_summary">{{t.emptySummary}}</view>
+    <empty-state category="community">
+      <view class="empty_title">{{t.emptyTitle}}</view>
+      <view class="empty_summary">{{t.emptySummary}}</view>
+    </empty-state>
   </view>
 
   <view class="bottom_bar" wx:if="{{moduleConfig && (moduleConfig.publishEnabled !== false || moduleConfig.centerEnabled)}}">

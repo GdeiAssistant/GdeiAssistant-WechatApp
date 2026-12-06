@@ -30,7 +30,7 @@
       </view>
     </view>
   </view>
-  <view class="empty" wx:if="{{!loading && !conversations.length}}">{{t.empty}}</view>
+  <view class="empty" wx:if="{{!loading && !conversations.length}}"><empty-state category="messages">{{t.empty}}</empty-state></view>
   <view class="weui-loadmore" wx:if="{{loading}}">
     <i class="weui-loading"></i>
     <view class="weui-loadmore__tips">{{t.loading}}</view>

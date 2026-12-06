@@ -1,0 +1,38 @@
+:host {
+  display: block;
+}
+
+.empty_state--motif {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.empty_spot {
+  position: relative;
+  width: 400rpx;
+  height: 340rpx;
+  margin-bottom: 24rpx;
+  pointer-events: none;
+}
+
+.empty_arch {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.empty_art {
+  position: absolute;
+  bottom: 24rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: contain;
+}
