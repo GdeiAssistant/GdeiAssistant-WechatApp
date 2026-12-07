@@ -347,8 +347,8 @@ test('runtime locale switch rebuilds page copy and mock system prompts for all s
       return [item.code, item.label]
     })
   )
-  assert.equal(labelsByCode['zh-HK'], '粵語（香港）')
-  assert.equal(labelsByCode['zh-TW'], '國語（台灣）')
+  assert.equal(labelsByCode['zh-HK'], '繁體中文（港澳）')
+  assert.equal(labelsByCode['zh-TW'], '繁體中文（台灣）')
 })
 
 test('privacy and block entries live in settings, profile header owns relationship stats', function () {
