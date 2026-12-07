@@ -734,3 +734,140 @@ test('home and login templates follow v4 structure, keep permanent inbox and sin
     assert.equal(detectArchStyle(read(file)), false, `arch-shaped style detected in ${file}`)
   })
 })
+
+test('buildTodayView returns the empty state for a missing or empty schedule', () => {
+  const now = beijingInstant(2026, 12, 7, 9, 0)
+  ;[undefined, null, []].forEach((list) => {
+    const view = schedule.buildTodayView({
+      scheduleList: list,
+      now,
+      locale: 'zh-CN',
+      week: 16,
+      nickname: '林知远'
+    })
+    assert.equal(view.firstClass, null)
+    assert.deepEqual(view.otherClasses, [])
+    assert.equal(view.otherCountText, '')
+    assert.equal(view.todayClassCount, 0)
+    assert.equal(view.todayClassCountText, '0 节课程')
+    assert.equal(view.todayDayText, '07')
+    assert.ok(view.greetingText.includes('今日暂无课程。'))
+  })
+
+  const pending = schedule.buildTodayView({
+    scheduleList: [{ column: 0, row: 0, length: 2, scheduleName: '高等数学' }],
+    scheduleLoaded: false,
+    now,
+    locale: 'zh-CN'
+  })
+  assert.equal(pending.firstClass, null)
+  assert.equal(pending.todayClassCount, 0)
+  assert.equal(pending.todayClassCountText, '')
+})
+
+test('buildTodayView picks one course and orders several by section', () => {
+  const now = beijingInstant(2026, 12, 7, 9, 0)
+  const one = schedule.buildTodayView({
+    scheduleList: [
+      {
+        column: 0,
+        row: 0,
+        length: 2,
+        scheduleName: '高等数学 A2',
+        scheduleLocation: '教学楼 A301'
+      },
+      { column: 1, row: 0, length: 2, scheduleName: '周二课程' }
+    ],
+    now,
+    locale: 'zh-CN',
+    week: 16
+  })
+  assert.equal(one.firstClass.scheduleName, '高等数学 A2')
+  assert.equal(one.todayClassCount, 1)
+  assert.equal(one.todayClassCountText, '1 节课程')
+  assert.deepEqual(one.otherClasses, [])
+  assert.ok(one.greetingText.includes('今日有 1 节课。'))
+
+  const several = schedule.buildTodayView({
+    scheduleList: [
+      { column: 0, row: 6, length: 2, scheduleName: '移动应用开发' },
+      { column: 0, row: 0, length: 2, scheduleName: '高等数学 A2' },
+      { column: 0, row: 2, length: 2, scheduleName: '大学英语 III' }
+    ],
+    now,
+    locale: 'zh-CN',
+    week: 16
+  })
+  assert.equal(several.firstClass.scheduleName, '高等数学 A2')
+  assert.deepEqual(
+    several.otherClasses.map((item) => item.summary),
+    ['3–4 节 大学英语 III', '7–8 节 移动应用开发']
+  )
+  assert.equal(several.otherCountText, '其余 2 节课')
+  assert.equal(several.todayClassCount, 3)
+  assert.equal(several.todayClassCountText, '3 节课程')
+})
+
+test('buildTodayView follows the requested locale', () => {
+  const now = beijingInstant(2026, 12, 7, 9, 0)
+  const list = [{ column: 0, row: 0, length: 2, scheduleName: 'Calculus' }]
+  const zh = schedule.buildTodayView({ scheduleList: list, now, locale: 'zh-CN', week: 16 })
+  const en = schedule.buildTodayView({ scheduleList: list, now, locale: 'en', week: 16 })
+  assert.equal(zh.todayClassCountText, '1 节课程')
+  assert.equal(en.todayClassCountText, '1 classes')
+  assert.notEqual(zh.todayDateText, en.todayDateText)
+  assert.notEqual(zh.greetingText, en.greetingText)
+  assert.notEqual(zh.todayWeekdayText, en.todayWeekdayText)
+})
+
+test('page onShow across a week boundary resets stale state and refetches the new week', async () => {
+  let releaseWeek17
+  const harness = createHomePageHarness({
+    getSchedule: (callCount) =>
+      callCount === 1
+        ? Promise.resolve({
+            success: true,
+            data: {
+              week: 16,
+              scheduleList: [{ column: 0, row: 0, length: 2, scheduleName: '第16周周一课程' }]
+            }
+          })
+        : new Promise((resolve) => {
+            releaseWeek17 = () =>
+              resolve({
+                success: true,
+                data: {
+                  week: 17,
+                  scheduleList: [{ column: 0, row: 0, length: 2, scheduleName: '第17周周一课程' }]
+                }
+              })
+          })
+  })
+  const { page } = harness
+
+  page._now = beijingInstant(2026, 12, 7, 9, 0)
+  page.onLoad()
+  page.onShow()
+  await flush()
+  assert.equal(harness.getScheduleCalls(), 1)
+  assert.equal(page.data.firstClass.scheduleName, '第16周周一课程')
+  assert.equal(page.data.scheduleLoading, false)
+
+  // Next Monday, same page instance, no app-show event: onShow alone must notice the new week.
+  page._now = beijingInstant(2026, 12, 14, 8, 0)
+  page.onShow()
+  assert.equal(harness.getScheduleCalls(), 2)
+  assert.equal(page.data.scheduleLoading, true)
+  assert.equal(page.data.scheduleLoaded, false)
+  assert.equal(page.data.firstClass, null)
+  assert.equal(page.data.todayClassCount, 0)
+  assert.equal(page.data.scheduleList.length, 0)
+
+  releaseWeek17()
+  await flush()
+  assert.equal(page.data.currentWeek, 17)
+  assert.equal(page.data.firstClass.scheduleName, '第17周周一课程')
+  assert.equal(page.data.scheduleLoaded, true)
+  assert.equal(page.data.scheduleLoading, false)
+  page.onUnload()
+})

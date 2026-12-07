@@ -496,7 +496,46 @@ function buildHomeGreeting(options) {
   return greetingClause + separator + countClause
 }
 
+/**
+ * Single source for every today-dependent Home v4 field. Pure: callers pass the
+ * schedule (a missing/empty list is treated as no classes), the instant, the
+ * locale, the known week (0 when unknown), the nickname and whether the schedule
+ * is loaded (default true; false yields the empty pre-load state), and get the
+ * setData payload back.
+ */
+function buildTodayView(options) {
+  const opts = options || {}
+  const locale = i18n.normalizeLocale(opts.locale || i18n.getCurrentLocale())
+  const list = Array.isArray(opts.scheduleList) ? opts.scheduleList : []
+  const loaded = opts.scheduleLoaded !== false
+  const summary = selectTodayCourseSummary(loaded ? list : [], opts.now, locale)
+  const header = formatHomeHeaderParts(opts.now, Number(opts.week) || 0, TOTAL_WEEKS, locale)
+  return {
+    todayDateText: formatHomeDate(locale, opts.now),
+    todayDayText: header.dayText,
+    todayDateKey: header.dateKey,
+    todayMonthText: header.monthText,
+    todayWeekdayText: header.weekdayText,
+    todayWeekSideText: header.weekSideText,
+    greetingText: buildHomeGreeting({
+      nickname: opts.nickname,
+      todayClassCount: summary.todayCount,
+      scheduleLoaded: loaded,
+      now: opts.now,
+      locale: locale
+    }),
+    firstClass: summary.firstClass,
+    otherClasses: summary.otherClasses,
+    otherCountText: summary.otherCountText,
+    todayClassCount: summary.todayCount,
+    todayClassCountText: loaded
+      ? localize(locale, 'index.todayClassCount', { count: summary.todayCount })
+      : ''
+  }
+}
+
 module.exports = {
+  buildTodayView: buildTodayView,
   getBeijingParts: getBeijingParts,
   getBeijingDayIndex: getBeijingDayIndex,
   getBeijingWeekKey: getBeijingWeekKey,

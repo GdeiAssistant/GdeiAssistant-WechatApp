@@ -114,6 +114,16 @@ function setup() {
     },
     getBeijingDayIndex() {
       return 0
+    },
+    buildTodayView() {
+      return {
+        todayDateText: 'March 16',
+        todayClassCountText: '',
+        todayClassCount: 0,
+        firstClass: null,
+        otherClasses: [],
+        otherCountText: ''
+      }
     }
   })
   stubModule(path.join(ROOT, 'utils/theme.js'), { applyTheme() {} })

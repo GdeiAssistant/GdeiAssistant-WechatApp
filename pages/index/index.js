@@ -105,20 +105,6 @@ function computeDateState(now) {
   }
 }
 
-function computeTodaySummary(scheduleList, now, locale) {
-  if (typeof homeSchedule.selectTodayCourseSummary === 'function') {
-    return homeSchedule.selectTodayCourseSummary(scheduleList, now, locale)
-  }
-  return {
-    firstClass: null,
-    otherClasses: [],
-    otherCountText: '',
-    todayCount: 0,
-    dateKey: '',
-    weekKey: ''
-  }
-}
-
 Page({
   data: {
     themeClass: 'theme-light',
@@ -142,10 +128,6 @@ Page({
     weekRulerLabel: '',
     weekBadgeText: '',
     scheduleList: [],
-    todayAgenda: [],
-    todayClasses: [],
-    todayRows: [],
-    todayHeadline: '',
     todayDateText: '',
     todayWeekText: '',
     todayDayText: '',
@@ -208,9 +190,6 @@ Page({
     var weekBadgeText = this.data.scheduleLoaded
       ? i18n.tReplace('index.weekBadge', { week: this.data.currentWeek || 1 })
       : scheduleStateText
-    var todayClassCountText = this.data.scheduleLoaded
-      ? i18n.tReplace('index.todayClassCount', { count: this.data.todayClassCount || 0 })
-      : scheduleStateText
     var locale = i18n.getCurrentLocale()
     var weekRulerLabel = ''
     var todayWeekText = ''
@@ -218,111 +197,76 @@ Page({
       weekRulerLabel = homeSchedule.getWeekRulerLabel(this.data.currentWeek, 20, locale)
       todayWeekText = weekRulerLabel
     }
-    var todayDateText = homeSchedule.formatHomeDate(locale, this._now)
-    var headerParts = computeHeaderParts(
-      this._now,
-      this.data.weekKnown ? this.data.currentWeek : 0,
-      locale
-    )
-    var todayClasses = this.data.todayClasses
-    var todayRows = this.data.todayRows
-    var todayHeadline = ''
-    var firstClass = this.data.firstClass
-    var otherClasses = this.data.otherClasses
-    var otherCountText = this.data.otherCountText
-    var todayClassCount = this.data.todayClassCount
-    if (this.data.scheduleLoaded) {
-      var todayCol = homeSchedule.getBeijingDayIndex(this._now)
-      if (Array.isArray(this.data.scheduleList) && this.data.scheduleList.length > 0) {
-        todayClasses = this.data.scheduleList.filter(function (item) {
-          return Number(item.column) === todayCol
-        })
-      }
-      todayClassCount = todayClasses.length
-      todayClassCountText = i18n.tReplace('index.todayClassCount', { count: todayClassCount })
-      todayRows = homeSchedule.buildAgendaRows(todayClasses, locale)
-      todayHeadline = homeSchedule.buildHeadline(todayClasses, locale)
-      var summary = computeTodaySummary(this.data.scheduleList, this._now, locale)
-      firstClass = summary.firstClass
-      otherClasses = summary.otherClasses
-      otherCountText = summary.otherCountText
-    }
-    var greetingText = computeGreeting({
-      nickname: this.data.nickname,
-      todayClassCount: todayClassCount,
+    var todayView = homeSchedule.buildTodayView({
+      scheduleList: this.data.scheduleList,
       scheduleLoaded: this.data.scheduleLoaded,
       now: this._now,
-      locale: locale
+      locale: locale,
+      week: this.data.weekKnown ? this.data.currentWeek : 0,
+      nickname: this.data.nickname
     })
-    this.setData({
-      t: {
-        appName: i18n.t('index.appName'),
-        navTitle: i18n.t('index.navTitle'),
-        viewProfile: i18n.t('index.viewProfile'),
-        settingsSection: i18n.t('index.settingsSection'),
-        campusTagline: i18n.t('index.campusTagline'),
-        campusCardTitle: i18n.t('index.campusCardTitle'),
-        cardBalanceLabel: i18n.t('index.cardBalanceLabel'),
-        cardStatusNormal: i18n.t('index.cardStatusNormal'),
-        cardStatusAbnormal: i18n.t('index.cardStatusAbnormal'),
-        cardDetailBtn: i18n.t('index.cardDetailBtn'),
-        todayAgendaTitle: i18n.t('index.todayAgendaTitle'),
-        noAgendaToday: i18n.t('index.noAgendaToday'),
-        scheduleLoadFailed: i18n.t('common.loadFailed'),
-        scheduleUnavailable: i18n.t('index.scheduleUnavailable'),
-        retry: i18n.t('index.retry'),
-        firstClassToday: i18n.t('index.firstClassToday'),
-        loadingText: i18n.t('common.loading'),
-        viewFullSchedule: i18n.t('index.viewFullSchedule'),
-        noticeLabel: i18n.t('index.noticeLabel'),
-        inboxLabel: i18n.t('index.inboxLabel'),
-        profileLabel: i18n.t('tabBar.profile'),
-        footerNote: i18n.t('index.footerNote'),
-        copyright: i18n.t('common.copyright'),
-        rightsReserved: i18n.t('common.rightsReserved'),
-        searchLabel: i18n.t('home.searchLabel'),
-        searchPlaceholder: i18n.t('home.searchPlaceholder'),
-        searchClear: i18n.t('home.searchClear'),
-        categoryLabel: i18n.t('home.categoryLabel'),
-        categoryAll: i18n.t('home.categoryAll'),
-        categoryService: i18n.t('home.categoryService'),
-        categoryLife: i18n.t('home.categoryLife'),
-        nextClassTitle: i18n.t('home.nextClassTitle'),
-        otherClasses: i18n.t('home.otherClasses'),
-        openWeek: i18n.t('home.openWeek'),
-        todayUnavailable: i18n.t('home.todayUnavailable'),
-        todoTitle: i18n.t('home.todoTitle'),
-        todoOpen: i18n.t('home.todoOpen'),
-        entriesTitle: i18n.t('home.entriesTitle'),
-        entriesEmpty: i18n.t('home.entriesEmpty'),
-        sectionService: i18n.t('home.sectionService'),
-        sectionLife: i18n.t('home.sectionLife')
-      },
-      categories: [
-        { id: 'all', label: i18n.t('home.categoryAll') },
-        { id: 'service', label: i18n.t('home.categoryService') },
-        { id: 'life', label: i18n.t('home.categoryLife') }
-      ],
-      weekBadgeText: weekBadgeText,
-      weekRulerLabel: weekRulerLabel,
-      todayClassCountText: todayClassCountText,
-      todayDateText: todayDateText,
-      todayWeekText: todayWeekText,
-      todayDayText: headerParts.dayText,
-      todayDateKey: headerParts.dateKey,
-      todayMonthText: headerParts.monthText,
-      todayWeekdayText: headerParts.weekdayText,
-      todayWeekSideText: headerParts.weekSideText,
-      greetingText: greetingText,
-      todayClasses: todayClasses,
-      todayClassCount: todayClassCount,
-      todayRows: todayRows,
-      todayHeadline: todayHeadline,
-      firstClass: firstClass,
-      otherClasses: otherClasses,
-      otherCountText: otherCountText,
-      systemActions: getSystemActions()
-    })
+    if (!this.data.scheduleLoaded) {
+      todayView.todayClassCountText = scheduleStateText
+    }
+    this.setData(
+      Object.assign(
+        {
+          t: {
+            appName: i18n.t('index.appName'),
+            navTitle: i18n.t('index.navTitle'),
+            viewProfile: i18n.t('index.viewProfile'),
+            settingsSection: i18n.t('index.settingsSection'),
+            campusTagline: i18n.t('index.campusTagline'),
+            campusCardTitle: i18n.t('index.campusCardTitle'),
+            cardBalanceLabel: i18n.t('index.cardBalanceLabel'),
+            cardStatusNormal: i18n.t('index.cardStatusNormal'),
+            cardStatusAbnormal: i18n.t('index.cardStatusAbnormal'),
+            cardDetailBtn: i18n.t('index.cardDetailBtn'),
+            todayAgendaTitle: i18n.t('index.todayAgendaTitle'),
+            noAgendaToday: i18n.t('index.noAgendaToday'),
+            scheduleLoadFailed: i18n.t('common.loadFailed'),
+            scheduleUnavailable: i18n.t('index.scheduleUnavailable'),
+            retry: i18n.t('index.retry'),
+            firstClassToday: i18n.t('index.firstClassToday'),
+            loadingText: i18n.t('common.loading'),
+            viewFullSchedule: i18n.t('index.viewFullSchedule'),
+            noticeLabel: i18n.t('index.noticeLabel'),
+            inboxLabel: i18n.t('index.inboxLabel'),
+            profileLabel: i18n.t('tabBar.profile'),
+            footerNote: i18n.t('index.footerNote'),
+            copyright: i18n.t('common.copyright'),
+            rightsReserved: i18n.t('common.rightsReserved'),
+            searchLabel: i18n.t('home.searchLabel'),
+            searchPlaceholder: i18n.t('home.searchPlaceholder'),
+            searchClear: i18n.t('home.searchClear'),
+            categoryLabel: i18n.t('home.categoryLabel'),
+            categoryAll: i18n.t('home.categoryAll'),
+            categoryService: i18n.t('home.categoryService'),
+            categoryLife: i18n.t('home.categoryLife'),
+            nextClassTitle: i18n.t('home.nextClassTitle'),
+            otherClasses: i18n.t('home.otherClasses'),
+            openWeek: i18n.t('home.openWeek'),
+            todayUnavailable: i18n.t('home.todayUnavailable'),
+            todoTitle: i18n.t('home.todoTitle'),
+            todoOpen: i18n.t('home.todoOpen'),
+            entriesTitle: i18n.t('home.entriesTitle'),
+            entriesEmpty: i18n.t('home.entriesEmpty'),
+            sectionService: i18n.t('home.sectionService'),
+            sectionLife: i18n.t('home.sectionLife')
+          },
+          categories: [
+            { id: 'all', label: i18n.t('home.categoryAll') },
+            { id: 'service', label: i18n.t('home.categoryService') },
+            { id: 'life', label: i18n.t('home.categoryLife') }
+          ],
+          weekBadgeText: weekBadgeText,
+          weekRulerLabel: weekRulerLabel,
+          todayWeekText: todayWeekText,
+          systemActions: getSystemActions()
+        },
+        todayView
+      )
+    )
     this.refreshEntries()
     this.refreshChecklist()
     wx.setNavigationBarTitle({ title: this.data.t.navTitle })
@@ -637,10 +581,6 @@ Page({
       scheduleFailed: true,
       scheduleUnavailable: false,
       scheduleList: [],
-      todayAgenda: [],
-      todayClasses: [],
-      todayRows: [],
-      todayHeadline: '',
       firstClass: null,
       otherClasses: [],
       otherCountText: '',
@@ -665,10 +605,6 @@ Page({
       scheduleFailed: false,
       scheduleUnavailable: true,
       scheduleList: [],
-      todayAgenda: [],
-      todayClasses: [],
-      todayRows: [],
-      todayHeadline: '',
       firstClass: null,
       otherClasses: [],
       otherCountText: '',
@@ -691,58 +627,37 @@ Page({
     var week = weekKnown ? Number(rawWeek) : 0
     var list = Array.isArray(data.scheduleList) ? data.scheduleList : []
     var dateState = computeDateState(this._now)
-    var todayCol = homeSchedule.getBeijingDayIndex(this._now)
-    var todayClasses = list.filter(function (item) {
-      return Number(item.column) === todayCol
-    })
-    var todayRows = homeSchedule.buildAgendaRows(todayClasses, locale)
-    var headline = homeSchedule.buildHeadline(todayClasses, locale)
     var ruler = weekKnown ? homeSchedule.buildWeekRuler(week, 20) : []
     var rulerLabel = weekKnown ? homeSchedule.getWeekRulerLabel(week, 20, locale) : ''
-    var headerParts = computeHeaderParts(this._now, weekKnown ? week : 0, locale)
-    var summary = computeTodaySummary(list, this._now, locale)
-    var greetingText = computeGreeting({
-      nickname: this.data.nickname,
-      todayClassCount: todayClasses.length,
-      scheduleLoaded: true,
+    var todayView = homeSchedule.buildTodayView({
+      scheduleList: list,
       now: this._now,
-      locale: locale
+      locale: locale,
+      week: week,
+      nickname: this.data.nickname
     })
 
     this._scheduleDateKey = dateState.dateKey
     this._scheduleWeekKey = dateState.weekKey
 
-    this.setData({
-      currentWeek: week,
-      weekKnown: weekKnown,
-      weekRuler: ruler,
-      weekRulerLabel: rulerLabel,
-      todayWeekText: rulerLabel,
-      todayDateText: homeSchedule.formatHomeDate(locale, this._now),
-      todayDayText: headerParts.dayText,
-      todayDateKey: headerParts.dateKey,
-      todayMonthText: headerParts.monthText,
-      todayWeekdayText: headerParts.weekdayText,
-      todayWeekSideText: headerParts.weekSideText,
-      greetingText: greetingText,
-      weekBadgeText: weekKnown ? i18n.tReplace('index.weekBadge', { week: week }) : '',
-      scheduleList: list,
-      todayAgenda: todayClasses.slice(0, 3),
-      todayClasses: todayClasses,
-      todayRows: todayRows,
-      todayHeadline: headline,
-      firstClass: summary.firstClass,
-      otherClasses: summary.otherClasses,
-      otherCountText: summary.otherCountText,
-      todayClassCount: todayClasses.length,
-      todayClassCountText: i18n.tReplace('index.todayClassCount', {
-        count: todayClasses.length
-      }),
-      scheduleLoaded: true,
-      scheduleLoading: false,
-      scheduleFailed: false,
-      scheduleUnavailable: false
-    })
+    this.setData(
+      Object.assign(
+        {
+          currentWeek: week,
+          weekKnown: weekKnown,
+          weekRuler: ruler,
+          weekRulerLabel: rulerLabel,
+          todayWeekText: rulerLabel,
+          weekBadgeText: weekKnown ? i18n.tReplace('index.weekBadge', { week: week }) : '',
+          scheduleList: list,
+          scheduleLoaded: true,
+          scheduleLoading: false,
+          scheduleFailed: false,
+          scheduleUnavailable: false
+        },
+        todayView
+      )
+    )
   },
 
   syncScheduleForDate: function () {
@@ -758,87 +673,44 @@ Page({
       dateState.weekKey &&
       this._scheduleWeekKey !== dateState.weekKey
     ) {
-      var nextWeekHeader = computeHeaderParts(this._now, 0, locale)
       this._scheduleDateKey = ''
       this._scheduleWeekKey = ''
-      this.setData({
-        scheduleLoaded: false,
-        scheduleLoading: true,
-        scheduleFailed: false,
-        scheduleUnavailable: false,
-        scheduleList: [],
-        todayAgenda: [],
-        todayClasses: [],
-        todayRows: [],
-        todayHeadline: '',
-        firstClass: null,
-        otherClasses: [],
-        otherCountText: '',
-        todayClassCount: 0,
-        todayClassCountText: '',
-        weekKnown: false,
-        weekRuler: [],
-        weekRulerLabel: '',
-        todayWeekText: '',
-        todayWeekSideText: '',
-        weekBadgeText: '',
-        todayDateText: homeSchedule.formatHomeDate(locale, this._now),
-        todayDayText: nextWeekHeader.dayText,
-        todayDateKey: nextWeekHeader.dateKey,
-        todayMonthText: nextWeekHeader.monthText,
-        todayWeekdayText: nextWeekHeader.weekdayText,
-        greetingText: computeGreeting({
-          nickname: this.data.nickname,
-          todayClassCount: 0,
-          scheduleLoaded: false,
-          now: this._now,
-          locale: locale
-        })
-      })
+      this.setData(
+        Object.assign(
+          {
+            scheduleLoaded: false,
+            scheduleLoading: true,
+            scheduleFailed: false,
+            scheduleUnavailable: false,
+            scheduleList: [],
+            weekKnown: false,
+            weekRuler: [],
+            weekRulerLabel: '',
+            todayWeekText: '',
+            weekBadgeText: ''
+          },
+          homeSchedule.buildTodayView({
+            scheduleLoaded: false,
+            now: this._now,
+            locale: locale,
+            nickname: this.data.nickname
+          })
+        )
+      )
       return { dateChanged: true, weekChanged: true }
     }
 
     if (this.data.scheduleLoaded && this._scheduleDateKey !== dateState.dateKey) {
-      var list = Array.isArray(this.data.scheduleList) ? this.data.scheduleList : []
-      var todayCol = homeSchedule.getBeijingDayIndex(this._now)
-      var todayClasses = list.filter(function (item) {
-        return Number(item.column) === todayCol
-      })
-      var todayRows = homeSchedule.buildAgendaRows(todayClasses, locale)
-      var headline = homeSchedule.buildHeadline(todayClasses, locale)
-      var headerParts = computeHeaderParts(
-        this._now,
-        this.data.weekKnown ? this.data.currentWeek : 0,
-        locale
-      )
-      var summary = computeTodaySummary(list, this._now, locale)
       this._scheduleDateKey = dateState.dateKey
-      this.setData({
-        todayDateText: homeSchedule.formatHomeDate(locale, this._now),
-        todayDayText: headerParts.dayText,
-        todayDateKey: headerParts.dateKey,
-        todayMonthText: headerParts.monthText,
-        todayWeekdayText: headerParts.weekdayText,
-        todayWeekSideText: headerParts.weekSideText,
-        todayAgenda: todayClasses.slice(0, 3),
-        todayClasses: todayClasses,
-        todayRows: todayRows,
-        todayHeadline: headline,
-        firstClass: summary.firstClass,
-        otherClasses: summary.otherClasses,
-        otherCountText: summary.otherCountText,
-        todayClassCount: todayClasses.length,
-        todayClassCountText: i18n.tReplace('index.todayClassCount', {
-          count: todayClasses.length
-        }),
-        greetingText: computeGreeting({
-          nickname: this.data.nickname,
-          todayClassCount: todayClasses.length,
-          scheduleLoaded: true,
+      this.setData(
+        homeSchedule.buildTodayView({
+          scheduleList: this.data.scheduleList,
           now: this._now,
-          locale: locale
+          locale: locale,
+          week: this.data.weekKnown ? this.data.currentWeek : 0,
+          nickname: this.data.nickname
         })
-      })
+      )
       return { dateChanged: true, weekChanged: false }
     }
 
