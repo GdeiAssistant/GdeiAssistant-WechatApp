@@ -991,7 +991,16 @@
       "campusErrand": "キャンパスおつかい",
       "task": "タスク",
       "unknownGrade": "不明な学年",
-      "campusWork": "キャンパス作品"
+      "campusWork": "キャンパス作品",
+      "allItems": "すべて",
+      "noResultsWithKeyword": "「{{keyword}}」に一致する結果はありません",
+      "noResultsTitle": "一致する項目がありません",
+      "noResultsHint": "キーワードを変えるか、すべてのカテゴリに戻してお試しください。",
+      "clearFilter": "フィルタをクリア",
+      "loadFailedTitle": "読み込みに失敗しました",
+      "loadFailedHint": "ネットワーク接続を確認してからもう一度お試しください。",
+      "retry": "再読み込み",
+      "loadMoreFailed": "追加の読み込みに失敗しました。タップして再試行"
     },
     "center": {
       "tabSelling": "出品中",
@@ -1090,7 +1099,11 @@
       "sendFailed": "送信に失敗しました",
       "sendSuccess": "送信しました",
       "voicePlayFailed": "音声再生に失敗しました",
-      "remarksLabel": "備考"
+      "remarksLabel": "備考",
+      "share": "共有",
+      "copyContact": "連絡先をコピー",
+      "copiedToast": "連絡先をコピーしました",
+      "loadFailedTitle": "詳細の読み込みに失敗しました"
     },
     "publish": {
       "basicInfo": "基本情報",

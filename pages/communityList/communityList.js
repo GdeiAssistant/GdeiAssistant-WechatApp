@@ -9,6 +9,8 @@ const pageUtils = require('../../utils/page.js')
 const i18n = require('../../utils/i18n.js')
 var themeUtil = require('../../utils/theme')
 
+var MAX_AUTO_FILTER_PAGES = 5
+
 function normalizeItem(moduleId, item) {
   var handler = getModuleHandler(moduleId)
   if (handler && handler.normalizeItem) {
@@ -25,6 +27,45 @@ function normalizeItem(moduleId, item) {
   }
 }
 
+function buildItemTypeOptions(moduleId) {
+  var handler = getModuleHandler(moduleId)
+  if (handler && handler.buildItemTypeOptions) {
+    return handler.buildItemTypeOptions()
+  }
+
+  return []
+}
+
+function filterFeedList(moduleId, rawList, activeTab, activeItemType) {
+  var list = Array.isArray(rawList) ? rawList : []
+  var feedHandler = getModuleHandler(moduleId)
+  if (feedHandler && feedHandler.filterFeedResults) {
+    return feedHandler.filterFeedResults(list, activeTab, { itemType: activeItemType })
+  }
+  return list
+}
+
+function hasFilterActive(moduleId, searchKeyword, activeTabIndex, activeItemType) {
+  if (String(searchKeyword || '').trim()) {
+    return true
+  }
+  if (moduleId === 'marketplace' && Number(activeTabIndex || 0) > 0) {
+    return true
+  }
+  if (moduleId === 'lostandfound' && Number(activeItemType) >= 0) {
+    return true
+  }
+  return false
+}
+
+function buildNoResultsText(searchKeyword) {
+  var trimmed = String(searchKeyword || '').trim()
+  if (!trimmed) {
+    return ''
+  }
+  return i18n.tReplace('community.list.noResultsWithKeyword', { keyword: trimmed })
+}
+
 Page({
   data: {
     themeClass: '',
@@ -34,11 +75,20 @@ Page({
     inputKeyword: '',
     tabs: [],
     activeTabIndex: 0,
+    itemTypeOptions: [],
+    activeItemType: -1,
+    rawItems: [],
     items: [],
     currentPage: 1,
     pageSize: 10,
     finished: false,
     loading: false,
+    loaded: false,
+    loadFailed: false,
+    loadMoreFailed: false,
+    loadErrorText: '',
+    hasActiveFilter: false,
+    noResultsText: '',
     errorMessage: null,
     stats: null,
     t: {}
@@ -88,41 +138,160 @@ Page({
     }).catch(() => {})
   },
 
-  loadFeed: function(pageNumber, reset) {
-    if (this.data.loading) {
+  loadFeed: function(pageNumber, reset, autoPageCount, carriedRawItems) {
+    const autoDepth = Number(autoPageCount || 0)
+    if (!reset && autoDepth === 0 && (this.data.loading || this.data.finished)) {
       return Promise.resolve()
     }
 
     const moduleId = this.data.moduleId
     const options = this.buildFeedOptions(pageNumber)
+    const requestId = autoDepth > 0 ? this._feedRequestSeq : (this._feedRequestSeq || 0) + 1
+    this._feedRequestSeq = requestId
 
-    return pageUtils.runWithNavigationLoading(this, () => {
-      return communityApi.getFeed(moduleId, options)
-    }).then((result) => {
-      wx.stopPullDownRefresh()
-      if (!result.success) {
-        pageUtils.showTopTips(this, result.message || i18n.t('common.loadFailed'))
+    const startPatch = {
+      loading: true,
+      loadMoreFailed: false
+    }
+    if (reset) {
+      startPatch.loadFailed = false
+      startPatch.loadErrorText = ''
+      startPatch.errorMessage = null
+    }
+    this.setData(startPatch)
+
+    if (autoDepth === 0 && typeof wx.showNavigationBarLoading === 'function') {
+      wx.showNavigationBarLoading()
+    }
+
+    let feedPromise
+    try {
+      feedPromise = Promise.resolve(communityApi.getFeed(moduleId, options))
+    } catch (syncError) {
+      feedPromise = Promise.reject(syncError)
+    }
+
+    return feedPromise.then((result) => {
+      if (requestId !== this._feedRequestSeq) {
         return
       }
 
-      var list = Array.isArray(result.data) ? result.data : []
-      var feedHandler = getModuleHandler(moduleId)
-      if (feedHandler && feedHandler.filterFeedResults) {
-        list = feedHandler.filterFeedResults(list, this.getActiveTab())
+      if (!result || !result.success) {
+        if (typeof wx.stopPullDownRefresh === 'function') {
+          wx.stopPullDownRefresh()
+        }
+        if (typeof wx.hideNavigationBarLoading === 'function') {
+          wx.hideNavigationBarLoading()
+        }
+        const message = (result && result.message) || i18n.t('common.loadFailed')
+        const hasExistingItems = Boolean((this.data.items || []).length)
+        if (reset || !hasExistingItems) {
+          this.setData({
+            loading: false,
+            loaded: hasExistingItems ? this.data.loaded : false,
+            loadFailed: true,
+            loadMoreFailed: false,
+            loadErrorText: message,
+            finished: hasExistingItems ? this.data.finished : false
+          })
+        } else {
+          this.setData({
+            loading: false,
+            loadMoreFailed: true,
+            loadErrorText: message
+          })
+        }
+        pageUtils.showTopTips(this, message)
+        return
       }
 
-      const normalizedList = list.map(function(item) {
+      const rawPageList = Array.isArray(result.data) ? result.data : []
+      const baseRawItems = reset ? (carriedRawItems || []) : (this.data.rawItems || [])
+      const nextRawItems = baseRawItems.concat(rawPageList)
+      const filteredList = filterFeedList(
+        moduleId,
+        nextRawItems,
+        this.getActiveTab(),
+        this.data.activeItemType
+      )
+      const normalizedList = filteredList.map(function(item) {
         return normalizeItem(moduleId, item)
       })
+      const isFinished = rawPageList.length < this.data.pageSize
+      const isTradeModule = moduleId === 'marketplace' || moduleId === 'lostandfound'
+      const shouldAutoLoadMore =
+        isTradeModule &&
+        !isFinished &&
+        normalizedList.length === 0 &&
+        rawPageList.length > 0 &&
+        autoDepth < MAX_AUTO_FILTER_PAGES
+
+      if (shouldAutoLoadMore) {
+        if (!reset) {
+          this.setData({
+            rawItems: nextRawItems,
+            items: normalizedList,
+            currentPage: pageNumber,
+            finished: false,
+            loading: true,
+            loaded: false,
+            loadFailed: false,
+            loadMoreFailed: false,
+            loadErrorText: '',
+            errorMessage: null
+          })
+        }
+        return this.loadFeed(pageNumber + 1, reset, autoDepth + 1, nextRawItems)
+      }
+
+      if (typeof wx.stopPullDownRefresh === 'function') {
+        wx.stopPullDownRefresh()
+      }
+      if (typeof wx.hideNavigationBarLoading === 'function') {
+        wx.hideNavigationBarLoading()
+      }
+
       this.setData({
-        items: reset ? normalizedList : this.data.items.concat(normalizedList),
+        rawItems: nextRawItems,
+        items: normalizedList,
         currentPage: pageNumber,
-        finished: list.length < this.data.pageSize,
+        finished: isFinished,
+        loading: false,
+        loaded: true,
+        loadFailed: false,
+        loadMoreFailed: false,
+        loadErrorText: '',
         errorMessage: null
       })
     }).catch((error) => {
-      wx.stopPullDownRefresh()
-      pageUtils.showTopTips(this, error.message)
+      if (requestId !== this._feedRequestSeq) {
+        return
+      }
+      if (typeof wx.stopPullDownRefresh === 'function') {
+        wx.stopPullDownRefresh()
+      }
+      if (typeof wx.hideNavigationBarLoading === 'function') {
+        wx.hideNavigationBarLoading()
+      }
+      const message = (error && error.message) || i18n.t('common.loadFailed')
+      const hasExistingItems = Boolean((this.data.items || []).length)
+      if (reset || !hasExistingItems) {
+        this.setData({
+          loading: false,
+          loaded: hasExistingItems ? this.data.loaded : false,
+          loadFailed: true,
+          loadMoreFailed: false,
+          loadErrorText: message,
+          finished: hasExistingItems ? this.data.finished : false
+        })
+      } else {
+        this.setData({
+          loading: false,
+          loadMoreFailed: true,
+          loadErrorText: message
+        })
+      }
+      pageUtils.showTopTips(this, message)
     })
   },
 
@@ -134,11 +303,72 @@ Page({
 
     this.setData({
       activeTabIndex: nextIndex,
+      rawItems: [],
       items: [],
       currentPage: 1,
-      finished: false
+      finished: false,
+      loaded: false,
+      loadFailed: false,
+      loadMoreFailed: false,
+      loadErrorText: '',
+      hasActiveFilter: hasFilterActive(
+        this.data.moduleId,
+        this.data.searchKeyword,
+        nextIndex,
+        this.data.activeItemType
+      )
     })
     this.loadFeed(1, true)
+  },
+
+  selectItemType: function(event) {
+    const rawValue = event && event.currentTarget && event.currentTarget.dataset
+      ? event.currentTarget.dataset.value
+      : -1
+    const nextValue = Number(rawValue)
+    const normalizedValue = Number.isNaN(nextValue) ? -1 : nextValue
+    if (normalizedValue === this.data.activeItemType) {
+      return
+    }
+
+    const nextHasFilter = hasFilterActive(
+      this.data.moduleId,
+      this.data.searchKeyword,
+      this.data.activeTabIndex,
+      normalizedValue
+    )
+
+    if (this.data.loadFailed) {
+      this.setData({
+        activeItemType: normalizedValue,
+        hasActiveFilter: nextHasFilter
+      })
+      this.loadFeed(1, true)
+      return
+    }
+
+    const filteredList = filterFeedList(
+      this.data.moduleId,
+      this.data.rawItems || [],
+      this.getActiveTab(),
+      normalizedValue
+    )
+    const moduleId = this.data.moduleId
+    this.setData({
+      activeItemType: normalizedValue,
+      hasActiveFilter: nextHasFilter,
+      items: filteredList.map(function(item) {
+        return normalizeItem(moduleId, item)
+      })
+    })
+    if (
+      filteredList.length === 0 &&
+      !this.data.finished &&
+      !this.data.loading &&
+      !this.data.loadFailed
+    ) {
+      this.loadFeed(this.data.currentPage + 1, false)
+    }
   },
 
   handleSearchInput: function(event) {
@@ -148,11 +378,24 @@ Page({
   },
 
   submitSearch: function() {
+    const nextKeyword = String(this.data.inputKeyword || '').trim()
     this.setData({
-      searchKeyword: String(this.data.inputKeyword || '').trim(),
+      searchKeyword: nextKeyword,
+      rawItems: [],
       items: [],
       currentPage: 1,
-      finished: false
+      finished: false,
+      loaded: false,
+      loadFailed: false,
+      loadMoreFailed: false,
+      loadErrorText: '',
+      hasActiveFilter: hasFilterActive(
+        this.data.moduleId,
+        nextKeyword,
+        this.data.activeTabIndex,
+        this.data.activeItemType
+      ),
+      noResultsText: buildNoResultsText(nextKeyword)
     })
     this.loadFeed(1, true)
   },
@@ -161,11 +404,55 @@ Page({
     this.setData({
       inputKeyword: '',
       searchKeyword: '',
+      rawItems: [],
       items: [],
       currentPage: 1,
-      finished: false
+      finished: false,
+      loaded: false,
+      loadFailed: false,
+      loadMoreFailed: false,
+      loadErrorText: '',
+      hasActiveFilter: hasFilterActive(
+        this.data.moduleId,
+        '',
+        this.data.activeTabIndex,
+        this.data.activeItemType
+      ),
+      noResultsText: ''
     })
     this.loadFeed(1, true)
+  },
+
+  resetFilter: function() {
+    const nextTabIndex = this.data.moduleId === 'marketplace' ? 0 : this.data.activeTabIndex
+    this.setData({
+      inputKeyword: '',
+      searchKeyword: '',
+      activeTabIndex: nextTabIndex,
+      activeItemType: -1,
+      rawItems: [],
+      items: [],
+      currentPage: 1,
+      finished: false,
+      loaded: false,
+      loadFailed: false,
+      loadMoreFailed: false,
+      loadErrorText: '',
+      hasActiveFilter: false,
+      noResultsText: ''
+    })
+    this.loadFeed(1, true)
+  },
+
+  retryLoad: function() {
+    return this.loadFeed(1, true)
+  },
+
+  retryLoadMore: function() {
+    if (this.data.finished || this.data.loading) {
+      return Promise.resolve()
+    }
+    return this.loadFeed(this.data.currentPage + 1, false)
   },
 
   openDetail: function(event) {
@@ -199,14 +486,23 @@ Page({
   refreshI18n: function() {
     var moduleConfig = this.data.moduleId ? getCommunityModule(this.data.moduleId) : this.data.moduleConfig
     var tabs = this.data.moduleId ? this.buildTabs(this.data.moduleId) : this.data.tabs
+    var itemTypeOptions = this.data.moduleId ? buildItemTypeOptions(this.data.moduleId) : this.data.itemTypeOptions
 
     var tData = {
       search: i18n.t('community.list.search'),
       clear: i18n.t('community.list.clear'),
       loading: i18n.t('community.list.loading'),
+      loadMore: i18n.t('community.list.loadMore'),
       noMore: i18n.t('community.list.noMore'),
       emptyTitle: i18n.t('community.list.emptyTitle'),
       emptySummary: i18n.t('community.list.emptySummary'),
+      noResultsTitle: i18n.t('community.list.noResultsTitle'),
+      noResultsHint: i18n.t('community.list.noResultsHint'),
+      clearFilter: i18n.t('community.list.clearFilter'),
+      loadFailedTitle: i18n.t('community.list.loadFailedTitle'),
+      loadFailedHint: i18n.t('community.list.loadFailedHint'),
+      retry: i18n.t('community.list.retry'),
+      loadMoreFailed: i18n.t('community.list.loadMoreFailed'),
       like: i18n.t('community.list.like'),
       comment: i18n.t('community.list.comment'),
       publishBtn: moduleConfig ? i18n.tReplace('community.list.publishBtn', { title: moduleConfig.title }) : '',
@@ -219,6 +515,8 @@ Page({
     this.setData({
       moduleConfig: moduleConfig,
       tabs: tabs,
+      itemTypeOptions: itemTypeOptions,
+      noResultsText: buildNoResultsText(this.data.searchKeyword),
       items: (this.data.items || []).map((item) => item.raw ? normalizeItem(this.data.moduleId, item.raw) : item),
       t: tData
     })
@@ -258,7 +556,17 @@ Page({
         moduleId: moduleId,
         moduleConfig: moduleConfig,
         tabs: this.buildTabs(moduleId),
-        activeTabIndex: 0
+        itemTypeOptions: buildItemTypeOptions(moduleId),
+        activeTabIndex: 0,
+        activeItemType: -1,
+        rawItems: [],
+        items: [],
+        loaded: false,
+        loadFailed: false,
+        loadMoreFailed: false,
+        loadErrorText: '',
+        hasActiveFilter: false,
+        noResultsText: ''
       })
 
       this.refreshI18n()
@@ -275,16 +583,26 @@ Page({
     }
   },
 
+  onUnload: function() {
+    this._feedRequestSeq = (this._feedRequestSeq || 0) + 1
+  },
+
   onPullDownRefresh: function() {
-    this.loadFeed(1, true)
+    if (!this.data.moduleId) {
+      if (typeof wx.stopPullDownRefresh === 'function') {
+        wx.stopPullDownRefresh()
+      }
+      return Promise.resolve()
+    }
+    return this.loadFeed(1, true)
   },
 
   onReachBottom: function() {
-    if (this.data.finished || this.data.loading) {
-      return
+    if (this.data.finished || this.data.loading || this.data.loadFailed) {
+      return Promise.resolve()
     }
 
-    this.loadFeed(this.data.currentPage + 1, false)
+    return this.loadFeed(this.data.currentPage + 1, false)
   },
 
   onShareAppMessage: function() {

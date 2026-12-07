@@ -44,8 +44,11 @@ Page({
     moduleConfig: null,
     detailId: '',
     detail: null,
+    imageSwiperIndex: 0,
     comments: [],
     loading: true,
+    loadFailed: false,
+    loadErrorText: '',
     errorMessage: null,
     commentInput: '',
     guessInput: '',
@@ -95,6 +98,13 @@ Page({
       submitComment: i18n.t('community.detail.submitComment'),
       contactQQ: i18n.t('community.center.contactQQ'),
       contactWechat: i18n.t('community.center.contactWechat'),
+      contactMaskedHint: i18n.t('community.detail.contactMaskedHint'),
+      share: i18n.t('community.detail.share'),
+      copyContact: i18n.t('community.detail.copyContact'),
+      copiedToast: i18n.t('community.detail.copiedToast'),
+      loadFailedTitle: i18n.t('community.detail.loadFailedTitle'),
+      loadFailedHint: i18n.t('community.list.loadFailedHint'),
+      retry: i18n.t('community.list.retry'),
       authorProfile: i18n.t('social.entry.authorProfile')
     }
 
@@ -113,6 +123,17 @@ Page({
           userRoleTitle: localizedDetail.userRoleTitle,
           statusDescription: localizedDetail.statusDescription,
           sensitiveHint: localizedDetail.sensitiveHint
+        })
+      })
+    } else if (
+      (this.data.moduleId === 'marketplace' || this.data.moduleId === 'lostandfound') &&
+      this.data.detail &&
+      this._detailPayload
+    ) {
+      const localizedDetail = buildDetail(this.data.moduleId, this._detailPayload)
+      this.setData({
+        detail: Object.assign({}, localizedDetail, {
+          sellerAvatar: this.data.detail.sellerAvatar || localizedDetail.sellerAvatar
         })
       })
     }
@@ -147,23 +168,62 @@ Page({
   },
 
   loadDetail: function() {
-    return pageUtils.runWithNavigationLoading(this, () => {
-      return communityApi.getDetail(this.data.moduleId, this.data.detailId)
-    }).then(async (result) => {
-      if (!result.success) {
-        pageUtils.showTopTips(this, result.message || i18n.t('common.loadFailed'))
+    const requestId = (this._detailRequestSeq || 0) + 1
+    this._detailRequestSeq = requestId
+
+    this.setData({
+      loading: true,
+      loadFailed: false,
+      loadErrorText: '',
+      errorMessage: null
+    })
+    if (typeof wx.showNavigationBarLoading === 'function') {
+      wx.showNavigationBarLoading()
+    }
+
+    let detailPromise
+    try {
+      detailPromise = Promise.resolve(communityApi.getDetail(this.data.moduleId, this.data.detailId))
+    } catch (syncError) {
+      detailPromise = Promise.reject(syncError)
+    }
+
+    return detailPromise.then(async (result) => {
+      if (requestId !== this._detailRequestSeq) {
+        return
+      }
+      if (!result || !result.success) {
+        if (typeof wx.hideNavigationBarLoading === 'function') {
+          wx.hideNavigationBarLoading()
+        }
+        const message = (result && result.message) || i18n.t('common.loadFailed')
+        this.setData({
+          loading: false,
+          loadFailed: true,
+          loadErrorText: message
+        })
+        pageUtils.showTopTips(this, message)
         return
       }
 
       var payload = result.data || {}
-      this._detailPayload = payload
       var detail = buildDetail(this.data.moduleId, payload)
       if (detail.authorId && detail.sellerAvatar) {
         detail.sellerAvatar = await socialAvatar.resolve(detail.sellerAvatar)
       }
+      if (requestId !== this._detailRequestSeq) {
+        return
+      }
+      if (typeof wx.hideNavigationBarLoading === 'function') {
+        wx.hideNavigationBarLoading()
+      }
+      this._detailPayload = payload
       this.setData({
         detail: detail,
+        imageSwiperIndex: 0,
         loading: false,
+        loadFailed: false,
+        loadErrorText: '',
         errorMessage: null
       })
 
@@ -186,10 +246,30 @@ Page({
 
       return this.loadComments()
     }).catch((error) => {
+      if (requestId !== this._detailRequestSeq) {
+        return
+      }
+      if (typeof wx.hideNavigationBarLoading === 'function') {
+        wx.hideNavigationBarLoading()
+      }
+      const message = (error && error.message) || i18n.t('common.loadFailed')
       this.setData({
-        loading: false
+        loading: false,
+        loadFailed: true,
+        loadErrorText: message
       })
-      pageUtils.showTopTips(this, error.message)
+      pageUtils.showTopTips(this, message)
+    })
+  },
+
+  retryLoad: function() {
+    return this.loadDetail()
+  },
+
+  handleImageSwiperChange: function(event) {
+    const current = Number((event && event.detail && event.detail.current) || 0)
+    this.setData({
+      imageSwiperIndex: Number.isNaN(current) ? 0 : current
     })
   },
 
@@ -241,8 +321,17 @@ Page({
     if (!value) {
       return
     }
+    const toastTitle = (this.data.t && this.data.t.copiedToast) || i18n.t('community.detail.copiedToast')
     wx.setClipboardData({
-      data: value
+      data: value,
+      success: function() {
+        if (typeof wx.showToast === 'function') {
+          wx.showToast({
+            title: toastTitle,
+            icon: 'success'
+          })
+        }
+      }
     })
   },
 
@@ -514,6 +603,7 @@ Page({
   },
 
   onUnload: function() {
+    this._detailRequestSeq = (this._detailRequestSeq || 0) + 1
     this._detailPayload = null
     if (secretVoicePlayer) {
       secretVoicePlayer.stop()

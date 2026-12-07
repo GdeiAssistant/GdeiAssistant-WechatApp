@@ -517,3 +517,267 @@
   color: var(--color-text-secondary);
   font-size: calc(26rpx * var(--font-scale, 1));
 }
+
+/* Trade (marketplace & lostandfound) v4 list styling (legacy social modules untouched) */
+.trade-v4.community-page {
+  padding: 20rpx 40rpx calc(176rpx + env(safe-area-inset-bottom));
+}
+
+.trade-v4 .trade_v4_search {
+  min-height: 84rpx;
+  padding: 10rpx 16rpx 10rpx 28rpx;
+  margin-bottom: 16rpx;
+}
+
+.trade-v4 .trade_v4_search_clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52rpx;
+  height: 52rpx;
+  color: var(--color-text-tertiary);
+  font-size: 36rpx;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.trade-v4 .trade_v4_search_btn {
+  padding: 10rpx 24rpx;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: calc(25rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.trade-v4 .trade_v4_search_btn--active {
+  opacity: 0.85;
+}
+
+.trade-v4 .trade_v4_chips_scroll {
+  width: calc(100% + 40rpx);
+  margin: 16rpx -40rpx 12rpx 0;
+  white-space: nowrap;
+}
+
+.trade-v4 .trade_v4_chips {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding-right: 40rpx;
+}
+
+.trade-v4 .trade_v4_chip {
+  flex-shrink: 0;
+  padding: 10rpx 24rpx;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: calc(26rpx * var(--font-scale, 1));
+  line-height: 1.4;
+}
+
+.trade-v4 .trade_v4_chip--active {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 600;
+}
+
+/* Marketplace 2-column product grid (v4-14) */
+.trade-v4 .trade_v4_goods_grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28rpx 24rpx;
+  margin-top: 20rpx;
+}
+
+.trade-v4 .trade_v4_goods_item {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+  min-width: 0;
+}
+
+.trade-v4 .trade_v4_goods_item--active {
+  opacity: 0.85;
+}
+
+.trade-v4 .trade_v4_goods_cover {
+  display: block;
+  width: 100%;
+  height: 280rpx;
+  border-radius: 20rpx;
+  background-color: var(--color-surface-sunken);
+}
+
+.trade-v4 .trade_v4_goods_title {
+  margin-top: 4rpx;
+  color: var(--color-text-primary);
+  font-size: calc(28rpx * var(--font-scale, 1));
+  font-weight: 500;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.trade-v4 .trade_v4_goods_price {
+  color: var(--color-kapok);
+  font-size: calc(36rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.trade-v4 .trade_v4_goods_meta {
+  color: var(--color-text-secondary);
+  font-size: calc(23rpx * var(--font-scale, 1));
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trade-v4 .trade_v4_goods_summary {
+  color: var(--color-text-secondary);
+  font-size: calc(23rpx * var(--font-scale, 1));
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trade-v4 .trade_v4_goods_time {
+  color: var(--color-text-tertiary);
+  font-size: calc(22rpx * var(--font-scale, 1));
+  line-height: 1.35;
+}
+
+/* Lost and found hairline list rows (v4-13) */
+.trade-v4 .trade_v4_lost_row {
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.trade-v4 .trade_v4_lost_thumb {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 20rpx;
+  background-color: var(--color-surface-sunken);
+  flex-shrink: 0;
+}
+
+.trade-v4 .trade_v4_lost_main {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+  min-width: 0;
+  flex: 1;
+}
+
+.trade-v4 .trade_v4_lost_title {
+  color: var(--color-text-primary);
+  font-size: calc(30rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.trade-v4 .trade_v4_lost_meta {
+  color: var(--color-text-secondary);
+  font-size: calc(25rpx * var(--font-scale, 1));
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.trade-v4 .trade_v4_lost_summary {
+  color: var(--color-text-secondary);
+  font-size: calc(24rpx * var(--font-scale, 1));
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.trade-v4 .trade_v4_lost_time {
+  color: var(--color-text-tertiary);
+  font-size: calc(23rpx * var(--font-scale, 1));
+  line-height: 1.4;
+}
+
+.trade-v4 .trade_v4_lost_tags {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8rpx;
+  flex-shrink: 0;
+}
+
+.trade-v4 .trade_v4_state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  padding: 32rpx 0;
+  color: var(--color-text-secondary);
+  font-size: calc(26rpx * var(--font-scale, 1));
+}
+
+.trade-v4 .trade_v4_state--action {
+  color: var(--color-primary-ink);
+  font-weight: 600;
+}
+
+.trade-v4 .trade_v4_empty_actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16rpx;
+}
+
+.trade-v4 .trade_v4_more_actions {
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.trade-v4 .trade_v4_retry_banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  margin: 16rpx 0 20rpx;
+  padding: 20rpx 24rpx;
+  border-radius: var(--radius-v4-field);
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger-ink);
+}
+
+.trade-v4 .trade_v4_retry_text {
+  flex: 1;
+  min-width: 0;
+  font-size: calc(26rpx * var(--font-scale, 1));
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.trade-v4 .trade_v4_retry_btn {
+  flex-shrink: 0;
+  padding: 10rpx 24rpx;
+  border-radius: var(--radius-full);
+  border: 1rpx solid var(--color-danger-ink);
+  color: var(--color-danger-ink);
+  font-size: calc(25rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.trade-v4 .trade_v4_retry_btn--active {
+  opacity: 0.78;
+}

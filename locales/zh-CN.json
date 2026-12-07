@@ -991,7 +991,16 @@
       "campusErrand": "校园跑腿",
       "task": "任务",
       "unknownGrade": "未知年级",
-      "campusWork": "校园作品"
+      "campusWork": "校园作品",
+      "allItems": "全部物品",
+      "noResultsWithKeyword": "没有找到与“{{keyword}}”匹配的内容",
+      "noResultsTitle": "没有找到匹配内容",
+      "noResultsHint": "换个关键词，或切换全部分类再试。",
+      "clearFilter": "清除筛选条件",
+      "loadFailedTitle": "内容加载失败",
+      "loadFailedHint": "请检查网络连接后重试。",
+      "retry": "重新加载",
+      "loadMoreFailed": "加载更多失败，点击重试"
     },
     "center": {
       "tabSelling": "正在出售",
@@ -1090,7 +1099,11 @@
       "sendFailed": "发送失败",
       "sendSuccess": "发送成功",
       "voicePlayFailed": "语音播放失败",
-      "remarksLabel": "备注说明"
+      "remarksLabel": "备注说明",
+      "share": "分享",
+      "copyContact": "复制联系方式",
+      "copiedToast": "已复制联系方式",
+      "loadFailedTitle": "详情加载失败"
     },
     "publish": {
       "basicInfo": "基础信息",

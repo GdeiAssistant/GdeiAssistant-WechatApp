@@ -53,6 +53,8 @@ Page({
     summaryProfile: null,
     hasShownOnce: false,
     loading: true,
+    loadFailed: false,
+    loadErrorText: '',
     loadingMore: false,
     hasMore: true,
     pageStart: 0,
@@ -80,19 +82,25 @@ Page({
     }
   },
 
-  loadSummaryProfile: function() {
+  loadSummaryProfile: function(requestId) {
     var handler = getModuleHandler(this.data.moduleId)
     var shouldShowProfile = handler ? !!handler.showSummaryProfile : (['marketplace', 'lostandfound'].indexOf(this.data.moduleId) !== -1)
+    var expectedSeq = requestId !== undefined ? requestId : (this._centerRequestSeq || 0)
 
     if (!shouldShowProfile) {
-      this.setData({
-        summaryProfile: null
-      })
+      if (expectedSeq === (this._centerRequestSeq || 0)) {
+        this.setData({
+          summaryProfile: null
+        })
+      }
       return Promise.resolve()
     }
 
     return userApi.getProfile().then((result) => {
-      if (!result.success) {
+      if (expectedSeq !== (this._centerRequestSeq || 0)) {
+        return
+      }
+      if (!result || !result.success) {
         return
       }
 
@@ -109,48 +117,122 @@ Page({
 
   loadCenter: function() {
     var self = this
-    self.setData({ pageStart: 0, hasMore: true })
+    const requestId = (self._centerRequestSeq || 0) + 1
+    self._centerRequestSeq = requestId
+    self._loadMoreRequestSeq = (self._loadMoreRequestSeq || 0) + 1
+    self._activeLoadMoreSeq = 0
+    const previousPaging = {
+      pageStart: self.data.pageStart,
+      hasMore: self.data.hasMore
+    }
 
-    return pageUtils.runWithNavigationLoading(this, () => {
-      return Promise.all([
-        communityApi.getCenter(this.data.moduleId, { start: 0, size: this.data.pageSize }),
-        this.loadSummaryProfile()
-      ])
-    }).then((resultList) => {
+    self.setData({
+      loading: true,
+      loadingMore: false,
+      loadFailed: false,
+      loadErrorText: '',
+      errorMessage: null,
+      pageStart: 0,
+      hasMore: true
+    })
+    if (typeof wx.showNavigationBarLoading === 'function') {
+      wx.showNavigationBarLoading()
+    }
+
+    return Promise.all([
+      communityApi.getCenter(this.data.moduleId, { start: 0, size: this.data.pageSize }),
+      this.loadSummaryProfile(requestId)
+    ]).then((resultList) => {
+      if (requestId !== self._centerRequestSeq) {
+        return
+      }
+      if (typeof wx.stopPullDownRefresh === 'function') {
+        wx.stopPullDownRefresh()
+      }
+      if (typeof wx.hideNavigationBarLoading === 'function') {
+        wx.hideNavigationBarLoading()
+      }
       const result = resultList[0]
-      if (!result.success) {
-        pageUtils.showTopTips(self, result.message || i18n.t('common.loadFailed'))
+      if (!result || !result.success) {
+        const message = (result && result.message) || i18n.t('common.loadFailed')
+        self.setData({
+          loading: false,
+          loadFailed: true,
+          loadErrorText: message,
+          pageStart: previousPaging.pageStart,
+          hasMore: previousPaging.hasMore
+        })
+        pageUtils.showTopTips(self, message)
         return
       }
 
       var items = result.data || []
+      self._centerPayload = items
       const itemsByTab = self.normalizeCenterData(self.data.moduleId, items)
       const defaultTab = self.data.tabs.length ? self.data.tabs[0].key : 'default'
       self.setData({
         itemsByTab: itemsByTab,
         loading: false,
+        loadFailed: false,
+        loadErrorText: '',
+        errorMessage: null,
         pageStart: items.length,
         hasMore: items.length >= self.data.pageSize
       })
       self.setActiveTab(self.data.activeTabKey || defaultTab)
     }).catch((error) => {
+      if (requestId !== self._centerRequestSeq) {
+        return
+      }
+      if (typeof wx.stopPullDownRefresh === 'function') {
+        wx.stopPullDownRefresh()
+      }
+      if (typeof wx.hideNavigationBarLoading === 'function') {
+        wx.hideNavigationBarLoading()
+      }
+      const message = (error && error.message) || i18n.t('common.loadFailed')
       self.setData({
-        loading: false
+        loading: false,
+        loadFailed: true,
+        loadErrorText: message,
+        pageStart: previousPaging.pageStart,
+        hasMore: previousPaging.hasMore
       })
-      pageUtils.showTopTips(self, error.message)
+      pageUtils.showTopTips(self, message)
     })
+  },
+
+  retryLoad: function() {
+    return this.loadCenter()
   },
 
   loadMoreCenter: function() {
     var self = this
-    if (self.data.loadingMore || !self.data.hasMore) return
+    if (self.data.loadingMore || !self.data.hasMore) return Promise.resolve()
 
+    const requestId = self._centerRequestSeq || 0
+    const loadMoreSeq = (self._loadMoreRequestSeq || 0) + 1
+    self._loadMoreRequestSeq = loadMoreSeq
+    self._activeLoadMoreSeq = loadMoreSeq
     self.setData({ loadingMore: true })
 
-    communityApi.getCenter(self.data.moduleId, { start: self.data.pageStart, size: self.data.pageSize })
+    return communityApi.getCenter(self.data.moduleId, { start: self.data.pageStart, size: self.data.pageSize })
       .then(function(result) {
-        if (!result.success) {
-          pageUtils.showTopTips(self, result.message || i18n.t('common.loadFailed'))
+        if (
+          requestId !== (self._centerRequestSeq || 0) ||
+          loadMoreSeq !== (self._loadMoreRequestSeq || 0)
+        ) {
+          if (!self._unloaded && (!self._activeLoadMoreSeq || self._activeLoadMoreSeq === loadMoreSeq)) {
+            if (self._activeLoadMoreSeq === loadMoreSeq) {
+              self._activeLoadMoreSeq = 0
+            }
+            self.setData({ loadingMore: false })
+          }
+          return
+        }
+        self._activeLoadMoreSeq = 0
+        if (!result || !result.success) {
+          pageUtils.showTopTips(self, (result && result.message) || i18n.t('common.loadFailed'))
           self.setData({ loadingMore: false })
           return
         }
@@ -161,7 +243,16 @@ Page({
         var mergedItems = {}
 
         Object.keys(normalized).forEach(function(tabKey) {
-          mergedItems[tabKey] = (currentItems[tabKey] || []).concat(normalized[tabKey] || [])
+          var existing = currentItems[tabKey] || []
+          var knownIds = {}
+          existing.forEach(function(item) {
+            if (item.id !== undefined && item.id !== null) {
+              knownIds[String(item.id)] = true
+            }
+          })
+          mergedItems[tabKey] = existing.concat((normalized[tabKey] || []).filter(function(item) {
+            return item.id === undefined || item.id === null || !knownIds[String(item.id)]
+          }))
         })
         Object.keys(currentItems).forEach(function(tabKey) {
           if (!mergedItems[tabKey]) {
@@ -178,8 +269,21 @@ Page({
         self.setActiveTab(self.data.activeTabKey)
       })
       .catch(function(error) {
+        if (
+          requestId !== (self._centerRequestSeq || 0) ||
+          loadMoreSeq !== (self._loadMoreRequestSeq || 0)
+        ) {
+          if (!self._unloaded && (!self._activeLoadMoreSeq || self._activeLoadMoreSeq === loadMoreSeq)) {
+            if (self._activeLoadMoreSeq === loadMoreSeq) {
+              self._activeLoadMoreSeq = 0
+            }
+            self.setData({ loadingMore: false })
+          }
+          return
+        }
+        self._activeLoadMoreSeq = 0
         self.setData({ loadingMore: false })
-        pageUtils.showTopTips(self, error.message)
+        pageUtils.showTopTips(self, (error && error.message) || i18n.t('common.loadFailed'))
       })
   },
 
@@ -297,14 +401,24 @@ Page({
       continuePublish: i18n.t('community.center.continuePublish'),
       contactQQ: i18n.t('community.center.contactQQ'),
       contactWechat: i18n.t('community.center.contactWechat'),
-      contactPending: i18n.t('community.center.contactPending')
+      contactPending: i18n.t('community.center.contactPending'),
+      loadFailedTitle: i18n.t('community.list.loadFailedTitle'),
+      loadFailedHint: i18n.t('community.list.loadFailedHint'),
+      retry: i18n.t('community.list.retry')
     }
 
-    this.setData({
+    const patch = {
       moduleConfig: moduleConfig,
       tabs: tabs,
       t: tData
-    })
+    }
+    if (this.data.moduleId && this._centerPayload) {
+      const itemsByTab = this.normalizeCenterData(this.data.moduleId, this._centerPayload)
+      const activeKey = this.data.activeTabKey || (tabs.length ? tabs[0].key : 'default')
+      patch.itemsByTab = itemsByTab
+      patch.activeItems = itemsByTab[activeKey] || []
+    }
+    this.setData(patch)
 
     if (moduleConfig) {
       wx.setNavigationBarTitle({
@@ -314,6 +428,7 @@ Page({
   },
 
   onLoad: function(options) {
+    this._unloaded = false
     const moduleId = normalizeCommunityModuleId(options && options.module ? options.module : '')
     const moduleConfig = getCommunityModule(moduleId)
     if (!moduleConfig) {
@@ -358,6 +473,23 @@ Page({
     if (this.data.moduleId) {
       this.loadCenter()
     }
+  },
+
+  onUnload: function() {
+    this._unloaded = true
+    this._centerRequestSeq = (this._centerRequestSeq || 0) + 1
+    this._loadMoreRequestSeq = (this._loadMoreRequestSeq || 0) + 1
+    this._activeLoadMoreSeq = 0
+    this._centerPayload = null
+  },
+
+  onPullDownRefresh: function() {
+    if (this.data.moduleId === 'marketplace' || this.data.moduleId === 'lostandfound') {
+      return this.loadCenter()
+    } else if (typeof wx.stopPullDownRefresh === 'function') {
+      wx.stopPullDownRefresh()
+    }
+    return Promise.resolve()
   },
 
   onShareAppMessage: function() {

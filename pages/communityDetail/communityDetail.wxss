@@ -305,3 +305,209 @@
 .delivery-v4 .delivery_v4_call--active {
   opacity: 0.78;
 }
+
+/* Trade (marketplace & lostandfound) v4 detail layout (v4-15) */
+.trade-v4.detail_page {
+  padding-bottom: calc(180rpx + env(safe-area-inset-bottom));
+}
+
+.trade-v4 .trade_v4_alert_wrap {
+  padding: 20rpx 40rpx 0;
+}
+
+.trade-v4 .trade_v4_loading {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 48rpx 40rpx;
+  color: var(--color-text-secondary);
+  font-size: calc(28rpx * var(--font-scale, 1));
+}
+
+.trade-v4 .trade_v4_gallery {
+  position: relative;
+  width: 100%;
+  background-color: var(--color-surface-sunken);
+}
+
+.trade-v4 .trade_v4_swiper {
+  width: 100%;
+  height: 600rpx;
+  background-color: var(--color-surface-sunken);
+}
+
+.trade-v4 .trade_v4_swiper_image {
+  width: 100%;
+  height: 100%;
+}
+
+.trade-v4 .trade_v4_swiper_count {
+  position: absolute;
+  right: 28rpx;
+  bottom: 24rpx;
+  padding: 6rpx 18rpx;
+  border-radius: var(--radius-full);
+  background-color: var(--color-overlay);
+  color: var(--color-on-band);
+  font-size: calc(23rpx * var(--font-scale, 1));
+  line-height: 1.3;
+}
+
+.trade-v4 .trade_v4_detail_body {
+  padding: 28rpx 40rpx 24rpx;
+}
+
+.trade-v4 .trade_v4_detail_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.trade-v4 .trade_v4_detail_price {
+  color: var(--color-kapok);
+  font-size: calc(60rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.trade-v4 .trade_v4_detail_badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.trade-v4 .trade_v4_detail_title {
+  display: block;
+  margin-top: 12rpx;
+  font-family: var(--font-serif);
+  font-size: calc(44rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text-primary);
+  word-break: break-word;
+}
+
+.trade-v4 .trade_v4_detail_meta {
+  display: block;
+  margin-top: 10rpx;
+  color: var(--color-text-secondary);
+  font-size: calc(26rpx * var(--font-scale, 1));
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.trade-v4 .trade_v4_detail_desc {
+  display: block;
+  margin-top: 22rpx;
+  color: var(--color-text-primary);
+  font-size: calc(30rpx * var(--font-scale, 1));
+  line-height: 1.7;
+  word-break: break-word;
+}
+
+.trade-v4 .trade_v4_seller {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-top: 32rpx;
+  padding: 24rpx 0;
+  border-top: 1rpx solid var(--color-divider);
+  border-bottom: 1rpx solid var(--color-divider);
+}
+
+.trade-v4 .trade_v4_seller_avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background-color: var(--color-surface-sunken);
+  flex-shrink: 0;
+}
+
+.trade-v4 .trade_v4_seller_info {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+  min-width: 0;
+  flex: 1;
+}
+
+.trade-v4 .trade_v4_seller_name {
+  color: var(--color-text-primary);
+  font-size: calc(30rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.trade-v4 .trade_v4_seller_sub {
+  color: var(--color-text-secondary);
+  font-size: calc(24rpx * var(--font-scale, 1));
+  line-height: 1.35;
+}
+
+.trade-v4 .trade_v4_seller_link {
+  color: var(--color-primary-ink);
+  font-size: calc(26rpx * var(--font-scale, 1));
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.trade-v4 .trade_v4_contact_row {
+  align-items: center;
+}
+
+.trade-v4 .trade_v4_contact_val {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12rpx;
+  flex: 1;
+  min-width: 0;
+}
+
+.trade-v4 .trade_v4_contact_action {
+  padding: 8rpx 22rpx;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: calc(24rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.trade-v4 .trade_v4_contact_action--primary {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-ink);
+}
+
+.trade-v4 .trade_v4_contact_action--active {
+  opacity: 0.78;
+}
+
+.trade-v4 .trade_v4_actbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 20rpx 40rpx calc(24rpx + env(safe-area-inset-bottom));
+  background-color: var(--color-bg-primary);
+  border-top: 1rpx solid var(--color-divider);
+}
+
+.trade-v4 .trade_v4_actbar_secondary {
+  flex: 1;
+  margin: 0;
+}
+
+.trade-v4 .trade_v4_actbar_primary {
+  flex: 2;
+  margin: 0;
+}

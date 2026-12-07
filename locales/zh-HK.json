@@ -991,7 +991,16 @@
       "campusErrand": "校園跑腿",
       "task": "任務",
       "unknownGrade": "未知年級",
-      "campusWork": "校園作品"
+      "campusWork": "校園作品",
+      "allItems": "全部物品",
+      "noResultsWithKeyword": "搵唔到同「{{keyword}}」有關嘅內容",
+      "noResultsTitle": "搵唔到相關內容",
+      "noResultsHint": "換個關鍵字，或者轉返全部分類再試吓。",
+      "clearFilter": "清咗篩選條件",
+      "loadFailedTitle": "載入唔到內容",
+      "loadFailedHint": "檢查吓網絡連線再試過啦。",
+      "retry": "再試一次",
+      "loadMoreFailed": "載入唔到更多，撳呢度再試吓"
     },
     "center": {
       "tabSelling": "正在出售",
@@ -1090,7 +1099,11 @@
       "sendFailed": "發送失敗",
       "sendSuccess": "發送成功",
       "voicePlayFailed": "語音播放失敗",
-      "remarksLabel": "備註說明"
+      "remarksLabel": "備註說明",
+      "share": "分享",
+      "copyContact": "複製聯絡方法",
+      "copiedToast": "已經複製咗聯絡方法",
+      "loadFailedTitle": "載入唔到詳情"
     },
     "publish": {
       "basicInfo": "基礎資訊",

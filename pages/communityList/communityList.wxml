@@ -1,4 +1,4 @@
-<view class="page__bd community-page {{moduleId === 'delivery' ? 'v4-page delivery-v4' : ''}} {{themeClass}}" style="{{fontStyle}}">
+<view class="page__bd community-page {{moduleId === 'delivery' ? 'v4-page delivery-v4' : (moduleId === 'marketplace' || moduleId === 'lostandfound' ? 'v4-page trade-v4' : '')}} {{themeClass}}" style="{{fontStyle}}">
   <block wx:if="{{moduleId === 'delivery'}}">
     <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
 
@@ -58,6 +58,338 @@
       <text>{{t.noMore}}</text>
     </view>
     <view class="v4-empty-wrap" wx:if="{{!loading && finished && !items.length}}">
+      <empty-state category="life">
+        <text class="v4-empty-title">{{t.emptyTitle}}</text>
+        <text class="v4-empty-desc">{{t.emptySummary}}</text>
+      </empty-state>
+    </view>
+
+    <view
+      wx:if="{{moduleConfig && moduleConfig.publishEnabled !== false}}"
+      class="v4-fab"
+      hover-class="v4-fab--active"
+      bindtap="openPublish"
+      role="button"
+      aria-label="{{t.publishBtn}}"
+    >+</view>
+  </block>
+
+  <block wx:elif="{{moduleId === 'marketplace'}}">
+    <view class="v4-alert" wx:if="{{errorMessage && !(loadFailed && items.length)}}">{{errorMessage}}</view>
+
+    <view class="v4-plaque" wx:if="{{moduleConfig}}">
+      <view class="v4-plaque-main">
+        <text class="v4-plaque-eyebrow">{{moduleConfig.summary}}</text>
+        <text class="v4-plaque-title">{{moduleConfig.title}}</text>
+      </view>
+      <view
+        wx:if="{{moduleConfig.centerEnabled}}"
+        class="v4-plaque-action"
+        hover-class="v4-plaque-action--active"
+        bindtap="openCenter"
+      >{{t.myBtn}}</view>
+    </view>
+
+    <view class="v4-field trade_v4_search" wx:if="{{moduleConfig && moduleConfig.supportsSearch}}" role="search">
+      <input
+        class="v4-field-input"
+        type="text"
+        value="{{inputKeyword}}"
+        placeholder="{{moduleConfig.searchPlaceholder}}"
+        placeholder-class="input-placeholder"
+        confirm-type="search"
+        bindinput="handleSearchInput"
+        bindconfirm="submitSearch"
+      />
+      <view
+        class="trade_v4_search_clear"
+        wx:if="{{inputKeyword || searchKeyword}}"
+        bindtap="clearSearch"
+        role="button"
+        aria-label="{{t.clear}}"
+      >×</view>
+      <view
+        class="trade_v4_search_btn"
+        hover-class="trade_v4_search_btn--active"
+        bindtap="submitSearch"
+        role="button"
+      >{{t.search}}</view>
+    </view>
+
+    <scroll-view wx:if="{{tabs.length}}" scroll-x class="trade_v4_chips_scroll" enable-flex>
+      <view class="trade_v4_chips" role="tablist">
+        <view
+          wx:for="{{tabs}}"
+          wx:key="value"
+          wx:for-item="tab"
+          data-index="{{index}}"
+          bindtap="switchTab"
+          class="trade_v4_chip {{activeTabIndex === index ? 'trade_v4_chip--active' : ''}}"
+          role="tab"
+          aria-selected="{{activeTabIndex === index}}"
+        >{{tab.label}}</view>
+      </view>
+    </scroll-view>
+
+    <view
+      class="trade_v4_retry_banner"
+      wx:if="{{!loading && loadFailed && items.length}}"
+      role="alert"
+    >
+      <text class="trade_v4_retry_text">{{loadErrorText || t.loadFailedTitle}}</text>
+      <view
+        class="trade_v4_retry_btn"
+        hover-class="trade_v4_retry_btn--active"
+        bindtap="retryLoad"
+        role="button"
+      >{{t.retry}}</view>
+    </view>
+
+    <view class="trade_v4_goods_grid" wx:if="{{items.length}}">
+      <view
+        wx:for="{{items}}"
+        wx:key="id"
+        wx:for-item="item"
+        data-index="{{index}}"
+        bindtap="openDetail"
+        class="trade_v4_goods_item"
+        hover-class="trade_v4_goods_item--active"
+      >
+        <image class="trade_v4_goods_cover" src="{{item.cover}}" mode="aspectFill"></image>
+        <text class="trade_v4_goods_title">{{item.title}}</text>
+        <text class="trade_v4_goods_price ds-num">¥{{item.priceText}}</text>
+        <text class="trade_v4_goods_meta" wx:if="{{item.badgeText || item.metaText}}">{{item.badgeText}}{{item.badgeText && item.metaText ? ' · ' : ''}}{{item.metaText}}</text>
+        <text class="trade_v4_goods_summary" wx:if="{{item.summary}}">{{item.summary}}</text>
+        <text class="trade_v4_goods_time tabular-num" wx:if="{{item.timeText}}">{{item.timeText}}</text>
+      </view>
+    </view>
+
+    <view class="trade_v4_state" wx:if="{{loading}}">
+      <i class="weui-loading"></i>
+      <text>{{t.loading}}</text>
+    </view>
+    <view
+      class="trade_v4_state trade_v4_state--action"
+      wx:elif="{{loadMoreFailed && items.length}}"
+      bindtap="retryLoadMore"
+    >
+      <text>{{t.loadMoreFailed}}</text>
+    </view>
+    <view class="trade_v4_state" wx:elif="{{finished && items.length}}">
+      <text>{{t.noMore}}</text>
+    </view>
+    <view class="v4-empty-wrap" wx:elif="{{loadFailed && !items.length}}">
+      <empty-state category="error">
+        <text class="v4-empty-title">{{t.loadFailedTitle}}</text>
+        <text class="v4-empty-desc">{{loadErrorText || t.loadFailedHint}}</text>
+        <view
+          class="v4-btn-ghost"
+          hover-class="v4-btn-ghost--active"
+          bindtap="retryLoad"
+        >{{t.retry}}</view>
+      </empty-state>
+    </view>
+    <view class="trade_v4_state trade_v4_more_actions" wx:elif="{{loaded && !finished && !items.length}}">
+      <view
+        class="v4-btn-ghost"
+        hover-class="v4-btn-ghost--active"
+        bindtap="retryLoadMore"
+      >{{t.loadMore}}</view>
+      <view
+        wx:if="{{hasActiveFilter}}"
+        class="v4-btn-ghost"
+        hover-class="v4-btn-ghost--active"
+        bindtap="resetFilter"
+      >{{t.clearFilter}}</view>
+    </view>
+    <view class="v4-empty-wrap" wx:elif="{{loaded && finished && !items.length && hasActiveFilter}}">
+      <empty-state category="no-results">
+        <text class="v4-empty-title">{{searchKeyword ? noResultsText : t.noResultsTitle}}</text>
+        <text class="v4-empty-desc">{{t.noResultsHint}}</text>
+        <view
+          class="v4-btn-ghost"
+          hover-class="v4-btn-ghost--active"
+          bindtap="resetFilter"
+        >{{t.clearFilter}}</view>
+      </empty-state>
+    </view>
+    <view class="v4-empty-wrap" wx:elif="{{loaded && finished && !items.length}}">
+      <empty-state category="life">
+        <text class="v4-empty-title">{{t.emptyTitle}}</text>
+        <text class="v4-empty-desc">{{t.emptySummary}}</text>
+      </empty-state>
+    </view>
+
+    <view
+      wx:if="{{moduleConfig && moduleConfig.publishEnabled !== false}}"
+      class="v4-fab"
+      hover-class="v4-fab--active"
+      bindtap="openPublish"
+      role="button"
+      aria-label="{{t.publishBtn}}"
+    >+</view>
+  </block>
+
+  <block wx:elif="{{moduleId === 'lostandfound'}}">
+    <view class="v4-alert" wx:if="{{errorMessage && !(loadFailed && items.length)}}">{{errorMessage}}</view>
+
+    <view class="v4-plaque" wx:if="{{moduleConfig}}">
+      <view class="v4-plaque-main">
+        <text class="v4-plaque-eyebrow">{{moduleConfig.summary}}</text>
+        <text class="v4-plaque-title">{{moduleConfig.title}}</text>
+      </view>
+      <view
+        wx:if="{{moduleConfig.centerEnabled}}"
+        class="v4-plaque-action"
+        hover-class="v4-plaque-action--active"
+        bindtap="openCenter"
+      >{{t.myBtn}}</view>
+    </view>
+
+    <view class="v4-field trade_v4_search" wx:if="{{moduleConfig && moduleConfig.supportsSearch}}" role="search">
+      <input
+        class="v4-field-input"
+        type="text"
+        value="{{inputKeyword}}"
+        placeholder="{{moduleConfig.searchPlaceholder}}"
+        placeholder-class="input-placeholder"
+        confirm-type="search"
+        bindinput="handleSearchInput"
+        bindconfirm="submitSearch"
+      />
+      <view
+        class="trade_v4_search_clear"
+        wx:if="{{inputKeyword || searchKeyword}}"
+        bindtap="clearSearch"
+        role="button"
+        aria-label="{{t.clear}}"
+      >×</view>
+      <view
+        class="trade_v4_search_btn"
+        hover-class="trade_v4_search_btn--active"
+        bindtap="submitSearch"
+        role="button"
+      >{{t.search}}</view>
+    </view>
+
+    <view class="v4-underline-tabs" wx:if="{{tabs.length}}" role="tablist">
+      <view
+        wx:for="{{tabs}}"
+        wx:key="value"
+        wx:for-item="tab"
+        data-index="{{index}}"
+        bindtap="switchTab"
+        class="v4-underline-tab {{activeTabIndex === index ? 'v4-underline-tab--active' : ''}}"
+        role="tab"
+        aria-selected="{{activeTabIndex === index}}"
+      >{{tab.label}}</view>
+    </view>
+
+    <scroll-view wx:if="{{itemTypeOptions.length}}" scroll-x class="trade_v4_chips_scroll" enable-flex>
+      <view class="trade_v4_chips" role="tablist">
+        <view
+          wx:for="{{itemTypeOptions}}"
+          wx:key="value"
+          wx:for-item="chip"
+          data-value="{{chip.value}}"
+          bindtap="selectItemType"
+          class="trade_v4_chip {{activeItemType === chip.value ? 'trade_v4_chip--active' : ''}}"
+          role="tab"
+          aria-selected="{{activeItemType === chip.value}}"
+        >{{chip.label}}</view>
+      </view>
+    </scroll-view>
+
+    <view
+      class="trade_v4_retry_banner"
+      wx:if="{{!loading && loadFailed && items.length}}"
+      role="alert"
+    >
+      <text class="trade_v4_retry_text">{{loadErrorText || t.loadFailedTitle}}</text>
+      <view
+        class="trade_v4_retry_btn"
+        hover-class="trade_v4_retry_btn--active"
+        bindtap="retryLoad"
+        role="button"
+      >{{t.retry}}</view>
+    </view>
+
+    <view class="ds-list" wx:if="{{items.length}}">
+      <view
+        wx:for="{{items}}"
+        wx:key="id"
+        wx:for-item="item"
+        data-index="{{index}}"
+        bindtap="openDetail"
+        class="ds-list-row trade_v4_lost_row"
+        hover-class="ds-list-row--active"
+      >
+        <image class="trade_v4_lost_thumb" src="{{item.cover}}" mode="aspectFill"></image>
+        <view class="trade_v4_lost_main">
+          <text class="trade_v4_lost_title">{{item.title}}</text>
+          <text class="trade_v4_lost_meta" wx:if="{{item.subBadgeText || item.metaText}}">{{item.subBadgeText}}{{item.subBadgeText && item.metaText ? ' · ' : ''}}{{item.metaText}}</text>
+          <text class="trade_v4_lost_summary" wx:if="{{item.summary}}">{{item.summary}}</text>
+          <text class="trade_v4_lost_time tabular-num" wx:if="{{item.timeText}}">{{item.timeText}}</text>
+        </view>
+        <view class="trade_v4_lost_tags">
+          <text class="v4-pill-tag {{item.statusTone === 'kapok' ? 'v4-pill-tag--kapok' : item.statusTone === 'muted' ? 'v4-pill-tag--muted' : ''}}">{{item.modeLabel || item.badgeText}}</text>
+          <text class="v4-pill-tag v4-pill-tag--muted" wx:if="{{item.stateLabel}}">{{item.stateLabel}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="trade_v4_state" wx:if="{{loading}}">
+      <i class="weui-loading"></i>
+      <text>{{t.loading}}</text>
+    </view>
+    <view
+      class="trade_v4_state trade_v4_state--action"
+      wx:elif="{{loadMoreFailed && items.length}}"
+      bindtap="retryLoadMore"
+    >
+      <text>{{t.loadMoreFailed}}</text>
+    </view>
+    <view class="trade_v4_state" wx:elif="{{finished && items.length}}">
+      <text>{{t.noMore}}</text>
+    </view>
+    <view class="v4-empty-wrap" wx:elif="{{loadFailed && !items.length}}">
+      <empty-state category="error">
+        <text class="v4-empty-title">{{t.loadFailedTitle}}</text>
+        <text class="v4-empty-desc">{{loadErrorText || t.loadFailedHint}}</text>
+        <view
+          class="v4-btn-ghost"
+          hover-class="v4-btn-ghost--active"
+          bindtap="retryLoad"
+        >{{t.retry}}</view>
+      </empty-state>
+    </view>
+    <view class="trade_v4_state trade_v4_more_actions" wx:elif="{{loaded && !finished && !items.length}}">
+      <view
+        class="v4-btn-ghost"
+        hover-class="v4-btn-ghost--active"
+        bindtap="retryLoadMore"
+      >{{t.loadMore}}</view>
+      <view
+        wx:if="{{hasActiveFilter}}"
+        class="v4-btn-ghost"
+        hover-class="v4-btn-ghost--active"
+        bindtap="resetFilter"
+      >{{t.clearFilter}}</view>
+    </view>
+    <view class="v4-empty-wrap" wx:elif="{{loaded && finished && !items.length && hasActiveFilter}}">
+      <empty-state category="no-results">
+        <text class="v4-empty-title">{{searchKeyword ? noResultsText : t.noResultsTitle}}</text>
+        <text class="v4-empty-desc">{{t.noResultsHint}}</text>
+        <view class="trade_v4_empty_actions">
+          <view
+            class="v4-btn-ghost"
+            hover-class="v4-btn-ghost--active"
+            bindtap="resetFilter"
+          >{{t.clearFilter}}</view>
+        </view>
+      </empty-state>
+    </view>
+    <view class="v4-empty-wrap" wx:elif="{{loaded && finished && !items.length}}">
       <empty-state category="life">
         <text class="v4-empty-title">{{t.emptyTitle}}</text>
         <text class="v4-empty-desc">{{t.emptySummary}}</text>
