@@ -14,7 +14,6 @@ var tabBarUtil = require('../../utils/tab-bar')
 var i18n = require('../../utils/i18n')
 var homeSchedule = require('../../utils/schedule.js')
 var homeChecklist = require('../../utils/home-checklist.js')
-var motifs = require('../../utils/motifs.js')
 
 var CHECKLIST_TARGETS = {
   delivery: '/pages/communityCenter/communityCenter?module=delivery',
@@ -70,10 +69,45 @@ function unreadAnnouncementCount(list) {
   }).length
 }
 
+function computeHeaderParts(now, week, locale) {
+  if (typeof homeSchedule.formatHomeHeaderParts === 'function') {
+    return homeSchedule.formatHomeHeaderParts(now, week, 20, locale)
+  }
+  var d = new Date(Date.now() + 8 * 60 * 60 * 1000)
+  return {
+    dayText: String(d.getUTCDate()).padStart(2, '0'),
+    monthText: '',
+    weekdayText: '',
+    weekSideText: '',
+    dateKey: ''
+  }
+}
+
+function computeGreeting(options) {
+  if (typeof homeSchedule.buildHomeGreeting === 'function') {
+    return homeSchedule.buildHomeGreeting(options)
+  }
+  return ''
+}
+
+function computeDateState(now) {
+  var dateKey = ''
+  var weekKey = ''
+  if (typeof homeSchedule.getBeijingParts === 'function') {
+    dateKey = homeSchedule.getBeijingParts(now).dateKey
+  }
+  if (typeof homeSchedule.getBeijingWeekKey === 'function') {
+    weekKey = homeSchedule.getBeijingWeekKey(now)
+  }
+  return {
+    dateKey: dateKey,
+    weekKey: weekKey
+  }
+}
+
 Page({
   data: {
     themeClass: 'theme-light',
-    kapokSeason: false,
     themeColor: '#2F6B4F',
     isDarkTheme: false,
     fontStyle: '',
@@ -93,12 +127,18 @@ Page({
     weekRuler: [],
     weekRulerLabel: '',
     weekBadgeText: '',
-    todayAgenda: [],
-    todayClasses: [],
-    todayRows: [],
-    todayHeadline: '',
+    scheduleList: [],
     todayDateText: '',
     todayWeekText: '',
+    todayDayText: '',
+    todayDateKey: '',
+    todayMonthText: '',
+    todayWeekdayText: '',
+    todayWeekSideText: '',
+    greetingText: '',
+    firstClass: null,
+    otherClasses: [],
+    otherCountText: '',
     todayClassCount: 0,
     todayClassCountText: '',
     scheduleLoaded: false,
@@ -128,6 +168,19 @@ Page({
     checklistErrors: {}
   },
 
+  refreshGreeting: function () {
+    var locale = i18n.getCurrentLocale()
+    this.setData({
+      greetingText: computeGreeting({
+        nickname: this.data.nickname,
+        todayClassCount: this.data.todayClassCount,
+        scheduleLoaded: this.data.scheduleLoaded,
+        now: this._now,
+        locale: locale
+      })
+    })
+  },
+
   refreshI18n: function () {
     var scheduleStateText = this.data.scheduleFailed
       ? i18n.t('common.loadFailed')
@@ -137,9 +190,6 @@ Page({
     var weekBadgeText = this.data.scheduleLoaded
       ? i18n.tReplace('index.weekBadge', { week: this.data.currentWeek || 1 })
       : scheduleStateText
-    var todayClassCountText = this.data.scheduleLoaded
-      ? i18n.tReplace('index.todayClassCount', { count: this.data.todayClassCount || 0 })
-      : scheduleStateText
     var locale = i18n.getCurrentLocale()
     var weekRulerLabel = ''
     var todayWeekText = ''
@@ -147,69 +197,76 @@ Page({
       weekRulerLabel = homeSchedule.getWeekRulerLabel(this.data.currentWeek, 20, locale)
       todayWeekText = weekRulerLabel
     }
-    var todayDateText = homeSchedule.formatHomeDate(locale)
-    var todayRows = this.data.todayRows
-    var todayHeadline = ''
-    if (this.data.scheduleLoaded) {
-      todayRows = homeSchedule.buildAgendaRows(this.data.todayClasses, locale)
-      todayHeadline = homeSchedule.buildHeadline(this.data.todayClasses, locale)
-    }
-    this.setData({
-      t: {
-        appName: i18n.t('index.appName'),
-        navTitle: i18n.t('index.navTitle'),
-        viewProfile: i18n.t('index.viewProfile'),
-        settingsSection: i18n.t('index.settingsSection'),
-        campusTagline: i18n.t('index.campusTagline'),
-        campusCardTitle: i18n.t('index.campusCardTitle'),
-        cardBalanceLabel: i18n.t('index.cardBalanceLabel'),
-        cardStatusNormal: i18n.t('index.cardStatusNormal'),
-        cardStatusAbnormal: i18n.t('index.cardStatusAbnormal'),
-        cardDetailBtn: i18n.t('index.cardDetailBtn'),
-        todayAgendaTitle: i18n.t('index.todayAgendaTitle'),
-        noAgendaToday: i18n.t('index.noAgendaToday'),
-        scheduleLoadFailed: i18n.t('common.loadFailed'),
-        scheduleUnavailable: i18n.t('index.scheduleUnavailable'),
-        retry: i18n.t('index.retry'),
-        firstClassToday: i18n.t('index.firstClassToday'),
-        loadingText: i18n.t('common.loading'),
-        viewFullSchedule: i18n.t('index.viewFullSchedule'),
-        noticeLabel: i18n.t('index.noticeLabel'),
-        inboxLabel: i18n.t('index.inboxLabel'),
-        footerNote: i18n.t('index.footerNote'),
-        copyright: i18n.t('common.copyright'),
-        rightsReserved: i18n.t('common.rightsReserved'),
-        searchLabel: i18n.t('home.searchLabel'),
-        searchPlaceholder: i18n.t('home.searchPlaceholder'),
-        searchClear: i18n.t('home.searchClear'),
-        categoryLabel: i18n.t('home.categoryLabel'),
-        categoryAll: i18n.t('home.categoryAll'),
-        categoryService: i18n.t('home.categoryService'),
-        categoryLife: i18n.t('home.categoryLife'),
-        nextClassTitle: i18n.t('home.nextClassTitle'),
-        openWeek: i18n.t('home.openWeek'),
-        todayUnavailable: i18n.t('home.todayUnavailable'),
-        todoTitle: i18n.t('home.todoTitle'),
-        todoOpen: i18n.t('home.todoOpen'),
-        entriesTitle: i18n.t('home.entriesTitle'),
-        entriesEmpty: i18n.t('home.entriesEmpty'),
-        sectionService: i18n.t('home.sectionService'),
-        sectionLife: i18n.t('home.sectionLife')
-      },
-      categories: [
-        { id: 'all', label: i18n.t('home.categoryAll') },
-        { id: 'service', label: i18n.t('home.categoryService') },
-        { id: 'life', label: i18n.t('home.categoryLife') }
-      ],
-      weekBadgeText: weekBadgeText,
-      weekRulerLabel: weekRulerLabel,
-      todayClassCountText: todayClassCountText,
-      todayDateText: todayDateText,
-      todayWeekText: todayWeekText,
-      todayRows: todayRows,
-      todayHeadline: todayHeadline,
-      systemActions: getSystemActions()
+    var todayView = homeSchedule.buildTodayView({
+      scheduleList: this.data.scheduleList,
+      scheduleLoaded: this.data.scheduleLoaded,
+      now: this._now,
+      locale: locale,
+      week: this.data.weekKnown ? this.data.currentWeek : 0,
+      nickname: this.data.nickname
     })
+    if (!this.data.scheduleLoaded) {
+      todayView.todayClassCountText = scheduleStateText
+    }
+    this.setData(
+      Object.assign(
+        {
+          t: {
+            appName: i18n.t('index.appName'),
+            navTitle: i18n.t('index.navTitle'),
+            viewProfile: i18n.t('index.viewProfile'),
+            settingsSection: i18n.t('index.settingsSection'),
+            campusTagline: i18n.t('index.campusTagline'),
+            campusCardTitle: i18n.t('index.campusCardTitle'),
+            cardBalanceLabel: i18n.t('index.cardBalanceLabel'),
+            cardStatusNormal: i18n.t('index.cardStatusNormal'),
+            cardStatusAbnormal: i18n.t('index.cardStatusAbnormal'),
+            cardDetailBtn: i18n.t('index.cardDetailBtn'),
+            todayAgendaTitle: i18n.t('index.todayAgendaTitle'),
+            noAgendaToday: i18n.t('index.noAgendaToday'),
+            scheduleLoadFailed: i18n.t('common.loadFailed'),
+            scheduleUnavailable: i18n.t('index.scheduleUnavailable'),
+            retry: i18n.t('index.retry'),
+            firstClassToday: i18n.t('index.firstClassToday'),
+            loadingText: i18n.t('common.loading'),
+            viewFullSchedule: i18n.t('index.viewFullSchedule'),
+            noticeLabel: i18n.t('index.noticeLabel'),
+            inboxLabel: i18n.t('index.inboxLabel'),
+            profileLabel: i18n.t('tabBar.profile'),
+            footerNote: i18n.t('index.footerNote'),
+            copyright: i18n.t('common.copyright'),
+            rightsReserved: i18n.t('common.rightsReserved'),
+            searchLabel: i18n.t('home.searchLabel'),
+            searchPlaceholder: i18n.t('home.searchPlaceholder'),
+            searchClear: i18n.t('home.searchClear'),
+            categoryLabel: i18n.t('home.categoryLabel'),
+            categoryAll: i18n.t('home.categoryAll'),
+            categoryService: i18n.t('home.categoryService'),
+            categoryLife: i18n.t('home.categoryLife'),
+            nextClassTitle: i18n.t('home.nextClassTitle'),
+            otherClasses: i18n.t('home.otherClasses'),
+            openWeek: i18n.t('home.openWeek'),
+            todayUnavailable: i18n.t('home.todayUnavailable'),
+            todoTitle: i18n.t('home.todoTitle'),
+            todoOpen: i18n.t('home.todoOpen'),
+            entriesTitle: i18n.t('home.entriesTitle'),
+            entriesEmpty: i18n.t('home.entriesEmpty'),
+            sectionService: i18n.t('home.sectionService'),
+            sectionLife: i18n.t('home.sectionLife')
+          },
+          categories: [
+            { id: 'all', label: i18n.t('home.categoryAll') },
+            { id: 'service', label: i18n.t('home.categoryService') },
+            { id: 'life', label: i18n.t('home.categoryLife') }
+          ],
+          weekBadgeText: weekBadgeText,
+          weekRulerLabel: weekRulerLabel,
+          todayWeekText: todayWeekText,
+          systemActions: getSystemActions()
+        },
+        todayView
+      )
+    )
     this.refreshEntries()
     this.refreshChecklist()
     wx.setNavigationBarTitle({ title: this.data.t.navTitle })
@@ -333,16 +390,16 @@ Page({
     ].filter(function (section) {
       return section.items.length > 0
     })
+    var entriesCountKey = list.length === 1 ? 'home.entriesCountOne' : 'home.entriesCount'
     this.setData({
       entries: list,
       entrySections: sections,
-      entriesCountText: i18n.tReplace('home.entriesCount', { count: list.length }),
+      entriesCountText: i18n.tReplace(entriesCountKey, { count: list.length }),
       entriesEmpty: list.length === 0
     })
   },
 
   refreshChecklist: function () {
-    var page = this
     var counts = this.data.checklistCounts || {}
     var items = homeChecklist.selectChecklistItems(
       {
@@ -359,10 +416,11 @@ Page({
     items.forEach(function (item) {
       item.to = CHECKLIST_TARGETS[item.key] || item.to || '/pages/inbox/inbox'
     })
+    var todoCountKey = items.length === 1 ? 'home.todoCountOne' : 'home.todoCount'
     this.setData({
       checklist: items,
       showChecklist: Boolean(this.data.todoLoading) || items.length > 0,
-      todoCountText: items.length ? i18n.tReplace('home.todoCount', { count: items.length }) : ''
+      todoCountText: items.length ? i18n.tReplace(todoCountKey, { count: items.length }) : ''
     })
   },
 
@@ -503,53 +561,63 @@ Page({
               ? result.data.nickname
               : defaultNickname
         })
+        page.refreshGreeting()
       })
       .catch(function () {
         page.setData({
           nickname: defaultNickname
         })
+        page.refreshGreeting()
       })
   },
 
   applyScheduleFailure: function () {
     var failedText = i18n.t('common.loadFailed')
+    this._scheduleDateKey = ''
+    this._scheduleWeekKey = ''
     this.setData({
       scheduleLoaded: false,
       scheduleLoading: false,
       scheduleFailed: true,
       scheduleUnavailable: false,
-      todayAgenda: [],
-      todayClasses: [],
-      todayRows: [],
-      todayHeadline: '',
+      scheduleList: [],
+      firstClass: null,
+      otherClasses: [],
+      otherCountText: '',
       weekKnown: false,
       weekRuler: [],
       weekRulerLabel: '',
       todayWeekText: '',
+      todayWeekSideText: '',
       todayClassCount: 0,
       weekBadgeText: failedText,
       todayClassCountText: failedText
     })
+    this.refreshGreeting()
   },
 
   applyScheduleUnavailable: function () {
+    this._scheduleDateKey = ''
+    this._scheduleWeekKey = ''
     this.setData({
       scheduleLoaded: false,
       scheduleLoading: false,
       scheduleFailed: false,
       scheduleUnavailable: true,
-      todayAgenda: [],
-      todayClasses: [],
-      todayRows: [],
-      todayHeadline: '',
+      scheduleList: [],
+      firstClass: null,
+      otherClasses: [],
+      otherCountText: '',
       weekKnown: false,
       weekRuler: [],
       weekRulerLabel: '',
       todayWeekText: '',
+      todayWeekSideText: '',
       todayClassCount: 0,
       weekBadgeText: '',
       todayClassCountText: ''
     })
+    this.refreshGreeting()
   },
 
   applyScheduleSuccess: function (data) {
@@ -558,35 +626,123 @@ Page({
     var weekKnown = rawWeek !== undefined && rawWeek !== null && Number(rawWeek) > 0
     var week = weekKnown ? Number(rawWeek) : 0
     var list = Array.isArray(data.scheduleList) ? data.scheduleList : []
-    var todayCol = homeSchedule.getBeijingDayIndex()
-    var todayClasses = list.filter(function (item) {
-      return Number(item.column) === todayCol
-    })
-    var todayRows = homeSchedule.buildAgendaRows(todayClasses, locale)
-    var headline = homeSchedule.buildHeadline(todayClasses, locale)
+    var dateState = computeDateState(this._now)
     var ruler = weekKnown ? homeSchedule.buildWeekRuler(week, 20) : []
     var rulerLabel = weekKnown ? homeSchedule.getWeekRulerLabel(week, 20, locale) : ''
-
-    this.setData({
-      currentWeek: week,
-      weekKnown: weekKnown,
-      weekRuler: ruler,
-      weekRulerLabel: rulerLabel,
-      todayWeekText: rulerLabel,
-      weekBadgeText: weekKnown ? i18n.tReplace('index.weekBadge', { week: week }) : '',
-      todayAgenda: todayClasses.slice(0, 3),
-      todayClasses: todayClasses,
-      todayRows: todayRows,
-      todayHeadline: headline,
-      todayClassCount: todayClasses.length,
-      todayClassCountText: i18n.tReplace('index.todayClassCount', {
-        count: todayClasses.length
-      }),
-      scheduleLoaded: true,
-      scheduleLoading: false,
-      scheduleFailed: false,
-      scheduleUnavailable: false
+    var todayView = homeSchedule.buildTodayView({
+      scheduleList: list,
+      now: this._now,
+      locale: locale,
+      week: week,
+      nickname: this.data.nickname
     })
+
+    this._scheduleDateKey = dateState.dateKey
+    this._scheduleWeekKey = dateState.weekKey
+
+    this.setData(
+      Object.assign(
+        {
+          currentWeek: week,
+          weekKnown: weekKnown,
+          weekRuler: ruler,
+          weekRulerLabel: rulerLabel,
+          todayWeekText: rulerLabel,
+          weekBadgeText: weekKnown ? i18n.tReplace('index.weekBadge', { week: week }) : '',
+          scheduleList: list,
+          scheduleLoaded: true,
+          scheduleLoading: false,
+          scheduleFailed: false,
+          scheduleUnavailable: false
+        },
+        todayView
+      )
+    )
+  },
+
+  syncScheduleForDate: function () {
+    var dateState = computeDateState(this._now)
+    if (!dateState.dateKey) {
+      return { dateChanged: false, weekChanged: false }
+    }
+
+    var locale = i18n.getCurrentLocale()
+    if (
+      this.data.scheduleLoaded &&
+      this._scheduleWeekKey &&
+      dateState.weekKey &&
+      this._scheduleWeekKey !== dateState.weekKey
+    ) {
+      this._scheduleDateKey = ''
+      this._scheduleWeekKey = ''
+      this.setData(
+        Object.assign(
+          {
+            scheduleLoaded: false,
+            scheduleLoading: true,
+            scheduleFailed: false,
+            scheduleUnavailable: false,
+            scheduleList: [],
+            weekKnown: false,
+            weekRuler: [],
+            weekRulerLabel: '',
+            todayWeekText: '',
+            weekBadgeText: ''
+          },
+          homeSchedule.buildTodayView({
+            scheduleLoaded: false,
+            now: this._now,
+            locale: locale,
+            nickname: this.data.nickname
+          })
+        )
+      )
+      return { dateChanged: true, weekChanged: true }
+    }
+
+    if (this.data.scheduleLoaded && this._scheduleDateKey !== dateState.dateKey) {
+      this._scheduleDateKey = dateState.dateKey
+      this.setData(
+        homeSchedule.buildTodayView({
+          scheduleList: this.data.scheduleList,
+          now: this._now,
+          locale: locale,
+          week: this.data.weekKnown ? this.data.currentWeek : 0,
+          nickname: this.data.nickname
+        })
+      )
+      return { dateChanged: true, weekChanged: false }
+    }
+
+    if (this.data.todayDateKey && this.data.todayDateKey !== dateState.dateKey) {
+      var refreshedHeader = computeHeaderParts(
+        this._now,
+        this.data.weekKnown ? this.data.currentWeek : 0,
+        locale
+      )
+      this.setData({
+        todayDateText: homeSchedule.formatHomeDate(locale, this._now),
+        todayDayText: refreshedHeader.dayText,
+        todayDateKey: refreshedHeader.dateKey,
+        todayMonthText: refreshedHeader.monthText,
+        todayWeekdayText: refreshedHeader.weekdayText,
+        todayWeekSideText: refreshedHeader.weekSideText
+      })
+      this.refreshGreeting()
+      return { dateChanged: true, weekChanged: false }
+    }
+
+    return { dateChanged: false, weekChanged: false }
+  },
+
+  handleDateResume: function () {
+    if (this._isVisible === false) {
+      return
+    }
+    var change = this.syncScheduleForDate()
+    if (change.weekChanged) {
+      this.loadEditorialSummary()
+    }
   },
 
   loadEditorialSummary: function () {
@@ -629,10 +785,20 @@ Page({
       scheduleUnavailable: false,
       scheduleLoading: true
     })
+    // Only the latest schedule request may update the page: a slower response from an
+    // earlier week (e.g. resumed across a week boundary) must not overwrite a newer one.
+    var scheduleRequestId = (page._scheduleRequestId || 0) + 1
+    page._scheduleRequestId = scheduleRequestId
+    var isStale = function () {
+      return page._scheduleRequestId !== scheduleRequestId
+    }
     try {
       campusApi
         .getSchedule()
         .then(function (res) {
+          if (isStale()) {
+            return
+          }
           if (res && res.success && res.data) {
             page.applyScheduleSuccess(res.data)
             return
@@ -644,7 +810,9 @@ Page({
           page.applyScheduleFailure()
         })
         .catch(function () {
-          page.applyScheduleFailure()
+          if (!isStale()) {
+            page.applyScheduleFailure()
+          }
         })
     } catch (error) {
       page.applyScheduleFailure()
@@ -707,13 +875,33 @@ Page({
   },
 
   onLoad: function () {
+    var page = this
     this.setData({ hiddenFeatureIds: [] })
+    if (typeof wx.onAppShow === 'function') {
+      this._handleAppShow = function () {
+        page.handleDateResume()
+      }
+      wx.onAppShow(this._handleAppShow)
+    }
+  },
+
+  onHide: function () {
+    this._isVisible = false
+  },
+
+  onUnload: function () {
+    this._isVisible = false
+    if (this._handleAppShow && typeof wx.offAppShow === 'function') {
+      wx.offAppShow(this._handleAppShow)
+      this._handleAppShow = null
+    }
   },
 
   onShow: function () {
+    this._isVisible = true
     themeUtil.applyTheme(this)
-    this.setData({ kapokSeason: motifs.isKapokSeason() })
     tabBarUtil.syncTabBar(this, 0)
+    this.syncScheduleForDate()
     this.refreshI18n()
     this.loadProfile()
     this.loadInboxStatus()

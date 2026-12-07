@@ -20,7 +20,19 @@ Component({
 
   lifetimes: {
     attached: function () {
+      var self = this
       this.refreshStyle()
+      if (typeof themeUtil.subscribeThemeChange === 'function') {
+        this._unsubscribeTheme = themeUtil.subscribeThemeChange(function (nextTheme) {
+          self.refreshStyle(nextTheme)
+        })
+      }
+    },
+    detached: function () {
+      if (typeof this._unsubscribeTheme === 'function') {
+        this._unsubscribeTheme()
+        this._unsubscribeTheme = null
+      }
     }
   },
 
@@ -31,11 +43,12 @@ Component({
   },
 
   methods: {
-    refreshStyle: function () {
+    refreshStyle: function (explicitTheme) {
       const name = this.properties.name
       const known = motifs.MOTIF_NAMES.indexOf(name) >= 0
+      const theme = explicitTheme || themeUtil.getEffectiveTheme()
       this.setData({
-        artStyle: known ? motifs.backgroundStyle(name, themeUtil.getEffectiveTheme()) : ''
+        artStyle: known ? motifs.backgroundStyle(name, theme) : ''
       })
     }
   }

@@ -1,0 +1,1 @@
+<view class="knockout_date" style="{{artStyle}}" aria-label="{{day}}">{{day}}</view>

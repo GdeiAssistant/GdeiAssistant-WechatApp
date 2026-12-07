@@ -1,0 +1,1 @@
+<text class="room_seal" wx:if="{{code}}">{{code}}</text>

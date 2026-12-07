@@ -1,6 +1,34 @@
 var THEME_KEY = 'theme'
 var FONT_SCALE_KEY = 'font_scale_step'
 var FONT_SCALES = [0.85, 1.0, 1.15, 1.3]
+var themeListeners = []
+
+function notifyThemeListeners(effectiveTheme) {
+  var resolved = effectiveTheme === 'dark' ? 'dark' : 'light'
+  var snapshot = themeListeners.slice()
+  for (var i = 0; i < snapshot.length; i++) {
+    try {
+      snapshot[i](resolved)
+    } catch (_e) {
+      // Keep notifying other subscribers if one callback fails.
+    }
+  }
+}
+
+function subscribeThemeChange(listener) {
+  if (typeof listener !== 'function') {
+    return function () {}
+  }
+  if (themeListeners.indexOf(listener) === -1) {
+    themeListeners.push(listener)
+  }
+  return function () {
+    var idx = themeListeners.indexOf(listener)
+    if (idx !== -1) {
+      themeListeners.splice(idx, 1)
+    }
+  }
+}
 
 function getStoredThemeMode() {
   try {
@@ -71,6 +99,7 @@ module.exports = {
   THEME_COLORS: THEME_COLORS,
   buildThemeClass: buildThemeClass,
   clearLegacyAccent: clearLegacyAccent,
+  subscribeThemeChange: subscribeThemeChange,
 
   getThemeMode: getStoredThemeMode,
 
@@ -80,10 +109,12 @@ module.exports = {
 
   setThemeMode: function (mode) {
     wx.setStorageSync(THEME_KEY, mode)
+    var effective = resolveEffective(mode)
     var app = typeof getApp === 'function' ? getApp() : null
     if (app && app.globalData) {
-      app.globalData.theme = resolveEffective(mode)
+      app.globalData.theme = effective
     }
+    notifyThemeListeners(effective)
   },
 
   getThemeClass: function () {
@@ -146,14 +177,16 @@ module.exports = {
     wx.onThemeChange(function (res) {
       var mode = getStoredThemeMode()
       if (mode === 'system') {
+        var nextTheme = res && res.theme === 'dark' ? 'dark' : 'light'
         var app = typeof getApp === 'function' ? getApp() : null
         if (app && app.globalData) {
-          app.globalData.theme = res.theme
+          app.globalData.theme = nextTheme
         }
         var pages = typeof getCurrentPages === 'function' ? getCurrentPages() : []
         if (pages.length > 0) {
           self.applyTheme(pages[pages.length - 1])
         }
+        notifyThemeListeners(nextTheme)
       }
     })
   }

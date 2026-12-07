@@ -1,5 +1,6 @@
 @import './styles/design-tokens.wxss';
 @import './styles/theme.wxss';
+@import './styles/v4.wxss';
 
 /*
  * Global layer: base typography, native component skin and a few shared layout helpers.

@@ -1,0 +1,21 @@
+:host {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.room_seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rpx 12rpx;
+  margin-top: 8rpx;
+  border: 3rpx solid var(--color-kapok, #C8553D);
+  border-radius: 8rpx;
+  color: var(--color-kapok, #C8553D);
+  font-family: var(--font-serif, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif);
+  font-size: calc(34rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

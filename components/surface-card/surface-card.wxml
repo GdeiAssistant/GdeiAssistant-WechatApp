@@ -1,0 +1,3 @@
+<view class="surface_card" style="{{padding ? 'padding:' + padding + ';' : ''}}">
+  <slot></slot>
+</view>

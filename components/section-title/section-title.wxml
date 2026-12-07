@@ -1,0 +1,4 @@
+<view class="section_title_wrap">
+  <text class="section_title_text">{{title}}</text>
+  <text class="section_title_meta" wx:if="{{meta}}">{{meta}}</text>
+</view>

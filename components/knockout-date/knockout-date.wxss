@@ -1,0 +1,23 @@
+:host {
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.knockout_date {
+  display: inline-block;
+  padding: 12rpx 8rpx 0 0;
+  font-family: var(--font-serif, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif);
+  font-weight: 900;
+  font-size: 316rpx;
+  line-height: 0.82;
+  letter-spacing: -14rpx;
+  font-variant-numeric: tabular-nums;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-size: 460rpx auto;
+  background-position: 0 40%;
+  background-repeat: repeat;
+  -webkit-text-stroke: 3rpx var(--color-primary, #2F6B4F);
+}

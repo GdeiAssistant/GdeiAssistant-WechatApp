@@ -1,0 +1,8 @@
+.surface_card {
+  background-color: var(--color-surface, #F1E7DE);
+  border-radius: 32rpx;
+  padding: 28rpx 32rpx;
+  border: 0;
+  box-shadow: none;
+  box-sizing: border-box;
+}
