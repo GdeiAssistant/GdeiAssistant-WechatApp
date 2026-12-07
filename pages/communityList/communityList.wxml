@@ -45,7 +45,7 @@
         </view>
         <view class="delivery_v4_fee">
           <text class="delivery_v4_price ds-num">¥{{item.priceText}}</text>
-          <text class="v4-pill-tag {{item.statusTone === 'kapok' ? 'v4-pill-tag--kapok' : item.statusTone === 'muted' ? 'v4-pill-tag--muted' : ''}}">{{item.badgeText}}</text>
+          <text wx:if="{{item.badgeText}}" class="v4-pill-tag {{item.statusTone === 'kapok' ? 'v4-pill-tag--kapok' : item.statusTone === 'muted' ? 'v4-pill-tag--muted' : ''}}">{{item.badgeText}}</text>
         </view>
       </view>
     </view>
