@@ -57,8 +57,10 @@ Page({
     t: {}
   },
 
-  refreshI18n: function() {
-    var moduleConfig = this.data.moduleId ? getCommunityModule(this.data.moduleId) : this.data.moduleConfig
+  refreshI18n: function () {
+    var moduleConfig = this.data.moduleId
+      ? getCommunityModule(this.data.moduleId)
+      : this.data.moduleConfig
 
     var tData = {
       loading: i18n.t('community.list.loading'),
@@ -145,7 +147,7 @@ Page({
     }
   },
 
-  loadComments: function() {
+  loadComments: function () {
     if (['secret', 'express', 'photograph'].indexOf(this.data.moduleId) === -1) {
       return Promise.resolve()
     }
@@ -157,24 +159,31 @@ Page({
       request = Promise.reject(syncError)
     }
 
-    return request.then((result) => {
-      if (result && result.success) {
-        const normalizedComments = (Array.isArray(result.data) ? result.data : []).map(function(item, index) {
-          return Object.assign({
-            id: item.id || item.commentId || 'comment_' + index,
-            nickname: item.nickname || i18n.t('community.list.anonStudent'),
-            comment: item.comment || '',
-            publishTime: item.publishTime || item.createTime || ''
-          }, item)
-        })
-        this.setData({
-          comments: normalizedComments
-        })
-      }
-    }).catch(() => {})
+    return request
+      .then((result) => {
+        if (result && result.success) {
+          const normalizedComments = (Array.isArray(result.data) ? result.data : []).map(
+            function (item, index) {
+              return Object.assign(
+                {
+                  id: item.id || item.commentId || 'comment_' + index,
+                  nickname: item.nickname || i18n.t('community.list.anonStudent'),
+                  comment: item.comment || '',
+                  publishTime: item.publishTime || item.createTime || ''
+                },
+                item
+              )
+            }
+          )
+          this.setData({
+            comments: normalizedComments
+          })
+        }
+      })
+      .catch(() => {})
   },
 
-  loadDetail: function() {
+  loadDetail: function () {
     const requestId = (this._detailRequestSeq || 0) + 1
     this._detailRequestSeq = requestId
 
@@ -191,119 +200,131 @@ Page({
     let detailRendered = false
     let detailPromise
     try {
-      detailPromise = Promise.resolve(communityApi.getDetail(this.data.moduleId, this.data.detailId))
+      detailPromise = Promise.resolve(
+        communityApi.getDetail(this.data.moduleId, this.data.detailId)
+      )
     } catch (syncError) {
       detailPromise = Promise.reject(syncError)
     }
 
-    return detailPromise.then(async (result) => {
-      if (requestId !== this._detailRequestSeq) {
-        return
-      }
-      if (!result || !result.success) {
+    return detailPromise
+      .then(async (result) => {
+        if (requestId !== this._detailRequestSeq) {
+          return
+        }
+        if (!result || !result.success) {
+          if (typeof wx.hideNavigationBarLoading === 'function') {
+            wx.hideNavigationBarLoading()
+          }
+          const message = (result && result.message) || i18n.t('common.loadFailed')
+          this.setData({
+            loading: false,
+            loadFailed: true,
+            loadErrorText: message
+          })
+          pageUtils.showTopTips(this, message)
+          return
+        }
+
+        var payload = result.data || {}
+        var detail = buildDetail(this.data.moduleId, payload)
+        if (detail.authorId && detail.sellerAvatar) {
+          detail.sellerAvatar = await socialAvatar.resolve(detail.sellerAvatar)
+        }
+        if (requestId !== this._detailRequestSeq) {
+          return
+        }
         if (typeof wx.hideNavigationBarLoading === 'function') {
           wx.hideNavigationBarLoading()
         }
-        const message = (result && result.message) || i18n.t('common.loadFailed')
+        this._detailPayload = payload
+        detailRendered = true
+        this.setData({
+          detail: detail,
+          imageSwiperIndex: 0,
+          loading: false,
+          loadFailed: false,
+          loadErrorText: '',
+          errorMessage: null
+        })
+
+        // If the handler declares commentsInDetail, extract comments from the
+        // detail payload instead of making a separate getComments() request.
+        var handler = getModuleHandler(this.data.moduleId)
+        if (handler && handler.commentsInDetail) {
+          var embeddedComments = payload.photographCommentList || payload.commentList || []
+          var normalizedComments = (Array.isArray(embeddedComments) ? embeddedComments : []).map(
+            function (item, index) {
+              return Object.assign(
+                {
+                  id: item.id || item.commentId || 'comment_' + index,
+                  nickname: item.nickname || i18n.t('community.list.anonStudent'),
+                  comment: item.comment || '',
+                  publishTime: item.publishTime || item.createTime || ''
+                },
+                item
+              )
+            }
+          )
+          this.setData({ comments: normalizedComments })
+          return
+        }
+
+        return this.loadComments()
+      })
+      .catch((error) => {
+        if (detailRendered) {
+          // Detail is already on screen; a later failure must not hide it, only show a tip.
+          if (requestId === this._detailRequestSeq && error && error.message) {
+            pageUtils.showTopTips(this, error.message)
+          }
+          return
+        }
+        if (requestId !== this._detailRequestSeq) {
+          return
+        }
+        if (typeof wx.hideNavigationBarLoading === 'function') {
+          wx.hideNavigationBarLoading()
+        }
+        const message = (error && error.message) || i18n.t('common.loadFailed')
         this.setData({
           loading: false,
           loadFailed: true,
           loadErrorText: message
         })
         pageUtils.showTopTips(this, message)
-        return
-      }
-
-      var payload = result.data || {}
-      var detail = buildDetail(this.data.moduleId, payload)
-      if (detail.authorId && detail.sellerAvatar) {
-        detail.sellerAvatar = await socialAvatar.resolve(detail.sellerAvatar)
-      }
-      if (requestId !== this._detailRequestSeq) {
-        return
-      }
-      if (typeof wx.hideNavigationBarLoading === 'function') {
-        wx.hideNavigationBarLoading()
-      }
-      this._detailPayload = payload
-      detailRendered = true
-      this.setData({
-        detail: detail,
-        imageSwiperIndex: 0,
-        loading: false,
-        loadFailed: false,
-        loadErrorText: '',
-        errorMessage: null
       })
-
-      // If the handler declares commentsInDetail, extract comments from the
-      // detail payload instead of making a separate getComments() request.
-      var handler = getModuleHandler(this.data.moduleId)
-      if (handler && handler.commentsInDetail) {
-        var embeddedComments = payload.photographCommentList || payload.commentList || []
-        var normalizedComments = (Array.isArray(embeddedComments) ? embeddedComments : []).map(function(item, index) {
-          return Object.assign({
-            id: item.id || item.commentId || 'comment_' + index,
-            nickname: item.nickname || i18n.t('community.list.anonStudent'),
-            comment: item.comment || '',
-            publishTime: item.publishTime || item.createTime || ''
-          }, item)
-        })
-        this.setData({ comments: normalizedComments })
-        return
-      }
-
-      return this.loadComments()
-    }).catch((error) => {
-      if (detailRendered) {
-        // Detail is already on screen; a later failure must not hide it.
-        return
-      }
-      if (requestId !== this._detailRequestSeq) {
-        return
-      }
-      if (typeof wx.hideNavigationBarLoading === 'function') {
-        wx.hideNavigationBarLoading()
-      }
-      const message = (error && error.message) || i18n.t('common.loadFailed')
-      this.setData({
-        loading: false,
-        loadFailed: true,
-        loadErrorText: message
-      })
-      pageUtils.showTopTips(this, message)
-    })
   },
 
-  retryLoad: function() {
+  retryLoad: function () {
     return this.loadDetail()
   },
 
-  handleImageSwiperChange: function(event) {
+  handleImageSwiperChange: function (event) {
     const current = Number((event && event.detail && event.detail.current) || 0)
     this.setData({
       imageSwiperIndex: Number.isNaN(current) ? 0 : current
     })
   },
 
-  ensureProfileOptions: function() {
+  ensureProfileOptions: function () {
     if (this.data.moduleId !== 'marketplace' && this.data.moduleId !== 'lostandfound') {
       return Promise.resolve()
     }
 
-    return fetchProfileOptions().catch(function() {
+    return fetchProfileOptions().catch(function () {
       return null
     })
   },
 
-  setFieldValue: function(event) {
+  setFieldValue: function (event) {
     const field = event.currentTarget.dataset.field
     this.setData({
       [field]: event.detail.value
     })
   },
 
-  previewImages: function(event) {
+  previewImages: function (event) {
     const index = Number(event.currentTarget.dataset.index || 0)
     const images = this.data.detail && this.data.detail.images ? this.data.detail.images : []
     if (!images.length) {
@@ -315,7 +336,7 @@ Page({
     })
   },
 
-  openAuthorProfile: function(event) {
+  openAuthorProfile: function (event) {
     // Anonymous treehole/express must not expose identity entry points.
     if (this.data.moduleId === 'secret' || this.data.moduleId === 'express') {
       return
@@ -329,15 +350,16 @@ Page({
     })
   },
 
-  copyValue: function(event) {
+  copyValue: function (event) {
     const value = String(event.currentTarget.dataset.value || '').trim()
     if (!value) {
       return
     }
-    const toastTitle = (this.data.t && this.data.t.copiedToast) || i18n.t('community.detail.copiedToast')
+    const toastTitle =
+      (this.data.t && this.data.t.copiedToast) || i18n.t('community.detail.copiedToast')
     wx.setClipboardData({
       data: value,
-      success: function() {
+      success: function () {
         if (typeof wx.showToast === 'function') {
           wx.showToast({
             title: toastTitle,
@@ -348,7 +370,7 @@ Page({
     })
   },
 
-  callPhone: function() {
+  callPhone: function () {
     const phone = this.data.detail && this.data.detail.phone ? this.data.detail.phone : ''
     if (!phone) {
       return
@@ -358,7 +380,7 @@ Page({
     })
   },
 
-  toggleLike: function() {
+  toggleLike: function () {
     if (!this.data.detail || !this.data.detail.canLike) {
       return
     }
@@ -368,29 +390,35 @@ Page({
       return
     }
 
-    communityApi.toggleLike(this.data.moduleId, this.data.detailId, nextValue).then((result) => {
-      if (!result.success) {
-        pageUtils.showTopTips(this, result.message || i18n.t('community.common.operationFailed'))
-        return
-      }
+    communityApi
+      .toggleLike(this.data.moduleId, this.data.detailId, nextValue)
+      .then((result) => {
+        if (!result.success) {
+          pageUtils.showTopTips(this, result.message || i18n.t('community.common.operationFailed'))
+          return
+        }
 
-      const currentDetail = Object.assign({}, this.data.detail)
-      if (this.data.moduleId === 'secret') {
-        currentDetail.liked = nextValue
-        currentDetail.likeCount = Math.max(0, Number(currentDetail.likeCount || 0) + (nextValue ? 1 : -1))
-      } else {
-        currentDetail.liked = true
-        currentDetail.likeCount = Number(currentDetail.likeCount || 0) + 1
-      }
-      this.setData({
-        detail: currentDetail
+        const currentDetail = Object.assign({}, this.data.detail)
+        if (this.data.moduleId === 'secret') {
+          currentDetail.liked = nextValue
+          currentDetail.likeCount = Math.max(
+            0,
+            Number(currentDetail.likeCount || 0) + (nextValue ? 1 : -1)
+          )
+        } else {
+          currentDetail.liked = true
+          currentDetail.likeCount = Number(currentDetail.likeCount || 0) + 1
+        }
+        this.setData({
+          detail: currentDetail
+        })
       })
-    }).catch((error) => {
-      pageUtils.showTopTips(this, error.message)
-    })
+      .catch((error) => {
+        pageUtils.showTopTips(this, error.message)
+      })
   },
 
-  submitComment: function() {
+  submitComment: function () {
     if (!commentGuard.acquire()) return
 
     const comment = String(this.data.commentInput || '').trim()
@@ -400,35 +428,42 @@ Page({
       return
     }
     if (comment.length > COMMENT_MAX_LENGTH) {
-      pageUtils.showTopTips(this, i18n.tReplace('community.detail.commentTooLong', { max: COMMENT_MAX_LENGTH }))
+      pageUtils.showTopTips(
+        this,
+        i18n.tReplace('community.detail.commentTooLong', { max: COMMENT_MAX_LENGTH })
+      )
       commentGuard.release()
       return
     }
 
-    communityApi.submitComment(this.data.moduleId, this.data.detailId, comment).then((result) => {
-      if (!result.success) {
-        pageUtils.showTopTips(this, result.message || i18n.t('community.detail.commentFailed'))
-        return
-      }
+    communityApi
+      .submitComment(this.data.moduleId, this.data.detailId, comment)
+      .then((result) => {
+        if (!result.success) {
+          pageUtils.showTopTips(this, result.message || i18n.t('community.detail.commentFailed'))
+          return
+        }
 
-      this.setData({
-        commentInput: ''
-      })
+        this.setData({
+          commentInput: ''
+        })
 
-      const currentDetail = Object.assign({}, this.data.detail || {})
-      currentDetail.commentCount = Number(currentDetail.commentCount || 0) + 1
-      this.setData({
-        detail: currentDetail
+        const currentDetail = Object.assign({}, this.data.detail || {})
+        currentDetail.commentCount = Number(currentDetail.commentCount || 0) + 1
+        this.setData({
+          detail: currentDetail
+        })
+        this.loadComments()
       })
-      this.loadComments()
-    }).catch((error) => {
-      pageUtils.showTopTips(this, error.message)
-    }).finally(function () {
-      commentGuard.release()
-    })
+      .catch((error) => {
+        pageUtils.showTopTips(this, error.message)
+      })
+      .finally(function () {
+        commentGuard.release()
+      })
   },
 
-  submitGuess: function() {
+  submitGuess: function () {
     if (!guessGuard.acquire()) return
 
     const guessedName = String(this.data.guessInput || '').trim()
@@ -438,81 +473,94 @@ Page({
       return
     }
     if (guessedName.length > EXPRESS_GUESS_MAX_LENGTH) {
-      pageUtils.showTopTips(this, i18n.tReplace('community.detail.guessTooLong', { max: EXPRESS_GUESS_MAX_LENGTH }))
+      pageUtils.showTopTips(
+        this,
+        i18n.tReplace('community.detail.guessTooLong', { max: EXPRESS_GUESS_MAX_LENGTH })
+      )
       guessGuard.release()
       return
     }
 
-    communityApi.guessExpress(this.data.detailId, guessedName).then((result) => {
-      if (!result.success) {
-        pageUtils.showTopTips(this, result.message || i18n.t('community.detail.submitFailed'))
-        return
-      }
+    communityApi
+      .guessExpress(this.data.detailId, guessedName)
+      .then((result) => {
+        if (!result.success) {
+          pageUtils.showTopTips(this, result.message || i18n.t('community.detail.submitFailed'))
+          return
+        }
 
-      const currentDetail = Object.assign({}, this.data.detail || {})
-      currentDetail.guessCount = Number(currentDetail.guessCount || 0) + 1
-      if (result.data === true) {
-        currentDetail.correctCount = Number(currentDetail.correctCount || 0) + 1
+        const currentDetail = Object.assign({}, this.data.detail || {})
+        currentDetail.guessCount = Number(currentDetail.guessCount || 0) + 1
+        if (result.data === true) {
+          currentDetail.correctCount = Number(currentDetail.correctCount || 0) + 1
+          wx.showToast({
+            title: i18n.t('community.detail.guessCorrect'),
+            icon: 'success'
+          })
+        } else {
+          wx.showToast({
+            title: i18n.t('community.detail.guessWrong'),
+            icon: 'none'
+          })
+        }
+        this.setData({
+          guessInput: '',
+          detail: currentDetail
+        })
+      })
+      .catch((error) => {
+        pageUtils.showTopTips(this, error.message)
+      })
+      .finally(function () {
+        guessGuard.release()
+      })
+  },
+
+  acceptDelivery: function () {
+    communityApi
+      .acceptDeliveryOrder(this.data.detailId)
+      .then((result) => {
+        if (!result.success) {
+          pageUtils.showTopTips(this, result.message || i18n.t('community.detail.acceptFailed'))
+          return
+        }
         wx.showToast({
-          title: i18n.t('community.detail.guessCorrect'),
+          title: i18n.t('community.detail.acceptSuccess'),
           icon: 'success'
         })
-      } else {
-        wx.showToast({
-          title: i18n.t('community.detail.guessWrong'),
-          icon: 'none'
-        })
-      }
-      this.setData({
-        guessInput: '',
-        detail: currentDetail
+        // 延时刷新，避免 toast 遮挡刷新后的新状态
+        setTimeout(() => this.loadDetail(), 1600)
       })
-    }).catch((error) => {
-      pageUtils.showTopTips(this, error.message)
-    }).finally(function () {
-      guessGuard.release()
-    })
+      .catch((error) => {
+        pageUtils.showTopTips(this, error.message)
+      })
   },
 
-  acceptDelivery: function() {
-    communityApi.acceptDeliveryOrder(this.data.detailId).then((result) => {
-      if (!result.success) {
-        pageUtils.showTopTips(this, result.message || i18n.t('community.detail.acceptFailed'))
-        return
-      }
-      wx.showToast({
-        title: i18n.t('community.detail.acceptSuccess'),
-        icon: 'success'
-      })
-      // 延时刷新，避免 toast 遮挡刷新后的新状态
-      setTimeout(() => this.loadDetail(), 1600)
-    }).catch((error) => {
-      pageUtils.showTopTips(this, error.message)
-    })
-  },
-
-  finishDelivery: function() {
+  finishDelivery: function () {
     const tradeId = this.data.detail && this.data.detail.tradeId ? this.data.detail.tradeId : null
     if (!tradeId) {
       return
     }
-    communityApi.finishDeliveryTrade(tradeId).then((result) => {
-      if (!result.success) {
-        pageUtils.showTopTips(this, result.message || i18n.t('community.detail.confirmFailed'))
-        return
-      }
-      wx.showToast({
-        title: i18n.t('community.detail.confirmSuccess'),
-        icon: 'success'
+    communityApi
+      .finishDeliveryTrade(tradeId)
+      .then((result) => {
+        if (!result.success) {
+          pageUtils.showTopTips(this, result.message || i18n.t('community.detail.confirmFailed'))
+          return
+        }
+        wx.showToast({
+          title: i18n.t('community.detail.confirmSuccess'),
+          icon: 'success'
+        })
+        // 延时刷新，避免 toast 遮挡刷新后的新状态
+        setTimeout(() => this.loadDetail(), 1600)
       })
-      // 延时刷新，避免 toast 遮挡刷新后的新状态
-      setTimeout(() => this.loadDetail(), 1600)
-    }).catch((error) => {
-      pageUtils.showTopTips(this, error.message)
-    })
+      .catch((error) => {
+        pageUtils.showTopTips(this, error.message)
+      })
   },
 
-  submitPick: function() {
+  submitPick: function () {
     if (!pickGuard.acquire()) return
 
     const content = String(this.data.pickInput || '').trim()
@@ -522,32 +570,39 @@ Page({
       return
     }
     if (content.length > DATING_PICK_MAX_LENGTH) {
-      pageUtils.showTopTips(this, i18n.tReplace('community.detail.pickTooLong', { max: DATING_PICK_MAX_LENGTH }))
+      pageUtils.showTopTips(
+        this,
+        i18n.tReplace('community.detail.pickTooLong', { max: DATING_PICK_MAX_LENGTH })
+      )
       pickGuard.release()
       return
     }
 
-    communityApi.submitDatingPick(this.data.detailId, content).then((result) => {
-      if (!result.success) {
-        pageUtils.showTopTips(this, result.message || i18n.t('community.detail.sendFailed'))
-        return
-      }
-      wx.showToast({
-        title: i18n.t('community.detail.sendSuccess'),
-        icon: 'success'
+    communityApi
+      .submitDatingPick(this.data.detailId, content)
+      .then((result) => {
+        if (!result.success) {
+          pageUtils.showTopTips(this, result.message || i18n.t('community.detail.sendFailed'))
+          return
+        }
+        wx.showToast({
+          title: i18n.t('community.detail.sendSuccess'),
+          icon: 'success'
+        })
+        this.setData({
+          pickInput: ''
+        })
+        this.loadDetail()
       })
-      this.setData({
-        pickInput: ''
+      .catch((error) => {
+        pageUtils.showTopTips(this, error.message)
       })
-      this.loadDetail()
-    }).catch((error) => {
-      pageUtils.showTopTips(this, error.message)
-    }).finally(function () {
-      pickGuard.release()
-    })
+      .finally(function () {
+        pickGuard.release()
+      })
   },
 
-  toggleSecretVoice: function() {
+  toggleSecretVoice: function () {
     const detail = this.data.detail || {}
     if (this.data.moduleId !== 'secret' || Number(detail.type) !== 1 || !detail.voiceURL) {
       return
@@ -588,7 +643,7 @@ Page({
     })
   },
 
-  onLoad: function(options) {
+  onLoad: function (options) {
     const moduleId = normalizeCommunityModuleId(options && options.module ? options.module : '')
     const moduleConfig = getCommunityModule(moduleId)
     if (!moduleConfig || !options.id) {
@@ -615,7 +670,7 @@ Page({
     })
   },
 
-  onUnload: function() {
+  onUnload: function () {
     this._detailRequestSeq = (this._detailRequestSeq || 0) + 1
     this._detailPayload = null
     if (secretVoicePlayer) {
@@ -627,10 +682,19 @@ Page({
     }
   },
 
-  onShareAppMessage: function() {
+  onShareAppMessage: function () {
     return {
-      title: this.data.detail && this.data.detail.title ? this.data.detail.title : (this.data.moduleConfig ? this.data.moduleConfig.title : i18n.t('community.common.campusCommunity')),
-      path: '/pages/communityDetail/communityDetail?module=' + this.data.moduleId + '&id=' + this.data.detailId
+      title:
+        this.data.detail && this.data.detail.title
+          ? this.data.detail.title
+          : this.data.moduleConfig
+            ? this.data.moduleConfig.title
+            : i18n.t('community.common.campusCommunity'),
+      path:
+        '/pages/communityDetail/communityDetail?module=' +
+        this.data.moduleId +
+        '&id=' +
+        this.data.detailId
     }
   }
 })

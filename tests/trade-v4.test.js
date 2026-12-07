@@ -2254,7 +2254,6 @@ test('communityCenter refreshI18n keeps every loaded page and load-more continue
     communityApi: {
       getCenter(moduleId, options) {
         requests.push({ moduleId, start: options.start })
-        const n = requests.length
         if (moduleId === 'marketplace') {
           return Promise.resolve({
             success: true,
