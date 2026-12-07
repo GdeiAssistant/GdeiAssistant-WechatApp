@@ -301,6 +301,10 @@ function handleRequest(options) {
     return campusHandlers.handleSchedule(token, query, utils)
   }
 
+  if (path === '/api/schedule/section-times' && method === 'GET') {
+    return campusHandlers.handleSectionTimes(token, utils)
+  }
+
   if (path === '/api/card/info' && method === 'GET') {
     return campusHandlers.handleCardInfo(token, utils)
   }
@@ -350,7 +354,7 @@ function handleRequest(options) {
   }
 
   if (path === '/api/spare/query' && method === 'POST') {
-    return campusHandlers.handleSpareRoom(token, utils)
+    return campusHandlers.handleSpareRoom(token, payload, utils)
   }
 
   if (path === '/api/graduate-exam/query' && method === 'POST') {

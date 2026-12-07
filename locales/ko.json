@@ -128,7 +128,13 @@
       "4학년"
     ],
     "firstTerm": "1학기",
-    "secondTerm": "2학기"
+    "secondTerm": "2학기",
+    "termGpa": "학기 평점",
+    "coursesTitle": "과목",
+    "creditUnit": "학점",
+    "creditCount": "{{credits}} 학점",
+    "courseCount": "{{count}}과목",
+    "emptyTerm": "이번 학기 성적 기록이 없습니다"
   },
   "profile": {
     "settings": "설정",
@@ -325,7 +331,9 @@
     "examCapacity": "시험 정원",
     "reSearch": "다시 검색",
     "seatingError": "최소 좌석 수가 최대 좌석 수보다 클 수 없습니다",
-    "shareTitle": "빈 강의실"
+    "shareTitle": "빈 강의실",
+    "resultCount": "총 {{count}}개",
+    "statusFree": "비어 있음"
   },
   "inboxPage": {
     "navTitle": "받은 편지함",
@@ -496,6 +504,10 @@
         "title": "로그아웃",
         "desc": "현재 계정에서 로그아웃"
       }
+    },
+    "pe": {
+      "title": "체력 측정",
+      "desc": "학교 체력 측정 시스템에서 결과 확인"
     }
   },
   "billPage": {
@@ -536,7 +548,8 @@
     "renewSuccessTitle": "연장 완료",
     "renewSuccessContent": "도서 연장이 완료되었습니다",
     "confirmRenew": "연장 확인",
-    "shareTitle": "도서관"
+    "shareTitle": "도서관",
+    "borrowCount": "{{count}}권"
   },
   "graduateExamPage": {
     "navTitle": "대학원 시험 조회",
@@ -616,7 +629,8 @@
     "loadMore": "더 불러오기",
     "noMoreBooks": "더 이상 도서 정보가 없습니다",
     "loadingData": "로딩 중",
-    "shareTitle": "도서관"
+    "shareTitle": "도서관",
+    "resultCount": "{{count}}건"
   },
   "yellowPagePage": {
     "navTitle": "전화번호부 검색",
@@ -661,7 +675,11 @@
     "successTitle": "평가 완료",
     "successWithSubmit": "평가가 완료되어 정보가 제출되었습니다",
     "successWithoutSubmit": "평가가 완료되었습니다. 교무 시스템에 로그인하여 최종 확인하세요",
-    "shareTitle": "수업 평가"
+    "shareTitle": "수업 평가",
+    "modeDirect": "바로 제출",
+    "modeDraft": "임시 저장",
+    "modeDirectHint": "활성화하면 미완료 강의 평가가 교무 시스템에 바로 제출됩니다.",
+    "modeDraftHint": "비활성화하면 결과만 저장되며 교무 시스템에서 최종 확인할 수 있습니다."
   },
   "spare": {
     "campus": {
@@ -1332,6 +1350,20 @@
     "entriesCount": "{{count}}개",
     "entriesEmpty": "일치하는 메뉴가 없습니다",
     "sectionService": "캠퍼스 서비스",
-    "sectionLife": "캠퍼스 생활"
+    "sectionLife": "캠퍼스 생활",
+    "nextClassUpcoming": "다음 수업",
+    "nextClassWithTime": "다음 수업 · {{start}}",
+    "allClassesEnded": "오늘 수업이 모두 끝났습니다"
+  },
+  "pePage": {
+    "navTitle": "체력 측정",
+    "eyebrow": "학교 체력 측정 시스템",
+    "title": "체력 측정 결과",
+    "lead": "체력 측정 결과는 학교 체력 측정 시스템에서 제공되며 위챗에서 열어야 합니다.",
+    "hint": "링크를 복사한 뒤 아무 위챗 채팅방에 붙여넣어 열어 주세요.",
+    "copyButton": "링크 복사",
+    "copiedToast": "링크가 복사되었습니다",
+    "finePrint": "이 페이지는 외부 시스템에서 제공되며 로그인 시 위챗 인증이 필요합니다.",
+    "shareTitle": "체력 측정"
   }
 }

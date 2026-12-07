@@ -9,6 +9,7 @@ Page({
     this.refreshI18n()
   },
   refreshI18n: function () {
+    const count = Array.isArray(this.data.list) ? this.data.list.length : 0
     this.setData({
       t: {
         navTitle: i18n.t('collectionPage.navTitle'),
@@ -24,14 +25,17 @@ Page({
         noMoreBooks: i18n.t('collectionPage.noMoreBooks'),
         loadingData: i18n.t('collectionPage.loadingData'),
         shareTitle: i18n.t('collectionPage.shareTitle')
-      }
+      },
+      resultCountText: count > 0 ? i18n.tReplace('collectionPage.resultCount', { count: count }) : ''
     })
     wx.setNavigationBarTitle({ title: this.data.t.navTitle })
   },
   data: {
     themeClass: '',
+    fontStyle: '',
     t: {},
     list: [],
+    resultCountText: '',
     keyword: null,
     currentPage: 0,
     sumPage: 0,
@@ -40,7 +44,7 @@ Page({
     errorMessage: null
   },
 
-  formSubmit: function(e) {
+  formSubmit: function (e) {
     const keyword = e.detail.value.keyword
     if (!keyword) {
       pageUtils.showTopTips(this, i18n.t('collectionPage.bookNameValidation'))
@@ -50,35 +54,42 @@ Page({
     this.setData({
       loading: true,
       list: [],
+      resultCountText: '',
       keyword,
       currentPage: 0,
       sumPage: 0
     })
-    pageUtils.runWithNavigationLoading(this, () => {
-      return libraryApi.queryCollection(keyword, 1)
-    }).then((result) => {
-      if (!result.success) {
-        pageUtils.showTopTips(this, result.message)
-        return
-      }
-
-      if (!result.collectionList || result.collectionList.length === 0) {
-        pageUtils.showTopTips(this, i18n.t('collectionPage.noBooks'))
-        return
-      }
-
-      this.setData({
-        list: result.collectionList,
-        currentPage: 1,
-        sumPage: result.sumPage,
-        hasMore: 1 < result.sumPage
+    pageUtils
+      .runWithNavigationLoading(this, () => {
+        return libraryApi.queryCollection(keyword, 1)
       })
-    }).catch((error) => {
-      pageUtils.showTopTips(this, error.message)
-    })
+      .then((result) => {
+        if (!result.success) {
+          pageUtils.showTopTips(this, result.message)
+          return
+        }
+
+        if (!result.collectionList || result.collectionList.length === 0) {
+          pageUtils.showTopTips(this, i18n.t('collectionPage.noBooks'))
+          return
+        }
+
+        this.setData({
+          list: result.collectionList,
+          resultCountText: i18n.tReplace('collectionPage.resultCount', {
+            count: result.collectionList.length
+          }),
+          currentPage: 1,
+          sumPage: result.sumPage,
+          hasMore: 1 < result.sumPage
+        })
+      })
+      .catch((error) => {
+        pageUtils.showTopTips(this, error.message)
+      })
   },
 
-  loadMore: function() {
+  loadMore: function () {
     if (!this.data.keyword || this.data.currentPage >= this.data.sumPage) {
       pageUtils.showTopTips(this, i18n.t('collectionPage.noMoreBooks'))
       return
@@ -87,30 +98,35 @@ Page({
     wx.showLoading({ title: i18n.t('collectionPage.loadingData'), mask: true })
     const nextPage = this.data.currentPage + 1
 
-    libraryApi.queryCollection(this.data.keyword, nextPage).then((result) => {
-      wx.hideLoading()
-      if (!result.success) {
-        pageUtils.showTopTips(this, result.message)
-        return
-      }
+    libraryApi
+      .queryCollection(this.data.keyword, nextPage)
+      .then((result) => {
+        wx.hideLoading()
+        if (!result.success) {
+          pageUtils.showTopTips(this, result.message)
+          return
+        }
 
-      if (!result.collectionList || result.collectionList.length === 0) {
-        pageUtils.showTopTips(this, i18n.t('collectionPage.noMoreBooks'))
-        return
-      }
+        if (!result.collectionList || result.collectionList.length === 0) {
+          pageUtils.showTopTips(this, i18n.t('collectionPage.noMoreBooks'))
+          return
+        }
 
-      this.setData({
-        list: this.data.list.concat(result.collectionList),
-        currentPage: nextPage,
-        hasMore: nextPage < this.data.sumPage
+        const nextList = this.data.list.concat(result.collectionList)
+        this.setData({
+          list: nextList,
+          resultCountText: i18n.tReplace('collectionPage.resultCount', { count: nextList.length }),
+          currentPage: nextPage,
+          hasMore: nextPage < this.data.sumPage
+        })
       })
-    }).catch((error) => {
-      wx.hideLoading()
-      pageUtils.showTopTips(this, error.message)
-    })
+      .catch((error) => {
+        wx.hideLoading()
+        pageUtils.showTopTips(this, error.message)
+      })
   },
 
-  onShareAppMessage: function() {
+  onShareAppMessage: function () {
     return {
       title: i18n.t('collectionPage.shareTitle'),
       path: '/subpackages/campus/collection/collection'

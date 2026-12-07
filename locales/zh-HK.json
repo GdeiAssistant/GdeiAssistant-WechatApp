@@ -77,7 +77,7 @@
     "sectionUnit": "節",
     "room": "教室",
     "weekRulerLabel": "第 {{week}} 週，共 {{total}} 週",
-    "firstClassToday": "今天第一節",
+    "firstClassToday": "今日第一堂",
     "noClassesToday": "今天沒有課",
     "retry": "重試",
     "unavailable": "課表暫時無法獲取",
@@ -111,7 +111,7 @@
     "headlineNoRoom": "今天 {{count}} 節課",
     "headlineOneNoRoom": "今天 {{count}} 節課",
     "headlineNoClasses": "今天沒有課",
-    "firstClassToday": "今天第一節",
+    "firstClassToday": "今日第一堂",
     "weekRulerLabel": "第 {{week}} 週，共 {{total}} 週",
     "todayDateFormat": "{{month}} 月 {{day}} 日 · {{weekday}}",
     "scheduleUnavailable": "課表暫時無法獲取",
@@ -128,7 +128,13 @@
       "大四"
     ],
     "firstTerm": "第一學期",
-    "secondTerm": "第二學期"
+    "secondTerm": "第二學期",
+    "termGpa": "學期績點",
+    "coursesTitle": "課程",
+    "creditUnit": "學分",
+    "creditCount": "{{credits}} 學分",
+    "courseCount": "{{count}} 科",
+    "emptyTerm": "呢個學期暫時未有成績"
   },
   "profile": {
     "settings": "設定",
@@ -325,7 +331,9 @@
     "examCapacity": "考試容量",
     "reSearch": "重新查詢",
     "seatingError": "最少座位數不能大於最多座位數",
-    "shareTitle": "空課室"
+    "shareTitle": "空課室",
+    "resultCount": "共有 {{count}} 間",
+    "statusFree": "空置"
   },
   "inboxPage": {
     "navTitle": "收件箱",
@@ -496,6 +504,10 @@
         "title": "登出賬號",
         "desc": "登出當前賬號"
       }
+    },
+    "pe": {
+      "title": "體測成績",
+      "desc": "去學校體測系統睇體測成績"
     }
   },
   "billPage": {
@@ -536,7 +548,8 @@
     "renewSuccessTitle": "續借成功",
     "renewSuccessContent": "已成功續借圖書",
     "confirmRenew": "確認續借",
-    "shareTitle": "圖書館"
+    "shareTitle": "圖書館",
+    "borrowCount": "{{count}} 本"
   },
   "graduateExamPage": {
     "navTitle": "考研查詢",
@@ -616,7 +629,8 @@
     "loadMore": "點擊載入更多資訊",
     "noMoreBooks": "沒有更多圖書資訊",
     "loadingData": "數據載入中",
-    "shareTitle": "圖書館"
+    "shareTitle": "圖書館",
+    "resultCount": "{{count}} 項"
   },
   "yellowPagePage": {
     "navTitle": "黃頁查詢",
@@ -661,7 +675,11 @@
     "successTitle": "一鍵評教成功",
     "successWithSubmit": "一鍵評教成功，評教資訊已提交",
     "successWithoutSubmit": "一鍵評教成功，請登入教務系統進行最終確認",
-    "shareTitle": "教學評價"
+    "shareTitle": "教學評價",
+    "modeDirect": "直接遞交",
+    "modeDraft": "先儲存再確認",
+    "modeDirectHint": "開咗之後會直接喺教務系統遞交晒全部待評課程。",
+    "modeDraftHint": "熄咗就只會幫你儲存結果，之後可以自己登入教務系統最後確認。"
   },
   "spare": {
     "campus": {
@@ -1332,6 +1350,20 @@
     "entriesCount": "{{count}} 個",
     "entriesEmpty": "沒有符合的入口",
     "sectionService": "校園服務",
-    "sectionLife": "校園生活"
+    "sectionLife": "校園生活",
+    "nextClassUpcoming": "下一堂",
+    "nextClassWithTime": "下一堂 · {{start}}",
+    "allClassesEnded": "今日啲堂上晒喇"
+  },
+  "pePage": {
+    "navTitle": "體測成績",
+    "eyebrow": "學校體測系統",
+    "title": "體測成績",
+    "lead": "體測成績由學校體測系統提供，要喺微信入面打開先睇到。",
+    "hint": "複製條連結之後，貼去微信任何一個傾偈位撳開就得。",
+    "copyButton": "複製連結",
+    "copiedToast": "已複製連結",
+    "finePrint": "呢頁由第三方系統提供，登入嗰陣要微信授權。",
+    "shareTitle": "體測成績"
   }
 }

@@ -130,7 +130,13 @@ module.exports = {
         "大四"
       ],
       "firstTerm": "第一学期",
-      "secondTerm": "第二学期"
+      "secondTerm": "第二学期",
+      "termGpa": "学期绩点",
+      "coursesTitle": "课程",
+      "creditUnit": "学分",
+      "creditCount": "{{credits}} 学分",
+      "courseCount": "{{count}} 门课程",
+      "emptyTerm": "本学期暂无成绩记录"
     },
     "profile": {
       "settings": "设置",
@@ -327,7 +333,9 @@ module.exports = {
       "examCapacity": "考试容量",
       "reSearch": "重新查询",
       "seatingError": "最少座位数不能大于最多座位数",
-      "shareTitle": "空教室"
+      "shareTitle": "空教室",
+      "resultCount": "共 {{count}} 间",
+      "statusFree": "空闲"
     },
     "inboxPage": {
       "navTitle": "收件箱",
@@ -498,6 +506,10 @@ module.exports = {
           "title": "退出账号",
           "desc": "退出当前账号"
         }
+      },
+      "pe": {
+        "title": "体测成绩",
+        "desc": "前往学校体测系统查看体测成绩"
       }
     },
     "billPage": {
@@ -538,7 +550,8 @@ module.exports = {
       "renewSuccessTitle": "续借成功",
       "renewSuccessContent": "已成功续借图书",
       "confirmRenew": "确认续借",
-      "shareTitle": "图书馆"
+      "shareTitle": "图书馆",
+      "borrowCount": "{{count}} 本"
     },
     "graduateExamPage": {
       "navTitle": "考研查询",
@@ -618,7 +631,8 @@ module.exports = {
       "loadMore": "点击加载更多信息",
       "noMoreBooks": "没有更多图书信息",
       "loadingData": "数据加载中",
-      "shareTitle": "图书馆"
+      "shareTitle": "图书馆",
+      "resultCount": "{{count}} 条"
     },
     "yellowPagePage": {
       "navTitle": "黄页查询",
@@ -663,7 +677,11 @@ module.exports = {
       "successTitle": "一键评教成功",
       "successWithSubmit": "一键评教成功，评教信息已提交",
       "successWithoutSubmit": "一键评教成功，请登录教务系统进行最终确认",
-      "shareTitle": "教学评价"
+      "shareTitle": "教学评价",
+      "modeDirect": "直接提交",
+      "modeDraft": "保存待确认",
+      "modeDirectHint": "开启后将在教务系统自动提交全部待评课程。",
+      "modeDraftHint": "关闭时仅保存评教结果，可登录教务系统做最终确认。"
     },
     "spare": {
       "campus": {
@@ -1334,7 +1352,21 @@ module.exports = {
       "entriesCount": "{{count}} 项",
       "entriesEmpty": "没有匹配的入口",
       "sectionService": "校园服务",
-      "sectionLife": "校园生活"
+      "sectionLife": "校园生活",
+      "nextClassUpcoming": "下一节课",
+      "nextClassWithTime": "下一节课 · {{start}}",
+      "allClassesEnded": "今日课程已结束"
+    },
+    "pePage": {
+      "navTitle": "体测成绩",
+      "eyebrow": "学校体测系统",
+      "title": "体测成绩",
+      "lead": "体测成绩由学校体测系统提供，需要在微信中打开。",
+      "hint": "复制链接后，在微信任意聊天中粘贴并点开。",
+      "copyButton": "复制链接",
+      "copiedToast": "已复制链接",
+      "finePrint": "该页面由第三方系统提供，登录时需要微信授权。",
+      "shareTitle": "体测成绩"
     }
   },
   "zh-HK": {
@@ -1416,7 +1448,7 @@ module.exports = {
       "sectionUnit": "節",
       "room": "教室",
       "weekRulerLabel": "第 {{week}} 週，共 {{total}} 週",
-      "firstClassToday": "今天第一節",
+      "firstClassToday": "今日第一堂",
       "noClassesToday": "今天沒有課",
       "retry": "重試",
       "unavailable": "課表暫時無法獲取",
@@ -1450,7 +1482,7 @@ module.exports = {
       "headlineNoRoom": "今天 {{count}} 節課",
       "headlineOneNoRoom": "今天 {{count}} 節課",
       "headlineNoClasses": "今天沒有課",
-      "firstClassToday": "今天第一節",
+      "firstClassToday": "今日第一堂",
       "weekRulerLabel": "第 {{week}} 週，共 {{total}} 週",
       "todayDateFormat": "{{month}} 月 {{day}} 日 · {{weekday}}",
       "scheduleUnavailable": "課表暫時無法獲取",
@@ -1467,7 +1499,13 @@ module.exports = {
         "大四"
       ],
       "firstTerm": "第一學期",
-      "secondTerm": "第二學期"
+      "secondTerm": "第二學期",
+      "termGpa": "學期績點",
+      "coursesTitle": "課程",
+      "creditUnit": "學分",
+      "creditCount": "{{credits}} 學分",
+      "courseCount": "{{count}} 科",
+      "emptyTerm": "呢個學期暫時未有成績"
     },
     "profile": {
       "settings": "設定",
@@ -1664,7 +1702,9 @@ module.exports = {
       "examCapacity": "考試容量",
       "reSearch": "重新查詢",
       "seatingError": "最少座位數不能大於最多座位數",
-      "shareTitle": "空課室"
+      "shareTitle": "空課室",
+      "resultCount": "共有 {{count}} 間",
+      "statusFree": "空置"
     },
     "inboxPage": {
       "navTitle": "收件箱",
@@ -1835,6 +1875,10 @@ module.exports = {
           "title": "登出賬號",
           "desc": "登出當前賬號"
         }
+      },
+      "pe": {
+        "title": "體測成績",
+        "desc": "去學校體測系統睇體測成績"
       }
     },
     "billPage": {
@@ -1875,7 +1919,8 @@ module.exports = {
       "renewSuccessTitle": "續借成功",
       "renewSuccessContent": "已成功續借圖書",
       "confirmRenew": "確認續借",
-      "shareTitle": "圖書館"
+      "shareTitle": "圖書館",
+      "borrowCount": "{{count}} 本"
     },
     "graduateExamPage": {
       "navTitle": "考研查詢",
@@ -1955,7 +2000,8 @@ module.exports = {
       "loadMore": "點擊載入更多資訊",
       "noMoreBooks": "沒有更多圖書資訊",
       "loadingData": "數據載入中",
-      "shareTitle": "圖書館"
+      "shareTitle": "圖書館",
+      "resultCount": "{{count}} 項"
     },
     "yellowPagePage": {
       "navTitle": "黃頁查詢",
@@ -2000,7 +2046,11 @@ module.exports = {
       "successTitle": "一鍵評教成功",
       "successWithSubmit": "一鍵評教成功，評教資訊已提交",
       "successWithoutSubmit": "一鍵評教成功，請登入教務系統進行最終確認",
-      "shareTitle": "教學評價"
+      "shareTitle": "教學評價",
+      "modeDirect": "直接遞交",
+      "modeDraft": "先儲存再確認",
+      "modeDirectHint": "開咗之後會直接喺教務系統遞交晒全部待評課程。",
+      "modeDraftHint": "熄咗就只會幫你儲存結果，之後可以自己登入教務系統最後確認。"
     },
     "spare": {
       "campus": {
@@ -2671,7 +2721,21 @@ module.exports = {
       "entriesCount": "{{count}} 個",
       "entriesEmpty": "沒有符合的入口",
       "sectionService": "校園服務",
-      "sectionLife": "校園生活"
+      "sectionLife": "校園生活",
+      "nextClassUpcoming": "下一堂",
+      "nextClassWithTime": "下一堂 · {{start}}",
+      "allClassesEnded": "今日啲堂上晒喇"
+    },
+    "pePage": {
+      "navTitle": "體測成績",
+      "eyebrow": "學校體測系統",
+      "title": "體測成績",
+      "lead": "體測成績由學校體測系統提供，要喺微信入面打開先睇到。",
+      "hint": "複製條連結之後，貼去微信任何一個傾偈位撳開就得。",
+      "copyButton": "複製連結",
+      "copiedToast": "已複製連結",
+      "finePrint": "呢頁由第三方系統提供，登入嗰陣要微信授權。",
+      "shareTitle": "體測成績"
     }
   },
   "zh-TW": {
@@ -2804,7 +2868,13 @@ module.exports = {
         "大四"
       ],
       "firstTerm": "第一學期",
-      "secondTerm": "第二學期"
+      "secondTerm": "第二學期",
+      "termGpa": "學期績點",
+      "coursesTitle": "課程",
+      "creditUnit": "學分",
+      "creditCount": "{{credits}} 學分",
+      "courseCount": "{{count}} 門課程",
+      "emptyTerm": "本學期暫無成績記錄"
     },
     "profile": {
       "settings": "設定",
@@ -3001,7 +3071,9 @@ module.exports = {
       "examCapacity": "考試容量",
       "reSearch": "重新查詢",
       "seatingError": "最少座位數不能大於最多座位數",
-      "shareTitle": "空教室"
+      "shareTitle": "空教室",
+      "resultCount": "共 {{count}} 間",
+      "statusFree": "空閒"
     },
     "inboxPage": {
       "navTitle": "收件匣",
@@ -3172,6 +3244,10 @@ module.exports = {
           "title": "登出帳號",
           "desc": "登出目前帳號"
         }
+      },
+      "pe": {
+        "title": "體測成績",
+        "desc": "前往學校體測系統查看體測成績"
       }
     },
     "billPage": {
@@ -3212,7 +3288,8 @@ module.exports = {
       "renewSuccessTitle": "續借成功",
       "renewSuccessContent": "已成功續借圖書",
       "confirmRenew": "確認續借",
-      "shareTitle": "圖書館"
+      "shareTitle": "圖書館",
+      "borrowCount": "{{count}} 本"
     },
     "graduateExamPage": {
       "navTitle": "考研查詢",
@@ -3292,7 +3369,8 @@ module.exports = {
       "loadMore": "點擊載入更多資訊",
       "noMoreBooks": "沒有更多圖書資訊",
       "loadingData": "資料載入中",
-      "shareTitle": "圖書館"
+      "shareTitle": "圖書館",
+      "resultCount": "{{count}} 條"
     },
     "yellowPagePage": {
       "navTitle": "黃頁查詢",
@@ -3337,7 +3415,11 @@ module.exports = {
       "successTitle": "一鍵評量成功",
       "successWithSubmit": "一鍵評量成功，評量資訊已送出",
       "successWithoutSubmit": "一鍵評量成功，請登入教務系統進行最終確認",
-      "shareTitle": "教學評量"
+      "shareTitle": "教學評量",
+      "modeDirect": "直接提交",
+      "modeDraft": "儲存待確認",
+      "modeDirectHint": "開啟後將在教務系統自動提交全部待評課程。",
+      "modeDraftHint": "關閉時僅儲存評教結果，可登入教務系統做最終確認。"
     },
     "spare": {
       "campus": {
@@ -4008,7 +4090,21 @@ module.exports = {
       "entriesCount": "{{count}} 項",
       "entriesEmpty": "沒有符合的入口",
       "sectionService": "校園服務",
-      "sectionLife": "校園生活"
+      "sectionLife": "校園生活",
+      "nextClassUpcoming": "下一節課",
+      "nextClassWithTime": "下一節課 · {{start}}",
+      "allClassesEnded": "今日課程已結束"
+    },
+    "pePage": {
+      "navTitle": "體測成績",
+      "eyebrow": "學校體測系統",
+      "title": "體測成績",
+      "lead": "體測成績由學校體測系統提供，需要在微信中開啟。",
+      "hint": "複製連結後，在微信任意聊天中貼上並點開。",
+      "copyButton": "複製連結",
+      "copiedToast": "已複製連結",
+      "finePrint": "該頁面由第三方系統提供，登入時需要微信授權。",
+      "shareTitle": "體測成績"
     }
   },
   "en": {
@@ -4141,7 +4237,13 @@ module.exports = {
         "Year 4"
       ],
       "firstTerm": "First Semester",
-      "secondTerm": "Second Semester"
+      "secondTerm": "Second Semester",
+      "termGpa": "Term GPA",
+      "coursesTitle": "Courses",
+      "creditUnit": "cr",
+      "creditCount": "{{credits}} credits",
+      "courseCount": "{{count}} courses",
+      "emptyTerm": "No grades recorded for this term"
     },
     "profile": {
       "settings": "Settings",
@@ -4338,7 +4440,9 @@ module.exports = {
       "examCapacity": "Exam Capacity",
       "reSearch": "Search Again",
       "seatingError": "Min seats cannot be greater than max seats",
-      "shareTitle": "Spare Rooms"
+      "shareTitle": "Spare Rooms",
+      "resultCount": "{{count}} rooms",
+      "statusFree": "Free"
     },
     "inboxPage": {
       "navTitle": "Inbox",
@@ -4509,6 +4613,10 @@ module.exports = {
           "title": "Logout",
           "desc": "Log out of current account"
         }
+      },
+      "pe": {
+        "title": "PE Results",
+        "desc": "View fitness test results via the school PE system"
       }
     },
     "billPage": {
@@ -4549,7 +4657,8 @@ module.exports = {
       "renewSuccessTitle": "Renewed Successfully",
       "renewSuccessContent": "Book has been renewed",
       "confirmRenew": "Confirm Renewal",
-      "shareTitle": "Library"
+      "shareTitle": "Library",
+      "borrowCount": "{{count}} books"
     },
     "graduateExamPage": {
       "navTitle": "Postgrad Exam",
@@ -4629,7 +4738,8 @@ module.exports = {
       "loadMore": "Load more",
       "noMoreBooks": "No more books",
       "loadingData": "Loading",
-      "shareTitle": "Library"
+      "shareTitle": "Library",
+      "resultCount": "{{count}} results"
     },
     "yellowPagePage": {
       "navTitle": "Yellow Pages",
@@ -4674,7 +4784,11 @@ module.exports = {
       "successTitle": "Evaluation Successful",
       "successWithSubmit": "Evaluation completed and submitted successfully",
       "successWithoutSubmit": "Evaluation completed. Please log in to the academic system to confirm",
-      "shareTitle": "Teaching Evaluation"
+      "shareTitle": "Teaching Evaluation",
+      "modeDirect": "Direct submit",
+      "modeDraft": "Save for review",
+      "modeDirectHint": "When enabled, all pending course evaluations will be submitted directly.",
+      "modeDraftHint": "When off, evaluations are saved so you can review and confirm them in the academic portal."
     },
     "spare": {
       "campus": {
@@ -5345,7 +5459,21 @@ module.exports = {
       "entriesCount": "{{count}} services",
       "entriesEmpty": "No matching entries",
       "sectionService": "Campus services",
-      "sectionLife": "Campus life"
+      "sectionLife": "Campus life",
+      "nextClassUpcoming": "Next class",
+      "nextClassWithTime": "Next class · {{start}}",
+      "allClassesEnded": "All classes done for today"
+    },
+    "pePage": {
+      "navTitle": "PE Results",
+      "eyebrow": "School PE System",
+      "title": "PE Results",
+      "lead": "PE results are provided by the school PE system and must be opened in WeChat.",
+      "hint": "Copy the link, paste it into any WeChat chat, and open it there.",
+      "copyButton": "Copy link",
+      "copiedToast": "Link copied",
+      "finePrint": "This page is provided by a third-party system and requires WeChat authorization to sign in.",
+      "shareTitle": "PE Results"
     }
   },
   "ja": {
@@ -5478,7 +5606,13 @@ module.exports = {
         "4年"
       ],
       "firstTerm": "前期",
-      "secondTerm": "後期"
+      "secondTerm": "後期",
+      "termGpa": "学期GPA",
+      "coursesTitle": "履修科目",
+      "creditUnit": "単位",
+      "creditCount": "{{credits}} 単位",
+      "courseCount": "{{count}} 科目",
+      "emptyTerm": "この学期の成績はまだありません"
     },
     "profile": {
       "settings": "設定",
@@ -5675,7 +5809,9 @@ module.exports = {
       "examCapacity": "試験定員",
       "reSearch": "再検索",
       "seatingError": "最少座席数は最大座席数を超えることはできません",
-      "shareTitle": "空き教室"
+      "shareTitle": "空き教室",
+      "resultCount": "全 {{count}} 室",
+      "statusFree": "空き"
     },
     "inboxPage": {
       "navTitle": "受信箱",
@@ -5846,6 +5982,10 @@ module.exports = {
           "title": "ログアウト",
           "desc": "現在のアカウントからログアウト"
         }
+      },
+      "pe": {
+        "title": "体力測定",
+        "desc": "学校の体力測定システムで結果を確認"
       }
     },
     "billPage": {
@@ -5886,7 +6026,8 @@ module.exports = {
       "renewSuccessTitle": "更新完了",
       "renewSuccessContent": "図書の更新が完了しました",
       "confirmRenew": "更新を確認",
-      "shareTitle": "図書館"
+      "shareTitle": "図書館",
+      "borrowCount": "{{count}} 冊"
     },
     "graduateExamPage": {
       "navTitle": "大学院入試照会",
@@ -5966,7 +6107,8 @@ module.exports = {
       "loadMore": "もっと読み込む",
       "noMoreBooks": "これ以上の図書情報はありません",
       "loadingData": "読み込み中",
-      "shareTitle": "図書館"
+      "shareTitle": "図書館",
+      "resultCount": "{{count}} 件"
     },
     "yellowPagePage": {
       "navTitle": "電話帳検索",
@@ -6011,7 +6153,11 @@ module.exports = {
       "successTitle": "評価完了",
       "successWithSubmit": "評価が完了し、情報が送信されました",
       "successWithoutSubmit": "評価が完了しました。教務システムにログインして最終確認してください",
-      "shareTitle": "授業評価"
+      "shareTitle": "授業評価",
+      "modeDirect": "直接提出",
+      "modeDraft": "下書き保存",
+      "modeDirectHint": "オンにすると、未評価のすべての授業評価が教務システムへ直接提出されます。",
+      "modeDraftHint": "オフの場合は結果のみ保存され、教務システムで最終確認できます。"
     },
     "spare": {
       "campus": {
@@ -6682,7 +6828,21 @@ module.exports = {
       "entriesCount": "{{count}} 件",
       "entriesEmpty": "一致する入口はありません",
       "sectionService": "キャンパスサービス",
-      "sectionLife": "キャンパスライフ"
+      "sectionLife": "キャンパスライフ",
+      "nextClassUpcoming": "次の授業",
+      "nextClassWithTime": "次の授業 · {{start}}",
+      "allClassesEnded": "本日の授業はすべて終了しました"
+    },
+    "pePage": {
+      "navTitle": "体力測定",
+      "eyebrow": "学校体力測定システム",
+      "title": "体力測定結果",
+      "lead": "体力測定の結果は学校の体力測定システムから提供されており、WeChat で開く必要があります。",
+      "hint": "リンクをコピーして、WeChat の任意のチャットに貼り付けて開いてください。",
+      "copyButton": "リンクをコピー",
+      "copiedToast": "リンクをコピーしました",
+      "finePrint": "このページは外部システムによって提供されており、ログイン時に WeChat の認証が必要です。",
+      "shareTitle": "体力測定"
     }
   },
   "ko": {
@@ -6815,7 +6975,13 @@ module.exports = {
         "4학년"
       ],
       "firstTerm": "1학기",
-      "secondTerm": "2학기"
+      "secondTerm": "2학기",
+      "termGpa": "학기 평점",
+      "coursesTitle": "과목",
+      "creditUnit": "학점",
+      "creditCount": "{{credits}} 학점",
+      "courseCount": "{{count}}과목",
+      "emptyTerm": "이번 학기 성적 기록이 없습니다"
     },
     "profile": {
       "settings": "설정",
@@ -7012,7 +7178,9 @@ module.exports = {
       "examCapacity": "시험 정원",
       "reSearch": "다시 검색",
       "seatingError": "최소 좌석 수가 최대 좌석 수보다 클 수 없습니다",
-      "shareTitle": "빈 강의실"
+      "shareTitle": "빈 강의실",
+      "resultCount": "총 {{count}}개",
+      "statusFree": "비어 있음"
     },
     "inboxPage": {
       "navTitle": "받은 편지함",
@@ -7183,6 +7351,10 @@ module.exports = {
           "title": "로그아웃",
           "desc": "현재 계정에서 로그아웃"
         }
+      },
+      "pe": {
+        "title": "체력 측정",
+        "desc": "학교 체력 측정 시스템에서 결과 확인"
       }
     },
     "billPage": {
@@ -7223,7 +7395,8 @@ module.exports = {
       "renewSuccessTitle": "연장 완료",
       "renewSuccessContent": "도서 연장이 완료되었습니다",
       "confirmRenew": "연장 확인",
-      "shareTitle": "도서관"
+      "shareTitle": "도서관",
+      "borrowCount": "{{count}}권"
     },
     "graduateExamPage": {
       "navTitle": "대학원 시험 조회",
@@ -7303,7 +7476,8 @@ module.exports = {
       "loadMore": "더 불러오기",
       "noMoreBooks": "더 이상 도서 정보가 없습니다",
       "loadingData": "로딩 중",
-      "shareTitle": "도서관"
+      "shareTitle": "도서관",
+      "resultCount": "{{count}}건"
     },
     "yellowPagePage": {
       "navTitle": "전화번호부 검색",
@@ -7348,7 +7522,11 @@ module.exports = {
       "successTitle": "평가 완료",
       "successWithSubmit": "평가가 완료되어 정보가 제출되었습니다",
       "successWithoutSubmit": "평가가 완료되었습니다. 교무 시스템에 로그인하여 최종 확인하세요",
-      "shareTitle": "수업 평가"
+      "shareTitle": "수업 평가",
+      "modeDirect": "바로 제출",
+      "modeDraft": "임시 저장",
+      "modeDirectHint": "활성화하면 미완료 강의 평가가 교무 시스템에 바로 제출됩니다.",
+      "modeDraftHint": "비활성화하면 결과만 저장되며 교무 시스템에서 최종 확인할 수 있습니다."
     },
     "spare": {
       "campus": {
@@ -8019,7 +8197,21 @@ module.exports = {
       "entriesCount": "{{count}}개",
       "entriesEmpty": "일치하는 메뉴가 없습니다",
       "sectionService": "캠퍼스 서비스",
-      "sectionLife": "캠퍼스 생활"
+      "sectionLife": "캠퍼스 생활",
+      "nextClassUpcoming": "다음 수업",
+      "nextClassWithTime": "다음 수업 · {{start}}",
+      "allClassesEnded": "오늘 수업이 모두 끝났습니다"
+    },
+    "pePage": {
+      "navTitle": "체력 측정",
+      "eyebrow": "학교 체력 측정 시스템",
+      "title": "체력 측정 결과",
+      "lead": "체력 측정 결과는 학교 체력 측정 시스템에서 제공되며 위챗에서 열어야 합니다.",
+      "hint": "링크를 복사한 뒤 아무 위챗 채팅방에 붙여넣어 열어 주세요.",
+      "copyButton": "링크 복사",
+      "copiedToast": "링크가 복사되었습니다",
+      "finePrint": "이 페이지는 외부 시스템에서 제공되며 로그인 시 위챗 인증이 필요합니다.",
+      "shareTitle": "체력 측정"
     }
   }
 }

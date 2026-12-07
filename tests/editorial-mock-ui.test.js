@@ -179,6 +179,11 @@ function createMockRuntime(options) {
       currentTabBar = bar
     },
     restore() {
+      loadedPages.forEach(function (page) {
+        if (typeof page.onUnload === 'function') {
+          page.onUnload()
+        }
+      })
       clearAllCaches()
       Object.keys(prevGlobals).forEach(function (key) {
         if (prevGlobals[key] === undefined) {

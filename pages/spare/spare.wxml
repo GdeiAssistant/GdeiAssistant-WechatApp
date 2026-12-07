@@ -1,113 +1,115 @@
-<view class="page__bd {{themeClass}}" style="{{fontStyle}}">
-  <view class="weui-toptips weui-toptips_warn" wx:if="{{errorMessage}}">{{errorMessage}}</view>
+<view class="v4-page spare-page {{themeClass}}" style="{{fontStyle}}">
+  <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
 
-  <view class="container" wx:if="{{result == null}}">
-    <view class="weui-cells__title">{{t.queryConditions}}</view>
-    <view class="weui-cells weui-cells_after-title">
-      <view class="weui-cell">
-        <view class="weui-cell__bd">{{t.campus}}</view>
-        <view class="weui-cell__ft">
-          <picker range="{{campusOptions}}" range-key="label" value="{{campusIndex}}" data-field="campusIndex" bindchange="handlePickerChange">
-            <view>{{campusOptions[campusIndex].label}}</view>
-          </picker>
-        </view>
-      </view>
-      <view class="weui-cell">
-        <view class="weui-cell__bd">{{t.roomType}}</view>
-        <view class="weui-cell__ft">
-          <picker range="{{roomTypeOptions}}" range-key="label" value="{{roomTypeIndex}}" data-field="roomTypeIndex" bindchange="handlePickerChange">
-            <view>{{roomTypeOptions[roomTypeIndex].label}}</view>
-          </picker>
-        </view>
-      </view>
-      <view class="weui-cell">
-        <view class="weui-cell__bd">{{t.weekDay}}</view>
-        <view class="weui-cell__ft">
-          <picker range="{{weekDayOptions}}" range-key="label" value="{{weekDayIndex}}" data-field="weekDayIndex" bindchange="handlePickerChange">
-            <view>{{weekDayOptions[weekDayIndex].label}}</view>
-          </picker>
-        </view>
-      </view>
-      <view class="weui-cell">
-        <view class="weui-cell__bd">{{t.weekType}}</view>
-        <view class="weui-cell__ft">
-          <picker range="{{weekTypeOptions}}" range-key="label" value="{{weekTypeIndex}}" data-field="weekTypeIndex" bindchange="handlePickerChange">
-            <view>{{weekTypeOptions[weekTypeIndex].label}}</view>
-          </picker>
-        </view>
-      </view>
-      <view class="weui-cell">
-        <view class="weui-cell__bd">{{t.classPeriod}}</view>
-        <view class="weui-cell__ft">
-          <picker range="{{classPeriodOptions}}" range-key="label" value="{{classPeriodIndex}}" data-field="classPeriodIndex" bindchange="handlePickerChange">
-            <view>{{classPeriodOptions[classPeriodIndex].label}}</view>
-          </picker>
-        </view>
-      </view>
-      <view class="weui-cell weui-cell_input">
-        <view class="weui-cell__hd">
-          <view class="weui-label">{{t.minSeating}}</view>
-        </view>
-        <view class="weui-cell__bd">
-          <input value="{{minSeating}}" data-field="minSeating" bindinput="setFieldValue" class="weui-input" type="number" placeholder="{{t.optional}}" />
-        </view>
-      </view>
-      <view class="weui-cell weui-cell_input">
-        <view class="weui-cell__hd">
-          <view class="weui-label">{{t.maxSeating}}</view>
-        </view>
-        <view class="weui-cell__bd">
-          <input value="{{maxSeating}}" data-field="maxSeating" bindinput="setFieldValue" class="weui-input" type="number" placeholder="{{t.optional}}" />
-        </view>
-      </view>
-    </view>
-
-    <view class="btn-area">
-      <button type="primary" disabled="{{loading}}" bindtap="submitQuery">{{t.search}}</button>
+  <view class="v4-plaque">
+    <view class="v4-plaque-main">
+      <text class="v4-plaque-eyebrow">{{t.queryConditions}}</text>
+      <text class="v4-plaque-title">{{t.navTitle}}</text>
     </view>
   </view>
 
-  <view class="container" wx:if="{{result != null}}">
-    <view class="weui-cells__title" wx:if="{{result.length}}">{{t.queryResult}}</view>
-    <empty-state wx:else category="no-results"><view class="weui-cells__title">{{t.noResult}}</view></empty-state>
-    <block wx:for="{{result}}" wx:key="number" wx:for-item="room">
-      <view class="weui-form-preview spare_preview">
-        <view class="weui-form-preview__hd">
-          <view class="weui-form-preview__item">
-            <view class="weui-form-preview__value_in-hd">{{room.name}}</view>
+  <!-- All 5 filter pickers presented as v4 pill chips -->
+  <view class="v4-filter-chips">
+    <picker range="{{campusOptions}}" range-key="label" value="{{campusIndex}}" data-field="campusIndex" bindchange="handlePickerChange">
+      <view class="v4-filter-chip">
+        <text class="v4-filter-chip-label">{{t.campus}}</text>
+        <text>{{campusOptions[campusIndex].label}}</text>
+      </view>
+    </picker>
+
+    <picker range="{{roomTypeOptions}}" range-key="label" value="{{roomTypeIndex}}" data-field="roomTypeIndex" bindchange="handlePickerChange">
+      <view class="v4-filter-chip">
+        <text class="v4-filter-chip-label">{{t.roomType}}</text>
+        <text>{{roomTypeOptions[roomTypeIndex].label}}</text>
+      </view>
+    </picker>
+
+    <picker range="{{weekDayOptions}}" range-key="label" value="{{weekDayIndex}}" data-field="weekDayIndex" bindchange="handlePickerChange">
+      <view class="v4-filter-chip">
+        <text class="v4-filter-chip-label">{{t.weekDay}}</text>
+        <text>{{weekDayOptions[weekDayIndex].label}}</text>
+      </view>
+    </picker>
+
+    <picker range="{{weekTypeOptions}}" range-key="label" value="{{weekTypeIndex}}" data-field="weekTypeIndex" bindchange="handlePickerChange">
+      <view class="v4-filter-chip">
+        <text class="v4-filter-chip-label">{{t.weekType}}</text>
+        <text>{{weekTypeOptions[weekTypeIndex].label}}</text>
+      </view>
+    </picker>
+
+    <picker range="{{classPeriodOptions}}" range-key="label" value="{{classPeriodIndex}}" data-field="classPeriodIndex" bindchange="handlePickerChange">
+      <view class="v4-filter-chip">
+        <text class="v4-filter-chip-label">{{t.classPeriod}}</text>
+        <text>{{classPeriodOptions[classPeriodIndex].label}}</text>
+      </view>
+    </picker>
+  </view>
+
+  <block>
+    <surface-card>
+      <view class="spare_seating_grid">
+        <view class="v4-field-group spare_seating_field">
+          <text class="v4-field-label">{{t.minSeating}}</text>
+          <view class="v4-field spare_field_surface">
+            <input
+              value="{{minSeating}}"
+              data-field="minSeating"
+              bindinput="setFieldValue"
+              class="v4-field-input"
+              type="number"
+              placeholder="{{t.optional}}"
+              placeholder-class="input-placeholder"
+            />
           </view>
         </view>
-        <view class="weui-form-preview__bd">
-          <view class="weui-form-preview__item">
-            <view class="weui-form-preview__label">{{t.roomNumber}}</view>
-            <view class="weui-form-preview__value">{{room.number}}</view>
-          </view>
-          <view class="weui-form-preview__item">
-            <view class="weui-form-preview__label">{{t.roomTypeLabel}}</view>
-            <view class="weui-form-preview__value">{{room.type}}</view>
-          </view>
-          <view class="weui-form-preview__item">
-            <view class="weui-form-preview__label">{{t.campusLabel}}</view>
-            <view class="weui-form-preview__value">{{room.zone}}</view>
-          </view>
-          <view class="weui-form-preview__item">
-            <view class="weui-form-preview__label">{{t.sectionLabel}}</view>
-            <view class="weui-form-preview__value">{{room.section}}</view>
-          </view>
-          <view class="weui-form-preview__item">
-            <view class="weui-form-preview__label">{{t.classCapacity}}</view>
-            <view class="weui-form-preview__value">{{room.classSeating}}</view>
-          </view>
-          <view class="weui-form-preview__item">
-            <view class="weui-form-preview__label">{{t.examCapacity}}</view>
-            <view class="weui-form-preview__value">{{room.examSeating}}</view>
+        <view class="v4-field-group spare_seating_field">
+          <text class="v4-field-label">{{t.maxSeating}}</text>
+          <view class="v4-field spare_field_surface">
+            <input
+              value="{{maxSeating}}"
+              data-field="maxSeating"
+              bindinput="setFieldValue"
+              class="v4-field-input"
+              type="number"
+              placeholder="{{t.optional}}"
+              placeholder-class="input-placeholder"
+            />
           </view>
         </view>
       </view>
-    </block>
+    </surface-card>
 
-    <view class="btn-area">
-      <button type="primary" bindtap="resetQuery">{{t.reSearch}}</button>
+    <view class="v4-actions">
+      <button class="v4-btn" type="primary" disabled="{{loading}}" bindtap="submitQuery">{{t.search}}</button>
     </view>
-  </view>
+  </block>
+
+  <block wx:if="{{result != null}}">
+    <section-title wx:if="{{result.length}}" title="{{resultCountText || t.queryResult}}" meta="{{t.queryResult}}" />
+
+    <view class="ds-list" wx:if="{{result.length}}">
+      <view class="ds-list-row spare_row" wx:for="{{result}}" wx:key="number" wx:for-item="room">
+        <view class="spare_row_main">
+          <view class="spare_row_head">
+            <text class="spare_row_name">{{room.name}}</text>
+            <text class="spare_row_number tabular-num" wx:if="{{room.number}}">{{t.roomNumber}} {{room.number}}</text>
+          </view>
+          <text class="spare_row_meta">{{room.zone}} · {{room.type}} · {{room.section}}</text>
+          <text class="spare_row_cap tabular-num">{{t.classCapacity}} {{room.classSeating}} · {{t.examCapacity}} {{room.examSeating}}</text>
+        </view>
+        <text class="spare_row_free">{{t.statusFree}}</text>
+      </view>
+    </view>
+
+    <view class="spare_empty" wx:else>
+      <empty-state category="no-results">
+        <text class="spare_empty_text">{{t.noResult}}</text>
+      </empty-state>
+    </view>
+
+    <view class="v4-actions">
+      <button class="v4-btn" type="primary" bindtap="resetQuery">{{t.reSearch}}</button>
+    </view>
+  </block>
 </view>

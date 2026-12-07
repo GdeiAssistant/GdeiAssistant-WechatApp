@@ -1,28 +1,57 @@
-<view class="page-root {{themeClass}}" style="{{fontStyle}}">
-<view class="weui-navbar">
-  <block wx:for="{{tabs}}" wx:key="*this">
-    <view id="{{index}}" class="weui-navbar__item {{activeIndex == index ? 'weui-bar__item_on' : ''}}" bindtap="tabClick">
-      <view class="weui-navbar__title">{{item}}</view>
+<view class="v4-page grade-page {{themeClass}}" style="{{fontStyle}}">
+  <view class="v4-plaque">
+    <view class="v4-plaque-main">
+      <text class="v4-plaque-eyebrow" wx:if="{{activeYearLabel}}">{{activeYearLabel}}</text>
+      <text class="v4-plaque-title">{{t.title}}</text>
+    </view>
+  </view>
+
+  <!-- Academic year switch (keeps all 4 years: 大一 - 大四) -->
+  <view class="v4-seg grade_year_seg" wx:if="{{tabs.length}}">
+    <block wx:for="{{tabs}}" wx:key="*this">
+      <view
+        id="{{index}}"
+        class="v4-seg-pill {{activeIndex == index ? 'v4-seg-pill--active' : ''}}"
+        bindtap="tabClick"
+      >{{item}}</view>
+    </block>
+  </view>
+
+  <!-- Term switch (第一学期 / 第二学期) -->
+  <view class="v4-seg grade_term_seg" wx:if="{{firstTermGradeList && secondTermGradeList}}">
+    <view
+      class="v4-seg-pill {{activeTerm === 0 ? 'v4-seg-pill--active' : ''}}"
+      data-term="0"
+      bindtap="termClick"
+    >{{t.firstTerm}}</view>
+    <view
+      class="v4-seg-pill {{activeTerm === 1 ? 'v4-seg-pill--active' : ''}}"
+      data-term="1"
+      bindtap="termClick"
+    >{{t.secondTerm}}</view>
+  </view>
+
+  <block wx:if="{{firstTermGradeList && secondTermGradeList}}">
+    <surface-card>
+      <text class="v4-hero-eyebrow">{{summaryLabel}}</text>
+      <text class="v4-hero-number ds-num">{{summaryValue}}</text>
+      <text class="v4-hero-meta">{{summaryMeta}}</text>
+    </surface-card>
+
+    <section-title title="{{t.coursesTitle}}" meta="{{activeTermCountText}}" />
+
+    <view class="ds-list" wx:if="{{activeGradeRows.length}}">
+      <view class="ds-list-row grade_row" wx:for="{{activeGradeRows}}" wx:key="rowKey">
+        <text class="grade_row_name">{{item.gradeName}}</text>
+        <text class="grade_row_meta" wx:if="{{item.metaText}}">{{item.metaText}}</text>
+        <text class="grade_row_score ds-num">{{item.gradeScore}}</text>
+      </view>
+    </view>
+
+    <view class="grade_empty" wx:else>
+      <empty-state category="study">
+        <text class="grade_empty_text">{{t.emptyTerm}}</text>
+      </empty-state>
     </view>
   </block>
 </view>
-
-<view class="container">
-
-  <view block class="page__bd" wx:if="{{firstTermGradeList && secondTermGradeList}}">
-    <view class="weui-cells__title">{{t.firstTerm}}</view>
-    <view class="weui-cells weui-cells_after-title">
-      <view class="weui-cell" wx:for="{{firstTermGradeList}}" wx:for-item="item" wx:key="item-key">
-        <view class="weui-cell__bd">{{item.gradeName}}</view>
-        <view class="weui-cell__ft">{{item.gradeScore}}</view>
-      </view>
-    </view>
-    <view class="weui-cells__title">{{t.secondTerm}}</view>
-    <view class="weui-cells weui-cells_after-title">
-      <view class="weui-cell" wx:for="{{secondTermGradeList}}" wx:for-item="item" wx:key="item-key">
-        <view class="weui-cell__bd">{{item.gradeName}}</view>
-        <view class="weui-cell__ft">{{item.gradeScore}}</view>
-      </view>
-    </view>
-  </view>
-</view></view>

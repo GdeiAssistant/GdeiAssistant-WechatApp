@@ -75,6 +75,14 @@ const FEATURE_DEFS = [
     section: 'campus'
   },
   {
+    id: 'pe',
+    titleKey: 'features.pe.title',
+    descKey: 'features.pe.desc',
+    icon: '/image/mono/pe.png',
+    page: '/subpackages/campus/pe/pe',
+    section: 'campus'
+  },
+  {
     id: 'collection',
     titleKey: 'features.collection.title',
     descKey: 'features.collection.desc',
@@ -184,6 +192,7 @@ const SECTION_DEFS = [
       'spare',
       'card',
       'evaluate',
+      'pe',
       'collection',
       'data'
     ]

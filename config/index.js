@@ -1,3 +1,16 @@
+const DEFAULT_PE_EXTERNAL_URL =
+  'https://open.weixin.qq.com/connect/oauth2/authorize?appid=wxa2d196aa4b8a7600&redirect_uri=http%3A%2F%2F5itsn.com%2FWeixin%2FOAuth2%2FUserInfoCallback&response_type=code&scope=snsapi_userinfo&state=TestUrlTestResult&connect_redirect=1#wechat_redirect'
+
+function resolvePeExternalUrl() {
+  if (typeof process !== 'undefined' && process.env && process.env.VITE_PE_EXTERNAL_URL) {
+    const configured = String(process.env.VITE_PE_EXTERNAL_URL).trim()
+    if (configured) {
+      return configured
+    }
+  }
+  return DEFAULT_PE_EXTERNAL_URL
+}
+
 const ENV_CONFIG = {
   dev: {
     resourceDomain: 'http://localhost:8080/',
@@ -116,10 +129,14 @@ function resolveResourceDomain(currentEnv) {
 const miniProgramEnvVersion = resolveMiniProgramEnvVersion()
 const currentEnv = resolveCurrentEnv(miniProgramEnvVersion)
 const envConfig = ENV_CONFIG[currentEnv] || ENV_CONFIG.prod
+const PE_EXTERNAL_URL = resolvePeExternalUrl()
 
 module.exports = {
   currentEnv,
   allowRuntimeDebugOptions: resolveAllowRuntimeDebugOptions(currentEnv, miniProgramEnvVersion),
   ...envConfig,
-  resourceDomain: resolveResourceDomain(currentEnv)
+  resourceDomain: resolveResourceDomain(currentEnv),
+  DEFAULT_PE_EXTERNAL_URL,
+  PE_EXTERNAL_URL,
+  peExternalUrl: PE_EXTERNAL_URL
 }

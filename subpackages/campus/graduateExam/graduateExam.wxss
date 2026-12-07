@@ -1,1 +1,12 @@
-@import "../../../common/lib/weui.wxss";
+.grad_actions {
+  margin-top: 8rpx;
+}
+
+.grad_detail_list {
+  margin-top: 20rpx;
+}
+
+.grad_score_val {
+  font-weight: 600;
+  color: var(--color-primary-ink);
+}

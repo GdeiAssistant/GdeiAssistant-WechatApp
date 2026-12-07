@@ -139,6 +139,7 @@ Page({
     firstClass: null,
     otherClasses: [],
     otherCountText: '',
+    allClassesEnded: false,
     todayClassCount: 0,
     todayClassCountText: '',
     scheduleLoaded: false,
@@ -166,6 +167,112 @@ Page({
       deliveryPending: 0
     },
     checklistErrors: {}
+  },
+
+  clearNextClassTimer: function () {
+    if (this._nextClassTimer && typeof clearTimeout === 'function') {
+      clearTimeout(this._nextClassTimer)
+    }
+    this._nextClassTimer = null
+  },
+
+  scheduleNextClassEvaluation: function () {
+    this.clearNextClassTimer()
+    if (
+      this._isVisible === false ||
+      !this.data.scheduleLoaded ||
+      !this._sectionTimes ||
+      typeof setTimeout !== 'function'
+    ) {
+      return
+    }
+    var summary = homeSchedule.selectTodayCourseSummary(
+      this.data.scheduleList,
+      this._now,
+      i18n.getCurrentLocale(),
+      this._sectionTimes
+    )
+    if (!summary || !summary.nextReevaluateAt) {
+      return
+    }
+    var nowMs =
+      this._now !== undefined && this._now !== null
+        ? this._now instanceof Date
+          ? this._now.getTime()
+          : Number(this._now)
+        : Date.now()
+    var delay = summary.nextReevaluateAt - nowMs
+    if (delay <= 0) {
+      return
+    }
+    var page = this
+    this._nextClassTimer = setTimeout(function () {
+      page._nextClassTimer = null
+      if (page._isVisible === false) {
+        return
+      }
+      page.reevaluateTodayCourses()
+    }, delay)
+  },
+
+  reevaluateTodayCourses: function () {
+    if (!this.data.scheduleLoaded) {
+      return
+    }
+    var locale = i18n.getCurrentLocale()
+    var todayView = homeSchedule.buildTodayView({
+      scheduleList: this.data.scheduleList,
+      scheduleLoaded: true,
+      now: this._now,
+      locale: locale,
+      week: this.data.weekKnown ? this.data.currentWeek : 0,
+      nickname: this.data.nickname,
+      sectionTimes: this._sectionTimes
+    })
+    this.setData(todayView)
+    this.scheduleNextClassEvaluation()
+  },
+
+  loadSectionTimes: function () {
+    if (typeof campusApi.getSectionTimes !== 'function') {
+      return
+    }
+    var currentToken = typeof auth.getSessionToken === 'function' ? auth.getSessionToken() : ''
+    if (this._sectionTimesLoaded && this._sectionTimesToken === currentToken) {
+      return
+    }
+    if (this._sectionTimesInflight && this._sectionTimesInflightToken === currentToken) {
+      return
+    }
+    var page = this
+    var requestId = (page._sectionTimesRequestId || 0) + 1
+    page._sectionTimesRequestId = requestId
+    page._sectionTimesInflight = true
+    page._sectionTimesInflightToken = currentToken
+    try {
+      Promise.resolve(campusApi.getSectionTimes())
+        .then(function (res) {
+          if (page._sectionTimesRequestId !== requestId) {
+            return
+          }
+          page._sectionTimesInflight = false
+          if (res && res.success && homeSchedule.isValidSectionTimes(res.data)) {
+            page._sectionTimes = res.data
+            page._sectionTimesLoaded = true
+            page._sectionTimesToken = currentToken
+            if (page.data.scheduleLoaded) {
+              page.reevaluateTodayCourses()
+            }
+          }
+        })
+        .catch(function () {
+          if (page._sectionTimesRequestId === requestId) {
+            page._sectionTimesInflight = false
+          }
+        })
+    } catch (error) {
+      page._sectionTimesInflight = false
+    }
   },
 
   refreshGreeting: function () {
@@ -203,7 +310,8 @@ Page({
       now: this._now,
       locale: locale,
       week: this.data.weekKnown ? this.data.currentWeek : 0,
-      nickname: this.data.nickname
+      nickname: this.data.nickname,
+      sectionTimes: this._sectionTimes
     })
     if (!this.data.scheduleLoaded) {
       todayView.todayClassCountText = scheduleStateText
@@ -244,6 +352,7 @@ Page({
             categoryService: i18n.t('home.categoryService'),
             categoryLife: i18n.t('home.categoryLife'),
             nextClassTitle: i18n.t('home.nextClassTitle'),
+            allClassesEnded: i18n.t('home.allClassesEnded'),
             otherClasses: i18n.t('home.otherClasses'),
             openWeek: i18n.t('home.openWeek'),
             todayUnavailable: i18n.t('home.todayUnavailable'),
@@ -573,6 +682,7 @@ Page({
 
   applyScheduleFailure: function () {
     var failedText = i18n.t('common.loadFailed')
+    this.clearNextClassTimer()
     this._scheduleDateKey = ''
     this._scheduleWeekKey = ''
     this.setData({
@@ -584,6 +694,7 @@ Page({
       firstClass: null,
       otherClasses: [],
       otherCountText: '',
+      allClassesEnded: false,
       weekKnown: false,
       weekRuler: [],
       weekRulerLabel: '',
@@ -597,6 +708,7 @@ Page({
   },
 
   applyScheduleUnavailable: function () {
+    this.clearNextClassTimer()
     this._scheduleDateKey = ''
     this._scheduleWeekKey = ''
     this.setData({
@@ -608,6 +720,7 @@ Page({
       firstClass: null,
       otherClasses: [],
       otherCountText: '',
+      allClassesEnded: false,
       weekKnown: false,
       weekRuler: [],
       weekRulerLabel: '',
@@ -634,7 +747,8 @@ Page({
       now: this._now,
       locale: locale,
       week: week,
-      nickname: this.data.nickname
+      nickname: this.data.nickname,
+      sectionTimes: this._sectionTimes
     })
 
     this._scheduleDateKey = dateState.dateKey
@@ -658,6 +772,7 @@ Page({
         todayView
       )
     )
+    this.scheduleNextClassEvaluation()
   },
 
   syncScheduleForDate: function () {
@@ -673,6 +788,7 @@ Page({
       dateState.weekKey &&
       this._scheduleWeekKey !== dateState.weekKey
     ) {
+      this.clearNextClassTimer()
       this._scheduleDateKey = ''
       this._scheduleWeekKey = ''
       this.setData(
@@ -708,9 +824,11 @@ Page({
           now: this._now,
           locale: locale,
           week: this.data.weekKnown ? this.data.currentWeek : 0,
-          nickname: this.data.nickname
+          nickname: this.data.nickname,
+          sectionTimes: this._sectionTimes
         })
       )
+      this.scheduleNextClassEvaluation()
       return { dateChanged: true, weekChanged: false }
     }
 
@@ -742,6 +860,8 @@ Page({
     var change = this.syncScheduleForDate()
     if (change.weekChanged) {
       this.loadEditorialSummary()
+    } else if (this.data.scheduleLoaded) {
+      this.reevaluateTodayCourses()
     }
   },
 
@@ -841,6 +961,7 @@ Page({
       scheduleFailed: false,
       scheduleUnavailable: false
     })
+    this.loadSectionTimes()
     this.loadEditorialSummary()
   },
 
@@ -887,10 +1008,12 @@ Page({
 
   onHide: function () {
     this._isVisible = false
+    this.clearNextClassTimer()
   },
 
   onUnload: function () {
     this._isVisible = false
+    this.clearNextClassTimer()
     if (this._handleAppShow && typeof wx.offAppShow === 'function') {
       wx.offAppShow(this._handleAppShow)
       this._handleAppShow = null
@@ -903,6 +1026,8 @@ Page({
     tabBarUtil.syncTabBar(this, 0)
     this.syncScheduleForDate()
     this.refreshI18n()
+    this.scheduleNextClassEvaluation()
+    this.loadSectionTimes()
     this.loadProfile()
     this.loadInboxStatus()
     this.loadHomeSections()

@@ -1,79 +1,107 @@
-<view class="page__bd {{themeClass}}" style="{{fontStyle}}">
-  <view class="weui-toptips weui-toptips_warn" wx:if="{{errorMessage}}">{{errorMessage}}</view>
+<view class="v4-page grad-page {{themeClass}}" style="{{fontStyle}}">
+  <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
 
-  <view class="container" wx:if="{{!result}}">
-    <view class="weui-cells__title">{{t.queryInfo}}</view>
-    <view class="weui-cells weui-cells_after-title">
-      <view class="weui-cell weui-cell_input">
-        <view class="weui-cell__hd">
-          <view class="weui-label">{{t.nameLabel}}</view>
-        </view>
-        <view class="weui-cell__bd">
-          <input value="{{name}}" data-field="name" bindinput="setFieldValue" class="weui-input" placeholder="{{t.namePlaceholder}}" />
-        </view>
-      </view>
-      <view class="weui-cell weui-cell_input">
-        <view class="weui-cell__hd">
-          <view class="weui-label">{{t.examNumberLabel}}</view>
-        </view>
-        <view class="weui-cell__bd">
-          <input value="{{examNumber}}" data-field="examNumber" bindinput="setFieldValue" class="weui-input" placeholder="{{t.examNumberPlaceholder}}" />
-        </view>
-      </view>
-      <view class="weui-cell weui-cell_input">
-        <view class="weui-cell__hd">
-          <view class="weui-label">{{t.idNumberLabel}}</view>
-        </view>
-        <view class="weui-cell__bd">
-          <input value="{{idNumber}}" data-field="idNumber" bindinput="setFieldValue" class="weui-input" placeholder="{{t.idNumberPlaceholder}}" />
-        </view>
-      </view>
-    </view>
-
-    <view class="btn-area">
-      <button type="primary" disabled="{{loading}}" bindtap="submitQuery">{{t.queryButton}}</button>
+  <view class="v4-plaque">
+    <view class="v4-plaque-main">
+      <text class="v4-plaque-eyebrow">{{t.queryInfo}}</text>
+      <text class="v4-plaque-title">{{t.navTitle}}</text>
     </view>
   </view>
 
-  <view class="container" wx:if="{{result}}">
-    <view class="weui-cells__title">{{t.resultTitle}}</view>
-    <view class="weui-cells weui-cells_after-title">
-      <view class="weui-cell">
-        <view class="weui-cell__bd">{{t.resultName}}</view>
-        <view class="weui-cell__ft">{{result.name}}</view>
-      </view>
-      <view class="weui-cell">
-        <view class="weui-cell__bd">{{t.signUpNumber}}</view>
-        <view class="weui-cell__ft">{{result.signUpNumber}}</view>
-      </view>
-      <view class="weui-cell">
-        <view class="weui-cell__bd">{{t.resultExamNumber}}</view>
-        <view class="weui-cell__ft">{{result.examNumber}}</view>
-      </view>
-      <view class="weui-cell">
-        <view class="weui-cell__bd">{{t.totalScore}}</view>
-        <view class="weui-cell__ft">{{result.totalScore}}</view>
-      </view>
-      <view class="weui-cell">
-        <view class="weui-cell__bd">{{t.firstScore}}</view>
-        <view class="weui-cell__ft">{{result.firstScore}}</view>
-      </view>
-      <view class="weui-cell">
-        <view class="weui-cell__bd">{{t.secondScore}}</view>
-        <view class="weui-cell__ft">{{result.secondScore}}</view>
-      </view>
-      <view class="weui-cell">
-        <view class="weui-cell__bd">{{t.thirdScore}}</view>
-        <view class="weui-cell__ft">{{result.thirdScore}}</view>
-      </view>
-      <view class="weui-cell">
-        <view class="weui-cell__bd">{{t.fourthScore}}</view>
-        <view class="weui-cell__ft">{{result.fourthScore}}</view>
+  <view class="v4-form" wx:if="{{!result}}">
+    <view class="v4-field-group">
+      <text class="v4-field-label">{{t.nameLabel}}</text>
+      <view class="v4-field">
+        <input
+          value="{{name}}"
+          data-field="name"
+          bindinput="setFieldValue"
+          class="v4-field-input"
+          placeholder="{{t.namePlaceholder}}"
+          placeholder-class="input-placeholder"
+        />
       </view>
     </view>
 
-    <view class="btn-area">
-      <button type="primary" bindtap="resetQuery">{{t.reQuery}}</button>
+    <view class="v4-field-group">
+      <text class="v4-field-label">{{t.examNumberLabel}}</text>
+      <view class="v4-field">
+        <input
+          value="{{examNumber}}"
+          data-field="examNumber"
+          bindinput="setFieldValue"
+          class="v4-field-input tabular-num"
+          placeholder="{{t.examNumberPlaceholder}}"
+          placeholder-class="input-placeholder"
+        />
+      </view>
+    </view>
+
+    <view class="v4-field-group">
+      <text class="v4-field-label">{{t.idNumberLabel}}</text>
+      <view class="v4-field">
+        <input
+          value="{{idNumber}}"
+          data-field="idNumber"
+          bindinput="setFieldValue"
+          class="v4-field-input tabular-num"
+          placeholder="{{t.idNumberPlaceholder}}"
+          placeholder-class="input-placeholder"
+        />
+      </view>
+    </view>
+
+    <view class="v4-actions grad_actions">
+      <button class="v4-btn" type="primary" disabled="{{loading}}" bindtap="submitQuery">{{t.queryButton}}</button>
     </view>
   </view>
+
+  <block wx:if="{{result}}">
+    <section-title title="{{t.resultTitle}}" />
+
+    <surface-card>
+      <text class="v4-hero-eyebrow">{{result.name}} · {{t.totalScore}}</text>
+      <text class="v4-hero-number ds-num">{{result.totalScore}}</text>
+      <text class="v4-hero-meta tabular-num">{{t.firstScore}} {{result.firstScore}} · {{t.secondScore}} {{result.secondScore}} · {{t.thirdScore}} {{result.thirdScore}} · {{t.fourthScore}} {{result.fourthScore}}</text>
+    </surface-card>
+
+    <view class="ds-list grad_detail_list">
+      <view class="v4-kv-row">
+        <text class="v4-kv-label">{{t.resultName}}</text>
+        <text class="v4-kv-value">{{result.name}}</text>
+      </view>
+      <view class="v4-kv-row">
+        <text class="v4-kv-label">{{t.signUpNumber}}</text>
+        <text class="v4-kv-value tabular-num">{{result.signUpNumber}}</text>
+      </view>
+      <view class="v4-kv-row">
+        <text class="v4-kv-label">{{t.resultExamNumber}}</text>
+        <text class="v4-kv-value tabular-num">{{result.examNumber}}</text>
+      </view>
+      <view class="v4-kv-row">
+        <text class="v4-kv-label">{{t.totalScore}}</text>
+        <text class="v4-kv-value ds-num grad_score_val">{{result.totalScore}}</text>
+      </view>
+      <view class="v4-kv-row">
+        <text class="v4-kv-label">{{t.firstScore}}</text>
+        <text class="v4-kv-value ds-num">{{result.firstScore}}</text>
+      </view>
+      <view class="v4-kv-row">
+        <text class="v4-kv-label">{{t.secondScore}}</text>
+        <text class="v4-kv-value ds-num">{{result.secondScore}}</text>
+      </view>
+      <view class="v4-kv-row">
+        <text class="v4-kv-label">{{t.thirdScore}}</text>
+        <text class="v4-kv-value ds-num">{{result.thirdScore}}</text>
+      </view>
+      <view class="v4-kv-row">
+        <text class="v4-kv-label">{{t.fourthScore}}</text>
+        <text class="v4-kv-value ds-num">{{result.fourthScore}}</text>
+      </view>
+    </view>
+
+    <view class="v4-actions">
+      <button class="v4-btn" type="primary" bindtap="resetQuery">{{t.reQuery}}</button>
+    </view>
+  </block>
 </view>

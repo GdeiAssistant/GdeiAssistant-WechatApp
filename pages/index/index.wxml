@@ -72,6 +72,11 @@
         <view class="home_next_retry" bindtap="retrySchedule" hover-class="home_next_retry_active">{{t.retry}}</view>
       </view>
 
+      <view class="home_next_state" wx:elif="{{scheduleLoaded && allClassesEnded}}" bindtap="openSchedule">
+        <text class="home_next_state_text">{{t.allClassesEnded}}</text>
+        <text class="home_next_link">{{t.openWeek}} ›</text>
+      </view>
+
       <view class="home_next_state" wx:elif="{{scheduleLoaded}}" bindtap="openSchedule">
         <text class="home_next_state_text">{{t.noAgendaToday}}</text>
         <text class="home_next_link">{{t.openWeek}} ›</text>

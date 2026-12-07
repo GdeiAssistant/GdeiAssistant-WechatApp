@@ -293,10 +293,115 @@ function buildWeekRuler(currentWeek, totalWeeks) {
   return ticks
 }
 
-function enrichScheduleItem(item, index, locale) {
+function parseClockTime(value) {
+  if (typeof value !== 'string') {
+    return null
+  }
+  const match = value.trim().match(/^(\d{2}):(\d{2})$/)
+  if (!match) {
+    return null
+  }
+  const hour = Number(match[1])
+  const minute = Number(match[2])
+  if (hour < 0 || hour > 23 || minute < 0 || minute > 59) {
+    return null
+  }
+  return {
+    hour: hour,
+    minute: minute,
+    totalMinutes: hour * 60 + minute,
+    text: match[1] + ':' + match[2]
+  }
+}
+
+function buildDefaultCampusPeriodMap(sectionTimes) {
+  if (!sectionTimes || typeof sectionTimes !== 'object') {
+    return null
+  }
+  const defaultCampusId = sectionTimes.defaultCampus
+  const campuses = sectionTimes.campuses
+  if (!defaultCampusId || !Array.isArray(campuses) || campuses.length === 0) {
+    return null
+  }
+  const campus = campuses.find(function (item) {
+    return item && item.id === defaultCampusId
+  })
+  if (!campus || !Array.isArray(campus.periods) || campus.periods.length === 0) {
+    return null
+  }
+  const periodMap = {}
+  let count = 0
+  campus.periods.forEach(function (period) {
+    if (!period || typeof period !== 'object') {
+      return
+    }
+    const num = Number(period.number)
+    const startTime = parseClockTime(period.start)
+    const endTime = parseClockTime(period.end)
+    if (!Number.isInteger(num) || num <= 0 || !startTime || !endTime) {
+      return
+    }
+    if (startTime.totalMinutes >= endTime.totalMinutes) {
+      return
+    }
+    periodMap[num] = {
+      number: num,
+      start: startTime.text,
+      end: endTime.text,
+      startTime: startTime,
+      endTime: endTime
+    }
+    count += 1
+  })
+  return count > 0 ? periodMap : null
+}
+
+function resolveCourseTimes(item, periodMap) {
+  if (!periodMap) {
+    return null
+  }
+  const startRow = getScheduleStartRow(item)
+  if (startRow === null || startRow < 0) {
+    return null
+  }
+  const length = getScheduleLength(item)
+  const firstNum = startRow + 1
+  const lastNum = startRow + length
+  for (let periodNum = firstNum; periodNum <= lastNum; periodNum += 1) {
+    if (!periodMap[periodNum]) {
+      return null
+    }
+  }
+  const firstPeriod = periodMap[firstNum]
+  const lastPeriod = periodMap[lastNum]
+  return {
+    start: firstPeriod.start,
+    end: lastPeriod.end,
+    startTime: firstPeriod.startTime,
+    endTime: lastPeriod.endTime
+  }
+}
+
+function beijingClockInstant(parts, clockTime) {
+  return Date.UTC(
+    parts.year,
+    parts.month - 1,
+    parts.day,
+    clockTime.hour - 8,
+    clockTime.minute,
+    0,
+    0
+  )
+}
+
+function enrichScheduleItem(item, index, locale, sectionTimes) {
+  const periodMap = buildDefaultCampusPeriodMap(sectionTimes)
+  const courseTimes = resolveCourseTimes(item, periodMap)
   return Object.assign({}, item, {
     sectionRange: formatSectionRange(item),
     sectionUnit: sectionUnit(locale),
+    startTime: courseTimes ? courseTimes.start : '',
+    endTime: courseTimes ? courseTimes.end : '',
     roomPlate: splitRoomPlate(item && item.scheduleLocation, locale),
     rowKey: index,
     isFirst: false
@@ -371,10 +476,17 @@ function classesForColumn(scheduleList, columnIndex) {
   })
 }
 
-function toFirstCourseCard(row, locale) {
+function toFirstCourseCard(row, locale, courseTimes) {
+  const hasStart = courseTimes && courseTimes.start
+  const eyebrow = hasStart
+    ? localize(locale, 'home.nextClassWithTime', { start: courseTimes.start }) ||
+      '下一节课 · ' + courseTimes.start
+    : courseTimes
+      ? localize(locale, 'home.nextClassUpcoming') || '下一节课'
+      : localize(locale, 'home.nextClassTitle') || '今日第一节'
   return {
     scheduleName: String((row && row.scheduleName) || '').trim(),
-    eyebrow: localize(locale, 'home.nextClassTitle') || '今日第一节',
+    eyebrow: eyebrow,
     metaLine: formatCourseMetaLine(row, locale),
     roomCode: row && row.roomPlate ? row.roomPlate.code : '',
     sectionRange: row ? row.sectionRange : ''
@@ -396,14 +508,19 @@ function toOtherCourseRow(row, index, locale) {
 }
 
 /**
- * Pick today's course card state for Home v4 purely by Beijing calendar date and
- * section order (never by clock time or hard-coded section start/end tables):
- * - `firstClass` is today's earliest course in section order.
- * - `otherClasses` lists the rest of today's courses in section order.
+ * Pick today's course card state for Home v4 in Beijing time:
+ * - When `sectionTimes` provides valid times for the default campus and every
+ *   one of today's courses has known period times, "下一节课" is the first
+ *   course whose end time is after `now`; when all have ended, `allClassesEnded`
+ *   is true and `firstClass` is null.
+ * - When `sectionTimes` is absent/invalid or any period of today's courses has
+ *   no known time, fall back to today's earliest course ("今日第一节") in
+ *   section order.
  */
-function selectTodayCourseSummary(scheduleList, now, locale) {
-  const parts = getBeijingParts(now)
-  const weekKey = getBeijingWeekKey(now)
+function selectTodayCourseSummary(scheduleList, now, locale, sectionTimes) {
+  const nowMs = toInstant(now)
+  const parts = getBeijingParts(nowMs)
+  const weekKey = getBeijingWeekKey(nowMs)
   const todayRows = buildAgendaRows(classesForColumn(scheduleList, parts.weekdayIndex), locale)
 
   if (todayRows.length === 0) {
@@ -412,6 +529,64 @@ function selectTodayCourseSummary(scheduleList, now, locale) {
       otherClasses: [],
       otherCountText: '',
       todayCount: 0,
+      allClassesEnded: false,
+      nextReevaluateAt: null,
+      dateKey: parts.dateKey,
+      weekKey: weekKey
+    }
+  }
+
+  const periodMap = buildDefaultCampusPeriodMap(sectionTimes)
+  let resolvedTimes = null
+  if (periodMap) {
+    const candidateTimes = todayRows.map(function (row) {
+      return resolveCourseTimes(row, periodMap)
+    })
+    if (
+      candidateTimes.every(function (entry) {
+        return entry !== null
+      })
+    ) {
+      resolvedTimes = candidateTimes
+    }
+  }
+
+  if (resolvedTimes) {
+    let nextIndex = -1
+    let nextEndInstant = null
+    for (let i = 0; i < todayRows.length; i += 1) {
+      const endInstant = beijingClockInstant(parts, resolvedTimes[i].endTime)
+      if (endInstant > nowMs) {
+        nextIndex = i
+        nextEndInstant = endInstant
+        break
+      }
+    }
+
+    if (nextIndex === -1) {
+      return {
+        firstClass: null,
+        otherClasses: [],
+        otherCountText: '',
+        todayCount: todayRows.length,
+        allClassesEnded: true,
+        nextReevaluateAt: null,
+        dateKey: parts.dateKey,
+        weekKey: weekKey
+      }
+    }
+
+    const upcomingOther = todayRows.slice(nextIndex + 1).map(function (row, index) {
+      return toOtherCourseRow(row, index, locale)
+    })
+
+    return {
+      firstClass: toFirstCourseCard(todayRows[nextIndex], locale, resolvedTimes[nextIndex]),
+      otherClasses: upcomingOther,
+      otherCountText: formatMoreClassesCount(upcomingOther.length, locale),
+      todayCount: todayRows.length,
+      allClassesEnded: false,
+      nextReevaluateAt: nextEndInstant,
       dateKey: parts.dateKey,
       weekKey: weekKey
     }
@@ -422,10 +597,12 @@ function selectTodayCourseSummary(scheduleList, now, locale) {
   })
 
   return {
-    firstClass: toFirstCourseCard(todayRows[0], locale),
+    firstClass: toFirstCourseCard(todayRows[0], locale, null),
     otherClasses: otherClasses,
     otherCountText: formatMoreClassesCount(otherClasses.length, locale),
     todayCount: todayRows.length,
+    allClassesEnded: false,
+    nextReevaluateAt: null,
     dateKey: parts.dateKey,
     weekKey: weekKey
   }
@@ -508,7 +685,7 @@ function buildTodayView(options) {
   const locale = i18n.normalizeLocale(opts.locale || i18n.getCurrentLocale())
   const list = Array.isArray(opts.scheduleList) ? opts.scheduleList : []
   const loaded = opts.scheduleLoaded !== false
-  const summary = selectTodayCourseSummary(loaded ? list : [], opts.now, locale)
+  const summary = selectTodayCourseSummary(loaded ? list : [], opts.now, locale, opts.sectionTimes)
   const header = formatHomeHeaderParts(opts.now, Number(opts.week) || 0, TOTAL_WEEKS, locale)
   return {
     todayDateText: formatHomeDate(locale, opts.now),
@@ -527,6 +704,7 @@ function buildTodayView(options) {
     firstClass: summary.firstClass,
     otherClasses: summary.otherClasses,
     otherCountText: summary.otherCountText,
+    allClassesEnded: summary.allClassesEnded,
     todayClassCount: summary.todayCount,
     todayClassCountText: loaded
       ? localize(locale, 'index.todayClassCount', { count: summary.todayCount })
@@ -534,7 +712,12 @@ function buildTodayView(options) {
   }
 }
 
+function isValidSectionTimes(sectionTimes) {
+  return buildDefaultCampusPeriodMap(sectionTimes) !== null
+}
+
 module.exports = {
+  isValidSectionTimes: isValidSectionTimes,
   buildTodayView: buildTodayView,
   getBeijingParts: getBeijingParts,
   getBeijingDayIndex: getBeijingDayIndex,

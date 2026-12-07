@@ -137,6 +137,7 @@ function buildRouteContracts(endpoints) {
 
     routeContract('campus.grade', 'GET', endpoints.campus.grade, { data: { year: 2025 } }),
     routeContract('campus.schedule', 'GET', endpoints.campus.schedule, { data: { week: 6 } }),
+    routeContract('campus.sectionTimes', 'GET', endpoints.campus.sectionTimes),
     routeContract('campus.cardInfo', 'GET', endpoints.campus.cardInfo),
     routeContract('campus.cardBill', 'POST', endpoints.campus.cardBill, {
       data: { year: 2026, month: 3, date: 15 }

@@ -1,19 +1,42 @@
-@import "../../../common/lib/weui.wxss";
+.cet_captcha_action {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
 
 .checkcode_image {
   width: 176rpx;
-  height: 68rpx;
+  height: 64rpx;
   border-radius: 12rpx;
   background-color: var(--color-surface-sunken);
 }
 
 .checkcode_mock {
-  min-width: 160rpx;
-  padding: 12rpx 24rpx;
+  min-width: 140rpx;
+  padding: 10rpx 22rpx;
   border-radius: var(--radius-full);
   background-color: var(--color-primary-soft);
   color: var(--color-primary-ink);
-  font-size: var(--font-meta);
+  font-size: calc(25rpx * var(--font-scale, 1));
   font-weight: 600;
   text-align: center;
+  line-height: 1.4;
+}
+
+.cet_actions {
+  margin-top: 8rpx;
+}
+
+.cet_sub_btn {
+  font-size: calc(27rpx * var(--font-scale, 1));
+  font-weight: 500;
+}
+
+.cet_detail_list {
+  margin-top: 20rpx;
+}
+
+.cet_score_val {
+  font-weight: 600;
+  color: var(--color-primary-ink);
 }

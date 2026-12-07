@@ -34,6 +34,7 @@ module.exports = {
   campus: {
     grade: '/api/grade',
     schedule: '/api/schedule',
+    sectionTimes: '/api/schedule/section-times',
     cardInfo: '/api/card/info',
     cardBill: '/api/card/query',
     evaluate: '/api/evaluate/submit',

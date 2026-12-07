@@ -1,0 +1,22 @@
+.pe_guide {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.pe_guide_lead {
+  color: var(--color-text-primary);
+  font-size: calc(32rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.pe_guide_hint {
+  color: var(--color-text-secondary);
+  font-size: calc(28rpx * var(--font-scale, 1));
+  line-height: 1.6;
+}
+
+.pe_copy_btn {
+  margin-top: 12rpx;
+}

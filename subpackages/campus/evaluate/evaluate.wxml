@@ -1,23 +1,36 @@
-<view block class="page__bd {{themeClass}}" style="{{fontStyle}}">
+<view class="v4-page evaluate-page {{themeClass}}" style="{{fontStyle}}">
+  <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
 
-  <view class="weui-toptips weui-toptips_warn" wx:if="{{errorMessage}}">{{errorMessage}}</view>
+  <view class="v4-plaque">
+    <view class="v4-plaque-main">
+      <text class="v4-plaque-eyebrow">{{t.shareTitle}}</text>
+      <text class="v4-plaque-title">{{t.navTitle}}</text>
+    </view>
+  </view>
 
   <form catchsubmit="formSubmit">
-
-    <view class="weui-cells__title">{{t.autoSubmitTitle}}</view>
-    <view class="weui-cells weui-cells_after-title">
-      <view class="weui-cell weui-cell_switch">
-        <view class="weui-cell__bd">{{t.autoSubmitLabel}}</view>
-        <view class="weui-cell__ft">
-          <switch checked="{{checked}}" color="{{themeColor || '#2F6B4F'}}" bindchange="changeSwitch" />
+    <surface-card>
+      <view class="eval_summary">
+        <view class="eval_summary_head">
+          <text class="v4-hero-eyebrow">{{t.autoSubmitTitle}}</text>
+          <text class="v4-pill-tag {{checked ? '' : 'v4-pill-tag--kapok'}}">{{checked ? t.modeDirect : t.modeDraft}}</text>
         </view>
+        <text class="eval_summary_title ds-serif">{{checked ? t.modeDirect : t.modeDraft}}</text>
+        <text class="v4-hero-meta">{{checked ? t.modeDirectHint : t.modeDraftHint}}</text>
+      </view>
+    </surface-card>
+
+    <section-title title="{{t.autoSubmitTitle}}" />
+
+    <view class="ds-list">
+      <view class="ds-list-row eval_switch_row">
+        <text class="eval_switch_label">{{t.autoSubmitLabel}}</text>
+        <switch checked="{{checked}}" color="{{themeColor || '#2F6B4F'}}" bindchange="changeSwitch" />
       </view>
     </view>
 
-    <view class="btn-area">
-      <button type="primary" disabled="{{loading}}" formType="submit">{{t.submitButton}}</button>
+    <view class="v4-actions">
+      <button class="v4-btn" type="primary" disabled="{{loading}}" formType="submit">{{t.submitButton}}</button>
     </view>
-
   </form>
-
 </view>

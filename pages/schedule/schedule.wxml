@@ -4,7 +4,7 @@
     return tpl.replace('{{week}}', week);
   }
   function formatWeekRange(min, max, tpl) {
-    if (!tpl) return '';
+    if (!tpl || !min || !max) return '';
     return tpl.replace('{{min}}', min).replace('{{max}}', max);
   }
   module.exports = {
@@ -13,11 +13,14 @@
   };
 </wxs>
 
-<view class="page__bd schedule-page {{themeClass}} {{langClass}}" style="{{fontStyle}}">
-  <view class="schedule_header">
-    <text class="schedule_title">{{t.title}}</text>
+<view class="v4-page schedule-page {{themeClass}} {{langClass}}" style="{{fontStyle}}">
+  <view class="v4-plaque schedule_header">
+    <view class="v4-plaque-main">
+      <text class="v4-plaque-eyebrow" wx:if="{{weekRulerLabel}}">{{weekRulerLabel}}</text>
+      <text class="v4-plaque-title">{{t.title}}</text>
+    </view>
     <picker bindchange="bindPickerChange" value="{{index}}" range="{{array}}">
-      <view class="schedule_week_button">
+      <view class="v4-plaque-action schedule_week_button">
         {{scheduleHelper.formatWeekButton(week, t.weekLabel)}}
       </view>
     </picker>
@@ -36,8 +39,8 @@
     </view>
   </view>
 
-  <!-- Seven-day strip: weekday label, Beijing date number and a class dot. -->
-  <view class="schedule_day_strip">
+  <!-- Seven-day strip: weekday label, Beijing serif date number and a class dot. -->
+  <view class="schedule_day_strip" wx:if="{{days.length}}">
     <view
       id="{{index}}"
       class="schedule_day {{activeIndex == index ? 'schedule_day--active' : ''}}"
@@ -46,10 +49,16 @@
       bindtap="tabClick"
     >
       <text class="schedule_day_week">{{item.weekday}}</text>
-      <text class="schedule_day_date tabular-num" wx:if="{{item.date}}">{{item.date}}</text>
+      <text class="schedule_day_date ds-serif tabular-num" wx:if="{{item.date}}">{{item.date}}</text>
       <view class="schedule_day_dot {{item.hasClasses ? 'schedule_day_dot--on' : ''}}"></view>
     </view>
   </view>
+
+  <section-title
+    wx:if="{{!loading && !loadFailed && !unavailable && selectedDayTitle}}"
+    title="{{selectedDayTitle}}"
+    meta="{{selectedDayMeta}}"
+  />
 
   <view class="schedule_panel">
     <view class="schedule_skeleton" wx:if="{{loading}}">
@@ -84,19 +93,23 @@
         wx:for="{{dayItems}}"
         wx:key="rowKey"
       >
-        <view class="schedule_row_lesson">
-          <view class="schedule_row_range tabular-num">
+        <view class="schedule_row_time">
+          <view class="schedule_row_range ds-serif tabular-num">
             <text class="schedule_row_value">{{item.sectionRange}}</text>
             <text class="schedule_row_unit" wx:if="{{item.sectionUnit}}">{{item.sectionUnit}}</text>
           </view>
-          <text class="schedule_first_label" wx:if="{{item.isFirst}}">{{t.firstClassToday}}</text>
+          <text class="schedule_row_clock tabular-num" wx:if="{{item.startTime}}">{{item.startTime}}</text>
         </view>
-        <view class="schedule_row_body">
-          <text class="schedule_row_name">{{item.scheduleName}}</text>
-          <text class="schedule_row_teacher" wx:if="{{item.scheduleTeacher}}">{{item.scheduleTeacher}}</text>
-          <view class="room_plate" wx:if="{{item.roomPlate}}">
-            <text class="room_plate_label">{{item.roomPlate.label}}</text>
-            <text class="room_plate_code">{{item.roomPlate.code}}</text>
+
+        <view class="schedule_card schedule_card--c{{item.toneIndex}}">
+          <view class="schedule_card_head">
+            <text class="schedule_row_name">{{item.scheduleName}}</text>
+            <text class="schedule_first_tag" wx:if="{{item.isFirst}}">{{t.firstClassToday}}</text>
+          </view>
+          <text class="schedule_row_meta" wx:if="{{item.metaLine}}">{{item.metaLine}}</text>
+          <view class="schedule_card_foot" wx:if="{{item.roomPlate || (item.minScheduleWeek && item.maxScheduleWeek)}}">
+            <text class="schedule_room_badge" wx:if="{{item.roomPlate}}">{{item.roomPlate.label}} {{item.roomPlate.code}}</text>
+            <text class="schedule_week_range tabular-num" wx:if="{{item.minScheduleWeek && item.maxScheduleWeek}}">{{scheduleHelper.formatWeekRange(item.minScheduleWeek, item.maxScheduleWeek, t.weekRange)}}</text>
           </view>
         </view>
       </view>

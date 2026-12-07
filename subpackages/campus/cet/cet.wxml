@@ -1,79 +1,122 @@
-<view class="page__bd {{themeClass}}" style="{{fontStyle}}">
-  <view class="weui-toptips weui-toptips_warn" wx:if="{{errorMessage}}">{{errorMessage}}</view>
+<view class="v4-page cet-page {{themeClass}}" style="{{fontStyle}}">
+  <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
 
-  <view class="container" wx:if="{{!result}}">
-    <view class="weui-cells__title">{{t.queryInfo}}</view>
-    <view class="weui-cells weui-cells_after-title">
-      <view class="weui-cell weui-cell_input">
-        <view class="weui-cell__hd">
-          <view class="weui-label">{{t.ticketNumber}}</view>
-        </view>
-        <view class="weui-cell__bd">
-          <input value="{{ticketNumber}}" data-field="ticketNumber" bindinput="setFieldValue" class="weui-input" maxlength="15" type="number" placeholder="{{t.ticketPlaceholder}}" />
-        </view>
-      </view>
-      <view class="weui-cell weui-cell_input">
-        <view class="weui-cell__hd">
-          <view class="weui-label">{{t.name}}</view>
-        </view>
-        <view class="weui-cell__bd">
-          <input value="{{name}}" data-field="name" bindinput="setFieldValue" class="weui-input" maxlength="20" type="text" placeholder="{{t.namePlaceholder}}" />
-        </view>
-      </view>
-      <view class="weui-cell weui-cell_input">
-        <view class="weui-cell__hd">
-          <view class="weui-label">{{t.captcha}}</view>
-        </view>
-        <view class="weui-cell__bd">
-          <input value="{{checkcode}}" data-field="checkcode" bindinput="setFieldValue" class="weui-input" maxlength="10" type="text" placeholder="{{t.captchaPlaceholder}}" />
-        </view>
-        <view class="weui-cell__ft">
-          <image wx:if="{{checkcodeImage}}" bindtap="loadCheckcodeImage" class="checkcode_image" src="{{checkcodeImage}}" mode="aspectFit"></image>
-          <view wx:elif="{{mockCaptchaHint}}" bindtap="loadCheckcodeImage" class="checkcode_mock">{{mockCaptchaHint}}</view>
-          <view wx:else bindtap="loadCheckcodeImage" class="checkcode_mock">{{t.refresh}}</view>
-        </view>
-      </view>
-    </view>
-
-    <view class="btn-area">
-      <button type="primary" disabled="{{loading}}" bindtap="submitQuery">{{t.query}}</button>
-      <button type="default" disabled="{{loading}}" bindtap="saveTicketNumber">{{t.saveTicket}}</button>
-      <button type="default" disabled="{{loading}}" bindtap="loadSavedNumber">{{t.loadSavedTicket}}</button>
+  <view class="v4-plaque">
+    <view class="v4-plaque-main">
+      <text class="v4-plaque-eyebrow">{{t.queryInfo}}</text>
+      <text class="v4-plaque-title">{{t.navTitle}}</text>
     </view>
   </view>
 
-  <view class="container" wx:if="{{result}}">
-    <view class="weui-msg">
-      <view class="weui-text-area">
-        <view class="weui-msg__title">{{result.name}}</view>
-        <view class="weui-msg__desc">{{t.examType}}{{result.type}}</view>
-        <view class="weui-msg__desc">{{t.school}}{{result.school}}</view>
-        <view class="weui-msg__desc">{{t.admissionCard}}{{result.admissionCard}}</view>
+  <view class="v4-form" wx:if="{{!result}}">
+    <view class="v4-field-group">
+      <text class="v4-field-label">{{t.ticketNumber}}</text>
+      <view class="v4-field">
+        <input
+          value="{{ticketNumber}}"
+          data-field="ticketNumber"
+          bindinput="setFieldValue"
+          class="v4-field-input tabular-num"
+          maxlength="15"
+          type="number"
+          placeholder="{{t.ticketPlaceholder}}"
+          placeholder-class="input-placeholder"
+        />
       </view>
     </view>
 
-    <view class="weui-cells__title">{{t.scoreInfo}}</view>
-    <view class="weui-cells weui-cells_after-title">
-      <view class="weui-cell">
-        <view class="weui-cell__bd">{{t.totalScore}}</view>
-        <view class="weui-cell__ft">{{result.totalScore}}</view>
-      </view>
-      <view class="weui-cell">
-        <view class="weui-cell__bd">{{t.listening}}</view>
-        <view class="weui-cell__ft">{{result.listeningScore}}</view>
-      </view>
-      <view class="weui-cell">
-        <view class="weui-cell__bd">{{t.reading}}</view>
-        <view class="weui-cell__ft">{{result.readingScore}}</view>
-      </view>
-      <view class="weui-cell">
-        <view class="weui-cell__bd">{{t.writingTranslation}}</view>
-        <view class="weui-cell__ft">{{result.writingAndTranslatingScore}}</view>
+    <view class="v4-field-group">
+      <text class="v4-field-label">{{t.name}}</text>
+      <view class="v4-field">
+        <input
+          value="{{name}}"
+          data-field="name"
+          bindinput="setFieldValue"
+          class="v4-field-input"
+          maxlength="20"
+          type="text"
+          placeholder="{{t.namePlaceholder}}"
+          placeholder-class="input-placeholder"
+        />
       </view>
     </view>
 
-    <view class="btn-area">
-      <button type="primary" bindtap="resetQuery">{{t.queryAgain}}</button>
+    <view class="v4-field-group">
+      <text class="v4-field-label">{{t.captcha}}</text>
+      <view class="v4-field">
+        <input
+          value="{{checkcode}}"
+          data-field="checkcode"
+          bindinput="setFieldValue"
+          class="v4-field-input"
+          maxlength="10"
+          type="text"
+          placeholder="{{t.captchaPlaceholder}}"
+          placeholder-class="input-placeholder"
+        />
+        <view class="cet_captcha_action" bindtap="loadCheckcodeImage">
+          <image wx:if="{{checkcodeImage}}" class="checkcode_image" src="{{checkcodeImage}}" mode="aspectFit" />
+          <view wx:elif="{{mockCaptchaHint}}" class="checkcode_mock">{{mockCaptchaHint}}</view>
+          <view wx:else class="checkcode_mock">{{t.refresh}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="v4-actions cet_actions">
+      <button class="v4-btn" type="primary" disabled="{{loading}}" bindtap="submitQuery">{{t.query}}</button>
+      <view class="v4-actions-row">
+        <button class="v4-btn v4-btn-secondary cet_sub_btn" type="default" disabled="{{loading}}" bindtap="saveTicketNumber">{{t.saveTicket}}</button>
+        <button class="v4-btn v4-btn-secondary cet_sub_btn" type="default" disabled="{{loading}}" bindtap="loadSavedNumber">{{t.loadSavedTicket}}</button>
+      </view>
     </view>
   </view>
+
+  <block wx:if="{{result}}">
+    <section-title title="{{t.scoreInfo}}" />
+
+    <surface-card>
+      <text class="v4-hero-eyebrow">{{result.type}} · {{result.school}}</text>
+      <text class="v4-hero-number ds-num">{{result.totalScore}}</text>
+      <text class="v4-hero-meta tabular-num">{{t.listening}} {{result.listeningScore}} · {{t.reading}} {{result.readingScore}} · {{t.writingTranslation}} {{result.writingAndTranslatingScore}}</text>
+    </surface-card>
+
+    <view class="ds-list cet_detail_list">
+      <view class="v4-kv-row">
+        <text class="v4-kv-label">{{t.name}}</text>
+        <text class="v4-kv-value">{{result.name}}</text>
+      </view>
+      <view class="v4-kv-row">
+        <text class="v4-kv-label">{{t.examType}}</text>
+        <text class="v4-kv-value">{{result.type}}</text>
+      </view>
+      <view class="v4-kv-row">
+        <text class="v4-kv-label">{{t.school}}</text>
+        <text class="v4-kv-value">{{result.school}}</text>
+      </view>
+      <view class="v4-kv-row">
+        <text class="v4-kv-label">{{t.admissionCard}}</text>
+        <text class="v4-kv-value tabular-num">{{result.admissionCard}}</text>
+      </view>
+      <view class="v4-kv-row">
+        <text class="v4-kv-label">{{t.totalScore}}</text>
+        <text class="v4-kv-value ds-num cet_score_val">{{result.totalScore}}</text>
+      </view>
+      <view class="v4-kv-row">
+        <text class="v4-kv-label">{{t.listening}}</text>
+        <text class="v4-kv-value ds-num">{{result.listeningScore}}</text>
+      </view>
+      <view class="v4-kv-row">
+        <text class="v4-kv-label">{{t.reading}}</text>
+        <text class="v4-kv-value ds-num">{{result.readingScore}}</text>
+      </view>
+      <view class="v4-kv-row">
+        <text class="v4-kv-label">{{t.writingTranslation}}</text>
+        <text class="v4-kv-value ds-num">{{result.writingAndTranslatingScore}}</text>
+      </view>
+    </view>
+
+    <view class="v4-actions">
+      <button class="v4-btn" type="primary" bindtap="resetQuery">{{t.queryAgain}}</button>
+    </view>
+  </block>
 </view>

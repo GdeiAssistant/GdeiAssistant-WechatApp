@@ -1,17 +1,71 @@
-@import "../../common/lib/weui.wxss";
-
-.spare_preview {
-  margin-top: 24rpx;
+.spare_seating_grid {
+  display: flex;
+  gap: 20rpx;
 }
 
-.spare_preview .weui-form-preview__value_in-hd {
-  font-family: var(--font-serif);
-  font-size: 38rpx;
+.spare_seating_field {
+  flex: 1;
+  min-width: 0;
+}
+
+.spare_field_surface {
+  background-color: var(--color-bg-primary);
+}
+
+.spare_row {
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.spare_row_main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.spare_row_head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12rpx;
+}
+
+.spare_row_name {
+  color: var(--color-text-primary);
+  font-size: calc(30rpx * var(--font-scale, 1));
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.spare_row_number {
+  color: var(--color-text-secondary);
+  font-size: calc(24rpx * var(--font-scale, 1));
+  line-height: 1.3;
+}
+
+.spare_row_meta,
+.spare_row_cap {
+  color: var(--color-text-secondary);
+  font-size: calc(25rpx * var(--font-scale, 1));
+  line-height: 1.45;
+}
+
+.spare_row_free {
+  flex-shrink: 0;
   color: var(--color-primary-ink);
+  font-size: calc(26rpx * var(--font-scale, 1));
+  font-weight: 500;
+  white-space: nowrap;
 }
 
-.spare_preview .weui-form-preview__item + .weui-form-preview__item {
-  border-top: 1rpx solid var(--color-divider);
-  padding-top: 12rpx;
-  margin-top: 4rpx;
+.spare_empty {
+  padding: 40rpx 0;
+}
+
+.spare_empty_text {
+  color: var(--color-text-secondary);
+  font-size: calc(26rpx * var(--font-scale, 1));
 }

@@ -15,6 +15,10 @@ Page({
         navTitle: i18n.t('evaluatePage.navTitle'),
         autoSubmitTitle: i18n.t('evaluatePage.autoSubmitTitle'),
         autoSubmitLabel: i18n.t('evaluatePage.autoSubmitLabel'),
+        modeDirect: i18n.t('evaluatePage.modeDirect'),
+        modeDraft: i18n.t('evaluatePage.modeDraft'),
+        modeDirectHint: i18n.t('evaluatePage.modeDirectHint'),
+        modeDraftHint: i18n.t('evaluatePage.modeDraftHint'),
         submitButton: i18n.t('evaluatePage.submitButton'),
         successTitle: i18n.t('evaluatePage.successTitle'),
         successWithSubmit: i18n.t('evaluatePage.successWithSubmit'),
@@ -26,35 +30,46 @@ Page({
   },
   data: {
     themeClass: '',
+    themeColor: '#2F6B4F',
+    fontStyle: '',
     t: {},
     checked: false,
     loading: false,
     errorMessage: null
   },
 
-  formSubmit: function() {
-    pageUtils.runWithNavigationLoading(this, () => {
-      return campusApi.evaluate(this.data.checked)
-    }).then((result) => {
-      if (result.success) {
-        if (this.data.checked) {
-          utils.showModal(i18n.t('evaluatePage.successTitle'), i18n.t('evaluatePage.successWithSubmit'))
+  formSubmit: function () {
+    pageUtils
+      .runWithNavigationLoading(this, () => {
+        return campusApi.evaluate(this.data.checked)
+      })
+      .then((result) => {
+        if (result.success) {
+          if (this.data.checked) {
+            utils.showModal(
+              i18n.t('evaluatePage.successTitle'),
+              i18n.t('evaluatePage.successWithSubmit')
+            )
+          } else {
+            utils.showModal(
+              i18n.t('evaluatePage.successTitle'),
+              i18n.t('evaluatePage.successWithoutSubmit')
+            )
+          }
         } else {
-          utils.showModal(i18n.t('evaluatePage.successTitle'), i18n.t('evaluatePage.successWithoutSubmit'))
+          pageUtils.showTopTips(this, result.message)
         }
-      } else {
-        pageUtils.showTopTips(this, result.message)
-      }
-    }).catch((error) => {
-      pageUtils.showTopTips(this, error.message)
-    })
+      })
+      .catch((error) => {
+        pageUtils.showTopTips(this, error.message)
+      })
   },
 
-  changeSwitch: function(e) {
+  changeSwitch: function (e) {
     this.setData({ checked: e.detail.value })
   },
 
-  onShareAppMessage: function() {
+  onShareAppMessage: function () {
     return {
       title: i18n.t('evaluatePage.shareTitle'),
       path: '/subpackages/campus/evaluate/evaluate'
