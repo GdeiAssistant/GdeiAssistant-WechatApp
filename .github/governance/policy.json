@@ -30,5 +30,7 @@
   "dependabot_template_exemption": false,
   "max_evidence_age_hours": 168,
   "blocking_severity": "P2",
-  "block_unresolved_threads": false
+  "block_unresolved_threads": false,
+  "require_clearing_label_on_r2": true,
+  "require_owner_approval_on_r2": false
 }
