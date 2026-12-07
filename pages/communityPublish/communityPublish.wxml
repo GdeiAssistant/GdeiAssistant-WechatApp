@@ -1,4 +1,119 @@
-<view class="page__bd publish_page {{themeClass}}" style="{{fontStyle}}">
+<view class="page__bd publish_page {{moduleId === 'delivery' ? 'v4-page delivery-v4' : ''}} {{themeClass}}" style="{{fontStyle}}">
+  <block wx:if="{{moduleId === 'delivery'}}">
+    <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
+
+    <view class="v4-plaque" wx:if="{{moduleConfig}}">
+      <view class="v4-plaque-main">
+        <text class="v4-plaque-eyebrow">{{moduleConfig.summary}}</text>
+        <text class="v4-plaque-title">{{moduleConfig.title}}</text>
+      </view>
+    </view>
+
+    <section-title title="{{t.basicInfo}}" />
+    <view class="v4-form">
+      <view class="v4-field-group">
+        <text class="v4-field-label">{{t.pickupLocation}}</text>
+        <view class="v4-field">
+          <input
+            class="v4-field-input"
+            placeholder="{{t.pickupLocation}}"
+            placeholder-class="input-placeholder"
+            maxlength="100"
+            value="{{form.pickupAddress}}"
+            data-field="pickupAddress"
+            bindinput="setFieldValue"
+          />
+        </view>
+      </view>
+
+      <view class="v4-field-group">
+        <text class="v4-field-label">{{t.pickupCodeOptional}}</text>
+        <view class="v4-field">
+          <input
+            class="v4-field-input tabular-num"
+            placeholder="{{t.pickupCodeOptional}}"
+            placeholder-class="input-placeholder"
+            maxlength="64"
+            value="{{form.pickupCode}}"
+            data-field="pickupCode"
+            bindinput="setFieldValue"
+          />
+        </view>
+      </view>
+
+      <view class="v4-field-group">
+        <text class="v4-field-label">{{t.deliveryAddress}}</text>
+        <view class="v4-field">
+          <input
+            class="v4-field-input"
+            placeholder="{{t.deliveryAddress}}"
+            placeholder-class="input-placeholder"
+            maxlength="50"
+            value="{{form.deliveryAddress}}"
+            data-field="deliveryAddress"
+            bindinput="setFieldValue"
+          />
+        </view>
+      </view>
+
+      <view class="v4-field-group">
+        <text class="v4-field-label">{{t.contactPhone}}</text>
+        <view class="v4-field">
+          <input
+            class="v4-field-input tabular-num"
+            placeholder="{{t.contactPhone}}"
+            placeholder-class="input-placeholder"
+            maxlength="11"
+            value="{{form.contactPhone}}"
+            data-field="contactPhone"
+            bindinput="setFieldValue"
+          />
+        </view>
+      </view>
+
+      <view class="v4-field-group">
+        <text class="v4-field-label">{{t.errandFee}}</text>
+        <view class="v4-field">
+          <input
+            class="v4-field-input tabular-num"
+            placeholder="{{t.errandFee}}"
+            placeholder-class="input-placeholder"
+            type="digit"
+            value="{{form.reward}}"
+            data-field="reward"
+            bindinput="setFieldValue"
+          />
+        </view>
+      </view>
+
+      <view class="v4-field-group">
+        <text class="v4-field-label">{{t.remarksOptional}}</text>
+        <view class="v4-field v4-field--textarea">
+          <textarea
+            class="v4-textarea"
+            placeholder="{{t.remarksOptional}}"
+            placeholder-class="input-placeholder"
+            maxlength="100"
+            value="{{form.description}}"
+            data-field="description"
+            bindinput="setFieldValue"
+          ></textarea>
+        </view>
+      </view>
+    </view>
+
+    <view class="v4-actions">
+      <button
+        class="v4-btn"
+        type="primary"
+        loading="{{submitting}}"
+        disabled="{{pageLoading}}"
+        bindtap="submitPublish"
+      >{{t.submitPublish}}</button>
+    </view>
+  </block>
+
+  <block wx:else>
   <view class="weui-toptips weui-toptips_warn" wx:if="{{errorMessage}}">{{errorMessage}}</view>
 
   <view class="hero_card" wx:if="{{moduleConfig}}" style="{{moduleConfig.heroStyle}}">
@@ -200,5 +315,6 @@
   <view class="submit_area">
     <button type="primary" loading="{{submitting}}" disabled="{{pageLoading}}" bindtap="submitPublish">{{isEditMode ? t.saveChanges : t.submitPublish}}</button>
   </view>
+  </block>
   <privacy-popup />
 </view>

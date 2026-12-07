@@ -241,7 +241,9 @@
     "freezeStatus": "동결 상태",
     "lostStatus": "분실 상태",
     "queryFailed": "조회 실패",
-    "shareTitle": "학생증"
+    "shareTitle": "학생증",
+    "eyebrow": "잔액 · 거래 내역 · 분실 신고",
+    "actionsTitle": "자주 쓰는 기능"
   },
   "cetPage": {
     "navTitle": "CET 성적 조회",
@@ -450,6 +452,10 @@
       "title": "캠퍼스 데이터",
       "desc": "전기요금 및 전화번호부 조회"
     },
+    "yellowPage": {
+      "title": "전화번호부",
+      "desc": "교내 부서 연락처 및 위치 조회"
+    },
     "news": {
       "title": "정보 센터",
       "desc": "캠퍼스 뉴스, 공지사항 및 메시지 확인"
@@ -489,7 +495,10 @@
     "sections": {
       "campus": "캠퍼스 서비스",
       "information": "정보 센터",
-      "community": "캠퍼스 커뮤니티"
+      "community": "캠퍼스 커뮤니티",
+      "study": "학업",
+      "life": "생활 서비스",
+      "social": "캠퍼스 소셜"
     },
     "actions": {
       "appearance": {
@@ -579,7 +588,9 @@
     "selectProject": "조회 항목 선택",
     "electricityQuery": "전기요금 조회",
     "yellowPageQuery": "전화번호부 검색",
-    "shareTitle": "데이터 조회"
+    "shareTitle": "데이터 조회",
+    "electricityDesc": "연도와 학번으로 기숙사 전기요금 내역 조회",
+    "yellowPageDesc": "분류별 교내 연락처 및 위치 검색"
   },
   "cardLostPage": {
     "navTitle": "분실 신고",
@@ -590,7 +601,8 @@
     "warning": "주의: 분실 신고 후 카드 발급처에서 재발급 받아야 합니다",
     "successTitle": "신고 완료",
     "successContent": "가능한 빨리 카드 발급처에서 재발급 받으세요",
-    "shareTitle": "분실 신고"
+    "shareTitle": "분실 신고",
+    "eyebrow": "학생증"
   },
   "electricityPage": {
     "navTitle": "전기요금 조회",
@@ -614,7 +626,8 @@
     "totalBill": "총 요금",
     "averageBill": "평균 요금",
     "reQuery": "다시 조회",
-    "shareTitle": "전기요금 조회"
+    "shareTitle": "전기요금 조회",
+    "eyebrow": "기숙사 전기요금"
   },
   "collectionPage": {
     "navTitle": "도서관",
@@ -634,7 +647,22 @@
   },
   "yellowPagePage": {
     "navTitle": "전화번호부 검색",
-    "shareTitle": "전화번호부 검색"
+    "shareTitle": "전화번호부 검색",
+    "eyebrow": "연락처 · 사무실 안내",
+    "searchPlaceholder": "부서, 전화번호 또는 위치 검색",
+    "categoryAll": "전체",
+    "call": "전화",
+    "copy": "복사",
+    "copiedToast": "번호를 복사했습니다",
+    "emptyTitle": "일치하는 연락처가 없습니다",
+    "noResultsWithKeyword": "\"{{keyword}}\"에 대한 검색 결과가 없습니다",
+    "emptyHint": "다른 키워드를 입력하거나 전체 분류로 전환해 보세요.",
+    "clearFilter": "필터 지우기",
+    "loadFailedTitle": "전화번호부를 불러오지 못했습니다",
+    "loadFailedHint": "네트워크 연결을 확인한 뒤 다시 시도해 주세요.",
+    "retry": "다시 시도",
+    "directoryEmptyTitle": "등록된 전화번호가 없습니다",
+    "directoryEmptyHint": "현재 표시할 수 있는 교내 부서 연락처가 없습니다."
   },
   "newsDetailPage": {
     "loadingDetail": "상세 정보 로딩 중",
@@ -1061,7 +1089,8 @@
       "pickTooLong": "메시지는 {{max}}자 이내여야 합니다",
       "sendFailed": "전송 실패",
       "sendSuccess": "전송 완료",
-      "voicePlayFailed": "음성 재생 실패"
+      "voicePlayFailed": "음성 재생 실패",
+      "remarksLabel": "비고"
     },
     "publish": {
       "basicInfo": "기본 정보",
@@ -1353,7 +1382,13 @@
     "sectionLife": "캠퍼스 생활",
     "nextClassUpcoming": "다음 수업",
     "nextClassWithTime": "다음 수업 · {{start}}",
-    "allClassesEnded": "오늘 수업이 모두 끝났습니다"
+    "allClassesEnded": "오늘 수업이 모두 끝났습니다",
+    "categoryStudy": "학업",
+    "categoryLifeService": "생활 서비스",
+    "categorySocial": "캠퍼스 소셜",
+    "entriesEmptyHint": "다른 키워드로 검색하거나 검색 조건을 지워 보세요.",
+    "clearSearchBtn": "검색 조건 지우기",
+    "moreSection": "더 보기"
   },
   "pePage": {
     "navTitle": "체력 측정",

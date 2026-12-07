@@ -1,12 +1,50 @@
-@import "../../../common/lib/weui.wxss";
-
-.weui-navbar {
-  position: relative;
+.bill-page {
+  min-height: 100vh;
 }
 
-/* Statement rows: merchant on the left, amount set in tabular figures on the right. */
-.weui-cell__ft {
+.bill_picker_field {
+  justify-content: space-between;
+}
+
+.bill_placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.bill_row {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bill_main {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+  min-width: 0;
+  flex: 1;
+}
+
+.bill_merchant {
   color: var(--color-text-primary);
+  font-size: calc(30rpx * var(--font-scale, 1));
+  font-weight: 500;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.bill_time {
+  color: var(--color-text-secondary);
+  font-size: calc(24rpx * var(--font-scale, 1));
+  line-height: 1.4;
+}
+
+.bill_amount {
+  flex-shrink: 0;
+  color: var(--color-text-primary);
+  font-size: calc(32rpx * var(--font-scale, 1));
   font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+.bill_amount--in {
+  color: var(--color-primary);
 }

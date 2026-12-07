@@ -241,7 +241,9 @@
     "freezeStatus": "Freeze Status",
     "lostStatus": "Lost Status",
     "queryFailed": "Query failed",
-    "shareTitle": "Campus Card"
+    "shareTitle": "Campus Card",
+    "eyebrow": "Balance · Records · Loss report",
+    "actionsTitle": "Quick actions"
   },
   "cetPage": {
     "navTitle": "CET Score",
@@ -450,6 +452,10 @@
       "title": "Campus Data",
       "desc": "Electricity and directory info"
     },
+    "yellowPage": {
+      "title": "Yellow Pages",
+      "desc": "Look up campus office numbers and locations"
+    },
     "news": {
       "title": "Info Center",
       "desc": "View campus news, announcements and messages"
@@ -489,7 +495,10 @@
     "sections": {
       "campus": "Campus Services",
       "information": "Info Center",
-      "community": "Campus Community"
+      "community": "Campus Community",
+      "study": "Study",
+      "life": "Life services",
+      "social": "Campus social"
     },
     "actions": {
       "appearance": {
@@ -579,7 +588,9 @@
     "selectProject": "Select Query",
     "electricityQuery": "Electricity Bill",
     "yellowPageQuery": "Yellow Pages",
-    "shareTitle": "Data Query"
+    "shareTitle": "Data Query",
+    "electricityDesc": "Look up dorm electricity usage and bills by year",
+    "yellowPageDesc": "Browse and search campus office numbers and locations"
   },
   "cardLostPage": {
     "navTitle": "Report Lost Card",
@@ -590,7 +601,8 @@
     "warning": "Note: After reporting lost, please visit the card office to get a replacement",
     "successTitle": "Reported Successfully",
     "successContent": "Please visit the card office to get a replacement card as soon as possible",
-    "shareTitle": "Report Lost Card"
+    "shareTitle": "Report Lost Card",
+    "eyebrow": "Campus card"
   },
   "electricityPage": {
     "navTitle": "Electricity Bill",
@@ -614,7 +626,8 @@
     "totalBill": "Total Bill",
     "averageBill": "Average Bill",
     "reQuery": "Query Again",
-    "shareTitle": "Electricity Bill"
+    "shareTitle": "Electricity Bill",
+    "eyebrow": "Dorm electricity"
   },
   "collectionPage": {
     "navTitle": "Library",
@@ -634,7 +647,22 @@
   },
   "yellowPagePage": {
     "navTitle": "Yellow Pages",
-    "shareTitle": "Yellow Pages"
+    "shareTitle": "Yellow Pages",
+    "eyebrow": "Directory · Offices",
+    "searchPlaceholder": "Search department, phone or location",
+    "categoryAll": "All",
+    "call": "Call",
+    "copy": "Copy",
+    "copiedToast": "Number copied",
+    "emptyTitle": "No matching contacts",
+    "noResultsWithKeyword": "No results for \"{{keyword}}\"",
+    "emptyHint": "Try a different keyword or switch back to all categories.",
+    "clearFilter": "Clear filters",
+    "loadFailedTitle": "Failed to load directory",
+    "loadFailedHint": "Check your connection and try again.",
+    "retry": "Retry",
+    "directoryEmptyTitle": "No directory entries yet",
+    "directoryEmptyHint": "No campus office numbers are available right now."
   },
   "newsDetailPage": {
     "loadingDetail": "Loading details",
@@ -1061,7 +1089,8 @@
       "pickTooLong": "Message cannot exceed {{max}} characters",
       "sendFailed": "Send failed",
       "sendSuccess": "Sent",
-      "voicePlayFailed": "Voice playback failed"
+      "voicePlayFailed": "Voice playback failed",
+      "remarksLabel": "Remarks"
     },
     "publish": {
       "basicInfo": "Basic Info",
@@ -1353,7 +1382,13 @@
     "sectionLife": "Campus life",
     "nextClassUpcoming": "Next class",
     "nextClassWithTime": "Next class · {{start}}",
-    "allClassesEnded": "All classes done for today"
+    "allClassesEnded": "All classes done for today",
+    "categoryStudy": "Study",
+    "categoryLifeService": "Life services",
+    "categorySocial": "Campus social",
+    "entriesEmptyHint": "Try another keyword or clear the search to see all features.",
+    "clearSearchBtn": "Clear search",
+    "moreSection": "More"
   },
   "pePage": {
     "navTitle": "PE Results",

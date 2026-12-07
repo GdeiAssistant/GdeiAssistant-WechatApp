@@ -599,10 +599,10 @@ test('PE entry is registered in the campus study group and PE guide page copies 
   const peFeature = features.FEATURE_DEFS.find((item) => item.id === 'pe')
   assert.ok(peFeature, 'pe feature must be declared in FEATURE_DEFS')
   assert.equal(peFeature.page, '/subpackages/campus/pe/pe')
-  assert.equal(peFeature.section, 'campus')
+  assert.equal(peFeature.section, 'study')
 
-  const campusSection = features.SECTION_DEFS.find((section) => section.id === 'campus')
-  assert.ok(campusSection.featureIds.includes('pe'), 'pe must be in campus section')
+  const studySection = features.SECTION_DEFS.find((section) => section.id === 'study')
+  assert.ok(studySection.featureIds.includes('pe'), 'pe must be in study section')
 
   const appJson = JSON.parse(read('app.json'))
   const campusSubpkg = appJson.subpackages.find((pkg) => pkg.root === 'subpackages/campus')

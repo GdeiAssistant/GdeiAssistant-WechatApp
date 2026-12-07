@@ -1,4 +1,81 @@
-<view class="page__bd detail_page {{themeClass}}" style="{{fontStyle}}">
+<view class="page__bd detail_page {{moduleId === 'delivery' ? 'v4-page delivery-v4' : ''}} {{themeClass}}" style="{{fontStyle}}">
+  <block wx:if="{{moduleId === 'delivery'}}">
+    <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
+
+    <view class="delivery_v4_loading" wx:if="{{loading}}">
+      <i class="weui-loading"></i>
+      <text>{{t.loading}}</text>
+    </view>
+
+    <block wx:if="{{!loading && detail}}">
+      <view class="v4-plaque">
+        <view class="v4-plaque-main">
+          <text class="v4-plaque-eyebrow">{{moduleConfig ? moduleConfig.title : ''}}{{detail.userRoleTitle ? ' · ' + detail.userRoleTitle : ''}}</text>
+          <text class="v4-plaque-title">{{detail.title}}</text>
+        </view>
+        <text
+          wx:if="{{detail.badgeText}}"
+          class="v4-pill-tag {{detail.statusTone === 'kapok' ? 'v4-pill-tag--kapok' : detail.statusTone === 'muted' ? 'v4-pill-tag--muted' : ''}}"
+        >{{detail.badgeText}}</text>
+      </view>
+
+      <surface-card>
+        <text class="v4-hero-eyebrow">{{t.errandFee}}</text>
+        <text class="v4-hero-number ds-num delivery_v4_hero_price">¥{{detail.priceText}}</text>
+        <text class="v4-hero-meta" wx:if="{{detail.statusDescription}}">{{detail.statusDescription}}</text>
+        <text class="v4-hero-meta tabular-num" wx:if="{{detail.publishTime}}">{{t.publishTime}}{{detail.publishTime}}</text>
+      </surface-card>
+
+      <section-title title="{{t.taskInfo}}" />
+      <view class="ds-list">
+        <view class="v4-kv-row" wx:if="{{detail.userRoleTitle}}">
+          <text class="v4-kv-label">{{t.myRole}}</text>
+          <text class="v4-kv-value">{{detail.userRoleTitle}}</text>
+        </view>
+        <view class="v4-kv-row">
+          <text class="v4-kv-label">{{t.pickupPoint}}</text>
+          <text class="v4-kv-value">{{detail.pickupAddressText || detail.pickupAddress}}</text>
+        </view>
+        <view class="v4-kv-row">
+          <text class="v4-kv-label">{{t.deliveryAddr}}</text>
+          <text class="v4-kv-value">{{detail.deliveryAddressText || detail.deliveryAddress}}</text>
+        </view>
+        <view class="v4-kv-row" wx:if="{{detail.pickupCodeText}}">
+          <text class="v4-kv-label">{{t.pickupCode}}</text>
+          <text class="v4-kv-value tabular-num">{{detail.pickupCodeText}}</text>
+        </view>
+        <view class="v4-kv-row delivery_v4_phone_row" wx:if="{{detail.phoneText}}">
+          <text class="v4-kv-label">{{t.contactPhone}}</text>
+          <view class="delivery_v4_phone_val">
+            <text class="v4-kv-value tabular-num">{{detail.phoneText}}</text>
+            <view
+              wx:if="{{detail.canViewSensitiveInfo && detail.phone}}"
+              class="delivery_v4_call"
+              hover-class="delivery_v4_call--active"
+              bindtap="callPhone"
+            >{{t.call}}</view>
+          </view>
+        </view>
+        <view class="v4-kv-row">
+          <text class="v4-kv-label">{{t.errandFee}}</text>
+          <text class="v4-kv-value ds-num delivery_v4_kv_price">¥{{detail.priceText}}</text>
+        </view>
+        <view class="v4-kv-row" wx:if="{{detail.description}}">
+          <text class="v4-kv-label">{{t.remarksLabel}}</text>
+          <text class="v4-kv-value">{{detail.description}}</text>
+        </view>
+      </view>
+
+      <text class="v4-fine" wx:if="{{detail.sensitiveHint}}">{{detail.sensitiveHint}}</text>
+
+      <view class="v4-actions" wx:if="{{detail.canAccept || detail.canFinish}}">
+        <button class="v4-btn" type="primary" wx:if="{{detail.canAccept}}" bindtap="acceptDelivery">{{t.acceptOrder}}</button>
+        <button class="v4-btn" type="primary" wx:if="{{detail.canFinish}}" bindtap="finishDelivery">{{t.confirmComplete}}</button>
+      </view>
+    </block>
+  </block>
+
+  <block wx:else>
   <view class="weui-toptips weui-toptips_warn" wx:if="{{errorMessage}}">{{errorMessage}}</view>
 
   <view class="loading_box" wx:if="{{loading}}">
@@ -154,5 +231,6 @@
       <button type="primary" bindtap="submitComment">{{t.submitComment}}</button>
     </view>
   </view>
+  </block>
   <privacy-popup />
 </view>

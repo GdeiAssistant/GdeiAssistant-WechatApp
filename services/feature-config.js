@@ -1,8 +1,8 @@
 const storageKeys = require('../constants/storage.js')
 const {
   FEATURE_DEFS,
-  getFeatureList,
   getFeatureSections,
+  getExtraFeatureSections,
   getFeatureMap,
   getDefaultFeatureVisibility
 } = require('../constants/features.js')
@@ -72,9 +72,27 @@ function getHomeSections() {
     })
 }
 
+function getExtraFeatures() {
+  const featureVisibility = getFeatureVisibility()
+  const featureMap = getFeatureMap()
+  const sections = typeof getExtraFeatureSections === 'function' ? getExtraFeatureSections() : []
+  const extras = []
+
+  sections.forEach(function (section) {
+    section.featureIds.forEach(function (featureId) {
+      if (featureVisibility[featureId] !== false && featureMap[featureId]) {
+        extras.push(featureMap[featureId])
+      }
+    })
+  })
+
+  return extras
+}
+
 module.exports = {
   getFeatureVisibility,
   saveFeatureVisibility,
   setFeatureVisible,
-  getHomeSections
+  getHomeSections,
+  getExtraFeatures
 }

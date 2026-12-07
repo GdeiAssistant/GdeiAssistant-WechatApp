@@ -1,32 +1,35 @@
-<view block class="page__bd {{themeClass}}" style="{{fontStyle}}">
+<view class="v4-page card-lost-page {{themeClass}}" style="{{fontStyle}}">
+  <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
 
-  <view class="weui-toptips weui-toptips_warn" wx:if="{{errorMessage}}">{{errorMessage}}</view>
-
-  <view class="container">
-
-    <form catchsubmit="setCardLost" style="margin-top:15px">
-
-      <view class='page-section'>
-        <view class="weui-cells weui-cells_after-title">
-          <view class="weui-cell weui-cell_input weui-cell_vcode">
-            <view class="weui-cell__hd">
-              <view class="weui-label">{{t.passwordLabel}}</view>
-            </view>
-            <view class="weui-cell__bd">
-              <input name="password" class="weui-input" maxlength='6' password type="number" placeholder="{{t.passwordPlaceholder}}" />
-            </view>
-          </view>
-        </view>
-      </view>
-
-      <view class="btn-area">
-        <button type="primary" disabled="{{loading}}" formType="submit">{{t.reportButton}}</button>
-      </view>
-
-    </form>
-
-    <text class='lost_warning'>{{t.warning}}</text>
-
+  <view class="v4-plaque">
+    <view class="v4-plaque-main">
+      <text class="v4-plaque-eyebrow">{{t.eyebrow}}</text>
+      <text class="v4-plaque-title">{{t.navTitle}}</text>
+    </view>
   </view>
 
+  <form catchsubmit="setCardLost">
+    <view class="v4-form">
+      <view class="v4-field-group">
+        <text class="v4-field-label">{{t.passwordLabel}}</text>
+        <view class="v4-field">
+          <input
+            name="password"
+            class="v4-field-input tabular-num"
+            maxlength="6"
+            password
+            type="number"
+            placeholder="{{t.passwordPlaceholder}}"
+            placeholder-class="input-placeholder"
+          />
+        </view>
+      </view>
+    </view>
+
+    <view class="v4-actions">
+      <button class="v4-btn" type="primary" disabled="{{loading}}" formType="submit">{{t.reportButton}}</button>
+    </view>
+  </form>
+
+  <text class="lost_warning">{{t.warning}}</text>
 </view>

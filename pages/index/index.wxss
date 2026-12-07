@@ -316,12 +316,16 @@
   flex-shrink: 0;
 }
 
-/* 常用服务: 3-column flat surface tiles */
+/* 全部功能: 4-column flat surface tiles per group (v4-02) */
+.home_feature_group {
+  width: 100%;
+}
+
 .home_tiles {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20rpx;
-  margin-top: 16rpx;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16rpx;
+  margin-top: 12rpx;
 }
 
 .home_tile {
@@ -330,7 +334,7 @@
   align-items: center;
   justify-content: center;
   gap: 12rpx;
-  padding: 24rpx 12rpx;
+  padding: 20rpx 8rpx;
   background-color: var(--color-surface);
   border-radius: var(--radius-v4-tile);
   border: 0;
@@ -357,7 +361,7 @@
 
 .home_tile_label {
   color: var(--color-text-primary);
-  font-size: calc(26rpx * var(--font-scale, 1));
+  font-size: calc(25rpx * var(--font-scale, 1));
   line-height: 1.35;
   text-align: center;
   max-width: 100%;
@@ -366,19 +370,12 @@
   white-space: nowrap;
 }
 
-.home_entries_empty {
-  padding: 36rpx 8rpx;
-  color: var(--color-text-secondary);
-  font-size: calc(28rpx * var(--font-scale, 1));
-  line-height: 1.5;
-}
-
 /* Quiet category tabs and search */
 .home_filter_bar {
   display: flex;
   flex-direction: column;
   gap: 16rpx;
-  margin-top: 24rpx;
+  margin-top: 32rpx;
 }
 
 .home_tabs {
@@ -480,13 +477,13 @@
 
 @media (min-width: 700px) {
   .home_tiles {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1000px) {
   .home_tiles {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(8, minmax(0, 1fr));
   }
 }
 

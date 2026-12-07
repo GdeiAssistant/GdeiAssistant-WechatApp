@@ -1,4 +1,89 @@
-<view class="page__bd center_page {{themeClass}}" style="{{fontStyle}}">
+<view class="page__bd center_page {{moduleId === 'delivery' ? 'v4-page delivery-v4' : ''}} {{themeClass}}" style="{{fontStyle}}">
+  <block wx:if="{{moduleId === 'delivery'}}">
+    <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
+
+    <view class="v4-plaque" wx:if="{{moduleConfig}}">
+      <view class="v4-plaque-main">
+        <text class="v4-plaque-eyebrow">{{moduleConfig.summary}}</text>
+        <text class="v4-plaque-title">{{moduleConfig.title}}</text>
+      </view>
+    </view>
+
+    <view class="v4-underline-tabs" wx:if="{{tabs.length}}" role="tablist">
+      <view
+        wx:for="{{tabs}}"
+        wx:key="key"
+        wx:for-item="tab"
+        data-key="{{tab.key}}"
+        bindtap="switchTab"
+        class="v4-underline-tab {{activeTabKey === tab.key ? 'v4-underline-tab--active' : ''}}"
+        role="tab"
+        aria-selected="{{activeTabKey === tab.key}}"
+      >{{tab.label}}</view>
+    </view>
+
+    <view class="delivery_v4_state" wx:if="{{loading}}">
+      <i class="weui-loading"></i>
+      <text>{{t.loading}}</text>
+    </view>
+
+    <view class="v4-empty-wrap" wx:if="{{!loading && activeItems.length === 0}}">
+      <empty-state category="life">
+        <text class="v4-empty-title">{{t.emptyTitle}}</text>
+        <text class="v4-empty-desc">{{t.emptySummaryCenter}}</text>
+      </empty-state>
+    </view>
+
+    <block wx:if="{{!loading && activeItems.length}}">
+      <view class="ds-list">
+        <view
+          wx:for="{{activeItems}}"
+          wx:key="id"
+          wx:for-item="item"
+          data-id="{{item.id}}"
+          data-index="{{index}}"
+          bindtap="openDetail"
+          class="ds-list-row delivery_v4_row"
+          hover-class="ds-list-row--active"
+        >
+          <view class="delivery_v4_main">
+            <text class="delivery_v4_title">{{item.title}}</text>
+            <text class="delivery_v4_sub" wx:if="{{item.summary}}">{{item.summary}}</text>
+            <text class="delivery_v4_time tabular-num" wx:if="{{item.subtitle}}">{{item.subtitle}}</text>
+          </view>
+          <view class="delivery_v4_fee">
+            <text class="delivery_v4_price ds-num" wx:if="{{item.priceText}}">¥{{item.priceText}}</text>
+            <text
+              wx:if="{{item.badgeText}}"
+              class="v4-pill-tag {{item.statusTone === 'kapok' ? 'v4-pill-tag--kapok' : item.statusTone === 'muted' ? 'v4-pill-tag--muted' : ''}}"
+            >{{item.badgeText}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="delivery_v4_state delivery_v4_more" wx:if="{{hasMore}}" bindtap="loadMoreCenter">
+        <text wx:if="{{!loadingMore}}">{{t.loadMore}}</text>
+        <view wx:else class="delivery_v4_more_loading">
+          <i class="weui-loading"></i>
+          <text>{{t.loadingMore}}</text>
+        </view>
+      </view>
+      <view class="delivery_v4_state" wx:if="{{!hasMore && activeItems.length > 0}}">
+        <text>{{t.noMore}}</text>
+      </view>
+    </block>
+
+    <view
+      wx:if="{{moduleConfig && moduleConfig.publishEnabled !== false}}"
+      class="v4-fab"
+      hover-class="v4-fab--active"
+      bindtap="openPublish"
+      role="button"
+      aria-label="{{t.continuePublish}}"
+    >+</view>
+  </block>
+
+  <block wx:else>
   <view class="weui-toptips weui-toptips_warn" wx:if="{{errorMessage}}">{{errorMessage}}</view>
 
   <view class="hero_card" wx:if="{{moduleConfig}}" style="{{moduleConfig.heroStyle}}">
@@ -105,4 +190,5 @@
   <view class="bottom_bar" wx:if="{{moduleConfig && moduleConfig.publishEnabled !== false}}">
     <button class="bottom_button" type="primary" bindtap="openPublish">{{t.continuePublish}}</button>
   </view>
+  </block>
 </view>

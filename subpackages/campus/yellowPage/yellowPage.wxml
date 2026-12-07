@@ -1,17 +1,121 @@
-<view class="page__bd {{themeClass}}" style="{{fontStyle}}">
-  <view class="weui-toptips weui-toptips_warn" wx:if="{{errorMessage}}">{{errorMessage}}</view>
+<view class="v4-page yellowpage-page {{themeClass}}" style="{{fontStyle}}">
+  <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
 
-  <block wx:for="{{groupedYellowPages}}" wx:key="typeCode" wx:for-item="group">
-    <view class="weui-cells__title">{{group.typeName}}</view>
-    <view class="weui-cells weui-cells_after-title">
-      <view wx:for="{{group.items}}" wx:key="section" wx:for-item="item" data-phone="{{item.majorPhone}}" bindtap="handleItemTap" class="weui-cell weui-cell_access" hover-class="weui-cell_active">
-        <view class="weui-cell__bd">
-          <view>{{item.section}}</view>
-          <view class="item_meta">{{item.address}}</view>
-          <view class="item_meta" wx:if="{{item.majorPhone}}">{{item.majorPhone}}</view>
-        </view>
-        <view class="weui-cell__ft weui-cell__ft_in-access"></view>
-      </view>
+  <view class="v4-plaque">
+    <view class="v4-plaque-main">
+      <text class="v4-plaque-eyebrow">{{t.eyebrow}}</text>
+      <text class="v4-plaque-title">{{t.navTitle}}</text>
     </view>
+  </view>
+
+  <view class="v4-field yp_search" role="search" wx:if="{{!loadFailed}}">
+    <input
+      class="v4-field-input"
+      type="text"
+      value="{{searchQuery}}"
+      placeholder="{{t.searchPlaceholder}}"
+      placeholder-class="input-placeholder"
+      confirm-type="search"
+      bindinput="onSearchInput"
+    />
+    <view class="yp_search_clear" wx:if="{{searchQuery}}" bindtap="clearSearch">×</view>
+  </view>
+
+  <view class="v4-seg yp_categories" wx:if="{{groupedYellowPages.length}}">
+    <view
+      class="v4-seg-pill {{activeTypeCode === '' ? 'v4-seg-pill--active' : ''}}"
+      data-type-code=""
+      bindtap="selectCategory"
+    >{{t.categoryAll}}</view>
+    <view
+      wx:for="{{groupedYellowPages}}"
+      wx:key="typeCode"
+      wx:for-item="group"
+      class="v4-seg-pill {{activeTypeCode == group.typeCode ? 'v4-seg-pill--active' : ''}}"
+      data-type-code="{{group.typeCode}}"
+      bindtap="selectCategory"
+    >{{group.typeName}}</view>
+  </view>
+
+  <view class="v4-empty-wrap" wx:if="{{loadFailed && !loading}}">
+    <empty-state category="error">
+      <text class="v4-empty-title">{{t.loadFailedTitle}}</text>
+      <text class="v4-empty-desc">{{loadErrorText || t.loadFailedHint}}</text>
+      <view
+        class="v4-btn-ghost"
+        hover-class="v4-btn-ghost--active"
+        bindtap="retryLoad"
+      >{{t.retry}}</view>
+    </empty-state>
+  </view>
+
+  <block wx:elif="{{filteredGroups.length}}">
+    <block wx:for="{{filteredGroups}}" wx:key="typeCode" wx:for-item="group">
+      <section-title title="{{group.typeName}}" meta="{{group.items.length}}" />
+      <view class="ds-list">
+        <view
+          wx:for="{{group.items}}"
+          wx:key="section"
+          wx:for-item="item"
+          data-phone="{{item.actionPhone}}"
+          bindtap="handleItemTap"
+          class="ds-list-row yp_row"
+          hover-class="ds-list-row--active"
+        >
+          <view class="yp_main">
+            <text class="yp_section">{{item.section}}</text>
+            <text class="yp_meta" wx:if="{{item.address}}">{{item.address}}</text>
+            <text class="yp_phone tabular-num" wx:if="{{item.displayPhone}}">{{item.displayPhone}}</text>
+            <text class="yp_meta" wx:if="{{item.email}}">{{item.email}}</text>
+            <text class="yp_meta" wx:if="{{item.website}}">{{item.website}}</text>
+          </view>
+          <view class="yp_actions" wx:if="{{item.actionPhone}}">
+            <view
+              class="yp_action yp_action--primary"
+              hover-class="yp_action--active"
+              data-phone="{{item.actionPhone}}"
+              catchtap="handleItemTap"
+            >{{t.call}}</view>
+            <view
+              class="yp_action"
+              hover-class="yp_action--active"
+              data-value="{{item.actionPhone}}"
+              catchtap="copyPhone"
+            >{{t.copy}}</view>
+          </view>
+        </view>
+      </view>
+    </block>
   </block>
+
+  <view class="v4-empty-wrap" wx:elif="{{loaded && !loading && trimmedSearchQuery}}">
+    <empty-state category="no-results">
+      <text class="v4-empty-title">{{noResultsText}}</text>
+      <text class="v4-empty-desc">{{t.emptyHint}}</text>
+      <view
+        class="v4-btn-ghost"
+        hover-class="v4-btn-ghost--active"
+        bindtap="resetFilter"
+      >{{t.clearFilter}}</view>
+    </empty-state>
+  </view>
+
+  <view class="v4-empty-wrap" wx:elif="{{loaded && !loading}}">
+    <empty-state category="life">
+      <text class="v4-empty-title">{{t.directoryEmptyTitle}}</text>
+      <text class="v4-empty-desc">{{t.directoryEmptyHint}}</text>
+      <view
+        wx:if="{{activeTypeCode !== ''}}"
+        class="v4-btn-ghost"
+        hover-class="v4-btn-ghost--active"
+        bindtap="resetFilter"
+      >{{t.clearFilter}}</view>
+      <view
+        wx:else
+        class="v4-btn-ghost"
+        hover-class="v4-btn-ghost--active"
+        bindtap="retryLoad"
+      >{{t.retry}}</view>
+    </empty-state>
+  </view>
 </view>

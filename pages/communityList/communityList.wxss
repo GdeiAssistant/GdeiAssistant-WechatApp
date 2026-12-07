@@ -453,3 +453,67 @@
   background: var(--color-surface);
   color: var(--color-text-primary);
 }
+
+/* Delivery-only v4 hairline list styling (other modules keep legacy rules above untouched) */
+.delivery-v4.community-page {
+  padding: 20rpx 40rpx calc(176rpx + env(safe-area-inset-bottom));
+}
+
+.delivery-v4 .delivery_v4_row {
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.delivery-v4 .delivery_v4_main {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+  min-width: 0;
+  flex: 1;
+}
+
+.delivery-v4 .delivery_v4_title {
+  color: var(--color-text-primary);
+  font-size: calc(30rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.delivery-v4 .delivery_v4_sub {
+  color: var(--color-text-secondary);
+  font-size: calc(25rpx * var(--font-scale, 1));
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.delivery-v4 .delivery_v4_time {
+  color: var(--color-text-tertiary);
+  font-size: calc(23rpx * var(--font-scale, 1));
+  line-height: 1.4;
+}
+
+.delivery-v4 .delivery_v4_fee {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8rpx;
+  flex-shrink: 0;
+}
+
+.delivery-v4 .delivery_v4_price {
+  color: var(--color-kapok);
+  font-size: calc(34rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.delivery-v4 .delivery_v4_state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  padding: 32rpx 0;
+  color: var(--color-text-secondary);
+  font-size: calc(26rpx * var(--font-scale, 1));
+}

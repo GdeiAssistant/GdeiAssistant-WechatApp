@@ -25,6 +25,8 @@ function normalizeStandardItem(item, options) {
     summary: config.summary || '',
     cover: config.cover || '',
     priceText: config.priceText || '',
+    badgeText: config.badgeText || '',
+    statusTone: config.statusTone || '',
     actions: config.actions || [],
     canOpenDetail: config.canOpenDetail !== false
   }

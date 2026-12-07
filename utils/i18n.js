@@ -30,7 +30,9 @@ function tReplace(key, params) {
   var result = t(key)
   if (typeof result !== 'string' || !params) return result
   Object.keys(params).forEach(function (k) {
-    result = result.replace(new RegExp('\\{\\{' + k + '\\}\\}', 'g'), String(params[k]))
+    result = result.replace(new RegExp('\\{\\{' + k + '\\}\\}', 'g'), function () {
+      return String(params[k])
+    })
   })
   return result
 }

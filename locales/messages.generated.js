@@ -243,7 +243,9 @@ module.exports = {
       "freezeStatus": "冻结状态",
       "lostStatus": "挂失状态",
       "queryFailed": "查询失败",
-      "shareTitle": "校园卡"
+      "shareTitle": "校园卡",
+      "eyebrow": "余额 · 消费 · 挂失",
+      "actionsTitle": "常用操作"
     },
     "cetPage": {
       "navTitle": "四六级查询",
@@ -452,6 +454,10 @@ module.exports = {
         "title": "校园数据",
         "desc": "电费与黄页信息查询"
       },
+      "yellowPage": {
+        "title": "黄页",
+        "desc": "查询校内办公电话与地点"
+      },
       "news": {
         "title": "信息中心",
         "desc": "查看校园新闻、系统公告与互动消息"
@@ -491,7 +497,10 @@ module.exports = {
       "sections": {
         "campus": "校园服务",
         "information": "信息中心",
-        "community": "校园社区"
+        "community": "校园社区",
+        "study": "学业",
+        "life": "生活服务",
+        "social": "校园社交"
       },
       "actions": {
         "appearance": {
@@ -581,7 +590,9 @@ module.exports = {
       "selectProject": "选择查询项目",
       "electricityQuery": "电费查询",
       "yellowPageQuery": "黄页查询",
-      "shareTitle": "数据查询"
+      "shareTitle": "数据查询",
+      "electricityDesc": "按学年与学号查询宿舍用电明细",
+      "yellowPageDesc": "按分类检索校内办公电话与地点"
     },
     "cardLostPage": {
       "navTitle": "校园卡挂失",
@@ -592,7 +603,8 @@ module.exports = {
       "warning": "注意：挂失后需要到办卡处进行补办校园卡",
       "successTitle": "挂失成功",
       "successContent": "请尽快前往办卡处进行校园卡补办",
-      "shareTitle": "校园卡挂失"
+      "shareTitle": "校园卡挂失",
+      "eyebrow": "校园卡"
     },
     "electricityPage": {
       "navTitle": "电费查询",
@@ -616,7 +628,8 @@ module.exports = {
       "totalBill": "总电费",
       "averageBill": "平均电费",
       "reQuery": "重新查询",
-      "shareTitle": "电费查询"
+      "shareTitle": "电费查询",
+      "eyebrow": "宿舍用电"
     },
     "collectionPage": {
       "navTitle": "图书馆",
@@ -636,7 +649,22 @@ module.exports = {
     },
     "yellowPagePage": {
       "navTitle": "黄页查询",
-      "shareTitle": "黄页查询"
+      "shareTitle": "黄页查询",
+      "eyebrow": "电话 · 办公地点",
+      "searchPlaceholder": "搜索部门、电话或地点",
+      "categoryAll": "全部",
+      "call": "拨打",
+      "copy": "复制",
+      "copiedToast": "已复制号码",
+      "emptyTitle": "没有找到匹配结果",
+      "noResultsWithKeyword": "没有找到与“{{keyword}}”匹配的结果",
+      "emptyHint": "换个关键词，或切换全部分类再试。",
+      "clearFilter": "清除筛选条件",
+      "loadFailedTitle": "黄页加载失败",
+      "loadFailedHint": "请检查网络连接后重试。",
+      "retry": "重新加载",
+      "directoryEmptyTitle": "暂无黄页记录",
+      "directoryEmptyHint": "当前没有可显示的校内部门电话。"
     },
     "newsDetailPage": {
       "loadingDetail": "正在加载详情",
@@ -1063,7 +1091,8 @@ module.exports = {
         "pickTooLong": "撩一下内容不能超过{{max}}个字符",
         "sendFailed": "发送失败",
         "sendSuccess": "发送成功",
-        "voicePlayFailed": "语音播放失败"
+        "voicePlayFailed": "语音播放失败",
+        "remarksLabel": "备注说明"
       },
       "publish": {
         "basicInfo": "基础信息",
@@ -1355,7 +1384,13 @@ module.exports = {
       "sectionLife": "校园生活",
       "nextClassUpcoming": "下一节课",
       "nextClassWithTime": "下一节课 · {{start}}",
-      "allClassesEnded": "今日课程已结束"
+      "allClassesEnded": "今日课程已结束",
+      "categoryStudy": "学业",
+      "categoryLifeService": "生活服务",
+      "categorySocial": "校园社交",
+      "entriesEmptyHint": "换个关键词，或清除搜索条件查看全部功能。",
+      "clearSearchBtn": "清除搜索条件",
+      "moreSection": "更多入口"
     },
     "pePage": {
       "navTitle": "体测成绩",
@@ -1612,7 +1647,9 @@ module.exports = {
       "freezeStatus": "凍結狀態",
       "lostStatus": "掛失狀態",
       "queryFailed": "查詢失敗",
-      "shareTitle": "校園卡"
+      "shareTitle": "校園卡",
+      "eyebrow": "餘額 · 消費 · 掛失",
+      "actionsTitle": "常用操作"
     },
     "cetPage": {
       "navTitle": "四六級查詢",
@@ -1821,6 +1858,10 @@ module.exports = {
         "title": "校園數據",
         "desc": "電費與黃頁資訊查詢"
       },
+      "yellowPage": {
+        "title": "黃頁",
+        "desc": "搵校內各部門嘅電話同邊度辦公"
+      },
       "news": {
         "title": "資訊中心",
         "desc": "查看校園新聞、系統公告與互動消息"
@@ -1860,7 +1901,10 @@ module.exports = {
       "sections": {
         "campus": "校園服務",
         "information": "資訊中心",
-        "community": "校園社區"
+        "community": "校園社區",
+        "study": "學業",
+        "life": "生活服務",
+        "social": "校園社交"
       },
       "actions": {
         "appearance": {
@@ -1950,7 +1994,9 @@ module.exports = {
       "selectProject": "選擇查詢項目",
       "electricityQuery": "電費查詢",
       "yellowPageQuery": "黃頁查詢",
-      "shareTitle": "數據查詢"
+      "shareTitle": "數據查詢",
+      "electricityDesc": "按學年同學號睇宿舍用電明細",
+      "yellowPageDesc": "按分類搵校內辦公電話同地點"
     },
     "cardLostPage": {
       "navTitle": "校園卡掛失",
@@ -1961,7 +2007,8 @@ module.exports = {
       "warning": "注意：掛失後需要到辦卡處進行補辦校園卡",
       "successTitle": "掛失成功",
       "successContent": "請儘快前往辦卡處進行校園卡補辦",
-      "shareTitle": "校園卡掛失"
+      "shareTitle": "校園卡掛失",
+      "eyebrow": "校園卡"
     },
     "electricityPage": {
       "navTitle": "電費查詢",
@@ -1985,7 +2032,8 @@ module.exports = {
       "totalBill": "總電費",
       "averageBill": "平均電費",
       "reQuery": "重新查詢",
-      "shareTitle": "電費查詢"
+      "shareTitle": "電費查詢",
+      "eyebrow": "宿舍用電"
     },
     "collectionPage": {
       "navTitle": "圖書館",
@@ -2005,7 +2053,22 @@ module.exports = {
     },
     "yellowPagePage": {
       "navTitle": "黃頁查詢",
-      "shareTitle": "黃頁查詢"
+      "shareTitle": "黃頁查詢",
+      "eyebrow": "電話 · 辦公地點",
+      "searchPlaceholder": "搵部門、電話或者地點",
+      "categoryAll": "全部",
+      "call": "打電話",
+      "copy": "複製",
+      "copiedToast": "已經複製咗號碼",
+      "emptyTitle": "搵唔到相關結果",
+      "noResultsWithKeyword": "搵唔到同「{{keyword}}」有關嘅結果",
+      "emptyHint": "換個關鍵字，或者轉返全部分類再試吓。",
+      "clearFilter": "清咗篩選條件",
+      "loadFailedTitle": "載入唔到黃頁",
+      "loadFailedHint": "檢查吓網絡連線再試過啦。",
+      "retry": "再試一次",
+      "directoryEmptyTitle": "暫時未有黃頁紀錄",
+      "directoryEmptyHint": "而家仲未有可以睇到嘅校內部門電話。"
     },
     "newsDetailPage": {
       "loadingDetail": "正在載入詳情",
@@ -2432,7 +2495,8 @@ module.exports = {
         "pickTooLong": "撩一下內容不能超過{{max}}個字元",
         "sendFailed": "發送失敗",
         "sendSuccess": "發送成功",
-        "voicePlayFailed": "語音播放失敗"
+        "voicePlayFailed": "語音播放失敗",
+        "remarksLabel": "備註說明"
       },
       "publish": {
         "basicInfo": "基礎資訊",
@@ -2719,12 +2783,18 @@ module.exports = {
       "entriesTitle": "常用服務",
       "entriesCountOne": "{{count}} 個",
       "entriesCount": "{{count}} 個",
-      "entriesEmpty": "沒有符合的入口",
+      "entriesEmpty": "搵唔到相關嘅入口",
       "sectionService": "校園服務",
       "sectionLife": "校園生活",
       "nextClassUpcoming": "下一堂",
       "nextClassWithTime": "下一堂 · {{start}}",
-      "allClassesEnded": "今日啲堂上晒喇"
+      "allClassesEnded": "今日啲堂上晒喇",
+      "categoryStudy": "學業",
+      "categoryLifeService": "生活服務",
+      "categorySocial": "校園社交",
+      "entriesEmptyHint": "換個關鍵字，或者清咗個搜尋條件睇返全部功能。",
+      "clearSearchBtn": "清咗搜尋條件",
+      "moreSection": "更多入口"
     },
     "pePage": {
       "navTitle": "體測成績",
@@ -2981,7 +3051,9 @@ module.exports = {
       "freezeStatus": "凍結狀態",
       "lostStatus": "掛失狀態",
       "queryFailed": "查詢失敗",
-      "shareTitle": "校園卡"
+      "shareTitle": "校園卡",
+      "eyebrow": "餘額 · 消費 · 掛失",
+      "actionsTitle": "常用操作"
     },
     "cetPage": {
       "navTitle": "四六級查詢",
@@ -3190,6 +3262,10 @@ module.exports = {
         "title": "校園資料",
         "desc": "電費與黃頁資訊查詢"
       },
+      "yellowPage": {
+        "title": "黃頁",
+        "desc": "查詢校內辦公電話與地點"
+      },
       "news": {
         "title": "資訊中心",
         "desc": "查看校園新聞、系統公告與互動訊息"
@@ -3229,7 +3305,10 @@ module.exports = {
       "sections": {
         "campus": "校園服務",
         "information": "資訊中心",
-        "community": "校園社區"
+        "community": "校園社區",
+        "study": "學業",
+        "life": "生活服務",
+        "social": "校園社交"
       },
       "actions": {
         "appearance": {
@@ -3319,7 +3398,9 @@ module.exports = {
       "selectProject": "選擇查詢項目",
       "electricityQuery": "電費查詢",
       "yellowPageQuery": "黃頁查詢",
-      "shareTitle": "資料查詢"
+      "shareTitle": "資料查詢",
+      "electricityDesc": "依學年與學號查詢宿舍用電明細",
+      "yellowPageDesc": "依分類檢索校內辦公電話與地點"
     },
     "cardLostPage": {
       "navTitle": "校園卡掛失",
@@ -3330,7 +3411,8 @@ module.exports = {
       "warning": "注意：掛失後需要到辦卡處進行補辦校園卡",
       "successTitle": "掛失成功",
       "successContent": "請儘快前往辦卡處進行校園卡補辦",
-      "shareTitle": "校園卡掛失"
+      "shareTitle": "校園卡掛失",
+      "eyebrow": "校園卡"
     },
     "electricityPage": {
       "navTitle": "電費查詢",
@@ -3354,7 +3436,8 @@ module.exports = {
       "totalBill": "總電費",
       "averageBill": "平均電費",
       "reQuery": "重新查詢",
-      "shareTitle": "電費查詢"
+      "shareTitle": "電費查詢",
+      "eyebrow": "宿舍用電"
     },
     "collectionPage": {
       "navTitle": "圖書館",
@@ -3374,7 +3457,22 @@ module.exports = {
     },
     "yellowPagePage": {
       "navTitle": "黃頁查詢",
-      "shareTitle": "黃頁查詢"
+      "shareTitle": "黃頁查詢",
+      "eyebrow": "電話 · 辦公地點",
+      "searchPlaceholder": "搜尋部門、電話或地點",
+      "categoryAll": "全部",
+      "call": "撥打",
+      "copy": "複製",
+      "copiedToast": "已複製號碼",
+      "emptyTitle": "找不到符合的結果",
+      "noResultsWithKeyword": "找不到與「{{keyword}}」相符的結果",
+      "emptyHint": "換個關鍵詞，或切換全部分類再試。",
+      "clearFilter": "清除篩選條件",
+      "loadFailedTitle": "黃頁載入失敗",
+      "loadFailedHint": "請檢查網路連線後重試。",
+      "retry": "重新載入",
+      "directoryEmptyTitle": "暫無黃頁紀錄",
+      "directoryEmptyHint": "目前沒有可顯示的校內部門電話。"
     },
     "newsDetailPage": {
       "loadingDetail": "正在載入詳情",
@@ -3801,7 +3899,8 @@ module.exports = {
         "pickTooLong": "撩一下內容不能超過{{max}}個字元",
         "sendFailed": "傳送失敗",
         "sendSuccess": "傳送成功",
-        "voicePlayFailed": "語音播放失敗"
+        "voicePlayFailed": "語音播放失敗",
+        "remarksLabel": "備註說明"
       },
       "publish": {
         "basicInfo": "基礎資訊",
@@ -4093,7 +4192,13 @@ module.exports = {
       "sectionLife": "校園生活",
       "nextClassUpcoming": "下一節課",
       "nextClassWithTime": "下一節課 · {{start}}",
-      "allClassesEnded": "今日課程已結束"
+      "allClassesEnded": "今日課程已結束",
+      "categoryStudy": "學業",
+      "categoryLifeService": "生活服務",
+      "categorySocial": "校園社交",
+      "entriesEmptyHint": "換個關鍵詞，或清除搜尋條件查看全部功能。",
+      "clearSearchBtn": "清除搜尋條件",
+      "moreSection": "更多入口"
     },
     "pePage": {
       "navTitle": "體測成績",
@@ -4350,7 +4455,9 @@ module.exports = {
       "freezeStatus": "Freeze Status",
       "lostStatus": "Lost Status",
       "queryFailed": "Query failed",
-      "shareTitle": "Campus Card"
+      "shareTitle": "Campus Card",
+      "eyebrow": "Balance · Records · Loss report",
+      "actionsTitle": "Quick actions"
     },
     "cetPage": {
       "navTitle": "CET Score",
@@ -4559,6 +4666,10 @@ module.exports = {
         "title": "Campus Data",
         "desc": "Electricity and directory info"
       },
+      "yellowPage": {
+        "title": "Yellow Pages",
+        "desc": "Look up campus office numbers and locations"
+      },
       "news": {
         "title": "Info Center",
         "desc": "View campus news, announcements and messages"
@@ -4598,7 +4709,10 @@ module.exports = {
       "sections": {
         "campus": "Campus Services",
         "information": "Info Center",
-        "community": "Campus Community"
+        "community": "Campus Community",
+        "study": "Study",
+        "life": "Life services",
+        "social": "Campus social"
       },
       "actions": {
         "appearance": {
@@ -4688,7 +4802,9 @@ module.exports = {
       "selectProject": "Select Query",
       "electricityQuery": "Electricity Bill",
       "yellowPageQuery": "Yellow Pages",
-      "shareTitle": "Data Query"
+      "shareTitle": "Data Query",
+      "electricityDesc": "Look up dorm electricity usage and bills by year",
+      "yellowPageDesc": "Browse and search campus office numbers and locations"
     },
     "cardLostPage": {
       "navTitle": "Report Lost Card",
@@ -4699,7 +4815,8 @@ module.exports = {
       "warning": "Note: After reporting lost, please visit the card office to get a replacement",
       "successTitle": "Reported Successfully",
       "successContent": "Please visit the card office to get a replacement card as soon as possible",
-      "shareTitle": "Report Lost Card"
+      "shareTitle": "Report Lost Card",
+      "eyebrow": "Campus card"
     },
     "electricityPage": {
       "navTitle": "Electricity Bill",
@@ -4723,7 +4840,8 @@ module.exports = {
       "totalBill": "Total Bill",
       "averageBill": "Average Bill",
       "reQuery": "Query Again",
-      "shareTitle": "Electricity Bill"
+      "shareTitle": "Electricity Bill",
+      "eyebrow": "Dorm electricity"
     },
     "collectionPage": {
       "navTitle": "Library",
@@ -4743,7 +4861,22 @@ module.exports = {
     },
     "yellowPagePage": {
       "navTitle": "Yellow Pages",
-      "shareTitle": "Yellow Pages"
+      "shareTitle": "Yellow Pages",
+      "eyebrow": "Directory · Offices",
+      "searchPlaceholder": "Search department, phone or location",
+      "categoryAll": "All",
+      "call": "Call",
+      "copy": "Copy",
+      "copiedToast": "Number copied",
+      "emptyTitle": "No matching contacts",
+      "noResultsWithKeyword": "No results for \"{{keyword}}\"",
+      "emptyHint": "Try a different keyword or switch back to all categories.",
+      "clearFilter": "Clear filters",
+      "loadFailedTitle": "Failed to load directory",
+      "loadFailedHint": "Check your connection and try again.",
+      "retry": "Retry",
+      "directoryEmptyTitle": "No directory entries yet",
+      "directoryEmptyHint": "No campus office numbers are available right now."
     },
     "newsDetailPage": {
       "loadingDetail": "Loading details",
@@ -5170,7 +5303,8 @@ module.exports = {
         "pickTooLong": "Message cannot exceed {{max}} characters",
         "sendFailed": "Send failed",
         "sendSuccess": "Sent",
-        "voicePlayFailed": "Voice playback failed"
+        "voicePlayFailed": "Voice playback failed",
+        "remarksLabel": "Remarks"
       },
       "publish": {
         "basicInfo": "Basic Info",
@@ -5462,7 +5596,13 @@ module.exports = {
       "sectionLife": "Campus life",
       "nextClassUpcoming": "Next class",
       "nextClassWithTime": "Next class · {{start}}",
-      "allClassesEnded": "All classes done for today"
+      "allClassesEnded": "All classes done for today",
+      "categoryStudy": "Study",
+      "categoryLifeService": "Life services",
+      "categorySocial": "Campus social",
+      "entriesEmptyHint": "Try another keyword or clear the search to see all features.",
+      "clearSearchBtn": "Clear search",
+      "moreSection": "More"
     },
     "pePage": {
       "navTitle": "PE Results",
@@ -5719,7 +5859,9 @@ module.exports = {
       "freezeStatus": "凍結状態",
       "lostStatus": "紛失状態",
       "queryFailed": "検索に失敗しました",
-      "shareTitle": "学生証"
+      "shareTitle": "学生証",
+      "eyebrow": "残高 · 利用履歴 · 紛失届",
+      "actionsTitle": "主な操作"
     },
     "cetPage": {
       "navTitle": "CET成績照会",
@@ -5928,6 +6070,10 @@ module.exports = {
         "title": "キャンパスデータ",
         "desc": "電気料金・電話帳情報の照会"
       },
+      "yellowPage": {
+        "title": "電話帳",
+        "desc": "学内の連絡先と場所を照会"
+      },
       "news": {
         "title": "インフォメーション",
         "desc": "キャンパスニュース・お知らせ・メッセージを確認"
@@ -5967,7 +6113,10 @@ module.exports = {
       "sections": {
         "campus": "キャンパスサービス",
         "information": "インフォメーション",
-        "community": "キャンパスコミュニティ"
+        "community": "キャンパスコミュニティ",
+        "study": "学業",
+        "life": "生活サービス",
+        "social": "キャンパス交流"
       },
       "actions": {
         "appearance": {
@@ -6057,7 +6206,9 @@ module.exports = {
       "selectProject": "照会項目を選択",
       "electricityQuery": "電気料金照会",
       "yellowPageQuery": "電話帳検索",
-      "shareTitle": "データ照会"
+      "shareTitle": "データ照会",
+      "electricityDesc": "年度と学籍番号で寮の電気料金を照会",
+      "yellowPageDesc": "分類別に学内の連絡先と場所を検索"
     },
     "cardLostPage": {
       "navTitle": "紛失届",
@@ -6068,7 +6219,8 @@ module.exports = {
       "warning": "注意：届出後、カード発行窓口で再発行手続きが必要です",
       "successTitle": "届出完了",
       "successContent": "できるだけ早くカード発行窓口で再発行手続きをしてください",
-      "shareTitle": "紛失届"
+      "shareTitle": "紛失届",
+      "eyebrow": "学生証"
     },
     "electricityPage": {
       "navTitle": "電気料金照会",
@@ -6092,7 +6244,8 @@ module.exports = {
       "totalBill": "合計料金",
       "averageBill": "平均料金",
       "reQuery": "再検索",
-      "shareTitle": "電気料金照会"
+      "shareTitle": "電気料金照会",
+      "eyebrow": "寮の電気料金"
     },
     "collectionPage": {
       "navTitle": "図書館",
@@ -6112,7 +6265,22 @@ module.exports = {
     },
     "yellowPagePage": {
       "navTitle": "電話帳検索",
-      "shareTitle": "電話帳検索"
+      "shareTitle": "電話帳検索",
+      "eyebrow": "連絡先 · 窓口案内",
+      "searchPlaceholder": "部署・電話番号・場所を検索",
+      "categoryAll": "すべて",
+      "call": "発信",
+      "copy": "コピー",
+      "copiedToast": "番号をコピーしました",
+      "emptyTitle": "該当する連絡先がありません",
+      "noResultsWithKeyword": "「{{keyword}}」に一致する結果が見つかりません",
+      "emptyHint": "別のキーワードにするか、すべての分類に切り替えてください。",
+      "clearFilter": "条件をクリア",
+      "loadFailedTitle": "電話帳を読み込めませんでした",
+      "loadFailedHint": "ネットワーク接続を確認してもう一度お試しください。",
+      "retry": "再読み込み",
+      "directoryEmptyTitle": "電話帳のデータがありません",
+      "directoryEmptyHint": "現在表示できる学内連絡先はありません。"
     },
     "newsDetailPage": {
       "loadingDetail": "詳細を読み込み中",
@@ -6539,7 +6707,8 @@ module.exports = {
         "pickTooLong": "メッセージは{{max}}文字以内です",
         "sendFailed": "送信に失敗しました",
         "sendSuccess": "送信しました",
-        "voicePlayFailed": "音声再生に失敗しました"
+        "voicePlayFailed": "音声再生に失敗しました",
+        "remarksLabel": "備考"
       },
       "publish": {
         "basicInfo": "基本情報",
@@ -6831,7 +7000,13 @@ module.exports = {
       "sectionLife": "キャンパスライフ",
       "nextClassUpcoming": "次の授業",
       "nextClassWithTime": "次の授業 · {{start}}",
-      "allClassesEnded": "本日の授業はすべて終了しました"
+      "allClassesEnded": "本日の授業はすべて終了しました",
+      "categoryStudy": "学業",
+      "categoryLifeService": "生活サービス",
+      "categorySocial": "キャンパス交流",
+      "entriesEmptyHint": "別のキーワードで探すか、検索条件をクリアしてください。",
+      "clearSearchBtn": "検索条件をクリア",
+      "moreSection": "その他"
     },
     "pePage": {
       "navTitle": "体力測定",
@@ -7088,7 +7263,9 @@ module.exports = {
       "freezeStatus": "동결 상태",
       "lostStatus": "분실 상태",
       "queryFailed": "조회 실패",
-      "shareTitle": "학생증"
+      "shareTitle": "학생증",
+      "eyebrow": "잔액 · 거래 내역 · 분실 신고",
+      "actionsTitle": "자주 쓰는 기능"
     },
     "cetPage": {
       "navTitle": "CET 성적 조회",
@@ -7297,6 +7474,10 @@ module.exports = {
         "title": "캠퍼스 데이터",
         "desc": "전기요금 및 전화번호부 조회"
       },
+      "yellowPage": {
+        "title": "전화번호부",
+        "desc": "교내 부서 연락처 및 위치 조회"
+      },
       "news": {
         "title": "정보 센터",
         "desc": "캠퍼스 뉴스, 공지사항 및 메시지 확인"
@@ -7336,7 +7517,10 @@ module.exports = {
       "sections": {
         "campus": "캠퍼스 서비스",
         "information": "정보 센터",
-        "community": "캠퍼스 커뮤니티"
+        "community": "캠퍼스 커뮤니티",
+        "study": "학업",
+        "life": "생활 서비스",
+        "social": "캠퍼스 소셜"
       },
       "actions": {
         "appearance": {
@@ -7426,7 +7610,9 @@ module.exports = {
       "selectProject": "조회 항목 선택",
       "electricityQuery": "전기요금 조회",
       "yellowPageQuery": "전화번호부 검색",
-      "shareTitle": "데이터 조회"
+      "shareTitle": "데이터 조회",
+      "electricityDesc": "연도와 학번으로 기숙사 전기요금 내역 조회",
+      "yellowPageDesc": "분류별 교내 연락처 및 위치 검색"
     },
     "cardLostPage": {
       "navTitle": "분실 신고",
@@ -7437,7 +7623,8 @@ module.exports = {
       "warning": "주의: 분실 신고 후 카드 발급처에서 재발급 받아야 합니다",
       "successTitle": "신고 완료",
       "successContent": "가능한 빨리 카드 발급처에서 재발급 받으세요",
-      "shareTitle": "분실 신고"
+      "shareTitle": "분실 신고",
+      "eyebrow": "학생증"
     },
     "electricityPage": {
       "navTitle": "전기요금 조회",
@@ -7461,7 +7648,8 @@ module.exports = {
       "totalBill": "총 요금",
       "averageBill": "평균 요금",
       "reQuery": "다시 조회",
-      "shareTitle": "전기요금 조회"
+      "shareTitle": "전기요금 조회",
+      "eyebrow": "기숙사 전기요금"
     },
     "collectionPage": {
       "navTitle": "도서관",
@@ -7481,7 +7669,22 @@ module.exports = {
     },
     "yellowPagePage": {
       "navTitle": "전화번호부 검색",
-      "shareTitle": "전화번호부 검색"
+      "shareTitle": "전화번호부 검색",
+      "eyebrow": "연락처 · 사무실 안내",
+      "searchPlaceholder": "부서, 전화번호 또는 위치 검색",
+      "categoryAll": "전체",
+      "call": "전화",
+      "copy": "복사",
+      "copiedToast": "번호를 복사했습니다",
+      "emptyTitle": "일치하는 연락처가 없습니다",
+      "noResultsWithKeyword": "\"{{keyword}}\"에 대한 검색 결과가 없습니다",
+      "emptyHint": "다른 키워드를 입력하거나 전체 분류로 전환해 보세요.",
+      "clearFilter": "필터 지우기",
+      "loadFailedTitle": "전화번호부를 불러오지 못했습니다",
+      "loadFailedHint": "네트워크 연결을 확인한 뒤 다시 시도해 주세요.",
+      "retry": "다시 시도",
+      "directoryEmptyTitle": "등록된 전화번호가 없습니다",
+      "directoryEmptyHint": "현재 표시할 수 있는 교내 부서 연락처가 없습니다."
     },
     "newsDetailPage": {
       "loadingDetail": "상세 정보 로딩 중",
@@ -7908,7 +8111,8 @@ module.exports = {
         "pickTooLong": "메시지는 {{max}}자 이내여야 합니다",
         "sendFailed": "전송 실패",
         "sendSuccess": "전송 완료",
-        "voicePlayFailed": "음성 재생 실패"
+        "voicePlayFailed": "음성 재생 실패",
+        "remarksLabel": "비고"
       },
       "publish": {
         "basicInfo": "기본 정보",
@@ -8200,7 +8404,13 @@ module.exports = {
       "sectionLife": "캠퍼스 생활",
       "nextClassUpcoming": "다음 수업",
       "nextClassWithTime": "다음 수업 · {{start}}",
-      "allClassesEnded": "오늘 수업이 모두 끝났습니다"
+      "allClassesEnded": "오늘 수업이 모두 끝났습니다",
+      "categoryStudy": "학업",
+      "categoryLifeService": "생활 서비스",
+      "categorySocial": "캠퍼스 소셜",
+      "entriesEmptyHint": "다른 키워드로 검색하거나 검색 조건을 지워 보세요.",
+      "clearSearchBtn": "검색 조건 지우기",
+      "moreSection": "더 보기"
     },
     "pePage": {
       "navTitle": "체력 측정",

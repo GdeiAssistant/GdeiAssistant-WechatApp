@@ -241,7 +241,9 @@
     "freezeStatus": "凍結狀態",
     "lostStatus": "掛失狀態",
     "queryFailed": "查詢失敗",
-    "shareTitle": "校園卡"
+    "shareTitle": "校園卡",
+    "eyebrow": "餘額 · 消費 · 掛失",
+    "actionsTitle": "常用操作"
   },
   "cetPage": {
     "navTitle": "四六級查詢",
@@ -450,6 +452,10 @@
       "title": "校園資料",
       "desc": "電費與黃頁資訊查詢"
     },
+    "yellowPage": {
+      "title": "黃頁",
+      "desc": "查詢校內辦公電話與地點"
+    },
     "news": {
       "title": "資訊中心",
       "desc": "查看校園新聞、系統公告與互動訊息"
@@ -489,7 +495,10 @@
     "sections": {
       "campus": "校園服務",
       "information": "資訊中心",
-      "community": "校園社區"
+      "community": "校園社區",
+      "study": "學業",
+      "life": "生活服務",
+      "social": "校園社交"
     },
     "actions": {
       "appearance": {
@@ -579,7 +588,9 @@
     "selectProject": "選擇查詢項目",
     "electricityQuery": "電費查詢",
     "yellowPageQuery": "黃頁查詢",
-    "shareTitle": "資料查詢"
+    "shareTitle": "資料查詢",
+    "electricityDesc": "依學年與學號查詢宿舍用電明細",
+    "yellowPageDesc": "依分類檢索校內辦公電話與地點"
   },
   "cardLostPage": {
     "navTitle": "校園卡掛失",
@@ -590,7 +601,8 @@
     "warning": "注意：掛失後需要到辦卡處進行補辦校園卡",
     "successTitle": "掛失成功",
     "successContent": "請儘快前往辦卡處進行校園卡補辦",
-    "shareTitle": "校園卡掛失"
+    "shareTitle": "校園卡掛失",
+    "eyebrow": "校園卡"
   },
   "electricityPage": {
     "navTitle": "電費查詢",
@@ -614,7 +626,8 @@
     "totalBill": "總電費",
     "averageBill": "平均電費",
     "reQuery": "重新查詢",
-    "shareTitle": "電費查詢"
+    "shareTitle": "電費查詢",
+    "eyebrow": "宿舍用電"
   },
   "collectionPage": {
     "navTitle": "圖書館",
@@ -634,7 +647,22 @@
   },
   "yellowPagePage": {
     "navTitle": "黃頁查詢",
-    "shareTitle": "黃頁查詢"
+    "shareTitle": "黃頁查詢",
+    "eyebrow": "電話 · 辦公地點",
+    "searchPlaceholder": "搜尋部門、電話或地點",
+    "categoryAll": "全部",
+    "call": "撥打",
+    "copy": "複製",
+    "copiedToast": "已複製號碼",
+    "emptyTitle": "找不到符合的結果",
+    "noResultsWithKeyword": "找不到與「{{keyword}}」相符的結果",
+    "emptyHint": "換個關鍵詞，或切換全部分類再試。",
+    "clearFilter": "清除篩選條件",
+    "loadFailedTitle": "黃頁載入失敗",
+    "loadFailedHint": "請檢查網路連線後重試。",
+    "retry": "重新載入",
+    "directoryEmptyTitle": "暫無黃頁紀錄",
+    "directoryEmptyHint": "目前沒有可顯示的校內部門電話。"
   },
   "newsDetailPage": {
     "loadingDetail": "正在載入詳情",
@@ -1061,7 +1089,8 @@
       "pickTooLong": "撩一下內容不能超過{{max}}個字元",
       "sendFailed": "傳送失敗",
       "sendSuccess": "傳送成功",
-      "voicePlayFailed": "語音播放失敗"
+      "voicePlayFailed": "語音播放失敗",
+      "remarksLabel": "備註說明"
     },
     "publish": {
       "basicInfo": "基礎資訊",
@@ -1353,7 +1382,13 @@
     "sectionLife": "校園生活",
     "nextClassUpcoming": "下一節課",
     "nextClassWithTime": "下一節課 · {{start}}",
-    "allClassesEnded": "今日課程已結束"
+    "allClassesEnded": "今日課程已結束",
+    "categoryStudy": "學業",
+    "categoryLifeService": "生活服務",
+    "categorySocial": "校園社交",
+    "entriesEmptyHint": "換個關鍵詞，或清除搜尋條件查看全部功能。",
+    "clearSearchBtn": "清除搜尋條件",
+    "moreSection": "更多入口"
   },
   "pePage": {
     "navTitle": "體測成績",

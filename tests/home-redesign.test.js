@@ -45,8 +45,14 @@ function setup() {
     'home.searchClear': 'Clear search',
     'home.categoryLabel': 'Entry categories',
     'home.categoryAll': 'All',
+    'home.categoryStudy': 'Study',
+    'home.categoryLifeService': 'Life services',
+    'home.categorySocial': 'Campus social',
     'home.categoryService': 'Campus services',
     'home.categoryLife': 'Campus life',
+    'home.entriesEmptyHint': 'Try another keyword',
+    'home.clearSearchBtn': 'Clear search',
+    'home.moreSection': 'More',
     'home.nextClassTitle': 'Next class',
     'home.openWeek': 'Full week',
     'home.todayUnavailable': 'Timetable unavailable',
@@ -199,44 +205,75 @@ function setup() {
     getHomeSections() {
       return [
         {
-          id: 'campus',
-          title: 'Campus services',
+          id: 'study',
+          title: 'Study',
           features: [
-            {
-              id: 'grade',
-              title: 'Grades',
-              description: 'Check term results',
-              icon: '/image/mono/grade.png',
-              page: '/pages/grade/grade'
-            },
             {
               id: 'schedule',
               title: 'Timetable',
               description: 'This week',
               icon: '/image/mono/schedule.png',
-              page: '/pages/schedule/schedule'
+              page: '/pages/schedule/schedule',
+              category: 'study'
+            },
+            {
+              id: 'grade',
+              title: 'Grades',
+              description: 'Check term results',
+              icon: '/image/mono/grade.png',
+              page: '/pages/grade/grade',
+              category: 'study'
             }
           ]
         },
         {
-          id: 'community',
-          title: 'Campus life',
+          id: 'life',
+          title: 'Life services',
           features: [
             {
               id: 'marketplace',
               title: 'Marketplace',
               description: 'Second-hand items',
               icon: '/image/mono/ershou.png',
-              page: '/pages/communityList/communityList?module=marketplace'
+              page: '/pages/communityList/communityList?module=marketplace',
+              category: 'life'
             },
             {
               id: 'lostandfound',
               title: 'Lost and found',
               description: 'Found something',
               icon: '/image/mono/lostandfound.png',
-              page: '/pages/communityList/communityList?module=lostandfound'
+              page: '/pages/communityList/communityList?module=lostandfound',
+              category: 'life'
             }
           ]
+        },
+        {
+          id: 'social',
+          title: 'Campus social',
+          features: [
+            {
+              id: 'topic',
+              title: 'Topics',
+              description: 'Campus discussions',
+              icon: '/image/mono/topic.png',
+              page: '/pages/communityList/communityList?module=topic',
+              category: 'social'
+            }
+          ]
+        }
+      ]
+    },
+    getExtraFeatures() {
+      return [
+        {
+          id: 'news',
+          title: 'Information Center',
+          description: 'Campus news and notices',
+          icon: '/image/mono/news.png',
+          page: '/pages/news/news',
+          section: 'information',
+          category: 'information'
         }
       ]
     }
@@ -264,14 +301,22 @@ test('home filters campus entries by tab and query and keeps real checklist targ
   page.refreshI18n()
   page.loadHomeSections()
 
-  assert.equal(page.data.homeEntries.length, 4)
+  assert.equal(page.data.homeEntries.length, 5)
   assert.deepEqual(
     page.data.homeEntries.map(function (entry) {
       return entry.category
     }),
-    ['service', 'service', 'life', 'life']
+    ['study', 'study', 'life', 'life', 'social']
   )
-  assert.equal(page.data.entrySections.length, 2)
+  assert.equal(page.data.entrySections.length, 3)
+  assert.deepEqual(
+    page.data.entrySections.map(function (section) {
+      return section.id
+    }),
+    ['study', 'life', 'social']
+  )
+  assert.equal(page.data.extraEntries.length, 1)
+  assert.equal(page.data.extraEntries[0].id, 'news')
 
   page.selectCategory({ currentTarget: { dataset: { category: 'life' } } })
   assert.equal(page.data.entries.length, 2)
@@ -292,7 +337,7 @@ test('home filters campus entries by tab and query and keeps real checklist targ
   )
 
   page.clearSearch()
-  assert.equal(page.data.entries.length, 4)
+  assert.equal(page.data.entries.length, 5)
 
   await page.loadChecklist()
   await waitForSettled()

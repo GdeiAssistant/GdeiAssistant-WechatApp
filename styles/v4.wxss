@@ -390,6 +390,11 @@ page,
   color: var(--color-kapok);
 }
 
+.v4-pill-tag--muted {
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary);
+}
+
 .v4-chevron {
   color: var(--color-text-tertiary);
   font-size: calc(36rpx * var(--font-scale, 1));
@@ -403,4 +408,123 @@ page,
   color: var(--color-text-secondary);
   font-size: calc(25rpx * var(--font-scale, 1));
   line-height: 1.6;
+}
+
+/* Underlined tab strip (v4 errands / segmented list tabs) */
+.v4-underline-tabs {
+  display: flex;
+  align-items: center;
+  gap: 32rpx;
+  margin-bottom: 12rpx;
+  border-bottom: 1rpx solid var(--color-divider);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.v4-underline-tab {
+  position: relative;
+  flex-shrink: 0;
+  padding: 12rpx 0 18rpx;
+  color: var(--color-text-secondary);
+  font-size: calc(28rpx * var(--font-scale, 1));
+  line-height: 1.4;
+}
+
+.v4-underline-tab--active {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.v4-underline-tab--active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4rpx;
+  border-radius: 2rpx;
+  background-color: var(--color-primary);
+}
+
+/* Multiline textarea field */
+.v4-field--textarea {
+  align-items: flex-start;
+  min-height: 180rpx;
+  padding-top: 22rpx;
+  padding-bottom: 22rpx;
+}
+
+.v4-textarea {
+  width: 100%;
+  min-height: 136rpx;
+  color: var(--color-text-primary);
+  font-size: calc(30rpx * var(--font-scale, 1));
+  line-height: 1.5;
+}
+
+/* Circular primary FAB (v4 errands publish action) */
+.v4-fab {
+  position: fixed;
+  right: 44rpx;
+  bottom: calc(56rpx + env(safe-area-inset-bottom));
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 56rpx;
+  font-weight: 400;
+  line-height: 1;
+  box-shadow: 0 12rpx 32rpx rgba(0, 0, 0, 0.16);
+}
+
+.v4-fab--active {
+  opacity: 0.86;
+  transform: scale(0.96);
+}
+
+/* v4 empty-state typography and ghost action pill */
+.v4-empty-wrap {
+  padding: 24rpx 0 16rpx;
+}
+
+.v4-empty-title {
+  display: block;
+  margin-top: 12rpx;
+  font-family: var(--font-serif);
+  font-size: calc(38rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text-primary);
+}
+
+.v4-empty-desc {
+  display: block;
+  margin-top: 10rpx;
+  color: var(--color-text-secondary);
+  font-size: calc(27rpx * var(--font-scale, 1));
+  line-height: 1.55;
+}
+
+.v4-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 28rpx;
+  padding: 14rpx 36rpx;
+  border: 2rpx solid var(--color-primary);
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: var(--color-primary);
+  font-size: calc(28rpx * var(--font-scale, 1));
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.v4-btn-ghost--active {
+  background-color: var(--color-primary-soft);
 }

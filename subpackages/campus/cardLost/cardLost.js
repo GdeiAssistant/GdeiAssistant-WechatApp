@@ -12,6 +12,7 @@ Page({
     this.setData({
       t: {
         navTitle: i18n.t('cardLostPage.navTitle'),
+        eyebrow: i18n.t('cardLostPage.eyebrow'),
         passwordLabel: i18n.t('cardLostPage.passwordLabel'),
         passwordPlaceholder: i18n.t('cardLostPage.passwordPlaceholder'),
         passwordValidation: i18n.t('cardLostPage.passwordValidation'),

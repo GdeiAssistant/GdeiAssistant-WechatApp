@@ -118,39 +118,9 @@
       </view>
     </view>
 
-    <!-- 常用服务: 3-column flat surface tiles -->
+    <!-- 全部功能: search, three-group filter, and 4-column flat surface tile groups (学业 / 生活服务 / 校园社交) -->
     <view class="home_section">
-      <section-title title="{{t.entriesTitle}}" />
-
-      <view class="home_tiles" wx:if="{{!entriesEmpty}}">
-        <navigator
-          wx:for="{{entries}}"
-          wx:key="id"
-          wx:for-item="entry"
-          url="{{entry.page}}"
-          class="home_tile"
-          hover-class="home_tile_active"
-        >
-          <image class="home_tile_icon" src="{{entry.icon}}" mode="aspectFit" />
-          <text class="home_tile_label">{{entry.title}}</text>
-        </navigator>
-      </view>
-
-      <view class="home_entries_empty" wx:else>{{t.entriesEmpty}}</view>
-
-      <!-- Quiet category filter and search for browsing all entries -->
       <view class="home_filter_bar">
-        <view class="home_tabs" role="tablist" aria-label="{{t.categoryLabel}}">
-          <view
-            wx:for="{{categories}}"
-            wx:key="id"
-            class="home_tab {{activeCategory == item.id ? 'home_tab--active' : ''}}"
-            data-category="{{item.id}}"
-            bindtap="selectCategory"
-            role="tab"
-            aria-selected="{{activeCategory == item.id}}"
-          >{{item.label}}</view>
-        </view>
         <view class="home_search" role="search">
           <input
             class="home_search_input"
@@ -164,6 +134,69 @@
           />
           <view class="home_search_clear" wx:if="{{searchQuery}}" bindtap="clearSearch" aria-label="{{t.searchClear}}">×</view>
         </view>
+        <view class="home_tabs" role="tablist" aria-label="{{t.categoryLabel}}">
+          <view
+            wx:for="{{categories}}"
+            wx:key="id"
+            class="home_tab {{activeCategory == item.id ? 'home_tab--active' : ''}}"
+            data-category="{{item.id}}"
+            bindtap="selectCategory"
+            role="tab"
+            aria-selected="{{activeCategory == item.id}}"
+          >{{item.label}}</view>
+        </view>
+      </view>
+
+      <block wx:if="{{!entriesEmpty}}">
+        <view class="home_feature_group" wx:for="{{entrySections}}" wx:key="id" wx:for-item="group">
+          <section-title title="{{group.title}}" />
+          <view class="home_tiles">
+            <navigator
+              wx:for="{{group.items}}"
+              wx:key="id"
+              wx:for-item="entry"
+              url="{{entry.page}}"
+              class="home_tile"
+              hover-class="home_tile_active"
+            >
+              <image class="home_tile_icon" src="{{entry.icon}}" mode="aspectFit" />
+              <text class="home_tile_label">{{entry.title}}</text>
+            </navigator>
+          </view>
+        </view>
+      </block>
+
+      <view class="v4-empty-wrap" wx:else>
+        <empty-state category="no-results">
+          <text class="v4-empty-title">{{t.entriesEmpty}}</text>
+          <text class="v4-empty-desc">{{t.entriesEmptyHint}}</text>
+          <view
+            wx:if="{{searchQuery || activeCategory !== 'all'}}"
+            class="v4-btn-ghost"
+            hover-class="v4-btn-ghost--active"
+            bindtap="resetEntryFilter"
+          >{{t.clearSearchBtn}}</view>
+        </empty-state>
+      </view>
+    </view>
+
+    <!-- Extra non-group entries kept reachable on home (e.g. 信息中心) -->
+    <view class="home_section" wx:if="{{extraEntries.length}}">
+      <section-title title="{{t.moreSection}}" />
+      <view class="ds-list">
+        <navigator
+          wx:for="{{extraEntries}}"
+          wx:key="id"
+          wx:for-item="extraItem"
+          open-type="navigate"
+          url="{{extraItem.page}}"
+          class="ds-list-row home_action_row"
+          hover-class="ds-list-row--active"
+        >
+          <image class="home_action_icon" src="{{extraItem.icon}}" mode="aspectFit" />
+          <text class="home_action_title">{{extraItem.title}}</text>
+          <text class="home_chevron" aria-hidden="true">›</text>
+        </navigator>
       </view>
     </view>
 

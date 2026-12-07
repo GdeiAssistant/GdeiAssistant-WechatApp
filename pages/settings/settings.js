@@ -1,4 +1,9 @@
-const { getFeatureSections, getFeatureMap, getMockCredentialsHint } = require('../../constants/features.js')
+const {
+  getFeatureSections,
+  getExtraFeatureSections,
+  getFeatureMap,
+  getMockCredentialsHint
+} = require('../../constants/features.js')
 const auth = require('../../services/auth.js')
 const campusCredentialApi = require('../../services/apis/campusCredential.js')
 const dataSource = require('../../services/data-source.js')
@@ -10,20 +15,30 @@ const i18n = require('../../utils/i18n.js')
 function buildFeatureSections() {
   const featureVisibility = featureConfig.getFeatureVisibility()
   const featureMap = getFeatureMap()
-  return getFeatureSections().map(function(section) {
-    return {
-      id: section.id,
-      title: section.title,
-      features: section.featureIds.map(function(featureId) {
-        const feature = featureMap[featureId]
-        return {
-          id: feature.id,
-          title: feature.title,
-          visible: featureVisibility[feature.id] !== false
-        }
-      })
-    }
-  })
+  const extraSections =
+    typeof getExtraFeatureSections === 'function' ? getExtraFeatureSections() : []
+  return getFeatureSections()
+    .concat(extraSections)
+    .map(function(section) {
+      return {
+        id: section.id,
+        title: section.title,
+        features: section.featureIds
+          .map(function(featureId) {
+            const feature = featureMap[featureId]
+            if (!feature) return null
+            return {
+              id: feature.id,
+              title: feature.title,
+              visible: featureVisibility[feature.id] !== false
+            }
+          })
+          .filter(Boolean)
+      }
+    })
+    .filter(function(section) {
+      return section.features.length > 0
+    })
 }
 
 function createCampusCredentialState(patch) {
