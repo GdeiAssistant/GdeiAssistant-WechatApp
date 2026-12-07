@@ -72,7 +72,7 @@ Page({
         .then(function (result) {
           page._sectionTimesLoading = false
           if (page.unloaded) return
-          if (result && result.success && result.data) {
+          if (result && result.success && scheduleLogic.isValidSectionTimes(result.data)) {
             page._sectionTimes = result.data
             if (page.data.scheduleList) {
               page.refreshDay()

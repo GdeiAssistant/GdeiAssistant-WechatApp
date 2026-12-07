@@ -813,3 +813,50 @@ test('all restyled phase-2a study templates use v4 primitives, preserve key acti
   assert.equal(zhHK.home.allClassesEnded, '今日啲堂上晒喇')
   assert.notEqual(zhHK.pePage.hint, zhTW.pePage.hint)
 })
+
+test('schedule page does not cache invalid section-times and retries on the next load', async () => {
+  let definition = null
+  let calls = 0
+  const responses = [
+    Promise.resolve({ success: true, data: { campuses: [] } }),
+    Promise.resolve({ success: true, data: mockData.getSectionTimes() })
+  ]
+  const context = {
+    Page: (page) => {
+      definition = page
+    },
+    Promise,
+    wx: {},
+    require: (moduleName) => {
+      if (moduleName.includes('services/apis/campus')) {
+        return {
+          getSectionTimes: () => {
+            calls += 1
+            return responses[calls - 1]
+          }
+        }
+      }
+      if (moduleName.includes('utils/schedule')) return schedule
+      if (moduleName.includes('utils/i18n'))
+        return { getCurrentLocale: () => 'zh-CN', t: (key) => key }
+      return {}
+    }
+  }
+  vm.runInNewContext(read('pages/schedule/schedule.js'), context)
+  const page = {
+    ...definition,
+    data: {},
+    setData(patch) {
+      Object.assign(this.data, patch)
+    }
+  }
+
+  page.loadSectionTimes()
+  await new Promise((resolve) => setImmediate(resolve))
+  assert.equal(page._sectionTimes, undefined)
+
+  page.loadSectionTimes()
+  await new Promise((resolve) => setImmediate(resolve))
+  assert.equal(calls, 2)
+  assert.ok(schedule.isValidSectionTimes(page._sectionTimes))
+})
