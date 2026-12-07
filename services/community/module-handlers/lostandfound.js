@@ -59,6 +59,13 @@ module.exports = {
         authRequired: true,
         data: { start }
       })
+      if (!page || !page.success) {
+        return {
+          success: false,
+          data: null,
+          message: (page && page.message) || i18n.t('common.loadFailed')
+        }
+      }
       const data = page.data || {}
       result.data.lost.push(...(data.lost || []))
       result.data.found.push(...(data.found || []))
@@ -79,8 +86,16 @@ module.exports = {
     return getLostFoundModeDictionaryOptions()
   },
 
+  buildItemTypeOptions: function () {
+    return [{ label: i18n.t('community.list.allItems'), value: -1 }].concat(
+      getLostFoundItemDictionaryOptions()
+    )
+  },
+
   normalizeItem: function (item) {
     var rawItem = item || {}
+    var isLost = Number(rawItem.lostType) === 0
+    var isRecovered = Number(rawItem.state) === 1
     return {
       id: rawItem.id,
       title: rawItem.name || i18n.t('community.list.unnamedItem'),
@@ -89,15 +104,18 @@ module.exports = {
         rawItem.pictureURL && rawItem.pictureURL.length
           ? rawItem.pictureURL[0]
           : '/image/lostandfound.png',
-      badgeText:
-        Number(rawItem.lostType) === 0
-          ? i18n.t('community.list.lost')
-          : i18n.t('community.list.found'),
+      badgeText: isLost ? i18n.t('community.list.lost') : i18n.t('community.list.found'),
+      modeLabel: isLost
+        ? i18n.t('community.lostFoundMode.lostNotice')
+        : i18n.t('community.lostFoundMode.foundNotice'),
       subBadgeText: findLabel(
         getLostFoundItemDictionaryOptions(),
         rawItem.itemType,
         i18n.t('community.category.other')
       ),
+      statusTone: isRecovered ? 'muted' : isLost ? 'kapok' : 'jade',
+      state: rawItem.state !== undefined && rawItem.state !== null ? Number(rawItem.state) : 0,
+      stateLabel: isRecovered ? i18n.t('community.center.tabRecovered') : '',
       metaText: maskAddress(rawItem.location || ''),
       timeText: rawItem.publishTime || '',
       raw: rawItem
@@ -108,6 +126,19 @@ module.exports = {
     var options = Object.assign({}, baseOptions)
     options.mode = activeTab ? Number(activeTab.value) : 0
     return options
+  },
+
+  filterFeedResults: function (list, activeTab, extraFilters) {
+    var itemType =
+      extraFilters && extraFilters.itemType !== undefined && extraFilters.itemType !== null
+        ? Number(extraFilters.itemType)
+        : -1
+    if (itemType >= 0) {
+      return list.filter(function (item) {
+        return item && item.itemType !== undefined && Number(item.itemType) === itemType
+      })
+    }
+    return list
   },
 
   buildCenterTabs: function () {
@@ -130,6 +161,8 @@ module.exports = {
             item.pictureURL && item.pictureURL.length
               ? item.pictureURL[0]
               : '/image/lostandfound.png',
+          badgeText: i18n.t('community.lostFoundMode.lostNotice'),
+          statusTone: 'kapok',
           actions: [
             { id: 'edit', label: i18n.t('community.center.actionEdit') },
             { id: 'didfound', label: i18n.t('community.center.actionConfirmFound') }
@@ -146,6 +179,8 @@ module.exports = {
             item.pictureURL && item.pictureURL.length
               ? item.pictureURL[0]
               : '/image/lostandfound.png',
+          badgeText: i18n.t('community.lostFoundMode.foundNotice'),
+          statusTone: 'jade',
           actions: [
             { id: 'edit', label: i18n.t('community.center.actionEdit') },
             { id: 'didfound', label: i18n.t('community.center.actionConfirmFound') }
@@ -162,6 +197,8 @@ module.exports = {
             item.pictureURL && item.pictureURL.length
               ? item.pictureURL[0]
               : '/image/lostandfound.png',
+          badgeText: i18n.t('community.center.tabRecovered'),
+          statusTone: 'muted',
           actions: [],
           canOpenDetail: false
         })
@@ -280,10 +317,11 @@ module.exports = {
   buildDetailView: function (payload) {
     var item = payload.item || {}
     var profile = payload.profile || {}
-    var locationLabel =
-      Number(item.lostType) === 0
-        ? i18n.t('community.detail.lostLocation')
-        : i18n.t('community.detail.foundLocation')
+    var isLost = Number(item.lostType) === 0
+    var isRecovered = Number(item.state) === 1
+    var locationLabel = isLost
+      ? i18n.t('community.detail.lostLocation')
+      : i18n.t('community.detail.foundLocation')
     return {
       images: item.pictureURL || [],
       title: item.name || i18n.t('community.detail.lostDetail'),
@@ -296,7 +334,9 @@ module.exports = {
       sellerName: profile.nickname || profile.username || i18n.t('community.list.anonStudent'),
       sellerAvatar: profile.avatarURL || '/image/default.png',
       authorId: profile.authorId || payload.authorId || null,
+      qq: item.qq || '',
       qqText: maskContactId(item.qq || ''),
+      wechat: item.wechat || '',
       wechatText: maskContactId(item.wechat || ''),
       phone: item.phone || '',
       phoneText: maskPhone(item.phone || ''),
@@ -305,10 +345,11 @@ module.exports = {
         item.itemType,
         i18n.t('community.category.other')
       ),
-      badgeText:
-        Number(item.lostType) === 0
-          ? i18n.t('community.lostFoundMode.lostNotice')
-          : i18n.t('community.lostFoundMode.foundNotice'),
+      badgeText: isLost
+        ? i18n.t('community.lostFoundMode.lostNotice')
+        : i18n.t('community.lostFoundMode.foundNotice'),
+      statusTone: isRecovered ? 'muted' : isLost ? 'kapok' : 'jade',
+      stateLabel: isRecovered ? i18n.t('community.center.tabRecovered') : '',
       canLike: false
     }
   },

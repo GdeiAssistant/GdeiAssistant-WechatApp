@@ -67,6 +67,13 @@ module.exports = {
         authRequired: true,
         data: { start }
       })
+      if (!page || !page.success) {
+        return {
+          success: false,
+          data: null,
+          message: (page && page.message) || i18n.t('common.loadFailed')
+        }
+      }
       const data = page.data || {}
       result.data.doing.push(...(data.doing || []))
       result.data.sold.push(...(data.sold || []))
@@ -115,6 +122,16 @@ module.exports = {
     return options
   },
 
+  filterFeedResults: function (list, activeTab) {
+    var categoryValue = activeTab && Number(activeTab.value) >= 0 ? Number(activeTab.value) : -1
+    if (categoryValue >= 0) {
+      return list.filter(function (item) {
+        return item && item.type !== undefined && Number(item.type) === categoryValue
+      })
+    }
+    return list
+  },
+
   buildCenterTabs: function () {
     return [
       { key: 'doing', label: i18n.t('community.center.tabSelling') },
@@ -134,6 +151,8 @@ module.exports = {
           cover:
             item.pictureURL && item.pictureURL.length ? item.pictureURL[0] : '/image/ershou.png',
           priceText: Number(item.price || 0).toFixed(2),
+          badgeText: i18n.t('community.center.tabSelling'),
+          statusTone: 'jade',
           actions: [
             { id: 'edit', label: i18n.t('community.center.actionEdit') },
             { id: 'state:0', label: i18n.t('community.center.actionOffShelf') },
@@ -150,6 +169,8 @@ module.exports = {
           cover:
             item.pictureURL && item.pictureURL.length ? item.pictureURL[0] : '/image/ershou.png',
           priceText: Number(item.price || 0).toFixed(2),
+          badgeText: i18n.t('community.center.tabSold'),
+          statusTone: 'muted',
           actions: [],
           canOpenDetail: false
         })
@@ -163,6 +184,8 @@ module.exports = {
           cover:
             item.pictureURL && item.pictureURL.length ? item.pictureURL[0] : '/image/ershou.png',
           priceText: Number(item.price || 0).toFixed(2),
+          badgeText: i18n.t('community.center.tabOffShelf'),
+          statusTone: 'muted',
           actions: [
             { id: 'edit', label: i18n.t('community.center.actionEdit') },
             { id: 'state:1', label: i18n.t('community.center.actionRelist') }
@@ -300,17 +323,21 @@ module.exports = {
   buildDetailView: function (payload) {
     var item = payload.item || {}
     var profile = payload.profile || {}
+    var hasType = item.type !== undefined && item.type !== null && item.type !== ''
     return {
       images: item.pictureURL || [],
       title: item.name || i18n.t('community.detail.productDetail'),
       subtitle: maskAddress(item.location || ''),
       description: item.description || '',
       priceText: Number(item.price || 0).toFixed(2),
+      typeLabel: hasType ? findLabel(getSecondhandCategoryOptions().slice(1), item.type, '') : '',
       publishTime: item.publishTime || '',
       sellerName: profile.displayName || i18n.t('community.list.anonStudent'),
       sellerAvatar: profile.avatarURL || '/image/default.png',
       authorId: profile.authorId || item.authorId || null,
+      qq: item.qq || '',
       qqText: maskContactId(item.qq || ''),
+      wechat: '',
       wechatText: '',
       phone: item.phone || '',
       phoneText: maskPhone(item.phone || ''),

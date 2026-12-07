@@ -97,6 +97,8 @@ Page({
     isEditMode: false,
     editItemId: '',
     pageLoading: false,
+    loadEditFailed: false,
+    loadErrorText: '',
     secondhandTypeOptions: [],
     lostFoundModeOptions: [],
     lostFoundItemOptions: [],
@@ -187,7 +189,13 @@ Page({
       roommateIntro: i18n.t('community.publish.roommateIntro'),
       workTitle: i18n.t('community.publish.workTitle'),
       workType: i18n.t('community.publish.workType'),
-      shootingDesc: i18n.t('community.publish.shootingDesc')
+      shootingDesc: i18n.t('community.publish.shootingDesc'),
+      pageTitle: moduleConfig && this.data.moduleId
+        ? getCommunityPageTitle(this.data.moduleId, this.data.isEditMode ? 'edit' : 'publish', moduleConfig.title)
+        : (moduleConfig ? moduleConfig.title : ''),
+      loadFailedTitle: i18n.t('community.list.loadFailedTitle'),
+      loadFailedHint: i18n.t('community.list.loadFailedHint'),
+      retry: i18n.t('community.list.retry')
     }
 
     this.setData({
@@ -230,6 +238,34 @@ Page({
     const field = event.currentTarget.dataset.field
     this.setData({
       [field]: Number(event.detail.value)
+    })
+  },
+
+  selectLostFoundMode: function(event) {
+    const nextIndex = Number(event && event.currentTarget && event.currentTarget.dataset
+      ? event.currentTarget.dataset.index
+      : 0)
+    if (Number.isNaN(nextIndex) || nextIndex < 0 || nextIndex >= (this.data.lostFoundModeOptions || []).length) {
+      return
+    }
+    this.setData({
+      lostFoundModeIndex: nextIndex
+    })
+  },
+
+  previewUploadImage: function(event) {
+    const index = Number(event && event.currentTarget && event.currentTarget.dataset
+      ? event.currentTarget.dataset.index
+      : 0)
+    const urls = (this.data.images || []).map(function(item) {
+      return item && item.path ? item.path : ''
+    }).filter(Boolean)
+    if (!urls.length) {
+      return
+    }
+    wx.previewImage({
+      current: urls[index] || urls[0],
+      urls: urls
     })
   },
 
@@ -509,32 +545,80 @@ Page({
       return Promise.resolve()
     }
 
-    this.setData({
-      pageLoading: true
-    })
+    const requestId = (this._editRequestSeq || 0) + 1
+    this._editRequestSeq = requestId
 
-    return pageUtils.runWithNavigationLoading(this, () => {
-      return communityApi.getCenter(this.data.moduleId)
-    }).then((result) => {
-      if (!result.success) {
-        pageUtils.showTopTips(this, result.message || i18n.t('common.loadFailed'))
+    this.setData({
+      pageLoading: true,
+      loadEditFailed: false,
+      loadErrorText: ''
+    })
+    if (typeof wx.showNavigationBarLoading === 'function') {
+      wx.showNavigationBarLoading()
+    }
+
+    let centerPromise
+    try {
+      centerPromise = Promise.resolve(communityApi.getCenter(this.data.moduleId))
+    } catch (syncError) {
+      centerPromise = Promise.reject(syncError)
+    }
+
+    return centerPromise.then((result) => {
+      if (requestId !== this._editRequestSeq) {
+        return
+      }
+      if (typeof wx.hideNavigationBarLoading === 'function') {
+        wx.hideNavigationBarLoading()
+      }
+      if (!result || !result.success) {
+        const message = (result && result.message) || i18n.t('common.loadFailed')
+        this.setData({
+          pageLoading: false,
+          loadEditFailed: true,
+          loadErrorText: message
+        })
+        pageUtils.showTopTips(this, message)
         return
       }
 
       const editItem = findEditableItem(this.data.moduleId, result.data || {}, this.data.editItemId)
       if (!editItem) {
-        pageUtils.showTopTips(this, i18n.t('community.publish.editItemNotFound'))
+        const notFoundMsg = i18n.t('community.publish.editItemNotFound')
+        this.setData({
+          pageLoading: false,
+          loadEditFailed: true,
+          loadErrorText: notFoundMsg
+        })
+        pageUtils.showTopTips(this, notFoundMsg)
         return
       }
 
       this.applyEditData(editItem)
-    }).catch((error) => {
-      pageUtils.showTopTips(this, error.message)
-    }).finally(() => {
       this.setData({
-        pageLoading: false
+        pageLoading: false,
+        loadEditFailed: false,
+        loadErrorText: ''
       })
+    }).catch((error) => {
+      if (requestId !== this._editRequestSeq) {
+        return
+      }
+      if (typeof wx.hideNavigationBarLoading === 'function') {
+        wx.hideNavigationBarLoading()
+      }
+      const message = (error && error.message) || i18n.t('common.loadFailed')
+      this.setData({
+        pageLoading: false,
+        loadEditFailed: true,
+        loadErrorText: message
+      })
+      pageUtils.showTopTips(this, message)
     })
+  },
+
+  retryLoadEdit: function() {
+    return this.loadEditItem()
   },
 
   onLoad: function(options) {
@@ -594,6 +678,7 @@ Page({
   },
 
   onUnload: function() {
+    this._editRequestSeq = (this._editRequestSeq || 0) + 1
     if (this.data.recording && recorderManager) {
       recorderManager.stop()
     }

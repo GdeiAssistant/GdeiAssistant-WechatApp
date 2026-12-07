@@ -993,7 +993,16 @@ module.exports = {
         "campusErrand": "校园跑腿",
         "task": "任务",
         "unknownGrade": "未知年级",
-        "campusWork": "校园作品"
+        "campusWork": "校园作品",
+        "allItems": "全部物品",
+        "noResultsWithKeyword": "没有找到与“{{keyword}}”匹配的内容",
+        "noResultsTitle": "没有找到匹配内容",
+        "noResultsHint": "换个关键词，或切换全部分类再试。",
+        "clearFilter": "清除筛选条件",
+        "loadFailedTitle": "内容加载失败",
+        "loadFailedHint": "请检查网络连接后重试。",
+        "retry": "重新加载",
+        "loadMoreFailed": "加载更多失败，点击重试"
       },
       "center": {
         "tabSelling": "正在出售",
@@ -1092,7 +1101,11 @@ module.exports = {
         "sendFailed": "发送失败",
         "sendSuccess": "发送成功",
         "voicePlayFailed": "语音播放失败",
-        "remarksLabel": "备注说明"
+        "remarksLabel": "备注说明",
+        "share": "分享",
+        "copyContact": "复制联系方式",
+        "copiedToast": "已复制联系方式",
+        "loadFailedTitle": "详情加载失败"
       },
       "publish": {
         "basicInfo": "基础信息",
@@ -2397,7 +2410,16 @@ module.exports = {
         "campusErrand": "校園跑腿",
         "task": "任務",
         "unknownGrade": "未知年級",
-        "campusWork": "校園作品"
+        "campusWork": "校園作品",
+        "allItems": "全部物品",
+        "noResultsWithKeyword": "搵唔到同「{{keyword}}」有關嘅內容",
+        "noResultsTitle": "搵唔到相關內容",
+        "noResultsHint": "換個關鍵字，或者轉返全部分類再試吓。",
+        "clearFilter": "清咗篩選條件",
+        "loadFailedTitle": "載入唔到內容",
+        "loadFailedHint": "檢查吓網絡連線再試過啦。",
+        "retry": "再試一次",
+        "loadMoreFailed": "載入唔到更多，撳呢度再試吓"
       },
       "center": {
         "tabSelling": "正在出售",
@@ -2496,7 +2518,11 @@ module.exports = {
         "sendFailed": "發送失敗",
         "sendSuccess": "發送成功",
         "voicePlayFailed": "語音播放失敗",
-        "remarksLabel": "備註說明"
+        "remarksLabel": "備註說明",
+        "share": "分享",
+        "copyContact": "複製聯絡方法",
+        "copiedToast": "已經複製咗聯絡方法",
+        "loadFailedTitle": "載入唔到詳情"
       },
       "publish": {
         "basicInfo": "基礎資訊",
@@ -3801,7 +3827,16 @@ module.exports = {
         "campusErrand": "校園跑腿",
         "task": "任務",
         "unknownGrade": "未知年級",
-        "campusWork": "校園作品"
+        "campusWork": "校園作品",
+        "allItems": "全部物品",
+        "noResultsWithKeyword": "找不到與「{{keyword}}」相符的內容",
+        "noResultsTitle": "找不到符合的內容",
+        "noResultsHint": "換個關鍵詞，或切換全部分類再試。",
+        "clearFilter": "清除篩選條件",
+        "loadFailedTitle": "內容載入失敗",
+        "loadFailedHint": "請檢查網路連線後重試。",
+        "retry": "重新載入",
+        "loadMoreFailed": "載入更多失敗，點擊重試"
       },
       "center": {
         "tabSelling": "正在出售",
@@ -3900,7 +3935,11 @@ module.exports = {
         "sendFailed": "傳送失敗",
         "sendSuccess": "傳送成功",
         "voicePlayFailed": "語音播放失敗",
-        "remarksLabel": "備註說明"
+        "remarksLabel": "備註說明",
+        "share": "分享",
+        "copyContact": "複製聯絡方式",
+        "copiedToast": "已複製聯絡方式",
+        "loadFailedTitle": "詳情載入失敗"
       },
       "publish": {
         "basicInfo": "基礎資訊",
@@ -5205,7 +5244,16 @@ module.exports = {
         "campusErrand": "Campus Errand",
         "task": "Task",
         "unknownGrade": "Unknown Grade",
-        "campusWork": "Campus Work"
+        "campusWork": "Campus Work",
+        "allItems": "All items",
+        "noResultsWithKeyword": "No results for \"{{keyword}}\"",
+        "noResultsTitle": "No matching items",
+        "noResultsHint": "Try a different keyword or switch back to all categories.",
+        "clearFilter": "Clear filters",
+        "loadFailedTitle": "Failed to load",
+        "loadFailedHint": "Check your connection and try again.",
+        "retry": "Retry",
+        "loadMoreFailed": "Could not load more. Tap to retry"
       },
       "center": {
         "tabSelling": "On Sale",
@@ -5304,7 +5352,11 @@ module.exports = {
         "sendFailed": "Send failed",
         "sendSuccess": "Sent",
         "voicePlayFailed": "Voice playback failed",
-        "remarksLabel": "Remarks"
+        "remarksLabel": "Remarks",
+        "share": "Share",
+        "copyContact": "Copy contact",
+        "copiedToast": "Contact copied",
+        "loadFailedTitle": "Failed to load details"
       },
       "publish": {
         "basicInfo": "Basic Info",
@@ -6609,7 +6661,16 @@ module.exports = {
         "campusErrand": "キャンパスおつかい",
         "task": "タスク",
         "unknownGrade": "不明な学年",
-        "campusWork": "キャンパス作品"
+        "campusWork": "キャンパス作品",
+        "allItems": "すべて",
+        "noResultsWithKeyword": "「{{keyword}}」に一致する結果はありません",
+        "noResultsTitle": "一致する項目がありません",
+        "noResultsHint": "キーワードを変えるか、すべてのカテゴリに戻してお試しください。",
+        "clearFilter": "フィルタをクリア",
+        "loadFailedTitle": "読み込みに失敗しました",
+        "loadFailedHint": "ネットワーク接続を確認してからもう一度お試しください。",
+        "retry": "再読み込み",
+        "loadMoreFailed": "追加の読み込みに失敗しました。タップして再試行"
       },
       "center": {
         "tabSelling": "出品中",
@@ -6708,7 +6769,11 @@ module.exports = {
         "sendFailed": "送信に失敗しました",
         "sendSuccess": "送信しました",
         "voicePlayFailed": "音声再生に失敗しました",
-        "remarksLabel": "備考"
+        "remarksLabel": "備考",
+        "share": "共有",
+        "copyContact": "連絡先をコピー",
+        "copiedToast": "連絡先をコピーしました",
+        "loadFailedTitle": "詳細の読み込みに失敗しました"
       },
       "publish": {
         "basicInfo": "基本情報",
@@ -8013,7 +8078,16 @@ module.exports = {
         "campusErrand": "캠퍼스 심부름",
         "task": "작업",
         "unknownGrade": "학년 미상",
-        "campusWork": "캠퍼스 작품"
+        "campusWork": "캠퍼스 작품",
+        "allItems": "전체 물품",
+        "noResultsWithKeyword": "\"{{keyword}}\"에 대한 검색 결과가 없습니다",
+        "noResultsTitle": "일치하는 항목이 없습니다",
+        "noResultsHint": "다른 키워드를 입력하거나 전체 분류로 전환해 보세요.",
+        "clearFilter": "필터 지우기",
+        "loadFailedTitle": "불러오지 못했습니다",
+        "loadFailedHint": "네트워크 연결을 확인한 뒤 다시 시도해 주세요.",
+        "retry": "다시 시도",
+        "loadMoreFailed": "더 불러오지 못했습니다. 탭하여 다시 시도"
       },
       "center": {
         "tabSelling": "판매 중",
@@ -8112,7 +8186,11 @@ module.exports = {
         "sendFailed": "전송 실패",
         "sendSuccess": "전송 완료",
         "voicePlayFailed": "음성 재생 실패",
-        "remarksLabel": "비고"
+        "remarksLabel": "비고",
+        "share": "공유",
+        "copyContact": "연락처 복사",
+        "copiedToast": "연락처를 복사했습니다",
+        "loadFailedTitle": "상세 정보를 불러오지 못했습니다"
       },
       "publish": {
         "basicInfo": "기본 정보",

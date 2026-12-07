@@ -991,7 +991,16 @@
       "campusErrand": "Campus Errand",
       "task": "Task",
       "unknownGrade": "Unknown Grade",
-      "campusWork": "Campus Work"
+      "campusWork": "Campus Work",
+      "allItems": "All items",
+      "noResultsWithKeyword": "No results for \"{{keyword}}\"",
+      "noResultsTitle": "No matching items",
+      "noResultsHint": "Try a different keyword or switch back to all categories.",
+      "clearFilter": "Clear filters",
+      "loadFailedTitle": "Failed to load",
+      "loadFailedHint": "Check your connection and try again.",
+      "retry": "Retry",
+      "loadMoreFailed": "Could not load more. Tap to retry"
     },
     "center": {
       "tabSelling": "On Sale",
@@ -1090,7 +1099,11 @@
       "sendFailed": "Send failed",
       "sendSuccess": "Sent",
       "voicePlayFailed": "Voice playback failed",
-      "remarksLabel": "Remarks"
+      "remarksLabel": "Remarks",
+      "share": "Share",
+      "copyContact": "Copy contact",
+      "copiedToast": "Contact copied",
+      "loadFailedTitle": "Failed to load details"
     },
     "publish": {
       "basicInfo": "Basic Info",

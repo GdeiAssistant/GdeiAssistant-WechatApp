@@ -1456,10 +1456,10 @@ function handleSecondhand(path, method, data, token, utils) {
           return Number(item.state) === 1
         }),
         sold: mine.filter(function (item) {
-          return Number(item.state) === 0
+          return Number(item.state) === 2
         }),
         off: mine.filter(function (item) {
-          return Number(item.state) === 2
+          return Number(item.state) === 0
         })
       })
     )

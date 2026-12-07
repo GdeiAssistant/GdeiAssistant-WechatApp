@@ -1,4 +1,4 @@
-<view class="page__bd publish_page {{moduleId === 'delivery' ? 'v4-page delivery-v4' : ''}} {{themeClass}}" style="{{fontStyle}}">
+<view class="page__bd publish_page {{moduleId === 'delivery' ? 'v4-page delivery-v4' : (moduleId === 'marketplace' || moduleId === 'lostandfound' ? 'v4-page trade-v4' : '')}} {{themeClass}}" style="{{fontStyle}}">
   <block wx:if="{{moduleId === 'delivery'}}">
     <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
 
@@ -111,6 +111,372 @@
         bindtap="submitPublish"
       >{{t.submitPublish}}</button>
     </view>
+  </block>
+
+  <block wx:elif="{{moduleId === 'marketplace'}}">
+    <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
+
+    <view class="v4-plaque" wx:if="{{moduleConfig}}">
+      <view class="v4-plaque-main">
+        <text class="v4-plaque-eyebrow">{{isEditMode ? t.editHeroSummary : moduleConfig.title}}</text>
+        <text class="v4-plaque-title">{{t.pageTitle || moduleConfig.title}}</text>
+      </view>
+    </view>
+
+    <view class="trade_v4_hint" wx:if="{{pageLoading}}">{{t.loadingExisting}}</view>
+
+    <view class="v4-empty-wrap" wx:elif="{{loadEditFailed}}">
+      <empty-state category="error">
+        <text class="v4-empty-title">{{t.loadFailedTitle}}</text>
+        <text class="v4-empty-desc">{{loadErrorText || t.loadFailedHint}}</text>
+        <view
+          class="v4-btn-ghost"
+          hover-class="v4-btn-ghost--active"
+          bindtap="retryLoadEdit"
+        >{{t.retry}}</view>
+      </empty-state>
+    </view>
+
+    <block wx:else>
+      <view class="v4-form">
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.productCategory}}</text>
+          <picker
+            range="{{secondhandTypeOptions}}"
+            range-key="label"
+            value="{{secondhandTypeIndex}}"
+            data-field="secondhandTypeIndex"
+            bindchange="handlePickerChange"
+          >
+            <view class="v4-field trade_v4_picker_field">
+              <text class="trade_v4_picker_text">{{secondhandTypeOptions[secondhandTypeIndex].label}}</text>
+              <text class="trade_v4_picker_caret">▾</text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.productName}}</text>
+          <view class="v4-field">
+            <input
+              class="v4-field-input"
+              placeholder="{{t.productName}}"
+              placeholder-class="input-placeholder"
+              maxlength="25"
+              value="{{form.name}}"
+              data-field="name"
+              bindinput="setFieldValue"
+            />
+          </view>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.productPrice}}</text>
+          <view class="v4-field">
+            <input
+              class="v4-field-input tabular-num"
+              placeholder="{{t.productPrice}}"
+              placeholder-class="input-placeholder"
+              type="digit"
+              value="{{form.price}}"
+              data-field="price"
+              bindinput="setFieldValue"
+            />
+          </view>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.tradeLocation}}</text>
+          <view class="v4-field">
+            <input
+              class="v4-field-input"
+              placeholder="{{t.tradeLocation}}"
+              placeholder-class="input-placeholder"
+              maxlength="30"
+              value="{{form.location}}"
+              data-field="location"
+              bindinput="setFieldValue"
+            />
+          </view>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.qqNumber}}</text>
+          <view class="v4-field">
+            <input
+              class="v4-field-input tabular-num"
+              placeholder="{{t.qqNumber}}"
+              placeholder-class="input-placeholder"
+              maxlength="20"
+              value="{{form.qq}}"
+              data-field="qq"
+              bindinput="setFieldValue"
+            />
+          </view>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.phoneOptional}}</text>
+          <view class="v4-field">
+            <input
+              class="v4-field-input tabular-num"
+              placeholder="{{t.phoneOptional}}"
+              placeholder-class="input-placeholder"
+              maxlength="11"
+              value="{{form.phone}}"
+              data-field="phone"
+              bindinput="setFieldValue"
+            />
+          </view>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.productDesc}}</text>
+          <view class="v4-field v4-field--textarea">
+            <textarea
+              class="v4-textarea"
+              placeholder="{{t.productDesc}}"
+              placeholder-class="input-placeholder"
+              maxlength="100"
+              value="{{form.description}}"
+              data-field="description"
+              bindinput="setFieldValue"
+            ></textarea>
+          </view>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.imageUpload}}</text>
+          <view class="trade_v4_upload_grid">
+            <view wx:for="{{images}}" wx:key="path" wx:for-item="imageItem" class="trade_v4_upload_item">
+              <image
+                class="trade_v4_upload_preview"
+                src="{{imageItem.path}}"
+                mode="aspectFill"
+                data-index="{{index}}"
+                bindtap="previewUploadImage"
+              ></image>
+              <text
+                class="trade_v4_upload_remove"
+                wx:if="{{!isEditMode}}"
+                data-index="{{index}}"
+                catchtap="removeImage"
+              >×</text>
+            </view>
+            <view
+              class="trade_v4_upload_add"
+              hover-class="trade_v4_upload_add--active"
+              wx:if="{{!isEditMode && images.length < imageLimit}}"
+              bindtap="chooseImages"
+              role="button"
+              aria-label="{{t.imageUpload}}"
+            >+</view>
+          </view>
+          <text class="v4-fine trade_v4_upload_note" wx:if="{{isEditMode}}">{{t.editImageNotSupported}}</text>
+        </view>
+      </view>
+
+      <view class="v4-actions">
+        <button
+          class="v4-btn"
+          type="primary"
+          loading="{{submitting}}"
+          disabled="{{pageLoading}}"
+          bindtap="submitPublish"
+        >{{isEditMode ? t.saveChanges : t.submitPublish}}</button>
+      </view>
+    </block>
+  </block>
+
+  <block wx:elif="{{moduleId === 'lostandfound'}}">
+    <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
+
+    <view class="v4-plaque" wx:if="{{moduleConfig}}">
+      <view class="v4-plaque-main">
+        <text class="v4-plaque-eyebrow">{{isEditMode ? t.editHeroSummary : moduleConfig.title}}</text>
+        <text class="v4-plaque-title">{{t.pageTitle || moduleConfig.title}}</text>
+      </view>
+    </view>
+
+    <view class="trade_v4_hint" wx:if="{{pageLoading}}">{{t.loadingExisting}}</view>
+
+    <view class="v4-empty-wrap" wx:elif="{{loadEditFailed}}">
+      <empty-state category="error">
+        <text class="v4-empty-title">{{t.loadFailedTitle}}</text>
+        <text class="v4-empty-desc">{{loadErrorText || t.loadFailedHint}}</text>
+        <view
+          class="v4-btn-ghost"
+          hover-class="v4-btn-ghost--active"
+          bindtap="retryLoadEdit"
+        >{{t.retry}}</view>
+      </empty-state>
+    </view>
+
+    <block wx:else>
+      <view class="v4-form">
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.infoType}}</text>
+          <view class="v4-seg trade_v4_mode_seg" role="radiogroup">
+            <view
+              wx:for="{{lostFoundModeOptions}}"
+              wx:key="value"
+              wx:for-item="modeItem"
+              data-index="{{index}}"
+              bindtap="selectLostFoundMode"
+              class="v4-seg-pill {{lostFoundModeIndex === index ? 'v4-seg-pill--active' : ''}}"
+              role="radio"
+              aria-checked="{{lostFoundModeIndex === index}}"
+            >{{modeItem.label}}</view>
+          </view>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.itemCategory}}</text>
+          <picker
+            range="{{lostFoundItemOptions}}"
+            range-key="label"
+            value="{{lostFoundItemIndex}}"
+            data-field="lostFoundItemIndex"
+            bindchange="handlePickerChange"
+          >
+            <view class="v4-field trade_v4_picker_field">
+              <text class="trade_v4_picker_text">{{lostFoundItemOptions[lostFoundItemIndex].label}}</text>
+              <text class="trade_v4_picker_caret">▾</text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.itemName}}</text>
+          <view class="v4-field">
+            <input
+              class="v4-field-input"
+              placeholder="{{t.itemName}}"
+              placeholder-class="input-placeholder"
+              maxlength="25"
+              value="{{form.name}}"
+              data-field="name"
+              bindinput="setFieldValue"
+            />
+          </view>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.location}}</text>
+          <view class="v4-field">
+            <input
+              class="v4-field-input"
+              placeholder="{{t.location}}"
+              placeholder-class="input-placeholder"
+              maxlength="30"
+              value="{{form.location}}"
+              data-field="location"
+              bindinput="setFieldValue"
+            />
+          </view>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.qqOptional}}</text>
+          <view class="v4-field">
+            <input
+              class="v4-field-input tabular-num"
+              placeholder="{{t.qqOptional}}"
+              placeholder-class="input-placeholder"
+              maxlength="20"
+              value="{{form.qq}}"
+              data-field="qq"
+              bindinput="setFieldValue"
+            />
+          </view>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.wechatOptional}}</text>
+          <view class="v4-field">
+            <input
+              class="v4-field-input"
+              placeholder="{{t.wechatOptional}}"
+              placeholder-class="input-placeholder"
+              maxlength="20"
+              value="{{form.wechat}}"
+              data-field="wechat"
+              bindinput="setFieldValue"
+            />
+          </view>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.phoneOptional2}}</text>
+          <view class="v4-field">
+            <input
+              class="v4-field-input tabular-num"
+              placeholder="{{t.phoneOptional2}}"
+              placeholder-class="input-placeholder"
+              maxlength="11"
+              value="{{form.phone}}"
+              data-field="phone"
+              bindinput="setFieldValue"
+            />
+          </view>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.itemDesc}}</text>
+          <view class="v4-field v4-field--textarea">
+            <textarea
+              class="v4-textarea"
+              placeholder="{{t.itemDesc}}"
+              placeholder-class="input-placeholder"
+              maxlength="100"
+              value="{{form.description}}"
+              data-field="description"
+              bindinput="setFieldValue"
+            ></textarea>
+          </view>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.imageUpload}}</text>
+          <view class="trade_v4_upload_grid">
+            <view wx:for="{{images}}" wx:key="path" wx:for-item="imageItem" class="trade_v4_upload_item">
+              <image
+                class="trade_v4_upload_preview"
+                src="{{imageItem.path}}"
+                mode="aspectFill"
+                data-index="{{index}}"
+                bindtap="previewUploadImage"
+              ></image>
+              <text
+                class="trade_v4_upload_remove"
+                wx:if="{{!isEditMode}}"
+                data-index="{{index}}"
+                catchtap="removeImage"
+              >×</text>
+            </view>
+            <view
+              class="trade_v4_upload_add"
+              hover-class="trade_v4_upload_add--active"
+              wx:if="{{!isEditMode && images.length < imageLimit}}"
+              bindtap="chooseImages"
+              role="button"
+              aria-label="{{t.imageUpload}}"
+            >+</view>
+          </view>
+          <text class="v4-fine trade_v4_upload_note" wx:if="{{isEditMode}}">{{t.editImageNotSupported}}</text>
+        </view>
+      </view>
+
+      <view class="v4-actions">
+        <button
+          class="v4-btn"
+          type="primary"
+          loading="{{submitting}}"
+          disabled="{{pageLoading}}"
+          bindtap="submitPublish"
+        >{{isEditMode ? t.saveChanges : t.submitPublish}}</button>
+      </view>
+    </block>
   </block>
 
   <block wx:else>
