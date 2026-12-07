@@ -41,6 +41,28 @@ function formatSecretPublishText(publishTime, timer) {
   return baseText
 }
 
+function mergeTabItems(currentItems, normalized) {
+  var merged = {}
+  Object.keys(normalized).forEach(function(tabKey) {
+    var existing = currentItems[tabKey] || []
+    var knownIds = {}
+    existing.forEach(function(item) {
+      if (item.id !== undefined && item.id !== null) {
+        knownIds[String(item.id)] = true
+      }
+    })
+    merged[tabKey] = existing.concat((normalized[tabKey] || []).filter(function(item) {
+      return item.id === undefined || item.id === null || !knownIds[String(item.id)]
+    }))
+  })
+  Object.keys(currentItems).forEach(function(tabKey) {
+    if (!merged[tabKey]) {
+      merged[tabKey] = currentItems[tabKey]
+    }
+  })
+  return merged
+}
+
 Page({
   data: {
     themeClass: '',
@@ -167,7 +189,7 @@ Page({
       }
 
       var items = result.data || []
-      self._centerPayload = items
+      self._centerPages = [items]
       const itemsByTab = self.normalizeCenterData(self.data.moduleId, items)
       const defaultTab = self.data.tabs.length ? self.data.tabs[0].key : 'default'
       self.setData({
@@ -239,26 +261,8 @@ Page({
 
         var newItems = result.data || []
         var normalized = self.normalizeCenterData(self.data.moduleId, newItems)
-        var currentItems = self.data.itemsByTab || {}
-        var mergedItems = {}
-
-        Object.keys(normalized).forEach(function(tabKey) {
-          var existing = currentItems[tabKey] || []
-          var knownIds = {}
-          existing.forEach(function(item) {
-            if (item.id !== undefined && item.id !== null) {
-              knownIds[String(item.id)] = true
-            }
-          })
-          mergedItems[tabKey] = existing.concat((normalized[tabKey] || []).filter(function(item) {
-            return item.id === undefined || item.id === null || !knownIds[String(item.id)]
-          }))
-        })
-        Object.keys(currentItems).forEach(function(tabKey) {
-          if (!mergedItems[tabKey]) {
-            mergedItems[tabKey] = currentItems[tabKey]
-          }
-        })
+        var mergedItems = mergeTabItems(self.data.itemsByTab || {}, normalized)
+        self._centerPages = (self._centerPages || []).concat([newItems])
 
         self.setData({
           itemsByTab: mergedItems,
@@ -412,8 +416,11 @@ Page({
       tabs: tabs,
       t: tData
     }
-    if (this.data.moduleId && this._centerPayload) {
-      const itemsByTab = this.normalizeCenterData(this.data.moduleId, this._centerPayload)
+    if (this.data.moduleId && this._centerPages) {
+      const moduleId = this.data.moduleId
+      const itemsByTab = this._centerPages.reduce((merged, pagePayload) => {
+        return mergeTabItems(merged, this.normalizeCenterData(moduleId, pagePayload))
+      }, {})
       const activeKey = this.data.activeTabKey || (tabs.length ? tabs[0].key : 'default')
       patch.itemsByTab = itemsByTab
       patch.activeItems = itemsByTab[activeKey] || []
@@ -480,7 +487,7 @@ Page({
     this._centerRequestSeq = (this._centerRequestSeq || 0) + 1
     this._loadMoreRequestSeq = (this._loadMoreRequestSeq || 0) + 1
     this._activeLoadMoreSeq = 0
-    this._centerPayload = null
+    this._centerPages = null
   },
 
   onPullDownRefresh: function() {

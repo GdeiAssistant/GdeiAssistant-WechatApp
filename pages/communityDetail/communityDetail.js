@@ -150,8 +150,15 @@ Page({
       return Promise.resolve()
     }
 
-    return communityApi.getComments(this.data.moduleId, this.data.detailId).then((result) => {
-      if (result.success) {
+    var request
+    try {
+      request = Promise.resolve(communityApi.getComments(this.data.moduleId, this.data.detailId))
+    } catch (syncError) {
+      request = Promise.reject(syncError)
+    }
+
+    return request.then((result) => {
+      if (result && result.success) {
         const normalizedComments = (Array.isArray(result.data) ? result.data : []).map(function(item, index) {
           return Object.assign({
             id: item.id || item.commentId || 'comment_' + index,
@@ -181,6 +188,7 @@ Page({
       wx.showNavigationBarLoading()
     }
 
+    let detailRendered = false
     let detailPromise
     try {
       detailPromise = Promise.resolve(communityApi.getDetail(this.data.moduleId, this.data.detailId))
@@ -218,6 +226,7 @@ Page({
         wx.hideNavigationBarLoading()
       }
       this._detailPayload = payload
+      detailRendered = true
       this.setData({
         detail: detail,
         imageSwiperIndex: 0,
@@ -246,6 +255,10 @@ Page({
 
       return this.loadComments()
     }).catch((error) => {
+      if (detailRendered) {
+        // Detail is already on screen; a later failure must not hide it.
+        return
+      }
       if (requestId !== this._detailRequestSeq) {
         return
       }

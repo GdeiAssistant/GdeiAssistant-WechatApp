@@ -698,7 +698,17 @@ test('detail screen: preserves image preview, copy/call contact, author profile,
   assert.equal(page.data.detail.qq, '12345678')
   assert.equal(page.data.detail.wechat, 'wx_finder')
   assert.equal(page.data.detail.phone, '13800138000')
-  assert.notEqual(page.data.detail.qqText, '12345678')
+  // Masked display values are defined, masked and differ from the raw contact values
+  for (const [textKey, rawKey] of [
+    ['qqText', 'qq'],
+    ['wechatText', 'wechat'],
+    ['phoneText', 'phone']
+  ]) {
+    const masked = page.data.detail[textKey]
+    assert.ok(masked, `detail.${textKey} must be defined`)
+    assert.notEqual(masked, page.data.detail[rawKey], `${textKey} must differ from raw ${rawKey}`)
+    assert.ok(masked.includes('*'), `${textKey} must be masked`)
+  }
 
   // Stale retry response resolves later and must not overwrite newer detail
   requests[1].deferred.resolve({
@@ -720,8 +730,24 @@ test('detail screen: preserves image preview, copy/call contact, author profile,
     { current: '/img/2.png', urls: ['/img/1.png', '/img/2.png'] }
   ])
 
-  page.copyValue({ currentTarget: { dataset: { value: page.data.detail.qq } } })
-  page.copyValue({ currentTarget: { dataset: { value: page.data.detail.wechat } } })
+  // Drive copy through the WXML binding: each copy button must bind the raw value
+  const detailWxml = read('pages/communityDetail/communityDetail.wxml')
+  const copyButtonFor = (field) => {
+    const re = new RegExp(
+      `<view[^>]*?data-value="\\{\\{detail\\.${field}\\}\\}"[^>]*?bindtap="copyValue"[^>]*>`
+    )
+    const match = detailWxml.match(re)
+    assert.ok(match, `copy button must bind data-value="{{detail.${field}}}"`)
+    return match[0]
+  }
+  const dataFromBinding = (tag) => {
+    const expr = tag.match(/data-value="\{\{([^}]+)\}\}"/)[1]
+    return {
+      currentTarget: { dataset: { value: vm.runInNewContext(expr, { detail: page.data.detail }) } }
+    }
+  }
+  page.copyValue(dataFromBinding(copyButtonFor('qq')))
+  page.copyValue(dataFromBinding(copyButtonFor('wechat')))
   assert.deepEqual(calls.clipboard, ['12345678', 'wx_finder'])
   assert.equal(calls.toasts.length, 2)
 
@@ -2220,4 +2246,108 @@ test('marketplace mock state transitions place 0 in off-shelf tab, 1 in selling 
     false,
     'sold (state:2) must not place item 101 in off tab'
   )
+})
+
+test('communityCenter refreshI18n keeps every loaded page and load-more continues at the right offset', async () => {
+  const requests = []
+  const { page } = mountPage(CENTER_PAGE, {
+    communityApi: {
+      getCenter(moduleId, options) {
+        requests.push({ moduleId, start: options.start })
+        const n = requests.length
+        if (moduleId === 'marketplace') {
+          return Promise.resolve({
+            success: true,
+            data: {
+              doing: [{ id: 1, name: '键盘', price: 10, location: '南苑' }],
+              sold: [],
+              off: []
+            }
+          })
+        }
+        return Promise.resolve({
+          success: true,
+          data:
+            options.start === 0
+              ? Array.from({ length: 20 }, (_, i) => ({
+                  id: i + 1,
+                  type: 0,
+                  content: `p1-${i}`,
+                  timer: 0
+                }))
+              : Array.from({ length: 20 }, (_, i) => ({
+                  id: 100 + i,
+                  type: 0,
+                  content: `p2-${i}`,
+                  timer: 0
+                }))
+        })
+      }
+    },
+    userApi: { getProfile: () => Promise.resolve({ success: true, data: {} }) }
+  })
+
+  // secret: two pages, then a language/theme refresh on show
+  page.onLoad({ module: 'secret' })
+  await flush()
+  assert.equal(page.data.activeItems.length, 20)
+  await page.loadMoreCenter()
+  assert.equal(page.data.activeItems.length, 40)
+  assert.equal(page.data.pageStart, 40)
+  page.refreshI18n()
+  assert.equal(page.data.activeItems.length, 40, 'refreshI18n must keep every loaded page')
+  assert.equal(page.data.activeItems[39].id, 119)
+  await page.loadMoreCenter()
+  assert.deepEqual(
+    requests.map((r) => r.start),
+    [0, 20, 40]
+  )
+
+  // marketplace (aggregated object payload): refresh keeps all tab items and offers no further page
+  const { page: market } = mountPage(CENTER_PAGE, {
+    communityApi: {
+      getCenter(moduleId, options) {
+        requests.push({ moduleId, start: options.start })
+        return Promise.resolve({
+          success: true,
+          data: {
+            doing: [{ id: 1, name: '键盘', price: 10, location: '南苑' }],
+            sold: [{ id: 2, name: '雨伞', price: 5, location: '北苑' }],
+            off: []
+          }
+        })
+      }
+    },
+    userApi: { getProfile: () => Promise.resolve({ success: true, data: {} }) }
+  })
+  const before = requests.length
+  market.onLoad({ module: 'marketplace' })
+  await flush()
+  market.refreshI18n()
+  assert.equal(market.data.itemsByTab.doing.length, 1)
+  assert.equal(market.data.itemsByTab.sold.length, 1)
+  await market.loadMoreCenter()
+  assert.equal(requests.length, before + 1, 'aggregated trade payload has no further page')
+})
+
+test('communityDetail keeps the loaded detail visible when comments fail afterwards', async () => {
+  const { page } = mountPage(DETAIL_PAGE, {
+    communityApi: {
+      getDetail: () =>
+        Promise.resolve({
+          success: true,
+          data: { id: 7, type: 0, content: '树洞正文', publishTime: '2026-03-15 10:00' }
+        }),
+      getComments: () => {
+        throw new Error('comments offline')
+      }
+    },
+    socialAvatar: { resolve: (url) => Promise.resolve(url) }
+  })
+  page.onLoad({ module: 'secret', id: '7' })
+  await flush()
+  await flush()
+  assert.ok(page.data.detail, 'detail must stay rendered')
+  assert.equal(page.data.loadFailed, false)
+  assert.equal(page.data.loading, false)
 })
