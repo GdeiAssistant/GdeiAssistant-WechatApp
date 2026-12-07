@@ -1,1 +1,28 @@
-@import "../../../common/lib/weui.wxss";
+.data-page {
+  min-height: 100vh;
+}
+
+.data_row {
+  align-items: center;
+}
+
+.data_row_body {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+  min-width: 0;
+  flex: 1;
+}
+
+.data_row_title {
+  color: var(--color-text-primary);
+  font-size: calc(30rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.data_row_desc {
+  color: var(--color-text-secondary);
+  font-size: calc(25rpx * var(--font-scale, 1));
+  line-height: 1.45;
+}

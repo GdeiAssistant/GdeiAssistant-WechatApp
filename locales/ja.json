@@ -241,7 +241,9 @@
     "freezeStatus": "凍結状態",
     "lostStatus": "紛失状態",
     "queryFailed": "検索に失敗しました",
-    "shareTitle": "学生証"
+    "shareTitle": "学生証",
+    "eyebrow": "残高 · 利用履歴 · 紛失届",
+    "actionsTitle": "主な操作"
   },
   "cetPage": {
     "navTitle": "CET成績照会",
@@ -450,6 +452,10 @@
       "title": "キャンパスデータ",
       "desc": "電気料金・電話帳情報の照会"
     },
+    "yellowPage": {
+      "title": "電話帳",
+      "desc": "学内の連絡先と場所を照会"
+    },
     "news": {
       "title": "インフォメーション",
       "desc": "キャンパスニュース・お知らせ・メッセージを確認"
@@ -489,7 +495,10 @@
     "sections": {
       "campus": "キャンパスサービス",
       "information": "インフォメーション",
-      "community": "キャンパスコミュニティ"
+      "community": "キャンパスコミュニティ",
+      "study": "学業",
+      "life": "生活サービス",
+      "social": "キャンパス交流"
     },
     "actions": {
       "appearance": {
@@ -579,7 +588,9 @@
     "selectProject": "照会項目を選択",
     "electricityQuery": "電気料金照会",
     "yellowPageQuery": "電話帳検索",
-    "shareTitle": "データ照会"
+    "shareTitle": "データ照会",
+    "electricityDesc": "年度と学籍番号で寮の電気料金を照会",
+    "yellowPageDesc": "分類別に学内の連絡先と場所を検索"
   },
   "cardLostPage": {
     "navTitle": "紛失届",
@@ -590,7 +601,8 @@
     "warning": "注意：届出後、カード発行窓口で再発行手続きが必要です",
     "successTitle": "届出完了",
     "successContent": "できるだけ早くカード発行窓口で再発行手続きをしてください",
-    "shareTitle": "紛失届"
+    "shareTitle": "紛失届",
+    "eyebrow": "学生証"
   },
   "electricityPage": {
     "navTitle": "電気料金照会",
@@ -614,7 +626,8 @@
     "totalBill": "合計料金",
     "averageBill": "平均料金",
     "reQuery": "再検索",
-    "shareTitle": "電気料金照会"
+    "shareTitle": "電気料金照会",
+    "eyebrow": "寮の電気料金"
   },
   "collectionPage": {
     "navTitle": "図書館",
@@ -634,7 +647,22 @@
   },
   "yellowPagePage": {
     "navTitle": "電話帳検索",
-    "shareTitle": "電話帳検索"
+    "shareTitle": "電話帳検索",
+    "eyebrow": "連絡先 · 窓口案内",
+    "searchPlaceholder": "部署・電話番号・場所を検索",
+    "categoryAll": "すべて",
+    "call": "発信",
+    "copy": "コピー",
+    "copiedToast": "番号をコピーしました",
+    "emptyTitle": "該当する連絡先がありません",
+    "noResultsWithKeyword": "「{{keyword}}」に一致する結果が見つかりません",
+    "emptyHint": "別のキーワードにするか、すべての分類に切り替えてください。",
+    "clearFilter": "条件をクリア",
+    "loadFailedTitle": "電話帳を読み込めませんでした",
+    "loadFailedHint": "ネットワーク接続を確認してもう一度お試しください。",
+    "retry": "再読み込み",
+    "directoryEmptyTitle": "電話帳のデータがありません",
+    "directoryEmptyHint": "現在表示できる学内連絡先はありません。"
   },
   "newsDetailPage": {
     "loadingDetail": "詳細を読み込み中",
@@ -1061,7 +1089,8 @@
       "pickTooLong": "メッセージは{{max}}文字以内です",
       "sendFailed": "送信に失敗しました",
       "sendSuccess": "送信しました",
-      "voicePlayFailed": "音声再生に失敗しました"
+      "voicePlayFailed": "音声再生に失敗しました",
+      "remarksLabel": "備考"
     },
     "publish": {
       "basicInfo": "基本情報",
@@ -1353,7 +1382,13 @@
     "sectionLife": "キャンパスライフ",
     "nextClassUpcoming": "次の授業",
     "nextClassWithTime": "次の授業 · {{start}}",
-    "allClassesEnded": "本日の授業はすべて終了しました"
+    "allClassesEnded": "本日の授業はすべて終了しました",
+    "categoryStudy": "学業",
+    "categoryLifeService": "生活サービス",
+    "categorySocial": "キャンパス交流",
+    "entriesEmptyHint": "別のキーワードで探すか、検索条件をクリアしてください。",
+    "clearSearchBtn": "検索条件をクリア",
+    "moreSection": "その他"
   },
   "pePage": {
     "navTitle": "体力測定",

@@ -12,7 +12,9 @@ Page({
         navTitle: i18n.t('dataPage.navTitle'),
         selectProject: i18n.t('dataPage.selectProject'),
         electricityQuery: i18n.t('dataPage.electricityQuery'),
+        electricityDesc: i18n.t('dataPage.electricityDesc'),
         yellowPageQuery: i18n.t('dataPage.yellowPageQuery'),
+        yellowPageDesc: i18n.t('dataPage.yellowPageDesc'),
         shareTitle: i18n.t('dataPage.shareTitle')
       }
     })

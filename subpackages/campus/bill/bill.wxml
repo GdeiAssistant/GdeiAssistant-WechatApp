@@ -1,51 +1,53 @@
-<view class="page__bd {{themeClass}}" style="{{fontStyle}}">
+<view class="v4-page bill-page {{themeClass}}" style="{{fontStyle}}">
+  <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
 
-  <view class="container">
-
-    <view class="weui-toptips weui-toptips_warn" wx:if="{{errorMessage}}">{{errorMessage}}</view>
-
-    <view block class="page__bd" wx:if="{{!result}}">
-
-      <view class="weui-cells__title">{{t.selectDateHint}}</view>
-      <view class="weui-cells weui-cells_after-title">
-
-        <view class="weui-cell weui-cell_input">
-          <view class="weui-cell__hd">
-            <view class="weui-label">{{t.dateLabel}}</view>
-          </view>
-          <view class="weui-cell__bd">
-            <picker mode="date" value="{{date}}" start="{{start}}" end="{{end}}" bindchange="bindDateChange">
-              <view class="weui-input" wx:if="{{date}}">{{date}}</view>
-              <view class="weui-input" wx:if="{{!date}}">{{t.notSelected}}</view>
-            </picker>
-          </view>
-        </view>
-
-      </view>
-
-      <view class="weui-btn-area">
-        <button class="weui-btn" disabled="{{loading}}" type="primary" bindtap="submit">{{t.queryButton}}</button>
-      </view>
-
+  <view class="v4-plaque">
+    <view class="v4-plaque-main">
+      <text class="v4-plaque-eyebrow tabular-num">{{result && date ? date : t.selectDateHint}}</text>
+      <text class="v4-plaque-title">{{t.navTitle}}</text>
     </view>
-
-    <view block class="page__bd" wx:if="{{result}}">
-      <empty-state wx:if="{{result.length==0}}" category="life"><view class="weui-cells__title">{{t.noRecords}}</view></empty-state>
-      <view class="weui-cells__title" wx:if="{{result.length!=0}}">{{t.recordsTitle}}</view>
-      <view class="weui-cells weui-cells_after-title">
-        <view class="weui-cell" wx:for="{{result}}" wx:for-item="item" wx:key="item-key">
-          <view class="weui-cell__bd">{{item.merchantName}}{{item.tradeName}}</view>
-          <view class="weui-cell__ft" wx:if="{{item.tradePrice <  0}}">{{item.tradePrice}}{{t.yuan}}</view>
-          <view class="weui-cell__ft" wx:if="{{item.tradePrice >= 0}}">+{{item.tradePrice}}{{t.yuan}}</view>
-          </view>
-        </view>
-
-        <view class="weui-btn-area">
-          <button class="weui-btn" type="primary" bindtap="reset">{{t.reQuery}}</button>
-        </view>
-
-      </view>
-
-    </view>
-
   </view>
+
+  <view class="v4-form" wx:if="{{!result}}">
+    <view class="v4-field-group">
+      <text class="v4-field-label">{{t.dateLabel}}</text>
+      <picker mode="date" value="{{date}}" start="{{start}}" end="{{end}}" bindchange="bindDateChange">
+        <view class="v4-field bill_picker_field">
+          <text class="v4-field-input tabular-num {{date ? '' : 'bill_placeholder'}}">{{date || t.notSelected}}</text>
+          <text class="v4-chevron" aria-hidden="true">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="v4-actions">
+      <button class="v4-btn" disabled="{{loading}}" type="primary" bindtap="submit">{{t.queryButton}}</button>
+    </view>
+  </view>
+
+  <block wx:if="{{result}}">
+    <view class="v4-empty-wrap" wx:if="{{result.length == 0}}">
+      <empty-state category="life">
+        <text class="v4-empty-title">{{t.noRecords}}</text>
+        <view class="v4-btn-ghost" hover-class="v4-btn-ghost--active" bindtap="reset">{{t.reQuery}}</view>
+      </empty-state>
+    </view>
+
+    <block wx:else>
+      <section-title title="{{t.recordsTitle}}" meta="{{date}}" />
+      <view class="ds-list">
+        <view class="ds-list-row bill_row" wx:for="{{result}}" wx:for-item="item" wx:key="index">
+          <view class="bill_main">
+            <text class="bill_merchant">{{item.merchantName}}{{item.tradeName}}</text>
+            <text class="bill_time tabular-num" wx:if="{{item.tradeTime}}">{{item.tradeTime}}</text>
+          </view>
+          <text class="bill_amount ds-num" wx:if="{{item.tradePrice < 0}}">{{item.tradePrice}}{{t.yuan}}</text>
+          <text class="bill_amount bill_amount--in ds-num" wx:if="{{item.tradePrice >= 0}}">+{{item.tradePrice}}{{t.yuan}}</text>
+        </view>
+      </view>
+
+      <view class="v4-actions">
+        <button class="v4-btn" type="primary" bindtap="reset">{{t.reQuery}}</button>
+      </view>
+    </block>
+  </block>
+</view>

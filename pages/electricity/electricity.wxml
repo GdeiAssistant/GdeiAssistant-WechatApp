@@ -1,106 +1,110 @@
-<view class="page__bd {{themeClass}}" style="{{fontStyle}}">
-  <view class="weui-toptips weui-toptips_warn" wx:if="{{errorMessage}}">{{errorMessage}}</view>
+<view class="v4-page electricity-page {{themeClass}}" style="{{fontStyle}}">
+  <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
 
-  <view class="container" wx:if="{{!result}}">
-    <view class="weui-cells__title">{{t.queryInfo}}</view>
-    <view class="weui-cells weui-cells_after-title">
-      <view class="weui-cell">
-        <view class="weui-cell__hd">
-          <view class="weui-label">{{t.yearLabel}}</view>
-        </view>
-        <view class="weui-cell__bd">
-          <picker range="{{yearOptions}}" value="{{yearIndex}}" bindchange="handlePickerChange">
-            <view class="weui-input">{{yearOptions[yearIndex]}}</view>
-          </picker>
-        </view>
-      </view>
-      <view class="weui-cell weui-cell_input">
-        <view class="weui-cell__hd">
-          <view class="weui-label">{{t.nameLabel}}</view>
-        </view>
-        <view class="weui-cell__bd">
-          <input value="{{name}}" data-field="name" bindinput="setFieldValue" class="weui-input" placeholder="{{t.namePlaceholder}}" />
-        </view>
-      </view>
-      <view class="weui-cell weui-cell_input">
-        <view class="weui-cell__hd">
-          <view class="weui-label">{{t.studentIdLabel}}</view>
-        </view>
-        <view class="weui-cell__bd">
-          <input value="{{number}}" data-field="number" bindinput="setFieldValue" class="weui-input" placeholder="{{t.studentIdPlaceholder}}" />
-        </view>
-      </view>
-    </view>
-
-    <view class="btn-area">
-      <button type="primary" disabled="{{loading}}" bindtap="submitQuery">{{t.queryButton}}</button>
+  <view class="v4-plaque">
+    <view class="v4-plaque-main">
+      <text class="v4-plaque-eyebrow">{{t.eyebrow}}</text>
+      <text class="v4-plaque-title">{{t.navTitle}}</text>
     </view>
   </view>
 
-  <view class="container" wx:if="{{result}}">
-    <view class="elec_hero">
-      <view class="elec_hero_top">
-        <text class="elec_hero_room">{{result.buildingNumber}}{{result.roomNumber}}</text>
-        <text class="elec_hero_year tabular-num">{{result.year}}</text>
-      </view>
-      <view class="elec_hero_metrics">
-        <view class="elec_metric">
-          <text class="elec_metric_label">{{t.totalBill}}</text>
-          <text class="elec_metric_val tabular-num">{{result.totalElectricBill}}</text>
+  <view class="v4-form" wx:if="{{!result}}">
+    <view class="v4-field-group">
+      <text class="v4-field-label">{{t.yearLabel}}</text>
+      <picker range="{{yearOptions}}" value="{{yearIndex}}" bindchange="handlePickerChange">
+        <view class="v4-field elec_picker_field">
+          <text class="v4-field-input tabular-num">{{yearOptions[yearIndex]}}</text>
+          <text class="v4-chevron" aria-hidden="true">›</text>
         </view>
-        <view class="elec_metric">
-          <text class="elec_metric_label">{{t.usedAmount}}</text>
-          <text class="elec_metric_val tabular-num">{{result.usedElectricAmount}}</text>
-        </view>
+      </picker>
+    </view>
+
+    <view class="v4-field-group">
+      <text class="v4-field-label">{{t.nameLabel}}</text>
+      <view class="v4-field">
+        <input
+          value="{{name}}"
+          data-field="name"
+          bindinput="setFieldValue"
+          class="v4-field-input"
+          placeholder="{{t.namePlaceholder}}"
+          placeholder-class="input-placeholder"
+        />
       </view>
     </view>
 
-    <view class="weui-cells__title">{{t.resultTitle}}</view>
-    <view class="weui-cells weui-cells_after-title">
-      <view class="weui-cell">
-        <view class="weui-cell__bd">{{t.yearLabel}}</view>
-        <view class="weui-cell__ft">{{result.year}}</view>
-      </view>
-      <view class="weui-cell">
-        <view class="weui-cell__bd">{{t.dormitory}}</view>
-        <view class="weui-cell__ft">{{result.buildingNumber}}{{result.roomNumber}}</view>
-      </view>
-      <view class="weui-cell">
-        <view class="weui-cell__bd">{{t.occupants}}</view>
-        <view class="weui-cell__ft">{{result.peopleNumber}}</view>
-      </view>
-      <view class="weui-cell">
-        <view class="weui-cell__bd">{{t.department}}</view>
-        <view class="weui-cell__ft">{{result.department}}</view>
-      </view>
-      <view class="weui-cell">
-        <view class="weui-cell__bd">{{t.usedAmount}}</view>
-        <view class="weui-cell__ft">{{result.usedElectricAmount}}</view>
-      </view>
-      <view class="weui-cell">
-        <view class="weui-cell__bd">{{t.freeAmount}}</view>
-        <view class="weui-cell__ft">{{result.freeElectricAmount}}</view>
-      </view>
-      <view class="weui-cell">
-        <view class="weui-cell__bd">{{t.chargedAmount}}</view>
-        <view class="weui-cell__ft">{{result.feeBasedElectricAmount}}</view>
-      </view>
-      <view class="weui-cell">
-        <view class="weui-cell__bd">{{t.price}}</view>
-        <view class="weui-cell__ft">{{result.electricPrice}}</view>
-      </view>
-      <view class="weui-cell">
-        <view class="weui-cell__bd">{{t.totalBill}}</view>
-        <view class="weui-cell__ft">{{result.totalElectricBill}}</view>
-      </view>
-      <view class="weui-cell">
-        <view class="weui-cell__bd">{{t.averageBill}}</view>
-        <view class="weui-cell__ft">{{result.averageElectricBill}}</view>
+    <view class="v4-field-group">
+      <text class="v4-field-label">{{t.studentIdLabel}}</text>
+      <view class="v4-field">
+        <input
+          value="{{number}}"
+          data-field="number"
+          bindinput="setFieldValue"
+          class="v4-field-input tabular-num"
+          placeholder="{{t.studentIdPlaceholder}}"
+          placeholder-class="input-placeholder"
+        />
       </view>
     </view>
 
-    <view class="btn-area">
-      <button type="primary" bindtap="resetQuery">{{t.reQuery}}</button>
+    <view class="v4-actions">
+      <button class="v4-btn" type="primary" disabled="{{loading}}" bindtap="submitQuery">{{t.queryButton}}</button>
     </view>
   </view>
+
+  <block wx:if="{{result}}">
+    <surface-card>
+      <text class="v4-hero-eyebrow">{{result.buildingNumber}}{{result.roomNumber}} · {{result.year}} · {{t.totalBill}}</text>
+      <text class="v4-hero-number ds-num">{{result.totalElectricBill}}</text>
+      <text class="v4-hero-meta tabular-num">{{t.usedAmount}} {{result.usedElectricAmount}} · {{t.averageBill}} {{result.averageElectricBill}}</text>
+    </surface-card>
+
+    <section-title title="{{t.resultTitle}}" />
+    <view class="ds-list">
+      <view class="v4-kv-row">
+        <text class="v4-kv-label">{{t.yearLabel}}</text>
+        <text class="v4-kv-value tabular-num">{{result.year}}</text>
+      </view>
+      <view class="v4-kv-row">
+        <text class="v4-kv-label">{{t.dormitory}}</text>
+        <text class="v4-kv-value">{{result.buildingNumber}}{{result.roomNumber}}</text>
+      </view>
+      <view class="v4-kv-row">
+        <text class="v4-kv-label">{{t.occupants}}</text>
+        <text class="v4-kv-value tabular-num">{{result.peopleNumber}}</text>
+      </view>
+      <view class="v4-kv-row">
+        <text class="v4-kv-label">{{t.department}}</text>
+        <text class="v4-kv-value">{{result.department}}</text>
+      </view>
+      <view class="v4-kv-row">
+        <text class="v4-kv-label">{{t.usedAmount}}</text>
+        <text class="v4-kv-value ds-num">{{result.usedElectricAmount}}</text>
+      </view>
+      <view class="v4-kv-row">
+        <text class="v4-kv-label">{{t.freeAmount}}</text>
+        <text class="v4-kv-value ds-num">{{result.freeElectricAmount}}</text>
+      </view>
+      <view class="v4-kv-row">
+        <text class="v4-kv-label">{{t.chargedAmount}}</text>
+        <text class="v4-kv-value ds-num">{{result.feeBasedElectricAmount}}</text>
+      </view>
+      <view class="v4-kv-row">
+        <text class="v4-kv-label">{{t.price}}</text>
+        <text class="v4-kv-value ds-num">{{result.electricPrice}}</text>
+      </view>
+      <view class="v4-kv-row">
+        <text class="v4-kv-label">{{t.totalBill}}</text>
+        <text class="v4-kv-value ds-num elec_bill_val">{{result.totalElectricBill}}</text>
+      </view>
+      <view class="v4-kv-row">
+        <text class="v4-kv-label">{{t.averageBill}}</text>
+        <text class="v4-kv-value ds-num">{{result.averageElectricBill}}</text>
+      </view>
+    </view>
+
+    <view class="v4-actions">
+      <button class="v4-btn" type="primary" bindtap="resetQuery">{{t.reQuery}}</button>
+    </view>
+  </block>
 </view>

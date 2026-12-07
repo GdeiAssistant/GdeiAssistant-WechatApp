@@ -73,6 +73,7 @@ test('getHomeSections hides disabled features and drops empty sections', functio
       collection: false,
       book: false,
       data: false,
+      yellowPage: false,
       news: false,
       marketplace: true,
       lostandfound: true,
@@ -88,7 +89,7 @@ test('getHomeSections hides disabled features and drops empty sections', functio
   const sections = featureConfig.getHomeSections()
 
   assert.equal(sections.length, 1)
-  assert.equal(sections[0].id, 'community')
+  assert.equal(sections[0].id, 'life')
   assert.deepEqual(
     sections[0].features.map(function (feature) {
       return feature.id

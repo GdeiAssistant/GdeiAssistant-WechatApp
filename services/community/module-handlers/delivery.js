@@ -13,6 +13,13 @@ var DELIVERY_ADDRESS_MAX_LENGTH = 50
 var DELIVERY_REMARKS_MAX_LENGTH = 100
 var CONTACT_PHONE_MAX_LENGTH = 11
 
+function statusToneForState(state) {
+  var numeric = state === undefined || state === null || state === '' ? -1 : Number(state)
+  if (numeric === 0) return 'kapok'
+  if (numeric === 1) return 'jade'
+  return 'muted'
+}
+
 module.exports = {
   getFeed: function (options) {
     var config = options || {}
@@ -63,6 +70,7 @@ module.exports = {
 
   normalizeItem: function (item) {
     var rawItem = item || {}
+    var state = rawItem.state == null ? -1 : Number(rawItem.state)
     return {
       id: rawItem.orderId,
       title: rawItem.pickupLocation || i18n.t('community.list.campusErrand'),
@@ -73,6 +81,8 @@ module.exports = {
         rawItem.state,
         i18n.t('community.list.task')
       ),
+      state: state,
+      statusTone: statusToneForState(state),
       metaText: rawItem.remarks || '',
       timeText: rawItem.orderTime || '',
       raw: rawItem
@@ -101,24 +111,31 @@ module.exports = {
   },
 
   normalizeCenterData: function (payload, normalizeStandardItem) {
+    var statusOptions = getDeliveryStatusOptions()
     return {
       published: (payload.published || []).map(function (item) {
+        var hasState = item && item.state !== undefined && item.state !== null
         return normalizeStandardItem(item, {
           id: item.orderId,
           title: item.pickupLocation || i18n.t('community.modules.delivery.title'),
           subtitle: item.orderTime,
           summary: maskAddress(item.deliveryAddress),
           priceText: Number(item.price || 0).toFixed(2),
+          badgeText: hasState ? findLabel(statusOptions, item.state, '') : '',
+          statusTone: hasState ? statusToneForState(item.state) : 'muted',
           actions: []
         })
       }),
       accepted: (payload.accepted || []).map(function (item) {
+        var hasState = item && item.state !== undefined && item.state !== null
         return normalizeStandardItem(item, {
           id: item.orderId,
           title: item.pickupLocation || i18n.t('community.modules.delivery.title'),
           subtitle: item.orderTime,
           summary: maskAddress(item.deliveryAddress),
           priceText: Number(item.price || 0).toFixed(2),
+          badgeText: hasState ? findLabel(statusOptions, item.state, '') : '',
+          statusTone: hasState ? statusToneForState(item.state) : 'muted',
           actions: []
         })
       })
@@ -270,6 +287,12 @@ module.exports = {
       phone: order.contactPhone || '',
       phoneText: maskPhone(order.contactPhone || ''),
       priceText: formatPrice(order.price),
+      status: status,
+      badgeText:
+        status >= 0
+          ? findLabel(getDeliveryStatusOptions(), status, i18n.t('community.list.task'))
+          : '',
+      statusTone: statusToneForState(status),
       userRoleTitle: roleTitle,
       statusDescription: statusDescription,
       sensitiveHint: canViewSensitiveInfo ? '' : i18n.t('community.detail.contactMaskedHint'),

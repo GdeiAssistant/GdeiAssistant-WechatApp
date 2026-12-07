@@ -152,3 +152,8 @@
 .submit_area {
   margin: 48rpx var(--gutter) 0;
 }
+
+/* Delivery-only v4 publish form layout */
+.delivery-v4.publish_page {
+  padding: 20rpx 40rpx calc(56rpx + env(safe-area-inset-bottom));
+}

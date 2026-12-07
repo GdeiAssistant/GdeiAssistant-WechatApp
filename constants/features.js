@@ -8,7 +8,7 @@ const FEATURE_DEFS = [
     descKey: 'features.grade.desc',
     icon: '/image/mono/grade.png',
     page: '/pages/grade/grade',
-    section: 'campus'
+    section: 'study'
   },
   {
     id: 'schedule',
@@ -16,7 +16,7 @@ const FEATURE_DEFS = [
     descKey: 'features.schedule.desc',
     icon: '/image/mono/schedule.png',
     page: '/pages/schedule/schedule',
-    section: 'campus'
+    section: 'study'
   },
   {
     id: 'cet',
@@ -24,7 +24,7 @@ const FEATURE_DEFS = [
     descKey: 'features.cet.desc',
     icon: '/image/mono/cet.png',
     page: '/subpackages/campus/cet/cet',
-    section: 'campus'
+    section: 'study'
   },
   {
     id: 'graduateExam',
@@ -32,7 +32,7 @@ const FEATURE_DEFS = [
     descKey: 'features.graduateExam.desc',
     icon: '/image/mono/kaoyan.png',
     page: '/subpackages/campus/graduateExam/graduateExam',
-    section: 'campus'
+    section: 'study'
   },
   {
     id: 'spare',
@@ -40,7 +40,7 @@ const FEATURE_DEFS = [
     descKey: 'features.spare.desc',
     icon: '/image/mono/spare.png',
     page: '/pages/spare/spare',
-    section: 'campus'
+    section: 'study'
   },
   {
     id: 'bill',
@@ -48,7 +48,7 @@ const FEATURE_DEFS = [
     descKey: 'features.bill.desc',
     icon: '/image/mono/bill.png',
     page: '/subpackages/campus/bill/bill',
-    section: 'campus'
+    section: 'life'
   },
   {
     id: 'card',
@@ -56,7 +56,7 @@ const FEATURE_DEFS = [
     descKey: 'features.card.desc',
     icon: '/image/mono/card.png',
     page: '/pages/card/card',
-    section: 'campus'
+    section: 'life'
   },
   {
     id: 'cardLost',
@@ -64,7 +64,7 @@ const FEATURE_DEFS = [
     descKey: 'features.cardLost.desc',
     icon: '/image/mono/cardLost.png',
     page: '/subpackages/campus/cardLost/cardLost',
-    section: 'campus'
+    section: 'life'
   },
   {
     id: 'evaluate',
@@ -72,7 +72,7 @@ const FEATURE_DEFS = [
     descKey: 'features.evaluate.desc',
     icon: '/image/mono/evaluate.png',
     page: '/subpackages/campus/evaluate/evaluate',
-    section: 'campus'
+    section: 'study'
   },
   {
     id: 'pe',
@@ -80,7 +80,7 @@ const FEATURE_DEFS = [
     descKey: 'features.pe.desc',
     icon: '/image/mono/pe.png',
     page: '/subpackages/campus/pe/pe',
-    section: 'campus'
+    section: 'study'
   },
   {
     id: 'collection',
@@ -88,7 +88,7 @@ const FEATURE_DEFS = [
     descKey: 'features.collection.desc',
     icon: '/image/mono/collection.png',
     page: '/subpackages/campus/collection/collection',
-    section: 'campus'
+    section: 'study'
   },
   {
     id: 'book',
@@ -96,7 +96,7 @@ const FEATURE_DEFS = [
     descKey: 'features.book.desc',
     icon: '/image/mono/book.png',
     page: '/subpackages/campus/book/book',
-    section: 'campus'
+    section: 'study'
   },
   {
     id: 'data',
@@ -104,7 +104,15 @@ const FEATURE_DEFS = [
     descKey: 'features.data.desc',
     icon: '/image/mono/data.png',
     page: '/subpackages/campus/data/data',
-    section: 'campus'
+    section: 'life'
+  },
+  {
+    id: 'yellowPage',
+    titleKey: 'features.yellowPage.title',
+    descKey: 'features.yellowPage.desc',
+    icon: '/image/mono/book.png',
+    page: '/subpackages/campus/yellowPage/yellowPage',
+    section: 'life'
   },
   {
     id: 'news',
@@ -120,7 +128,7 @@ const FEATURE_DEFS = [
     descKey: 'features.marketplace.desc',
     icon: '/image/mono/ershou.png',
     page: '/pages/communityList/communityList?module=marketplace',
-    section: 'community'
+    section: 'life'
   },
   {
     id: 'lostandfound',
@@ -128,7 +136,7 @@ const FEATURE_DEFS = [
     descKey: 'features.lostandfound.desc',
     icon: '/image/mono/lostandfound.png',
     page: '/pages/communityList/communityList?module=lostandfound',
-    section: 'community'
+    section: 'life'
   },
   {
     id: 'secret',
@@ -136,7 +144,7 @@ const FEATURE_DEFS = [
     descKey: 'features.secret.desc',
     icon: '/image/mono/secret.png',
     page: '/pages/communityList/communityList?module=secret',
-    section: 'community'
+    section: 'social'
   },
   {
     id: 'express',
@@ -144,7 +152,7 @@ const FEATURE_DEFS = [
     descKey: 'features.express.desc',
     icon: '/image/mono/express.png',
     page: '/pages/communityList/communityList?module=express',
-    section: 'community'
+    section: 'social'
   },
   {
     id: 'topic',
@@ -152,7 +160,7 @@ const FEATURE_DEFS = [
     descKey: 'features.topic.desc',
     icon: '/image/mono/topic.png',
     page: '/pages/communityList/communityList?module=topic',
-    section: 'community'
+    section: 'social'
   },
   {
     id: 'delivery',
@@ -160,7 +168,7 @@ const FEATURE_DEFS = [
     descKey: 'features.delivery.desc',
     icon: '/image/mono/delivery.png',
     page: '/pages/communityList/communityList?module=delivery',
-    section: 'community'
+    section: 'life'
   },
   {
     id: 'dating',
@@ -168,7 +176,7 @@ const FEATURE_DEFS = [
     descKey: 'features.dating.desc',
     icon: '/image/mono/dating.png',
     page: '/pages/communityList/communityList?module=dating',
-    section: 'community'
+    section: 'social'
   },
   {
     id: 'photograph',
@@ -176,47 +184,42 @@ const FEATURE_DEFS = [
     descKey: 'features.photograph.desc',
     icon: '/image/mono/photograph.png',
     page: '/pages/communityList/communityList?module=photograph',
-    section: 'community'
+    section: 'social'
   }
 ]
 
 const SECTION_DEFS = [
   {
-    id: 'campus',
-    titleKey: 'features.sections.campus',
+    id: 'study',
+    titleKey: 'features.sections.study',
     featureIds: [
-      'grade',
       'schedule',
+      'grade',
       'cet',
       'graduateExam',
-      'spare',
-      'card',
-      'evaluate',
       'pe',
-      'collection',
-      'data'
+      'evaluate',
+      'spare',
+      'collection'
     ]
   },
+  {
+    id: 'life',
+    titleKey: 'features.sections.life',
+    featureIds: ['card', 'data', 'yellowPage', 'delivery', 'marketplace', 'lostandfound']
+  },
+  {
+    id: 'social',
+    titleKey: 'features.sections.social',
+    featureIds: ['topic', 'express', 'secret', 'dating', 'photograph']
+  }
+]
+
+const EXTRA_SECTION_DEFS = [
   {
     id: 'information',
     titleKey: 'features.sections.information',
-    featureIds: [
-      'news'
-    ]
-  },
-  {
-    id: 'community',
-    titleKey: 'features.sections.community',
-    featureIds: [
-      'marketplace',
-      'lostandfound',
-      'secret',
-      'express',
-      'topic',
-      'delivery',
-      'dating',
-      'photograph'
-    ]
+    featureIds: ['news']
   }
 ]
 
@@ -245,12 +248,11 @@ const SYSTEM_ACTION_DEFS = [
 ]
 
 /**
- * Home entries use the same service / life split as the web client. The
- * existing section ids stay untouched so feature settings and navigation keep
- * working exactly as before.
+ * Feature category matches the three v4 groups: study, life, social (plus
+ * information for extra non-group entries such as news).
  */
 function featureCategory(def) {
-  return def.section === 'community' ? 'life' : 'service'
+  return def.section
 }
 
 function resolveFeature(def) {
@@ -286,6 +288,16 @@ function getFeatureSections() {
   })
 }
 
+function getExtraFeatureSections() {
+  return EXTRA_SECTION_DEFS.map(function(section) {
+    return {
+      id: section.id,
+      title: i18n.t(section.titleKey),
+      featureIds: section.featureIds
+    }
+  })
+}
+
 function getSystemActions() {
   return SYSTEM_ACTION_DEFS.map(function(def) {
     var result = {
@@ -310,9 +322,11 @@ function getDefaultFeatureVisibility() {
 module.exports = {
   FEATURE_DEFS,
   SECTION_DEFS,
+  EXTRA_SECTION_DEFS,
   getFeatureList,
   getFeatureMap,
   getFeatureSections,
+  getExtraFeatureSections,
   getSystemActions,
   featureCategory,
   getMockCredentialsHint,

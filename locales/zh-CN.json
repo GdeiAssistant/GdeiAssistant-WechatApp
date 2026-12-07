@@ -241,7 +241,9 @@
     "freezeStatus": "冻结状态",
     "lostStatus": "挂失状态",
     "queryFailed": "查询失败",
-    "shareTitle": "校园卡"
+    "shareTitle": "校园卡",
+    "eyebrow": "余额 · 消费 · 挂失",
+    "actionsTitle": "常用操作"
   },
   "cetPage": {
     "navTitle": "四六级查询",
@@ -450,6 +452,10 @@
       "title": "校园数据",
       "desc": "电费与黄页信息查询"
     },
+    "yellowPage": {
+      "title": "黄页",
+      "desc": "查询校内办公电话与地点"
+    },
     "news": {
       "title": "信息中心",
       "desc": "查看校园新闻、系统公告与互动消息"
@@ -489,7 +495,10 @@
     "sections": {
       "campus": "校园服务",
       "information": "信息中心",
-      "community": "校园社区"
+      "community": "校园社区",
+      "study": "学业",
+      "life": "生活服务",
+      "social": "校园社交"
     },
     "actions": {
       "appearance": {
@@ -579,7 +588,9 @@
     "selectProject": "选择查询项目",
     "electricityQuery": "电费查询",
     "yellowPageQuery": "黄页查询",
-    "shareTitle": "数据查询"
+    "shareTitle": "数据查询",
+    "electricityDesc": "按学年与学号查询宿舍用电明细",
+    "yellowPageDesc": "按分类检索校内办公电话与地点"
   },
   "cardLostPage": {
     "navTitle": "校园卡挂失",
@@ -590,7 +601,8 @@
     "warning": "注意：挂失后需要到办卡处进行补办校园卡",
     "successTitle": "挂失成功",
     "successContent": "请尽快前往办卡处进行校园卡补办",
-    "shareTitle": "校园卡挂失"
+    "shareTitle": "校园卡挂失",
+    "eyebrow": "校园卡"
   },
   "electricityPage": {
     "navTitle": "电费查询",
@@ -614,7 +626,8 @@
     "totalBill": "总电费",
     "averageBill": "平均电费",
     "reQuery": "重新查询",
-    "shareTitle": "电费查询"
+    "shareTitle": "电费查询",
+    "eyebrow": "宿舍用电"
   },
   "collectionPage": {
     "navTitle": "图书馆",
@@ -634,7 +647,22 @@
   },
   "yellowPagePage": {
     "navTitle": "黄页查询",
-    "shareTitle": "黄页查询"
+    "shareTitle": "黄页查询",
+    "eyebrow": "电话 · 办公地点",
+    "searchPlaceholder": "搜索部门、电话或地点",
+    "categoryAll": "全部",
+    "call": "拨打",
+    "copy": "复制",
+    "copiedToast": "已复制号码",
+    "emptyTitle": "没有找到匹配结果",
+    "noResultsWithKeyword": "没有找到与“{{keyword}}”匹配的结果",
+    "emptyHint": "换个关键词，或切换全部分类再试。",
+    "clearFilter": "清除筛选条件",
+    "loadFailedTitle": "黄页加载失败",
+    "loadFailedHint": "请检查网络连接后重试。",
+    "retry": "重新加载",
+    "directoryEmptyTitle": "暂无黄页记录",
+    "directoryEmptyHint": "当前没有可显示的校内部门电话。"
   },
   "newsDetailPage": {
     "loadingDetail": "正在加载详情",
@@ -1061,7 +1089,8 @@
       "pickTooLong": "撩一下内容不能超过{{max}}个字符",
       "sendFailed": "发送失败",
       "sendSuccess": "发送成功",
-      "voicePlayFailed": "语音播放失败"
+      "voicePlayFailed": "语音播放失败",
+      "remarksLabel": "备注说明"
     },
     "publish": {
       "basicInfo": "基础信息",
@@ -1353,7 +1382,13 @@
     "sectionLife": "校园生活",
     "nextClassUpcoming": "下一节课",
     "nextClassWithTime": "下一节课 · {{start}}",
-    "allClassesEnded": "今日课程已结束"
+    "allClassesEnded": "今日课程已结束",
+    "categoryStudy": "学业",
+    "categoryLifeService": "生活服务",
+    "categorySocial": "校园社交",
+    "entriesEmptyHint": "换个关键词，或清除搜索条件查看全部功能。",
+    "clearSearchBtn": "清除搜索条件",
+    "moreSection": "更多入口"
   },
   "pePage": {
     "navTitle": "体测成绩",

@@ -82,6 +82,7 @@ Page({
       pickupCode: i18n.t('community.detail.pickupCode'),
       contactPhone: i18n.t('community.detail.contactPhone'),
       errandFee: i18n.t('community.detail.errandFee'),
+      remarksLabel: i18n.t('community.detail.remarksLabel'),
       acceptOrder: i18n.t('community.detail.acceptOrder'),
       confirmComplete: i18n.t('community.detail.confirmComplete'),
       hometown: i18n.t('community.detail.hometown'),
@@ -107,6 +108,8 @@ Page({
       this.setData({
         detail: Object.assign({}, this.data.detail, {
           title: localizedDetail.title,
+          badgeText: localizedDetail.badgeText,
+          statusTone: localizedDetail.statusTone,
           userRoleTitle: localizedDetail.userRoleTitle,
           statusDescription: localizedDetail.statusDescription,
           sensitiveHint: localizedDetail.sensitiveHint

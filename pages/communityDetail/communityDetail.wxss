@@ -253,3 +253,55 @@
 .detail_card .guess_hint {
   padding: 0 24rpx 20rpx;
 }
+
+/* Delivery-only v4 detail layout (other modules keep legacy rules above untouched) */
+.delivery-v4.detail_page {
+  padding: 20rpx 40rpx calc(56rpx + env(safe-area-inset-bottom));
+}
+
+.delivery-v4 .delivery_v4_loading {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 40rpx 0;
+  color: var(--color-text-secondary);
+  font-size: calc(28rpx * var(--font-scale, 1));
+}
+
+.delivery-v4 .delivery_v4_hero_price {
+  color: var(--color-kapok);
+}
+
+.delivery-v4 .delivery_v4_kv_price {
+  color: var(--color-kapok);
+  font-weight: 600;
+}
+
+.delivery-v4 .delivery_v4_phone_row {
+  align-items: center;
+}
+
+.delivery-v4 .delivery_v4_phone_val {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16rpx;
+  flex: 1;
+  min-width: 0;
+}
+
+.delivery-v4 .delivery_v4_call {
+  padding: 8rpx 24rpx;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-ink);
+  font-size: calc(25rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.delivery-v4 .delivery_v4_call--active {
+  opacity: 0.78;
+}

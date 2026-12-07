@@ -152,8 +152,10 @@ Page({
     activeCategory: 'all',
     categories: [],
     homeEntries: [],
+    homeExtraEntries: [],
     entries: [],
     entrySections: [],
+    extraEntries: [],
     entriesCountText: '',
     entriesEmpty: false,
     todoLoading: true,
@@ -349,6 +351,9 @@ Page({
             searchClear: i18n.t('home.searchClear'),
             categoryLabel: i18n.t('home.categoryLabel'),
             categoryAll: i18n.t('home.categoryAll'),
+            categoryStudy: i18n.t('home.categoryStudy'),
+            categoryLifeService: i18n.t('home.categoryLifeService'),
+            categorySocial: i18n.t('home.categorySocial'),
             categoryService: i18n.t('home.categoryService'),
             categoryLife: i18n.t('home.categoryLife'),
             nextClassTitle: i18n.t('home.nextClassTitle'),
@@ -360,13 +365,17 @@ Page({
             todoOpen: i18n.t('home.todoOpen'),
             entriesTitle: i18n.t('home.entriesTitle'),
             entriesEmpty: i18n.t('home.entriesEmpty'),
+            entriesEmptyHint: i18n.t('home.entriesEmptyHint'),
+            clearSearchBtn: i18n.t('home.clearSearchBtn'),
+            moreSection: i18n.t('home.moreSection'),
             sectionService: i18n.t('home.sectionService'),
             sectionLife: i18n.t('home.sectionLife')
           },
           categories: [
             { id: 'all', label: i18n.t('home.categoryAll') },
-            { id: 'service', label: i18n.t('home.categoryService') },
-            { id: 'life', label: i18n.t('home.categoryLife') }
+            { id: 'study', label: i18n.t('home.categoryStudy') },
+            { id: 'life', label: i18n.t('home.categoryLifeService') },
+            { id: 'social', label: i18n.t('home.categorySocial') }
           ],
           weekBadgeText: weekBadgeText,
           weekRulerLabel: weekRulerLabel,
@@ -465,6 +474,14 @@ Page({
     this.refreshEntries()
   },
 
+  resetEntryFilter: function () {
+    this.setData({
+      searchQuery: '',
+      activeCategory: 'all'
+    })
+    this.refreshEntries()
+  },
+
   selectCategory: function (event) {
     var category =
       event && event.currentTarget && event.currentTarget.dataset
@@ -476,35 +493,57 @@ Page({
 
   refreshEntries: function () {
     var t = this.data.t || {}
+    var activeCategory = this.data.activeCategory || 'all'
     var list = homeChecklist.filterEntries(
       this.data.homeEntries,
-      this.data.activeCategory,
+      activeCategory,
       this.data.searchQuery
     )
-    var sections = [
-      {
-        id: 'service',
-        title: t.sectionService || '',
-        items: list.filter(function (entry) {
-          return entry.category === 'service'
-        })
-      },
-      {
-        id: 'life',
-        title: t.sectionLife || '',
-        items: list.filter(function (entry) {
-          return entry.category === 'life'
-        })
+    var sectionTitles = {
+      study: t.categoryStudy || '',
+      life: t.categoryLifeService || '',
+      social: t.categorySocial || ''
+    }
+    var orderedSections = (this.data.homeSections || []).map(function (section) {
+      return {
+        id: section.id,
+        title: section.title || sectionTitles[section.id] || ''
       }
-    ].filter(function (section) {
-      return section.items.length > 0
     })
-    var entriesCountKey = list.length === 1 ? 'home.entriesCountOne' : 'home.entriesCount'
+    if (!orderedSections.length) {
+      orderedSections = [
+        { id: 'study', title: sectionTitles.study },
+        { id: 'life', title: sectionTitles.life },
+        { id: 'social', title: sectionTitles.social }
+      ]
+    }
+    var sections = orderedSections
+      .map(function (section) {
+        return {
+          id: section.id,
+          title: section.title,
+          items: list.filter(function (entry) {
+            return entry.section === section.id || entry.category === section.id
+          })
+        }
+      })
+      .filter(function (section) {
+        return section.items.length > 0
+      })
+
+    var extraList =
+      activeCategory === 'all'
+        ? homeChecklist.filterEntries(this.data.homeExtraEntries || [], 'all', this.data.searchQuery)
+        : []
+
+    var totalVisible = list.length + extraList.length
+    var entriesCountKey = totalVisible === 1 ? 'home.entriesCountOne' : 'home.entriesCount'
     this.setData({
       entries: list,
       entrySections: sections,
-      entriesCountText: i18n.tReplace(entriesCountKey, { count: list.length }),
-      entriesEmpty: list.length === 0
+      extraEntries: extraList,
+      entriesCountText: i18n.tReplace(entriesCountKey, { count: totalVisible }),
+      entriesEmpty: totalVisible === 0
     })
   },
 
@@ -632,14 +671,35 @@ Page({
           icon: feature.icon,
           page: feature.page,
           section: section.id,
-          category: feature.category || (section.id === 'community' ? 'life' : 'service')
+          category: feature.category || section.id
         })
       })
     })
 
+    const sourceExtras =
+      featureConfig && typeof featureConfig.getExtraFeatures === 'function'
+        ? featureConfig.getExtraFeatures()
+        : []
+    const extraEntries = sourceExtras
+      .filter(function (feature) {
+        return hiddenFeatureIds.indexOf(feature.id) === -1
+      })
+      .map(function (feature) {
+        return {
+          id: feature.id,
+          title: feature.title,
+          description: feature.description || '',
+          icon: feature.icon,
+          page: feature.page,
+          section: feature.section || 'information',
+          category: feature.category || feature.section || 'information'
+        }
+      })
+
     this.setData({
       homeSections: homeSections,
-      homeEntries: entries
+      homeEntries: entries,
+      homeExtraEntries: extraEntries
     })
     this.refreshEntries()
   },

@@ -1,126 +1,32 @@
-@import "../../common/lib/weui.wxss";
-
-.weui-navbar {
-  position: relative;
+.card-page {
+  min-height: 100vh;
 }
 
-/* Focal Campus Card pass summary */
-.card_hero {
-  margin: 24rpx var(--gutter) 0;
-  padding: 28rpx 32rpx;
-  border-radius: var(--radius-card);
-  background: var(--color-band);
-  color: var(--color-on-band);
-  box-shadow: var(--shadow-raised);
-}
-
-.theme-dark .card_hero {
-  border: 1rpx solid var(--color-border);
-}
-
-.card_hero_top {
-  display: flex;
+.card_action_row {
   align-items: center;
-  justify-content: space-between;
-  gap: 16rpx;
 }
 
-.card_hero_name {
-  font-family: var(--font-serif);
-  font-size: var(--font-title);
-  font-weight: 700;
-  color: var(--color-on-band);
-}
-
-.card_hero_state {
-  padding: 4rpx 16rpx;
-  border-radius: var(--radius-full);
-  background: var(--color-band-chip);
-  color: var(--color-on-band);
-  font-size: var(--font-caption);
-  font-weight: 600;
-}
-
-.card_hero_balance_row {
+.card_action_body {
   display: flex;
   flex-direction: column;
-  margin-top: 22rpx;
+  gap: 6rpx;
+  min-width: 0;
+  flex: 1;
 }
 
-.card_hero_label {
-  color: var(--color-on-band-muted);
-  font-size: var(--font-caption);
-}
-
-.card_hero_balance {
-  margin-top: 4rpx;
-  color: var(--color-on-band);
-  font-size: 56rpx;
-  font-weight: 700;
-  line-height: 1.1;
-}
-
-.card_hero_meta {
-  margin-top: 20rpx;
-  padding-top: 16rpx;
-  border-top: 1rpx solid rgba(255, 255, 255, 0.16);
-  color: var(--color-on-band-muted);
-  font-size: var(--font-caption);
-}
-
-/* Module shortcuts read as one grouped list of linked rows, not tinted tiles. */
-.module_shortcuts {
-  margin: 24rpx var(--gutter) 0;
-  border: 1rpx solid var(--color-border);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
-}
-
-.shortcut_card {
-  position: relative;
-  display: block;
-  padding: 28rpx 80rpx 28rpx 32rpx;
-  background: var(--color-surface);
-}
-
-.shortcut_card + .shortcut_card {
-  border-top: 1rpx solid var(--color-divider);
-}
-
-.shortcut_card:after {
-  content: " ";
-  position: absolute;
-  top: 50%;
-  right: 36rpx;
-  width: 14rpx;
-  height: 14rpx;
-  margin-top: -9rpx;
-  border-style: solid;
-  border-width: 3rpx 3rpx 0 0;
-  border-color: var(--color-text-tertiary);
-  transform: rotate(45deg);
-}
-
-.shortcut_card_active {
-  background: var(--color-bg-secondary);
-}
-
-.shortcut_title {
-  font-size: var(--font-body);
+.card_action_title {
+  color: var(--color-primary-ink);
+  font-size: calc(30rpx * var(--font-scale, 1));
   font-weight: 600;
   line-height: 1.4;
-  color: var(--color-primary-ink);
 }
 
-.shortcut_card_warn .shortcut_title {
-  color: var(--color-warning-ink);
+.card_action_title--warn {
+  color: var(--color-kapok);
 }
 
-.shortcut_desc {
-  margin-top: 6rpx;
-  font-size: var(--font-meta);
-  line-height: 1.5;
+.card_action_desc {
   color: var(--color-text-secondary);
+  font-size: calc(25rpx * var(--font-scale, 1));
+  line-height: 1.45;
 }

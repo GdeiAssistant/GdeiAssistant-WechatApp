@@ -12,6 +12,8 @@ Page({
     this.setData({
       t: {
         navTitle: i18n.t('cardPage.navTitle'),
+        eyebrow: i18n.t('cardPage.eyebrow'),
+        actionsTitle: i18n.t('cardPage.actionsTitle'),
         transactionHistory: i18n.t('cardPage.transactionHistory'),
         transactionHistoryDesc: i18n.t('cardPage.transactionHistoryDesc'),
         reportLost: i18n.t('cardPage.reportLost'),

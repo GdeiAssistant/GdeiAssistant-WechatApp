@@ -1,18 +1,15 @@
-@import "../../../common/lib/weui.wxss";
-
-.weui-navbar {
-  position: relative;
+.card-lost-page {
+  min-height: 100vh;
 }
 
-/* Irreversible action note: a tinted warning strip, left aligned, inside the gutter. */
 .lost_warning {
   display: block;
-  margin: 32rpx var(--gutter) 0;
+  margin-top: 32rpx;
   padding: 24rpx 28rpx;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-v4-field);
   background-color: var(--color-warning-soft);
   color: var(--color-warning-ink);
-  font-size: var(--font-meta);
+  font-size: calc(26rpx * var(--font-scale, 1));
   line-height: 1.6;
   text-align: left;
 }
