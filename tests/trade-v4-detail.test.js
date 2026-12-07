@@ -159,3 +159,50 @@ test('communityDetail keeps the loaded detail visible when comments fail afterwa
   assert.equal(page.data.loadFailed, false)
   assert.equal(page.data.loading, false)
 })
+
+for (const [label, failOlder] of [
+  ['rejects', (deferred) => deferred.reject(new Error('stale boom'))],
+  [
+    'resolves with success:false',
+    (deferred) => deferred.resolve({ success: false, message: 'stale boom' })
+  ]
+]) {
+  test(`communityDetail ignores an older load that ${label} after a newer load succeeded`, async () => {
+    const requests = []
+    const { page } = mountPage(DETAIL_PAGE, {
+      communityApi: {
+        getDetail() {
+          const deferred = createDeferred()
+          requests.push(deferred)
+          return deferred.promise
+        },
+        getComments: () => Promise.resolve({ success: true, data: [] })
+      },
+      socialAvatar: { resolve: (url) => Promise.resolve(url) }
+    })
+
+    page.onLoad({ module: 'secret', id: '7' })
+    await flush()
+    page.retryLoad()
+    assert.equal(requests.length, 2)
+
+    requests[1].resolve({
+      success: true,
+      data: { id: 7, type: 0, content: '树洞正文', publishTime: '2026-03-15 10:00' }
+    })
+    await flush()
+    await flush()
+    const loaded = page.data.detail
+    assert.ok(loaded, 'newer detail must be rendered')
+    assert.equal(page.data.loadFailed, false)
+
+    failOlder(requests[0])
+    await flush()
+    await flush()
+    assert.equal(page.data.detail, loaded)
+    assert.equal(page.data.loadFailed, false)
+    assert.equal(page.data.loadErrorText, '')
+    assert.equal(page.data.loading, false)
+    assert.ok(!page.data.errorMessage, 'stale failure must not show a top tip')
+  })
+}

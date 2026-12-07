@@ -512,3 +512,47 @@ test('communityCenter refreshI18n keeps every loaded page and load-more continue
   await market.loadMoreCenter()
   assert.equal(requests.length, before + 1, 'aggregated trade payload has no further page')
 })
+
+for (const [label, failOlder] of [
+  ['rejects', (deferred) => deferred.reject(new Error('stale boom'))],
+  [
+    'resolves with success:false',
+    (deferred) => deferred.resolve({ success: false, message: 'stale boom' })
+  ]
+]) {
+  test(`communityCenter ignores an older load that ${label} after a newer load succeeded`, async () => {
+    const requests = []
+    const { page } = mountPage(CENTER_PAGE, {
+      communityApi: {
+        getCenter() {
+          const deferred = createDeferred()
+          requests.push(deferred)
+          return deferred.promise
+        }
+      },
+      userApi: {
+        getProfile: () => Promise.resolve({ success: true, data: { nickname: '陈同学' } })
+      }
+    })
+
+    page.onLoad({ module: 'marketplace' })
+    page.retryLoad()
+    assert.equal(requests.length, 2)
+
+    requests[1].resolve({
+      success: true,
+      data: { doing: [{ id: 101, name: '在售键盘', price: 168 }], sold: [], off: [] }
+    })
+    await flush()
+    assert.equal(page.data.activeItems[0].id, 101)
+    assert.equal(page.data.loadFailed, false)
+
+    failOlder(requests[0])
+    await flush()
+    assert.equal(page.data.activeItems[0].id, 101)
+    assert.equal(page.data.loadFailed, false)
+    assert.equal(page.data.loadErrorText, '')
+    assert.equal(page.data.loading, false)
+    assert.ok(!page.data.errorMessage, 'stale failure must not show a top tip')
+  })
+}
