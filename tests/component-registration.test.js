@@ -73,6 +73,20 @@ function wxmlFiles(dir) {
   })
 }
 
+// Drops <!-- ... --> blocks by index so no partial comment marker can survive.
+function stripComments(source) {
+  let out = ''
+  let pos = 0
+  for (;;) {
+    const start = source.indexOf('<!--', pos)
+    if (start === -1) return out + source.slice(pos)
+    out += source.slice(pos, start)
+    const end = source.indexOf('-->', start + 4)
+    if (end === -1) return out
+    pos = end + 3
+  }
+}
+
 function readJson(file) {
   return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {}
 }
@@ -88,12 +102,9 @@ test('every custom component tag used in a page or component template is registe
     const json = readJson(file.replace(/\.wxml$/, '.json'))
     const registered = new Set(global.concat(Object.keys(json.usingComponents || {})))
     const tags = new Set(
-      (
-        fs
-          .readFileSync(file, 'utf8')
-          .replace(/<!--[\s\S]*?-->/g, '')
-          .match(/<([a-z][a-z0-9-]*)/g) || []
-      ).map((t) => t.slice(1))
+      (stripComments(fs.readFileSync(file, 'utf8')).match(/<([a-z][a-z0-9-]*)/g) || []).map((t) =>
+        t.slice(1)
+      )
     )
     tags.forEach((tag) => {
       if (tag.includes('-') && !BUILTIN.has(tag) && !registered.has(tag))
