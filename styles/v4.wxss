@@ -1,0 +1,121 @@
+/*
+ * Mobile Design v4 shared primitives (reusable across Phase 1 and later phases).
+ * Native, clean frame: no arch shapes in components; flat surface cards; hairline lists;
+ * CJK serif display role for titles and key numbers; kapok room seal.
+ */
+
+page,
+.theme-light,
+.theme-dark {
+  --radius-v4-card: 32rpx;
+  --radius-v4-tile: 28rpx;
+  --radius-v4-field: 24rpx;
+  --radius-v4-seal: 8rpx;
+}
+
+/* Serif display role for page titles, section titles and key numbers */
+.ds-serif {
+  font-family: var(--font-serif);
+}
+
+.ds-display-title {
+  font-family: var(--font-serif);
+  font-size: calc(60rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-text-primary);
+}
+
+.ds-num {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Flat surface card: surface colour, 16px (32rpx) radius, no border or shadow */
+.ds-card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-v4-card);
+  padding: 28rpx 32rpx;
+  border: 0;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+/* List rows separated by hairlines */
+.ds-list {
+  width: 100%;
+}
+
+.ds-list-row {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid var(--color-divider);
+  box-sizing: border-box;
+  transition: background-color var(--duration-press) ease;
+}
+
+.ds-list-row:active,
+.ds-list-row--active {
+  background-color: var(--color-surface-sunken);
+}
+
+/* Section title: serif 17px (34rpx) with optional muted count/meta */
+.ds-section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 16rpx;
+  margin: 36rpx 0 12rpx;
+  color: var(--color-text-primary);
+  font-family: var(--font-serif);
+  font-size: calc(34rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.ds-section-meta {
+  font-family: var(--font-sans);
+  font-size: calc(24rpx * var(--font-scale, 1));
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+/* Room seal: kapok outline, serif room number */
+.ds-room-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rpx 12rpx;
+  border: 3rpx solid var(--color-kapok);
+  border-radius: var(--radius-v4-seal);
+  color: var(--color-kapok);
+  font-family: var(--font-serif);
+  font-size: calc(34rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Status dots for hairline list rows */
+.ds-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.ds-dot--kapok {
+  background-color: var(--color-kapok);
+}
+
+.ds-dot--amber {
+  background-color: var(--color-warning);
+}
+
+.ds-dot--jade {
+  background-color: var(--color-primary);
+}

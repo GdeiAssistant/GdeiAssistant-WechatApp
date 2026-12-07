@@ -145,7 +145,7 @@ test('empty-state with a category draws the motif for the current theme', () => 
   assert.notEqual(dark.data.artStyle, mountEmptyState('study', 'light').data.artStyle)
 })
 
-test('login skyline and home sprig are decorative and never touchable', () => {
+test('login skyline is decorative and home seasonal motif lives in knockout-date', () => {
   const login = read('pages/login/login.wxml')
   assert.match(
     login,
@@ -153,17 +153,17 @@ test('login skyline and home sprig are decorative and never touchable', () => {
   )
   assert.match(read('pages/login/login.wxss'), /\.login_skyline \{[^}]*pointer-events: none/)
   const home = read('pages/index/index.wxml')
-  assert.match(home, /class="home_next_season" wx:if="\{\{kapokSeason\}\}" aria-hidden="true"/)
-  const css = read('pages/index/index.wxss')
-  assert.match(
-    css,
-    /\.home_next > \.home_next_season \{[^}]*opacity: 0\.16;[^}]*pointer-events: none/
-  )
-  assert.match(css, /\.theme-dark \.home_next > \.home_next_season \{\s*opacity: 0\.2/)
+  assert.doesNotMatch(home, /home_next_season/)
+  assert.match(home, /<knockout-date\b/)
+  assert.doesNotMatch(read('pages/index/index.wxss'), /home_next_season/)
 })
 
 test('the new components are registered globally', () => {
   const app = JSON.parse(read('app.json'))
   assert.equal(app.usingComponents['empty-state'], '/components/empty-state/empty-state')
   assert.equal(app.usingComponents['motif-art'], '/components/motif-art/motif-art')
+  assert.equal(app.usingComponents['knockout-date'], '/components/knockout-date/knockout-date')
+  assert.equal(app.usingComponents['room-seal'], '/components/room-seal/room-seal')
+  assert.equal(app.usingComponents['section-title'], '/components/section-title/section-title')
+  assert.equal(app.usingComponents['surface-card'], '/components/surface-card/surface-card')
 })

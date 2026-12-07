@@ -1,0 +1,26 @@
+:host {
+  display: block;
+}
+
+.section_title_wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 16rpx;
+  margin: 36rpx 0 12rpx;
+}
+
+.section_title_text {
+  color: var(--color-text-primary, #1E1C19);
+  font-family: var(--font-serif, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif);
+  font-size: calc(34rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.section_title_meta {
+  color: var(--color-text-secondary, #6F675D);
+  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif);
+  font-size: calc(24rpx * var(--font-scale, 1));
+  font-weight: 400;
+  line-height: 1.4;
+}

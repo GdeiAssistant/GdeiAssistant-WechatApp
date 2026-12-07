@@ -42,6 +42,7 @@ function selectChecklistItems(input, t) {
       title: translate('home.todoDelivery'),
       meta: translate('home.todoDeliveryMeta', { count: deliveryPending }),
       tag: translate('home.todoTagDelivery'),
+      dotTone: 'kapok',
       to: '/pages/communityCenter/communityCenter?module=delivery'
     })
   }
@@ -53,6 +54,7 @@ function selectChecklistItems(input, t) {
       title: translate('home.todoInteraction'),
       meta: translate('home.todoUnread', { count: interaction }),
       tag: translate('home.todoTagMessage'),
+      dotTone: 'jade',
       to: '/pages/inbox/inbox'
     })
   }
@@ -64,6 +66,7 @@ function selectChecklistItems(input, t) {
       title: translate('home.todoService'),
       meta: translate('home.todoUnread', { count: service }),
       tag: translate('home.todoTagMessage'),
+      dotTone: 'amber',
       to: '/pages/inbox/inbox'
     })
   }
@@ -75,6 +78,7 @@ function selectChecklistItems(input, t) {
       title: translate('home.todoAnnouncements'),
       meta: translate('home.todoUnread', { count: announcement }),
       tag: translate('home.todoTagNotice'),
+      dotTone: 'amber',
       to: '/pages/inbox/inbox'
     })
   }

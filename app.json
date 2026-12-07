@@ -63,7 +63,11 @@
   "usingComponents": {
     "privacy-popup": "/components/privacy-popup/privacy-popup",
     "empty-state": "/components/empty-state/empty-state",
-    "motif-art": "/components/motif-art/motif-art"
+    "motif-art": "/components/motif-art/motif-art",
+    "knockout-date": "/components/knockout-date/knockout-date",
+    "room-seal": "/components/room-seal/room-seal",
+    "section-title": "/components/section-title/section-title",
+    "surface-card": "/components/surface-card/surface-card"
   },
   "darkmode": true,
   "themeLocation": "theme.json",

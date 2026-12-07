@@ -2,22 +2,48 @@
 
   <view class="login_skyline" aria-hidden="true"><motif-art name="skyline" /></view>
 
-  <view class="login_band">
-    <view class="userinfo">
-      <image class="userinfo-avatar" src="../../image/logo.png" mode="aspectFit"></image>
-      <text class="userinfo-nickname">{{t.appName}}</text>
+  <view class="login_content">
+    <view class="login_header">
+      <image class="login_appicon" src="../../image/logo.png" mode="aspectFit"></image>
+      <text class="login_title ds-serif">{{t.appName}}</text>
+      <text class="login_subtitle">{{t.subtitle}}</text>
     </view>
-  </view>
 
-  <view class="page-body">
-    <form catchsubmit="formSubmit">
-      <view class="page-section login_fields">
-        <view class="weui-cells weui-cells_after-title">
-          <view class="weui-cell weui-cell_input">
-            <input name="username" class="weui-input" maxlength='25' type="text" placeholder="{{t.usernamePlaceholder}}" />
-          </view>
-          <view class="weui-cell weui-cell_input">
-            <input name="password" class="weui-input" maxlength='30' password type="text" placeholder="{{t.passwordPlaceholder}}" />
+    <form class="login_form" catchsubmit="formSubmit">
+      <view class="login_field_group">
+        <text class="login_field_label">{{t.accountLabel}}</text>
+        <view class="login_field_box">
+          <input
+            name="username"
+            class="login_input"
+            maxlength="25"
+            type="text"
+            placeholder="{{t.usernamePlaceholder}}"
+            placeholder-class="input-placeholder"
+          />
+        </view>
+      </view>
+
+      <view class="login_field_group">
+        <text class="login_field_label">{{t.passwordLabel}}</text>
+        <view class="login_field_box">
+          <input
+            name="password"
+            class="login_input"
+            maxlength="30"
+            password="{{!showPassword}}"
+            type="text"
+            placeholder="{{t.passwordPlaceholder}}"
+            placeholder-class="input-placeholder"
+          />
+          <view
+            class="login_eye"
+            bindtap="togglePasswordVisibility"
+            aria-label="{{showPassword ? t.hidePassword : t.showPassword}}"
+          >
+            <view class="login_eye_outline {{showPassword ? 'login_eye_outline--open' : ''}}">
+              <view class="login_eye_pupil"></view>
+            </view>
           </view>
         </view>
       </view>
@@ -34,13 +60,12 @@
         </checkbox-group>
       </view>
 
-      <view class="btn-area">
-        <button type="primary" formType="submit">{{t.button}}</button>
+      <view class="login_submit_area">
+        <button class="login_submit_btn" type="primary" formType="submit">{{t.button}}</button>
       </view>
-
     </form>
 
-    <view class="login_aux">
+    <view class="login_aux {{canUseDemoMode ? 'login_aux--card' : ''}}">
       <view wx:if="{{canUseDemoMode}}" class="mock_toolbar">
         <text class="mock_label">{{t.useMockData}}</text>
         <switch class="mock_switch" color="{{themeColor || '#2F6B4F'}}" checked="{{useMockData}}" bindchange="handleDataSourceChange" />
@@ -50,10 +75,10 @@
         {{t.moreSettings}}
       </navigator>
     </view>
-  </view>
 
-  <view class="version_info">
-    <text>{{versionCode}}</text>
+    <view class="version_info" wx:if="{{versionCode}}">
+      <text>{{versionCode}}</text>
+    </view>
   </view>
 
 </view>

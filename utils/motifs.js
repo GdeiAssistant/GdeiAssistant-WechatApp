@@ -19,6 +19,18 @@ var PALETTE = {
   }
 }
 
+// Knockout date artwork palette (matches v4 design spec).
+var KNOCKOUT_PALETTE = {
+  light: {
+    line: '#2F6B4F',
+    background: '#E3EDE6'
+  },
+  dark: {
+    line: '#7DBF9E',
+    background: '#1D3529'
+  }
+}
+
 var LOADERS = {
   rams: function () {
     return require('./motif-art/rams.json')
@@ -206,21 +218,76 @@ function resolveDate(now) {
   return isNaN(parsed.getTime()) ? new Date() : parsed
 }
 
-// The kapok sprig shows from 1 Feb to 31 Mar (inclusive); `now` is injectable for tests.
+// The kapok season runs from 1 Feb to 31 Mar (inclusive); `now` is injectable for tests.
 function isKapokSeason(now) {
+  if (now == null) {
+    var beijing = new Date(Date.now() + 8 * 60 * 60 * 1000)
+    var bMonth = beijing.getUTCMonth()
+    return bMonth === 1 || bMonth === 2
+  }
   var month = resolveDate(now).getMonth()
   return month === 1 || month === 2
+}
+
+// Knockout date reveals qilou all year and kapok from 1 Feb to 31 Mar inclusive.
+function knockoutMotifName(now) {
+  return isKapokSeason(now) ? 'kapok' : 'qilou'
+}
+
+function knockoutSvg(name, theme) {
+  var motifName = name === 'kapok' ? 'kapok' : 'qilou'
+  var source = sourceOf(motifName)
+  if (!source) return ''
+  var p = KNOCKOUT_PALETTE[normalizeTheme(theme)]
+  var tinted = source
+    .replace(/var\(--kapok, #[0-9A-Fa-f]{3,6}\)/g, p.line)
+    .replace(/currentColor/g, p.line)
+  return tinted
+    .replace('<svg ', '<svg style="background:' + p.background + '" ')
+    .replace(/(<svg\b[^>]*>)/, '$1<rect width="100%" height="100%" fill="' + p.background + '"/>')
+}
+
+function knockoutUri(name, theme) {
+  var motifName = name === 'kapok' ? 'kapok' : 'qilou'
+  var t = normalizeTheme(theme)
+  var key = 'knockout:' + motifName + ':' + t
+  if (!cache[key]) {
+    var svg = knockoutSvg(motifName, t)
+    if (!svg) return ''
+    cache[key] = toDataUri(svg)
+  }
+  return cache[key]
+}
+
+function knockoutDateStyle(now, theme) {
+  var t = normalizeTheme(theme)
+  var motif = knockoutMotifName(now)
+  var p = KNOCKOUT_PALETTE[t]
+  var uri = knockoutUri(motif, t)
+  return {
+    motif: motif,
+    theme: t,
+    uri: uri,
+    lineColor: p.line,
+    backgroundColor: p.background,
+    style: 'background-image:url(' + uri + ');-webkit-text-stroke:3rpx ' + p.line + ';'
+  }
 }
 
 module.exports = {
   EMPTY_CATEGORIES: EMPTY_CATEGORIES,
   EMPTY_CATEGORY_MOTIFS: EMPTY_CATEGORY_MOTIFS,
+  KNOCKOUT_PALETTE: KNOCKOUT_PALETTE,
   MOTIF_NAMES: MOTIF_NAMES,
   PALETTE: PALETTE,
   backgroundStyle: backgroundStyle,
   colorsFor: colorsFor,
   emptyStateStyles: emptyStateStyles,
   isKapokSeason: isKapokSeason,
+  knockoutDateStyle: knockoutDateStyle,
+  knockoutMotifName: knockoutMotifName,
+  knockoutSvg: knockoutSvg,
+  knockoutUri: knockoutUri,
   motifSpec: motifSpec,
   motifUri: motifUri,
   tintedSvg: tintedSvg
