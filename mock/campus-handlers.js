@@ -1,8 +1,9 @@
 var data = require('./mock-data.js')
 
 function buildBorrowedBooks(state) {
-  return data.getDefaultBorrowedBooks().map(function(item) {
-    var renewedTimes = state.renewedBookCodes.indexOf(item.code) !== -1 ? item.renewTime + 1 : item.renewTime
+  return data.getDefaultBorrowedBooks().map(function (item) {
+    var renewedTimes =
+      state.renewedBookCodes.indexOf(item.code) !== -1 ? item.renewTime + 1 : item.renewTime
     return Object.assign({}, item, {
       renewTime: renewedTimes,
       returnDate: state.renewedBookCodes.indexOf(item.code) !== -1 ? '2026-04-05' : item.returnDate
@@ -12,14 +13,18 @@ function buildBorrowedBooks(state) {
 
 function queryCollectionList(keyword) {
   var items = data.getCollectionItems()
-  var normalizedKeyword = String(keyword || '').trim().toLowerCase()
+  var normalizedKeyword = String(keyword || '')
+    .trim()
+    .toLowerCase()
   if (!normalizedKeyword) {
     return items
   }
 
-  return items.filter(function(item) {
-    return item.bookname.toLowerCase().indexOf(normalizedKeyword) !== -1 ||
+  return items.filter(function (item) {
+    return (
+      item.bookname.toLowerCase().indexOf(normalizedKeyword) !== -1 ||
       item.author.toLowerCase().indexOf(normalizedKeyword) !== -1
+    )
   })
 }
 
@@ -31,9 +36,10 @@ function handleGrade(token, query, utils) {
 
   var requestedYear = query && query.year !== undefined ? Number(query.year) : NaN
   var gradeReports = data.getGradeReports(utils.currentLocale && utils.currentLocale())
-  var report = gradeReports.filter(function(item) {
-    return item.year === requestedYear
-  })[0] || gradeReports[0]
+  var report =
+    gradeReports.filter(function (item) {
+      return item.year === requestedYear
+    })[0] || gradeReports[0]
 
   return utils.resolveWithDelay(utils.buildSuccess(report))
 }
@@ -45,10 +51,23 @@ function handleSchedule(token, query, utils) {
   }
 
   var week = query && query.week ? Number(query.week) : 5
-  return utils.resolveWithDelay(utils.buildSuccess({
-    week: week,
-    scheduleList: utils.cloneValue(data.getScheduleTemplate(utils.currentLocale && utils.currentLocale()))
-  }))
+  return utils.resolveWithDelay(
+    utils.buildSuccess({
+      week: week,
+      scheduleList: utils.cloneValue(
+        data.getScheduleTemplate(utils.currentLocale && utils.currentLocale())
+      )
+    })
+  )
+}
+
+function handleSectionTimes(token, utils) {
+  var authError = utils.ensureAuthorized(token)
+  if (authError) {
+    return authError
+  }
+
+  return utils.resolveWithDelay(utils.buildSuccess(data.getSectionTimes()))
 }
 
 function handleCardInfo(token, utils) {
@@ -60,15 +79,17 @@ function handleCardInfo(token, utils) {
   var state = utils.readState()
   var locale = utils.currentLocale && utils.currentLocale()
   var profile = data.buildBaseProfile(locale)
-  return utils.resolveWithDelay(utils.buildSuccess({
-    name: profile.nickname,
-    number: '20231234567',
-    cardBalance: '128.50',
-    cardInterimBalance: '0.00',
-    cardNumber: '6217000012345678',
-    cardLostState: data.getCardLostStateLabel(state.cardLostState, locale),
-    cardFreezeState: data.getCardFreezeStateLabel(locale)
-  }))
+  return utils.resolveWithDelay(
+    utils.buildSuccess({
+      name: profile.nickname,
+      number: '20231234567',
+      cardBalance: '128.50',
+      cardInterimBalance: '0.00',
+      cardNumber: '6217000012345678',
+      cardLostState: data.getCardLostStateLabel(state.cardLostState, locale),
+      cardFreezeState: data.getCardFreezeStateLabel(locale)
+    })
+  )
 }
 
 function handleCardQuery(token, utils) {
@@ -77,9 +98,13 @@ function handleCardQuery(token, utils) {
     return authError
   }
 
-  return utils.resolveWithDelay(utils.buildSuccess({
-    cardList: utils.cloneValue(data.getCardTransactions(utils.currentLocale && utils.currentLocale()))
-  }))
+  return utils.resolveWithDelay(
+    utils.buildSuccess({
+      cardList: utils.cloneValue(
+        data.getCardTransactions(utils.currentLocale && utils.currentLocale())
+      )
+    })
+  )
 }
 
 function handleCardLost(token, query, utils) {
@@ -198,9 +223,11 @@ function handleBookRenew(token, payload, utils) {
 
   var state = utils.readState()
   if (payload.code) {
-    state.renewedBookCodes = state.renewedBookCodes.concat([payload.code]).filter(function(item, index, list) {
-      return list.indexOf(item) === index
-    })
+    state.renewedBookCodes = state.renewedBookCodes
+      .concat([payload.code])
+      .filter(function (item, index, list) {
+        return list.indexOf(item) === index
+      })
     utils.writeState(state)
   }
   return utils.resolveWithDelay(utils.buildSuccess(null))
@@ -218,9 +245,11 @@ function handleCollectionRenew(token, query, utils) {
 
   var state = utils.readState()
   if (query.code) {
-    state.renewedBookCodes = state.renewedBookCodes.concat([query.code]).filter(function(item, index, list) {
-      return list.indexOf(item) === index
-    })
+    state.renewedBookCodes = state.renewedBookCodes
+      .concat([query.code])
+      .filter(function (item, index, list) {
+        return list.indexOf(item) === index
+      })
     utils.writeState(state)
   }
   return utils.resolveWithDelay(utils.buildSuccess(null))
@@ -228,10 +257,12 @@ function handleCollectionRenew(token, query, utils) {
 
 function handleCollectionSearch(query, utils) {
   var resultList = queryCollectionList(query.keyword)
-  return utils.resolveWithDelay(utils.buildSuccess({
-    collectionList: resultList,
-    sumPage: resultList.length > 0 ? 1 : 0
-  }))
+  return utils.resolveWithDelay(
+    utils.buildSuccess({
+      collectionList: resultList,
+      sumPage: resultList.length > 0 ? 1 : 0
+    })
+  )
 }
 
 function handleCollectionDetail(query, utils) {
@@ -248,10 +279,12 @@ function handleCetNumberGet(token, utils) {
   }
 
   var state = utils.readState()
-  return utils.resolveWithDelay(utils.buildSuccess({
-    number: state.savedCetNumber,
-    name: state.savedCetName
-  }))
+  return utils.resolveWithDelay(
+    utils.buildSuccess({
+      number: state.savedCetNumber,
+      name: state.savedCetName
+    })
+  )
 }
 
 function handleCetNumberSave(token, payload, utils) {
@@ -290,7 +323,9 @@ function handleCetQuery(token, query, utils) {
     return authError
   }
 
-  var checkcode = String(query.checkcode || '').trim().toLowerCase()
+  var checkcode = String(query.checkcode || '')
+    .trim()
+    .toLowerCase()
   if (checkcode !== 'gd26' && checkcode !== '1234') {
     return utils.rejectWithMessage(
       data.localizedMockText(
@@ -306,16 +341,25 @@ function handleCetQuery(token, query, utils) {
   }
 
   var locale = utils.currentLocale && utils.currentLocale()
-  return utils.resolveWithDelay(utils.buildSuccess({
-    name: String(query.name || '').trim() || data.buildBaseProfile(locale).nickname,
-    school: data.localizedMockText('广东第二师范学院', '廣東第二師範學院', 'Guangdong University of Education', '広東第二師範学院', '광둥교육대학교', locale),
-    type: data.localizedMockText('英语六级', '英語六級', 'CET-6', '英語六級', '영어 6급', locale),
-    admissionCard: String(query.ticketNumber || '').trim(),
-    totalScore: '568',
-    listeningScore: '189',
-    readingScore: '205',
-    writingAndTranslatingScore: '174'
-  }))
+  return utils.resolveWithDelay(
+    utils.buildSuccess({
+      name: String(query.name || '').trim() || data.buildBaseProfile(locale).nickname,
+      school: data.localizedMockText(
+        '广东第二师范学院',
+        '廣東第二師範學院',
+        'Guangdong University of Education',
+        '広東第二師範学院',
+        '광둥교육대학교',
+        locale
+      ),
+      type: data.localizedMockText('英语六级', '英語六級', 'CET-6', '英語六級', '영어 6급', locale),
+      admissionCard: String(query.ticketNumber || '').trim(),
+      totalScore: '568',
+      listeningScore: '189',
+      readingScore: '205',
+      writingAndTranslatingScore: '174'
+    })
+  )
 }
 
 function handleEvaluateSubmit(token, utils) {
@@ -327,18 +371,23 @@ function handleEvaluateSubmit(token, utils) {
   return utils.resolveWithDelay(utils.buildSuccess(null))
 }
 
-function handleSpareRoom(token, utils) {
+function handleSpareRoom(token, payload, utils) {
   var authError = utils.ensureAuthorized(token)
   if (authError) {
     return authError
   }
 
-  return utils.resolveWithDelay(utils.buildSuccess(utils.cloneValue(data.getSpareRooms(utils.currentLocale && utils.currentLocale()))))
+  return utils.resolveWithDelay(
+    utils.buildSuccess(
+      utils.cloneValue(data.getSpareRooms(utils.currentLocale && utils.currentLocale(), payload))
+    )
+  )
 }
 
 module.exports = {
   handleGrade: handleGrade,
   handleSchedule: handleSchedule,
+  handleSectionTimes: handleSectionTimes,
   handleCardInfo: handleCardInfo,
   handleCardQuery: handleCardQuery,
   handleCardLost: handleCardLost,

@@ -38,6 +38,7 @@ Page({
   },
   data: {
     themeClass: '',
+    fontStyle: '',
     t: {},
     name: '',
     examNumber: '',

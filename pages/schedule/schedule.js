@@ -6,10 +6,32 @@ var scheduleLogic = require('../../utils/schedule.js')
 
 var WEEK_TABS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 
+function courseToneIndex(item, fallbackIndex) {
+  var name = String((item && item.scheduleName) || '').trim()
+  if (!name) {
+    return (fallbackIndex % 8) + 1
+  }
+  var hash = 0
+  for (var i = 0; i < name.length; i += 1) {
+    hash = (hash * 31 + name.charCodeAt(i)) % 997
+  }
+  return (hash % 8) + 1
+}
+
+function buildCourseMetaLine(item) {
+  var parts = []
+  var location = String((item && (item.scheduleLocation || item.location)) || '').trim()
+  var teacher = String((item && item.scheduleTeacher) || '').trim()
+  if (location) parts.push(location)
+  if (teacher) parts.push(teacher)
+  return parts.join(' · ')
+}
+
 Page({
   onShow: function () {
     themeUtil.applyTheme(this)
     this.refreshI18n()
+    this.loadSectionTimes()
   },
   data: {
     themeClass: '',
@@ -27,11 +49,58 @@ Page({
     skeletonRows: [1, 2],
     days: [],
     dayItems: [],
+    selectedDayTitle: '',
+    selectedDayMeta: '',
     loading: true,
     loadFailed: false,
     unavailable: false,
     tabs: [],
     activeIndex: 0
+  },
+
+  loadSectionTimes: function () {
+    if (this._sectionTimes || this._sectionTimesLoading) {
+      return
+    }
+    if (typeof campusApi.getSectionTimes !== 'function') {
+      return
+    }
+    var page = this
+    page._sectionTimesLoading = true
+    try {
+      Promise.resolve(campusApi.getSectionTimes())
+        .then(function (result) {
+          page._sectionTimesLoading = false
+          if (page.unloaded) return
+          if (result && result.success && scheduleLogic.isValidSectionTimes(result.data)) {
+            page._sectionTimes = result.data
+            if (page.data.scheduleList) {
+              page.refreshDay()
+            }
+          }
+        })
+        .catch(function () {
+          page._sectionTimesLoading = false
+        })
+    } catch (error) {
+      page._sectionTimesLoading = false
+    }
+  },
+
+  computeSelectedDayHeader: function (days, activeIndex, dayItems, tabs) {
+    var activeDay = Array.isArray(days) && days[activeIndex] ? days[activeIndex] : null
+    var weekday = activeDay
+      ? activeDay.weekday
+      : Array.isArray(tabs) && tabs[activeIndex]
+        ? tabs[activeIndex]
+        : ''
+    var title = activeDay && activeDay.date ? weekday + ' · ' + activeDay.date : weekday
+    var count = Array.isArray(dayItems) ? dayItems.length : 0
+    var meta = count > 0 ? i18n.tReplace('index.todayClassCount', { count: count }) : ''
+    return {
+      selectedDayTitle: title,
+      selectedDayMeta: meta
+    }
   },
 
   refreshI18n: function () {
@@ -49,11 +118,14 @@ Page({
     var dayItems = scheduleCleared
       ? []
       : this.buildDayItems(this.data.scheduleList, this.data.activeIndex, locale)
+    var dayHeader = this.computeSelectedDayHeader(days, this.data.activeIndex, dayItems, tabs)
     this.setData({
       tabs: tabs,
       langClass: locale === 'en' ? 'schedule--en' : '',
       days: days,
       dayItems: dayItems,
+      selectedDayTitle: dayHeader.selectedDayTitle,
+      selectedDayMeta: dayHeader.selectedDayMeta,
       t: {
         navTitle: i18n.t('schedule.navTitle'),
         title: i18n.t('schedule.title'),
@@ -81,19 +153,32 @@ Page({
     if (!scheduleList || !scheduleList[index]) {
       return []
     }
+    var sectionTimes = this._sectionTimes
     return scheduleList[index].map(function (item, itemIndex) {
-      const enriched = scheduleLogic.enrichScheduleItem(item, itemIndex, locale)
+      const enriched = scheduleLogic.enrichScheduleItem(item, itemIndex, locale, sectionTimes)
       if (locale === 'en') {
         enriched.sectionUnit = ''
       }
+      enriched.isFirst = itemIndex === 0
+      enriched.toneIndex = courseToneIndex(item, itemIndex)
+      enriched.metaLine = buildCourseMetaLine(item)
       return enriched
     })
   },
 
   refreshDay: function () {
     var locale = i18n.getCurrentLocale()
+    var dayItems = this.buildDayItems(this.data.scheduleList, this.data.activeIndex, locale)
+    var dayHeader = this.computeSelectedDayHeader(
+      this.data.days,
+      this.data.activeIndex,
+      dayItems,
+      this.data.tabs
+    )
     this.setData({
-      dayItems: this.buildDayItems(this.data.scheduleList, this.data.activeIndex, locale)
+      dayItems: dayItems,
+      selectedDayTitle: dayHeader.selectedDayTitle,
+      selectedDayMeta: dayHeader.selectedDayMeta
     })
   },
 
@@ -136,7 +221,9 @@ Page({
             weekRuler: [],
             weekRulerLabel: '',
             scheduleList: null,
-            dayItems: []
+            dayItems: [],
+            selectedDayTitle: '',
+            selectedDayMeta: ''
           })
           utils.showModal(i18n.t('common.queryFailed'), result.message)
           return
@@ -149,7 +236,9 @@ Page({
             weekRuler: [],
             weekRulerLabel: '',
             scheduleList: null,
-            dayItems: []
+            dayItems: [],
+            selectedDayTitle: '',
+            selectedDayMeta: ''
           })
           return
         }
@@ -172,6 +261,12 @@ Page({
         const highlightedWeek = weekValue !== null && rulerWeek === weekValue ? weekValue : null
         const days = scheduleLogic.buildScheduleDays(list, highlightedWeek, locale)
         const dayItems = page.buildDayItems(list, page.data.activeIndex, locale)
+        const dayHeader = page.computeSelectedDayHeader(
+          days,
+          page.data.activeIndex,
+          dayItems,
+          page.data.tabs
+        )
         const ruler = rulerWeek ? scheduleLogic.buildWeekRuler(rulerWeek, 20) : []
         const rulerLabel = rulerWeek ? scheduleLogic.getWeekRulerLabel(rulerWeek, 20, locale) : ''
 
@@ -188,6 +283,8 @@ Page({
           weekRulerLabel: rulerLabel,
           days: days,
           dayItems: dayItems,
+          selectedDayTitle: dayHeader.selectedDayTitle,
+          selectedDayMeta: dayHeader.selectedDayMeta,
           loading: false,
           loadFailed: false,
           unavailable: false
@@ -203,7 +300,9 @@ Page({
           weekRuler: [],
           weekRulerLabel: '',
           scheduleList: null,
-          dayItems: []
+          dayItems: [],
+          selectedDayTitle: '',
+          selectedDayMeta: ''
         })
         utils.showModal(i18n.t('common.queryFailed'), error.message)
       })
@@ -232,6 +331,7 @@ Page({
     this.setData({
       activeIndex: scheduleLogic.getBeijingDayIndex()
     })
+    this.loadSectionTimes()
     this.getDataList()
   },
 

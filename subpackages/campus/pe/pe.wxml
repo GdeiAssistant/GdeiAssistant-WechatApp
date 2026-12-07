@@ -1,0 +1,18 @@
+<view class="v4-page {{themeClass}}" style="{{fontStyle}}">
+  <view class="v4-plaque">
+    <view class="v4-plaque-main">
+      <text class="v4-plaque-eyebrow">{{t.eyebrow}}</text>
+      <text class="v4-plaque-title">{{t.title}}</text>
+    </view>
+  </view>
+
+  <surface-card>
+    <view class="pe_guide">
+      <text class="pe_guide_lead">{{t.lead}}</text>
+      <text class="pe_guide_hint">{{t.hint}}</text>
+      <button class="v4-btn pe_copy_btn" type="primary" bindtap="copyLink">{{t.copyButton}}</button>
+    </view>
+  </surface-card>
+
+  <text class="v4-fine">{{t.finePrint}}</text>
+</view>

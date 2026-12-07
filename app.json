@@ -28,6 +28,7 @@
         "graduateExam/graduateExam",
         "bill/bill",
         "evaluate/evaluate",
+        "pe/pe",
         "cardLost/cardLost",
         "collection/collection",
         "collectionDetail/collectionDetail",

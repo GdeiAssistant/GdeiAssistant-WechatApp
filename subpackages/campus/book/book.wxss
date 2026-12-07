@@ -1,17 +1,89 @@
-@import "../../../common/lib/weui.wxss";
-
-.weui-navbar {
-  position: relative;
+.book_tip {
+  margin-top: 16rpx;
 }
 
-.borrow-empty {
-  margin: 32rpx var(--gutter) 0;
-  padding: 32rpx;
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
+.book_actions {
+  margin-top: 24rpx;
+}
+
+.borrow_empty {
+  margin-top: 40rpx;
+  padding: 20rpx 0;
+}
+
+.book_loan_list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.book_loan_head {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid var(--color-divider);
+}
+
+.book_loan_title_wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.book_loan_title {
+  color: var(--color-text-primary);
+  font-size: calc(30rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.book_loan_author {
   color: var(--color-text-secondary);
-  font-size: var(--font-meta);
-  line-height: 1.6;
+  font-size: calc(25rpx * var(--font-scale, 1));
+  line-height: 1.4;
+}
+
+.book_loan_due {
+  flex-shrink: 0;
+  color: var(--color-kapok);
+  font-size: calc(25rpx * var(--font-scale, 1));
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.book_loan_row {
+  padding: 16rpx 0;
+}
+
+.book_loan_row--last {
+  border-bottom: 0;
+  padding-bottom: 8rpx;
+}
+
+.book_loan_foot {
+  margin-top: 16rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx solid var(--color-divider);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.book_renew_btn {
+  padding: 12rpx 34rpx;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: calc(26rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.book_renew_btn--active {
+  background-color: var(--color-primary-hover);
 }
 
 .renew-mask {
@@ -24,43 +96,42 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--gutter);
+  padding: 40rpx;
   background: var(--color-overlay);
 }
 
 .renew-dialog {
   width: 100%;
   max-width: 640rpx;
-  padding: 40rpx 32rpx 32rpx;
-  border-radius: var(--radius-card);
-  background: var(--color-surface-raised);
+  padding: 40rpx 36rpx 36rpx;
+  border-radius: var(--radius-v4-card);
+  background: var(--color-bg-primary);
   box-shadow: var(--shadow-raised);
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
 }
 
 .renew-dialog__title {
-  font-size: var(--font-title);
-  font-weight: 700;
+  font-size: calc(38rpx * var(--font-scale, 1));
+  font-weight: 600;
   color: var(--color-text-primary);
 }
 
 .renew-dialog__message {
-  margin-top: 16rpx;
-  font-size: var(--font-meta);
+  margin-top: 14rpx;
+  font-size: calc(26rpx * var(--font-scale, 1));
   line-height: 1.6;
   color: var(--color-text-secondary);
 }
 
-.renew-dialog__input {
+.renew-dialog__field {
   margin-top: 24rpx;
-  padding: 24rpx 28rpx;
-  border-radius: var(--radius-control);
-  background: var(--color-surface-sunken);
 }
 
 .renew-dialog__error {
-  margin-top: 16rpx;
-  font-size: var(--font-meta);
+  margin-top: 14rpx;
+  font-size: calc(25rpx * var(--font-scale, 1));
   color: var(--color-danger-ink);
 }
 
@@ -72,9 +143,4 @@
 
 .renew-dialog__button {
   flex: 1;
-}
-
-.renew-dialog__button_secondary {
-  color: var(--color-text-primary);
-  background: var(--color-bg-secondary);
 }

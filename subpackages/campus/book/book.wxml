@@ -1,95 +1,119 @@
-<view block class="page__bd {{themeClass}}" style="{{fontStyle}}">
+<view class="v4-page book-page {{themeClass}}" style="{{fontStyle}}">
+  <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
 
-  <view class="weui-toptips weui-toptips_warn" wx:if="{{errorMessage}}">{{errorMessage}}</view>
-
-  <view class="container">
-
-    <form catchsubmit="submit" style="margin-top:15px">
-
-      <view class='page-section'>
-        <view class="weui-cells weui-cells_after-title">
-          <view class="weui-cell weui-cell_input weui-cell_vcode">
-            <view class="weui-cell__hd">
-              <view class="weui-label">{{t.passwordLabel}}</view>
-            </view>
-            <view class="weui-cell__bd">
-              <input name="password" class="weui-input" password value="{{password}}" bindinput="onPasswordInput" placeholder="{{t.passwordPlaceholder}}" />
-            </view>
-          </view>
-        </view>
-      </view>
-
-      <view class="weui-cells__tips">{{t.tip}}</view>
-
-      <view class="btn-area">
-        <button type="primary" formType="submit" loading="{{loading}}" disabled="{{loading}}">{{hasQueriedBorrow ? t.refreshBorrow : t.queryBorrow}}</button>
-      </view>
-
-    </form>
-
-    <view class="borrow-empty" wx:if="{{!hasQueriedBorrow && !loading}}">
-      <empty-state category="life">{{t.emptyHint}}</empty-state>
+  <view class="v4-plaque">
+    <view class="v4-plaque-main">
+      <text class="v4-plaque-eyebrow">{{t.shareTitle}}</text>
+      <text class="v4-plaque-title">{{t.navTitle}}</text>
     </view>
-
-    <view class="borrow-empty" wx:elif="{{hasQueriedBorrow && (!result || result.length === 0)}}">
-      <empty-state category="life">{{t.emptyResult}}</empty-state>
-    </view>
-
-    <view block class="page__bd" wx:elif="{{result && result.length > 0}}">
-      <view class="weui-cells__title" style='margin-bottom:-10px'>{{t.borrowListTitle}}</view>
-      <block wx:for="{{result}}" wx:for-item="item" wx:key="item-key">
-        <view class="weui-form-preview" style='margin-top:15px'>
-          <view class="weui-form-preview__hd">
-            <view class="weui-form-preview__item">
-              <view class="weui-form-preview__value_in-hd">{{item.name}}</view>
-            </view>
-          </view>
-          <view class="weui-form-preview__bd">
-            <view class="weui-form-preview__item">
-              <view class="weui-form-preview__label">{{t.barcode}}</view>
-              <view class="weui-form-preview__value">{{item.id}}</view>
-            </view>
-            <view class="weui-form-preview__item">
-              <view class="weui-form-preview__label">{{t.snNumber}}</view>
-              <view class="weui-form-preview__value">{{item.sn}}</view>
-            </view>
-            <view class="weui-form-preview__item">
-              <view class="weui-form-preview__label">{{t.author}}</view>
-              <view class="weui-form-preview__value">{{item.author}}</view>
-            </view>
-            <view class="weui-form-preview__item">
-              <view class="weui-form-preview__label">{{t.borrowDate}}</view>
-              <view class="weui-form-preview__value">{{item.borrowDate}}</view>
-            </view>
-            <view class="weui-form-preview__item">
-              <view class="weui-form-preview__label">{{t.returnDate}}</view>
-              <view class="weui-form-preview__value">{{item.returnDate}}</view>
-            </view>
-            <view class="weui-form-preview__item">
-              <view class="weui-form-preview__label">{{t.renewCount}}</view>
-              <view class="weui-form-preview__value">{{item.renewTime}}</view>
-            </view>
-          </view>
-          <view class="weui-form-preview__ft">
-            <view data-code="{{item.code}}" data-sn="{{item.sn}}" bindtap="openRenewDialog" class="weui-form-preview__btn weui-form-preview__btn_primary" hover-class="weui-form-preview__btn_active">{{t.renewButton}}</view>
-          </view>
-        </view>
-      </block>
-    </view>
-
-    <view wx:if="{{renewDialogVisible}}" class="renew-mask" bindtap="closeRenewDialog">
-      <view class="renew-dialog" catchtap="noop">
-        <view class="renew-dialog__title">{{t.renewDialogTitle}}</view>
-        <view class="renew-dialog__message">{{t.renewDialogMessage}}</view>
-        <input class="renew-dialog__input" password value="{{renewPassword}}" bindinput="onRenewPasswordInput" placeholder="{{t.passwordPlaceholder}}" />
-        <view class="renew-dialog__error" wx:if="{{renewErrorMessage}}">{{renewErrorMessage}}</view>
-        <view class="renew-dialog__actions">
-          <button class="renew-dialog__button renew-dialog__button_secondary" bindtap="closeRenewDialog" disabled="{{renewSubmitting}}">{{t.cancel}}</button>
-          <button class="renew-dialog__button" type="primary" bindtap="confirmRenew" loading="{{renewSubmitting}}" disabled="{{renewSubmitting}}">{{t.confirmRenew}}</button>
-        </view>
-      </view>
-    </view>
-
   </view>
 
+  <form catchsubmit="submit">
+    <view class="v4-field-group">
+      <text class="v4-field-label">{{t.passwordLabel}}</text>
+      <view class="v4-field">
+        <input
+          name="password"
+          class="v4-field-input"
+          password
+          value="{{password}}"
+          bindinput="onPasswordInput"
+          placeholder="{{t.passwordPlaceholder}}"
+          placeholder-class="input-placeholder"
+        />
+      </view>
+    </view>
+
+    <text class="v4-fine book_tip">{{t.tip}}</text>
+
+    <view class="v4-actions book_actions">
+      <button class="v4-btn" type="primary" formType="submit" loading="{{loading}}" disabled="{{loading}}">
+        {{hasQueriedBorrow ? t.refreshBorrow : t.queryBorrow}}
+      </button>
+    </view>
+  </form>
+
+  <view class="borrow_empty" wx:if="{{!hasQueriedBorrow && !loading}}">
+    <empty-state category="life">{{t.emptyHint}}</empty-state>
+  </view>
+
+  <view class="borrow_empty" wx:elif="{{hasQueriedBorrow && (!result || result.length === 0)}}">
+    <empty-state category="life">{{t.emptyResult}}</empty-state>
+  </view>
+
+  <block wx:elif="{{result && result.length > 0}}">
+    <section-title title="{{t.borrowListTitle}}" meta="{{borrowCountText}}" />
+
+    <view class="book_loan_list">
+      <surface-card wx:for="{{result}}" wx:for-item="item" wx:key="code">
+        <view class="book_loan_head">
+          <view class="v4-book-spine"></view>
+          <view class="book_loan_title_wrap">
+            <text class="book_loan_title">{{item.name}}</text>
+            <text class="book_loan_author" wx:if="{{item.author}}">{{item.author}}</text>
+          </view>
+          <text class="book_loan_due tabular-num">{{item.returnDate}}</text>
+        </view>
+
+        <view class="book_loan_rows">
+          <view class="v4-kv-row book_loan_row">
+            <text class="v4-kv-label">{{t.barcode}}</text>
+            <text class="v4-kv-value tabular-num">{{item.id}}</text>
+          </view>
+          <view class="v4-kv-row book_loan_row">
+            <text class="v4-kv-label">{{t.snNumber}}</text>
+            <text class="v4-kv-value tabular-num">{{item.sn}}</text>
+          </view>
+          <view class="v4-kv-row book_loan_row">
+            <text class="v4-kv-label">{{t.author}}</text>
+            <text class="v4-kv-value">{{item.author}}</text>
+          </view>
+          <view class="v4-kv-row book_loan_row">
+            <text class="v4-kv-label">{{t.borrowDate}}</text>
+            <text class="v4-kv-value tabular-num">{{item.borrowDate}}</text>
+          </view>
+          <view class="v4-kv-row book_loan_row">
+            <text class="v4-kv-label">{{t.returnDate}}</text>
+            <text class="v4-kv-value tabular-num">{{item.returnDate}}</text>
+          </view>
+          <view class="v4-kv-row book_loan_row book_loan_row--last">
+            <text class="v4-kv-label">{{t.renewCount}}</text>
+            <text class="v4-kv-value ds-num">{{item.renewTime}}</text>
+          </view>
+        </view>
+
+        <view class="book_loan_foot">
+          <view
+            data-code="{{item.code}}"
+            data-sn="{{item.sn}}"
+            bindtap="openRenewDialog"
+            class="book_renew_btn"
+            hover-class="book_renew_btn--active"
+          >{{t.renewButton}}</view>
+        </view>
+      </surface-card>
+    </view>
+  </block>
+
+  <view wx:if="{{renewDialogVisible}}" class="renew-mask" bindtap="closeRenewDialog">
+    <view class="renew-dialog" catchtap="noop">
+      <text class="renew-dialog__title ds-serif">{{t.renewDialogTitle}}</text>
+      <text class="renew-dialog__message">{{t.renewDialogMessage}}</text>
+      <view class="v4-field renew-dialog__field">
+        <input
+          class="v4-field-input"
+          password
+          value="{{renewPassword}}"
+          bindinput="onRenewPasswordInput"
+          placeholder="{{t.passwordPlaceholder}}"
+          placeholder-class="input-placeholder"
+        />
+      </view>
+      <text class="renew-dialog__error" wx:if="{{renewErrorMessage}}">{{renewErrorMessage}}</text>
+      <view class="renew-dialog__actions">
+        <button class="v4-btn v4-btn-secondary renew-dialog__button" bindtap="closeRenewDialog" disabled="{{renewSubmitting}}">{{t.cancel}}</button>
+        <button class="v4-btn renew-dialog__button" type="primary" bindtap="confirmRenew" loading="{{renewSubmitting}}" disabled="{{renewSubmitting}}">{{t.confirmRenew}}</button>
+      </view>
+    </view>
+  </view>
 </view>

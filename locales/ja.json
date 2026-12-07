@@ -128,7 +128,13 @@
       "4年"
     ],
     "firstTerm": "前期",
-    "secondTerm": "後期"
+    "secondTerm": "後期",
+    "termGpa": "学期GPA",
+    "coursesTitle": "履修科目",
+    "creditUnit": "単位",
+    "creditCount": "{{credits}} 単位",
+    "courseCount": "{{count}} 科目",
+    "emptyTerm": "この学期の成績はまだありません"
   },
   "profile": {
     "settings": "設定",
@@ -325,7 +331,9 @@
     "examCapacity": "試験定員",
     "reSearch": "再検索",
     "seatingError": "最少座席数は最大座席数を超えることはできません",
-    "shareTitle": "空き教室"
+    "shareTitle": "空き教室",
+    "resultCount": "全 {{count}} 室",
+    "statusFree": "空き"
   },
   "inboxPage": {
     "navTitle": "受信箱",
@@ -496,6 +504,10 @@
         "title": "ログアウト",
         "desc": "現在のアカウントからログアウト"
       }
+    },
+    "pe": {
+      "title": "体力測定",
+      "desc": "学校の体力測定システムで結果を確認"
     }
   },
   "billPage": {
@@ -536,7 +548,8 @@
     "renewSuccessTitle": "更新完了",
     "renewSuccessContent": "図書の更新が完了しました",
     "confirmRenew": "更新を確認",
-    "shareTitle": "図書館"
+    "shareTitle": "図書館",
+    "borrowCount": "{{count}} 冊"
   },
   "graduateExamPage": {
     "navTitle": "大学院入試照会",
@@ -616,7 +629,8 @@
     "loadMore": "もっと読み込む",
     "noMoreBooks": "これ以上の図書情報はありません",
     "loadingData": "読み込み中",
-    "shareTitle": "図書館"
+    "shareTitle": "図書館",
+    "resultCount": "{{count}} 件"
   },
   "yellowPagePage": {
     "navTitle": "電話帳検索",
@@ -661,7 +675,11 @@
     "successTitle": "評価完了",
     "successWithSubmit": "評価が完了し、情報が送信されました",
     "successWithoutSubmit": "評価が完了しました。教務システムにログインして最終確認してください",
-    "shareTitle": "授業評価"
+    "shareTitle": "授業評価",
+    "modeDirect": "直接提出",
+    "modeDraft": "下書き保存",
+    "modeDirectHint": "オンにすると、未評価のすべての授業評価が教務システムへ直接提出されます。",
+    "modeDraftHint": "オフの場合は結果のみ保存され、教務システムで最終確認できます。"
   },
   "spare": {
     "campus": {
@@ -1332,6 +1350,20 @@
     "entriesCount": "{{count}} 件",
     "entriesEmpty": "一致する入口はありません",
     "sectionService": "キャンパスサービス",
-    "sectionLife": "キャンパスライフ"
+    "sectionLife": "キャンパスライフ",
+    "nextClassUpcoming": "次の授業",
+    "nextClassWithTime": "次の授業 · {{start}}",
+    "allClassesEnded": "本日の授業はすべて終了しました"
+  },
+  "pePage": {
+    "navTitle": "体力測定",
+    "eyebrow": "学校体力測定システム",
+    "title": "体力測定結果",
+    "lead": "体力測定の結果は学校の体力測定システムから提供されており、WeChat で開く必要があります。",
+    "hint": "リンクをコピーして、WeChat の任意のチャットに貼り付けて開いてください。",
+    "copyButton": "リンクをコピー",
+    "copiedToast": "リンクをコピーしました",
+    "finePrint": "このページは外部システムによって提供されており、ログイン時に WeChat の認証が必要です。",
+    "shareTitle": "体力測定"
   }
 }

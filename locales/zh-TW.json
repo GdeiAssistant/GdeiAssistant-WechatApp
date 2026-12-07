@@ -128,7 +128,13 @@
       "大四"
     ],
     "firstTerm": "第一學期",
-    "secondTerm": "第二學期"
+    "secondTerm": "第二學期",
+    "termGpa": "學期績點",
+    "coursesTitle": "課程",
+    "creditUnit": "學分",
+    "creditCount": "{{credits}} 學分",
+    "courseCount": "{{count}} 門課程",
+    "emptyTerm": "本學期暫無成績記錄"
   },
   "profile": {
     "settings": "設定",
@@ -325,7 +331,9 @@
     "examCapacity": "考試容量",
     "reSearch": "重新查詢",
     "seatingError": "最少座位數不能大於最多座位數",
-    "shareTitle": "空教室"
+    "shareTitle": "空教室",
+    "resultCount": "共 {{count}} 間",
+    "statusFree": "空閒"
   },
   "inboxPage": {
     "navTitle": "收件匣",
@@ -496,6 +504,10 @@
         "title": "登出帳號",
         "desc": "登出目前帳號"
       }
+    },
+    "pe": {
+      "title": "體測成績",
+      "desc": "前往學校體測系統查看體測成績"
     }
   },
   "billPage": {
@@ -536,7 +548,8 @@
     "renewSuccessTitle": "續借成功",
     "renewSuccessContent": "已成功續借圖書",
     "confirmRenew": "確認續借",
-    "shareTitle": "圖書館"
+    "shareTitle": "圖書館",
+    "borrowCount": "{{count}} 本"
   },
   "graduateExamPage": {
     "navTitle": "考研查詢",
@@ -616,7 +629,8 @@
     "loadMore": "點擊載入更多資訊",
     "noMoreBooks": "沒有更多圖書資訊",
     "loadingData": "資料載入中",
-    "shareTitle": "圖書館"
+    "shareTitle": "圖書館",
+    "resultCount": "{{count}} 條"
   },
   "yellowPagePage": {
     "navTitle": "黃頁查詢",
@@ -661,7 +675,11 @@
     "successTitle": "一鍵評量成功",
     "successWithSubmit": "一鍵評量成功，評量資訊已送出",
     "successWithoutSubmit": "一鍵評量成功，請登入教務系統進行最終確認",
-    "shareTitle": "教學評量"
+    "shareTitle": "教學評量",
+    "modeDirect": "直接提交",
+    "modeDraft": "儲存待確認",
+    "modeDirectHint": "開啟後將在教務系統自動提交全部待評課程。",
+    "modeDraftHint": "關閉時僅儲存評教結果，可登入教務系統做最終確認。"
   },
   "spare": {
     "campus": {
@@ -1332,6 +1350,20 @@
     "entriesCount": "{{count}} 項",
     "entriesEmpty": "沒有符合的入口",
     "sectionService": "校園服務",
-    "sectionLife": "校園生活"
+    "sectionLife": "校園生活",
+    "nextClassUpcoming": "下一節課",
+    "nextClassWithTime": "下一節課 · {{start}}",
+    "allClassesEnded": "今日課程已結束"
+  },
+  "pePage": {
+    "navTitle": "體測成績",
+    "eyebrow": "學校體測系統",
+    "title": "體測成績",
+    "lead": "體測成績由學校體測系統提供，需要在微信中開啟。",
+    "hint": "複製連結後，在微信任意聊天中貼上並點開。",
+    "copyButton": "複製連結",
+    "copiedToast": "已複製連結",
+    "finePrint": "該頁面由第三方系統提供，登入時需要微信授權。",
+    "shareTitle": "體測成績"
   }
 }

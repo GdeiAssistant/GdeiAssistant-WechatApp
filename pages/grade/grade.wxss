@@ -1,11 +1,49 @@
-@import "../../common/lib/weui.wxss";
-
-.weui-navbar {
-  position: relative;
+.grade_year_seg {
+  margin-bottom: 16rpx;
 }
 
-.weui-cell__ft {
-  color: var(--color-primary-ink);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+.grade_term_seg {
+  margin-bottom: 28rpx;
+}
+
+.grade_row {
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20rpx;
+}
+
+.grade_row_name {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-text-primary);
+  font-size: calc(30rpx * var(--font-scale, 1));
+  font-weight: 500;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.grade_row_meta {
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+  font-size: calc(24rpx * var(--font-scale, 1));
+  line-height: 1.4;
+}
+
+.grade_row_score {
+  flex-shrink: 0;
+  min-width: 72rpx;
+  text-align: right;
+  color: var(--color-text-primary);
+  font-size: calc(34rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.grade_empty {
+  padding: 40rpx 0;
+}
+
+.grade_empty_text {
+  color: var(--color-text-secondary);
+  font-size: calc(26rpx * var(--font-scale, 1));
 }

@@ -19,6 +19,7 @@ Page({
   data: {
     t: {},
     themeClass: '',
+    fontStyle: '',
     campusOptions: [],
     roomTypeOptions: [],
     weekDayOptions: [],
@@ -32,25 +33,26 @@ Page({
     minSeating: '',
     maxSeating: '',
     result: null,
+    resultCountText: '',
     loading: false,
     errorMessage: null
   },
 
-  handlePickerChange: function(event) {
+  handlePickerChange: function (event) {
     const field = event.currentTarget.dataset.field
     this.setData({
       [field]: Number(event.detail.value)
     })
   },
 
-  setFieldValue: function(event) {
+  setFieldValue: function (event) {
     const field = event.currentTarget.dataset.field
     this.setData({
       [field]: event.detail.value
     })
   },
 
-  buildQueryPayload: function() {
+  buildQueryPayload: function () {
     const classNumber = this.data.classPeriodOptions[this.data.classPeriodIndex].value
     const timeRange = SPARE_TIME_RANGE_MAP[classNumber] || [1, 2]
     const weekDayValue = this.data.weekDayOptions[this.data.weekDayIndex].value
@@ -79,7 +81,7 @@ Page({
     return payload
   },
 
-  submitQuery: function() {
+  submitQuery: function () {
     const payload = this.buildQueryPayload()
 
     if (payload.minSeating && payload.maxSeating && payload.minSeating > payload.maxSeating) {
@@ -87,35 +89,51 @@ Page({
       return
     }
 
-    pageUtils.runWithNavigationLoading(this, () => {
-      return infoApi.querySpareRoom(payload)
-    }).then((result) => {
-      if (result.success) {
-        this.setData({
-          result: Array.isArray(result.data) ? result.data : []
-        })
-      } else {
-        pageUtils.showTopTips(this, result.message)
-      }
-    }).catch((error) => {
-      pageUtils.showTopTips(this, error.message)
-    })
+    const requestId = (this._spareRequestId || 0) + 1
+    this._spareRequestId = requestId
+
+    pageUtils
+      .runWithNavigationLoading(this, () => {
+        return infoApi.querySpareRoom(payload)
+      })
+      .then((result) => {
+        if (this._spareRequestId !== requestId) {
+          return
+        }
+        if (result.success) {
+          const list = Array.isArray(result.data) ? result.data : []
+          this.setData({
+            result: list,
+            resultCountText: i18n.tReplace('sparePage.resultCount', { count: list.length })
+          })
+        } else {
+          pageUtils.showTopTips(this, result.message)
+        }
+      })
+      .catch((error) => {
+        if (this._spareRequestId !== requestId) {
+          return
+        }
+        pageUtils.showTopTips(this, error.message)
+      })
   },
 
-  resetQuery: function() {
+  resetQuery: function () {
     this.setData({
-      result: null
+      result: null,
+      resultCountText: ''
     })
   },
 
-  onShareAppMessage: function() {
+  onShareAppMessage: function () {
     return {
       title: this.data.t.shareTitle,
       path: '/pages/spare/spare'
     }
   },
 
-  refreshI18n: function() {
+  refreshI18n: function () {
+    const count = Array.isArray(this.data.result) ? this.data.result.length : 0
     this.setData({
       t: {
         navTitle: i18n.t('sparePage.navTitle'),
@@ -137,10 +155,13 @@ Page({
         sectionLabel: i18n.t('sparePage.sectionLabel'),
         classCapacity: i18n.t('sparePage.classCapacity'),
         examCapacity: i18n.t('sparePage.examCapacity'),
+        statusFree: i18n.t('sparePage.statusFree'),
         reSearch: i18n.t('sparePage.reSearch'),
         seatingError: i18n.t('sparePage.seatingError'),
         shareTitle: i18n.t('sparePage.shareTitle')
       },
+      resultCountText:
+        this.data.result !== null ? i18n.tReplace('sparePage.resultCount', { count: count }) : '',
       campusOptions: getSpareCampusOptions(),
       roomTypeOptions: getSpareRoomTypeOptions(),
       weekDayOptions: getSpareWeekdayOptions(),

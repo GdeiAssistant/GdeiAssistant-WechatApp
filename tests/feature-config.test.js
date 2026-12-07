@@ -69,6 +69,7 @@ test('getHomeSections hides disabled features and drops empty sections', functio
       card: false,
       cardLost: false,
       evaluate: false,
+      pe: false,
       collection: false,
       book: false,
       data: false,

@@ -128,7 +128,13 @@
       "大四"
     ],
     "firstTerm": "第一学期",
-    "secondTerm": "第二学期"
+    "secondTerm": "第二学期",
+    "termGpa": "学期绩点",
+    "coursesTitle": "课程",
+    "creditUnit": "学分",
+    "creditCount": "{{credits}} 学分",
+    "courseCount": "{{count}} 门课程",
+    "emptyTerm": "本学期暂无成绩记录"
   },
   "profile": {
     "settings": "设置",
@@ -325,7 +331,9 @@
     "examCapacity": "考试容量",
     "reSearch": "重新查询",
     "seatingError": "最少座位数不能大于最多座位数",
-    "shareTitle": "空教室"
+    "shareTitle": "空教室",
+    "resultCount": "共 {{count}} 间",
+    "statusFree": "空闲"
   },
   "inboxPage": {
     "navTitle": "收件箱",
@@ -496,6 +504,10 @@
         "title": "退出账号",
         "desc": "退出当前账号"
       }
+    },
+    "pe": {
+      "title": "体测成绩",
+      "desc": "前往学校体测系统查看体测成绩"
     }
   },
   "billPage": {
@@ -536,7 +548,8 @@
     "renewSuccessTitle": "续借成功",
     "renewSuccessContent": "已成功续借图书",
     "confirmRenew": "确认续借",
-    "shareTitle": "图书馆"
+    "shareTitle": "图书馆",
+    "borrowCount": "{{count}} 本"
   },
   "graduateExamPage": {
     "navTitle": "考研查询",
@@ -616,7 +629,8 @@
     "loadMore": "点击加载更多信息",
     "noMoreBooks": "没有更多图书信息",
     "loadingData": "数据加载中",
-    "shareTitle": "图书馆"
+    "shareTitle": "图书馆",
+    "resultCount": "{{count}} 条"
   },
   "yellowPagePage": {
     "navTitle": "黄页查询",
@@ -661,7 +675,11 @@
     "successTitle": "一键评教成功",
     "successWithSubmit": "一键评教成功，评教信息已提交",
     "successWithoutSubmit": "一键评教成功，请登录教务系统进行最终确认",
-    "shareTitle": "教学评价"
+    "shareTitle": "教学评价",
+    "modeDirect": "直接提交",
+    "modeDraft": "保存待确认",
+    "modeDirectHint": "开启后将在教务系统自动提交全部待评课程。",
+    "modeDraftHint": "关闭时仅保存评教结果，可登录教务系统做最终确认。"
   },
   "spare": {
     "campus": {
@@ -1332,6 +1350,20 @@
     "entriesCount": "{{count}} 项",
     "entriesEmpty": "没有匹配的入口",
     "sectionService": "校园服务",
-    "sectionLife": "校园生活"
+    "sectionLife": "校园生活",
+    "nextClassUpcoming": "下一节课",
+    "nextClassWithTime": "下一节课 · {{start}}",
+    "allClassesEnded": "今日课程已结束"
+  },
+  "pePage": {
+    "navTitle": "体测成绩",
+    "eyebrow": "学校体测系统",
+    "title": "体测成绩",
+    "lead": "体测成绩由学校体测系统提供，需要在微信中打开。",
+    "hint": "复制链接后，在微信任意聊天中粘贴并点开。",
+    "copyButton": "复制链接",
+    "copiedToast": "已复制链接",
+    "finePrint": "该页面由第三方系统提供，登录时需要微信授权。",
+    "shareTitle": "体测成绩"
   }
 }

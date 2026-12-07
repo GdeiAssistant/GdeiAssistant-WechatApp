@@ -10,6 +10,7 @@ Page({
     this.refreshI18n()
   },
   refreshI18n: function () {
+    const count = Array.isArray(this.data.result) ? this.data.result.length : 0
     this.setData({
       t: {
         navTitle: i18n.t('bookPage.navTitle'),
@@ -39,15 +40,18 @@ Page({
         confirmRenew: i18n.t('bookPage.confirmRenew'),
         cancel: i18n.t('common.cancel'),
         shareTitle: i18n.t('bookPage.shareTitle')
-      }
+      },
+      borrowCountText: count > 0 ? i18n.tReplace('bookPage.borrowCount', { count: count }) : ''
     })
     wx.setNavigationBarTitle({ title: this.data.t.navTitle })
   },
   data: {
     themeClass: '',
+    fontStyle: '',
     t: {},
     password: '',
     result: [],
+    borrowCountText: '',
     hasQueriedBorrow: false,
     errorMessage: null,
     loading: false,
@@ -82,8 +86,10 @@ Page({
       return libraryApi.queryBook(password)
     }).then((result) => {
       if (result.success) {
+        const list = Array.isArray(result.data) ? result.data : []
         this.setData({
-          result: Array.isArray(result.data) ? result.data : [],
+          result: list,
+          borrowCountText: list.length > 0 ? i18n.tReplace('bookPage.borrowCount', { count: list.length }) : '',
           hasQueriedBorrow: true,
           errorMessage: null
         })
@@ -157,8 +163,10 @@ Page({
         throw new Error((result && result.message) || this.data.t.renewRefreshFailed)
       }
 
+      const list = Array.isArray(result.data) ? result.data : []
       this.setData({
-        result: Array.isArray(result.data) ? result.data : [],
+        result: list,
+        borrowCountText: list.length > 0 ? i18n.tReplace('bookPage.borrowCount', { count: list.length }) : '',
         hasQueriedBorrow: true,
         renewDialogVisible: false,
         renewPassword: '',

@@ -1,5 +1,32 @@
-@import "../../../common/lib/weui.wxss";
+.eval_summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
 
-.weui-navbar {
-  position: relative;
+.eval_summary_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.eval_summary_title {
+  color: var(--color-text-primary);
+  font-size: calc(42rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.eval_switch_row {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.eval_switch_label {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-text-primary);
+  font-size: calc(30rpx * var(--font-scale, 1));
+  line-height: 1.45;
 }

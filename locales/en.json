@@ -128,7 +128,13 @@
       "Year 4"
     ],
     "firstTerm": "First Semester",
-    "secondTerm": "Second Semester"
+    "secondTerm": "Second Semester",
+    "termGpa": "Term GPA",
+    "coursesTitle": "Courses",
+    "creditUnit": "cr",
+    "creditCount": "{{credits}} credits",
+    "courseCount": "{{count}} courses",
+    "emptyTerm": "No grades recorded for this term"
   },
   "profile": {
     "settings": "Settings",
@@ -325,7 +331,9 @@
     "examCapacity": "Exam Capacity",
     "reSearch": "Search Again",
     "seatingError": "Min seats cannot be greater than max seats",
-    "shareTitle": "Spare Rooms"
+    "shareTitle": "Spare Rooms",
+    "resultCount": "{{count}} rooms",
+    "statusFree": "Free"
   },
   "inboxPage": {
     "navTitle": "Inbox",
@@ -496,6 +504,10 @@
         "title": "Logout",
         "desc": "Log out of current account"
       }
+    },
+    "pe": {
+      "title": "PE Results",
+      "desc": "View fitness test results via the school PE system"
     }
   },
   "billPage": {
@@ -536,7 +548,8 @@
     "renewSuccessTitle": "Renewed Successfully",
     "renewSuccessContent": "Book has been renewed",
     "confirmRenew": "Confirm Renewal",
-    "shareTitle": "Library"
+    "shareTitle": "Library",
+    "borrowCount": "{{count}} books"
   },
   "graduateExamPage": {
     "navTitle": "Postgrad Exam",
@@ -616,7 +629,8 @@
     "loadMore": "Load more",
     "noMoreBooks": "No more books",
     "loadingData": "Loading",
-    "shareTitle": "Library"
+    "shareTitle": "Library",
+    "resultCount": "{{count}} results"
   },
   "yellowPagePage": {
     "navTitle": "Yellow Pages",
@@ -661,7 +675,11 @@
     "successTitle": "Evaluation Successful",
     "successWithSubmit": "Evaluation completed and submitted successfully",
     "successWithoutSubmit": "Evaluation completed. Please log in to the academic system to confirm",
-    "shareTitle": "Teaching Evaluation"
+    "shareTitle": "Teaching Evaluation",
+    "modeDirect": "Direct submit",
+    "modeDraft": "Save for review",
+    "modeDirectHint": "When enabled, all pending course evaluations will be submitted directly.",
+    "modeDraftHint": "When off, evaluations are saved so you can review and confirm them in the academic portal."
   },
   "spare": {
     "campus": {
@@ -1332,6 +1350,20 @@
     "entriesCount": "{{count}} services",
     "entriesEmpty": "No matching entries",
     "sectionService": "Campus services",
-    "sectionLife": "Campus life"
+    "sectionLife": "Campus life",
+    "nextClassUpcoming": "Next class",
+    "nextClassWithTime": "Next class · {{start}}",
+    "allClassesEnded": "All classes done for today"
+  },
+  "pePage": {
+    "navTitle": "PE Results",
+    "eyebrow": "School PE System",
+    "title": "PE Results",
+    "lead": "PE results are provided by the school PE system and must be opened in WeChat.",
+    "hint": "Copy the link, paste it into any WeChat chat, and open it there.",
+    "copyButton": "Copy link",
+    "copiedToast": "Link copied",
+    "finePrint": "This page is provided by a third-party system and requires WeChat authorization to sign in.",
+    "shareTitle": "PE Results"
   }
 }

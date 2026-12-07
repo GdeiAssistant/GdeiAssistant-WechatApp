@@ -192,6 +192,48 @@ var SCHEDULE_TEMPLATE = [
   }
 ]
 
+var SECTION_TIMES = {
+  version: '2026.12.07',
+  effectiveFrom: '2026-09-01',
+  reference: true,
+  timeZone: 'Asia/Shanghai',
+  defaultCampus: 'haizhu',
+  campuses: [
+    {
+      id: 'haizhu',
+      name: '海珠校区',
+      periods: [
+        { number: 1, start: '08:30', end: '09:10' },
+        { number: 2, start: '09:20', end: '10:00' },
+        { number: 3, start: '10:20', end: '11:00' },
+        { number: 4, start: '11:10', end: '11:50' },
+        { number: 5, start: '14:30', end: '15:10' },
+        { number: 6, start: '15:20', end: '16:00' },
+        { number: 7, start: '16:10', end: '16:50' },
+        { number: 8, start: '17:00', end: '17:40' },
+        { number: 9, start: '19:00', end: '19:40' },
+        { number: 10, start: '19:50', end: '20:30' }
+      ]
+    },
+    {
+      id: 'huadu',
+      name: '花都校区',
+      periods: [
+        { number: 1, start: '08:30', end: '09:10' },
+        { number: 2, start: '09:20', end: '10:00' },
+        { number: 3, start: '10:20', end: '11:00' },
+        { number: 4, start: '11:10', end: '11:50' },
+        { number: 5, start: '14:00', end: '14:40' },
+        { number: 6, start: '14:50', end: '15:30' },
+        { number: 7, start: '15:40', end: '16:20' },
+        { number: 8, start: '16:30', end: '17:10' },
+        { number: 9, start: '19:00', end: '19:40' },
+        { number: 10, start: '19:50', end: '20:30' }
+      ]
+    }
+  ]
+}
+
 var CARD_TRANSACTIONS = [
   { merchantName: '第一食堂', tradeName: '消费', tradePrice: '-13.50', tradeTime: '2026-03-15 12:16:20' },
   { merchantName: '第三食堂', tradeName: '消费', tradePrice: '-11.00', tradeTime: '2026-03-15 07:42:11' },
@@ -316,8 +358,12 @@ var YELLOW_PAGE_RESULT = {
 var SPARE_ROOMS = [
   { number: 'A201', name: '教学楼 A201', type: '多媒体课室', zone: '海珠校区', classSeating: '120', section: '第 1-2 节', examSeating: '96' },
   { number: 'B305', name: '教学楼 B305', type: '普通课室', zone: '海珠校区', classSeating: '80', section: '第 1-2 节', examSeating: '64' },
-  { number: 'E402', name: '实验楼 E402', type: '机房', zone: '海珠校区', classSeating: '60', section: '第 1-2 节', examSeating: '48' }
+  { number: 'E402', name: '实验楼 E402', type: '机房', zone: '海珠校区', classSeating: '60', section: '第 1-2 节', examSeating: '48' },
+  { number: 'H105', name: '教学楼 H105', type: '多媒体课室', zone: '花都校区', classSeating: '100', section: '第 1-2 节', examSeating: '80' }
 ]
+
+// Campus filter value (constants/spare.js) for each mock room, by index.
+var SPARE_ROOM_ZONE_CODES = [1, 1, 1, 2]
 
 function cloneMockValue(value) {
   return JSON.parse(JSON.stringify(value))
@@ -608,7 +654,7 @@ function getYellowPageResult(locale) {
   return result
 }
 
-function getSpareRooms(locale) {
+function getSpareRooms(locale, query) {
   var normalizedLocale = i18n.normalizeLocale(locale || i18n.getCurrentLocale())
   var list = cloneMockValue(SPARE_ROOMS)
   list[0].name = localizedMockText('教学楼 A201', '教學樓 A201', 'Teaching Building A201', '講義棟 A201', '강의동 A201', normalizedLocale)
@@ -623,7 +669,22 @@ function getSpareRooms(locale) {
   list[2].type = localizedMockText('机房', '機房', 'Computer Lab', 'PCルーム', '전산실', normalizedLocale)
   list[2].zone = localizedMockText('海珠校区', '海珠校區', 'Haizhu Campus', '海珠キャンパス', '하이주 캠퍼스', normalizedLocale)
   list[2].section = localizedMockText('第 1-2 节', '第 1-2 節', 'Sections 1-2', '1-2限', '1-2교시', normalizedLocale)
-  return list
+  list[3].name = localizedMockText('教学楼 H105', '教學樓 H105', 'Teaching Building H105', '講義棟 H105', '강의동 H105', normalizedLocale)
+  list[3].type = localizedMockText('多媒体课室', '多媒體課室', 'Multimedia Room', 'マルチメディア教室', '멀티미디어 강의실', normalizedLocale)
+  list[3].zone = localizedMockText('花都校区', '花都校區', 'Huadu Campus', '花都キャンパス', '화두 캠퍼스', normalizedLocale)
+  list[3].section = localizedMockText('第 1-2 节', '第 1-2 節', 'Sections 1-2', '1-2限', '1-2교시', normalizedLocale)
+  var filter = query || {}
+  var zone = Number(filter.zone) || 0
+  var minSeating = Number(filter.minSeating) || 0
+  var maxSeating = Number(filter.maxSeating) || 0
+  return list.filter(function (room, index) {
+    var seating = Number(room.classSeating)
+    return (
+      (!zone || SPARE_ROOM_ZONE_CODES[index] === zone) &&
+      (!minSeating || seating >= minSeating) &&
+      (!maxSeating || seating <= maxSeating)
+    )
+  })
 }
 
 function normalizeCardLostState(value) {
@@ -636,6 +697,10 @@ function getCardLostStateLabel(stateKey, locale) {
   return normalizeCardLostState(stateKey) === 'lost'
     ? localizedMockText('已挂失', '已掛失', 'Reported Lost', '紛失届出済み', '분실 신고됨', locale)
     : localizedMockText('正常', '正常', 'Normal', '正常', '정상', locale)
+}
+
+function getSectionTimes() {
+  return cloneMockValue(SECTION_TIMES)
 }
 
 function getCardFreezeStateLabel(locale) {
@@ -652,6 +717,8 @@ module.exports = {
   getGradeReports: getGradeReports,
   SCHEDULE_TEMPLATE: SCHEDULE_TEMPLATE,
   getScheduleTemplate: getScheduleTemplate,
+  SECTION_TIMES: SECTION_TIMES,
+  getSectionTimes: getSectionTimes,
   CARD_TRANSACTIONS: CARD_TRANSACTIONS,
   getCardTransactions: getCardTransactions,
   COLLECTION_ITEMS: COLLECTION_ITEMS,

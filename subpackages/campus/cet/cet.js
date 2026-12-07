@@ -39,6 +39,7 @@ Page({
   },
   data: {
     themeClass: '',
+    fontStyle: '',
     t: {},
     ticketNumber: '',
     name: '',
