@@ -2137,9 +2137,11 @@ test('marketplace mock state transitions place 0 in off-shelf tab, 1 in selling 
 
   function trackRequest(promise) {
     pendingRequests.add(promise)
-    promise.finally(() => {
-      pendingRequests.delete(promise)
-    })
+    promise
+      .finally(() => {
+        pendingRequests.delete(promise)
+      })
+      .catch(() => {})
     return promise
   }
 
@@ -2349,4 +2351,191 @@ test('communityDetail keeps the loaded detail visible when comments fail afterwa
   assert.ok(page.data.detail, 'detail must stay rendered')
   assert.equal(page.data.loadFailed, false)
   assert.equal(page.data.loading, false)
+})
+
+test('communityList pull-down leaves social modules untouched (stops indicator only)', async () => {
+  const requests = []
+  const { page, calls } = mountPage(LIST_PAGE, {
+    communityApi: {
+      getFeed(moduleId, options) {
+        requests.push(options)
+        return Promise.resolve({
+          success: true,
+          data: Array.from({ length: 20 }, (_, idx) => ({
+            id: idx + 1,
+            type: 0,
+            content: `树洞内容 ${idx + 1}`,
+            publishTime: '2026-03-15 10:00',
+            timer: 0
+          }))
+        })
+      }
+    }
+  })
+
+  page.onLoad({ module: 'secret' })
+  await flush()
+  const requestsBefore = requests.length
+  assert.ok(requestsBefore >= 1)
+  const itemsBefore = JSON.stringify(page.data.items)
+  const pageBefore = page.data.currentPage
+  const finishedBefore = page.data.finished
+
+  const stopsBefore = calls.stopPullDownRefresh
+  await page.onPullDownRefresh()
+
+  assert.equal(requests.length, requestsBefore, 'secret pull-down must not issue a request')
+  assert.equal(calls.stopPullDownRefresh, stopsBefore + 1)
+  assert.equal(JSON.stringify(page.data.items), itemsBefore)
+  assert.equal(page.data.currentPage, pageBefore)
+  assert.equal(page.data.finished, finishedBefore)
+})
+
+test('marketplace create submits every field with mapped category and uploaded images; invalid form blocks the call', async () => {
+  const published = []
+  const { page, calls } = mountPage(PUBLISH_PAGE, {
+    communityApi: {
+      publish(moduleId, payload) {
+        published.push({ moduleId, payload })
+        return Promise.resolve({ success: true })
+      }
+    },
+    uploadService: {
+      uploadLocalFilesByPresignedUrl: (files) =>
+        Promise.resolve(files.map((_, i) => `upload/${i}.jpg`)),
+      uploadLocalFileByPresignedUrl: () => Promise.resolve('upload/0.jpg')
+    }
+  })
+  page.onLoad({ module: 'marketplace' })
+  await flush()
+
+  page.submitPublish()
+  await flush()
+  assert.equal(published.length, 0, 'empty form must not call the API')
+  assert.ok(calls.topTips.length > 0)
+
+  const setField = (field, value) =>
+    page.setFieldValue({ currentTarget: { dataset: { field } }, detail: { value } })
+  setField('name', ' 机械键盘 ')
+  setField('price', '88.5')
+  setField('location', '南区 3 栋')
+  setField('qq', '654321')
+  setField('phone', '13900139000')
+  setField('description', '青轴，九成新')
+  page.chooseImages()
+  assert.equal(page.data.images.length, 1)
+
+  // Invalid (bad price) must still block
+  setField('price', 'abc')
+  const tipsBefore = calls.topTips.length
+  page.submitPublish()
+  await flush()
+  assert.equal(published.length, 0, 'invalid price must not call the API')
+  assert.ok(calls.topTips.length > tipsBefore)
+  setField('price', '88.5')
+
+  page.handlePickerChange({
+    currentTarget: { dataset: { field: 'secondhandTypeIndex' } },
+    detail: { value: 8 }
+  })
+  const expectedType = page.data.secondhandTypeOptions[8].value
+  page.submitPublish()
+  await flush()
+
+  assert.equal(published.length, 1)
+  assert.equal(published[0].moduleId, 'marketplace')
+  assert.deepEqual(published[0].payload, {
+    name: '机械键盘',
+    description: '青轴，九成新',
+    price: 88.5,
+    location: '南区 3 栋',
+    type: expectedType,
+    qq: '654321',
+    phone: '13900139000',
+    imageKeys: ['upload/0.jpg']
+  })
+})
+
+test('lostandfound edit submits every field with mapped lostType/itemType, keeps images, and validation blocks the call', async () => {
+  const updated = []
+  const { page, calls } = mountPage(PUBLISH_PAGE, {
+    communityApi: {
+      updateLostAndFoundItem(id, payload) {
+        updated.push({ id, payload })
+        return Promise.resolve({ success: true })
+      },
+      getCenter() {
+        return Promise.resolve({
+          success: true,
+          data: {
+            lost: [
+              {
+                id: 201,
+                name: '校园卡',
+                description: '蓝色卡套',
+                location: '图书馆',
+                lostType: 0,
+                itemType: 1,
+                qq: '123456',
+                wechat: 'wx_1',
+                phone: '13800138000',
+                pictureURL: ['/img/card.png']
+              }
+            ],
+            found: [],
+            didfound: []
+          }
+        })
+      }
+    },
+    uploadService: {
+      uploadLocalFilesByPresignedUrl: () => Promise.resolve([]),
+      uploadLocalFileByPresignedUrl: () => Promise.resolve('x')
+    }
+  })
+  page.onLoad({ module: 'lostandfound', mode: 'edit', id: '201' })
+  await flush()
+  assert.equal(page.data.form.name, '校园卡')
+  assert.equal(page.data.images.length, 1)
+
+  const setField = (field, value) =>
+    page.setFieldValue({ currentTarget: { dataset: { field } }, detail: { value } })
+
+  // Blank required field blocks the update
+  setField('name', '   ')
+  const tipsBefore = calls.topTips.length
+  page.submitPublish()
+  await flush()
+  assert.equal(updated.length, 0, 'invalid edit must not call the API')
+  assert.ok(calls.topTips.length > tipsBefore)
+
+  setField('name', ' 校园卡（新） ')
+  setField('description', '蓝色卡套，已补办')
+  setField('location', '二教 B201')
+  setField('qq', '777888')
+  setField('wechat', 'wx_new')
+  setField('phone', '13700137000')
+  page.selectLostFoundMode({ currentTarget: { dataset: { index: 1 } } })
+  page.handlePickerChange({
+    currentTarget: { dataset: { field: 'lostFoundItemIndex' } },
+    detail: { value: 7 }
+  })
+  const expectedLostType = page.data.lostFoundModeOptions[1].value
+  const expectedItemType = page.data.lostFoundItemOptions[7].value
+  page.submitPublish()
+  await flush()
+
+  assert.equal(updated.length, 1)
+  assert.equal(updated[0].id, '201')
+  assert.deepEqual(updated[0].payload, {
+    name: '校园卡（新）',
+    description: '蓝色卡套，已补办',
+    location: '二教 B201',
+    lostType: expectedLostType,
+    itemType: expectedItemType,
+    qq: '777888',
+    wechat: 'wx_new',
+    phone: '13700137000'
+  })
+  assert.equal(page.data.images.length, 1, 'existing image is preserved on edit')
 })

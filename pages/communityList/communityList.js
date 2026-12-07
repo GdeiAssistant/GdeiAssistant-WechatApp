@@ -588,13 +588,13 @@ Page({
   },
 
   onPullDownRefresh: function() {
-    if (!this.data.moduleId) {
-      if (typeof wx.stopPullDownRefresh === 'function') {
-        wx.stopPullDownRefresh()
-      }
-      return Promise.resolve()
+    if (this.data.moduleId === 'marketplace' || this.data.moduleId === 'lostandfound') {
+      return this.loadFeed(1, true)
     }
-    return this.loadFeed(1, true)
+    if (typeof wx.stopPullDownRefresh === 'function') {
+      wx.stopPullDownRefresh()
+    }
+    return Promise.resolve()
   },
 
   onReachBottom: function() {
