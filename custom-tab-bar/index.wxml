@@ -1,4 +1,4 @@
-<view class="tabbar {{themeClass}}">
+<view class="tabbar {{themeClass || 'theme-light'}}">
   <view
     wx:for="{{list}}"
     wx:key="index"

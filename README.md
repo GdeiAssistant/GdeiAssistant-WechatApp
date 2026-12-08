@@ -31,18 +31,18 @@
 
 ## 界面预览
 
-以下为微信小程序端的 v4 岭南设计稿（不是运行截图）：首页、登录、课表、失物招领、消息和“我的”。小程序已按这套设计实现，实际效果以微信开发者工具或真机为准。
+以下为微信小程序端在微信开发者工具演示（Mock）模式下的真实运行截图：首页、登录、课表、失物招领、消息和“我的”。
 
 <p align="center">
-  <img src="assets/screenshots/wechat-home-light.png" alt="微信小程序首页设计稿" width="260" />
-  <img src="assets/screenshots/wechat-login-light.png" alt="微信小程序登录页设计稿" width="260" />
-  <img src="assets/screenshots/wechat-schedule-light.png" alt="微信小程序课表设计稿" width="260" />
+  <img src="assets/screenshots/wechat-home-light.png" alt="微信小程序首页截图" width="260" />
+  <img src="assets/screenshots/wechat-login-light.png" alt="微信小程序登录页截图" width="260" />
+  <img src="assets/screenshots/wechat-schedule-light.png" alt="微信小程序课表截图" width="260" />
 </p>
 
 <p align="center">
-  <img src="assets/screenshots/wechat-lostfound-light.png" alt="微信小程序失物招领设计稿" width="260" />
-  <img src="assets/screenshots/wechat-messages-light.png" alt="微信小程序消息设计稿" width="260" />
-  <img src="assets/screenshots/wechat-profile-light.png" alt="微信小程序“我的”设计稿" width="260" />
+  <img src="assets/screenshots/wechat-lostfound-light.png" alt="微信小程序失物招领截图" width="260" />
+  <img src="assets/screenshots/wechat-messages-light.png" alt="微信小程序消息截图" width="260" />
+  <img src="assets/screenshots/wechat-profile-light.png" alt="微信小程序“我的”截图" width="260" />
 </p>
 
 ## 工程目录
