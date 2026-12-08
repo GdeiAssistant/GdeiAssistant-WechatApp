@@ -31,18 +31,18 @@
 
 ## 界面预览
 
-以下为微信小程序端基于《岭南书院人文风》（Lingnan Editorial）设计系统的 6 张统一尺寸移动端矢量界面预览，展示首页、课表、社区广场、个人主页与外观设置，涵盖浅色「岭南晨纸」、深色「珠江夜读」及四套校园主题色：
+以下为微信小程序端的 v4 岭南设计稿（不是运行截图）：首页、登录、课表、失物招领、消息和“我的”。小程序已按这套设计实现，实际效果以微信开发者工具或真机为准。
 
 <p align="center">
-  <img src="assets/screenshots/wechat-home-light.svg" alt="微信小程序首页浅色（榕荫翠）" width="260" />
-  <img src="assets/screenshots/wechat-home-dark.svg" alt="微信小程序首页深色（榕荫翠）" width="260" />
-  <img src="assets/screenshots/wechat-schedule-light.svg" alt="微信小程序课表浅色（木棉丹）" width="260" />
+  <img src="assets/screenshots/wechat-home-light.png" alt="微信小程序首页设计稿" width="260" />
+  <img src="assets/screenshots/wechat-login-light.png" alt="微信小程序登录页设计稿" width="260" />
+  <img src="assets/screenshots/wechat-schedule-light.png" alt="微信小程序课表设计稿" width="260" />
 </p>
 
 <p align="center">
-  <img src="assets/screenshots/wechat-community-dark.svg" alt="微信小程序社区广场深色（紫荆紫）" width="260" />
-  <img src="assets/screenshots/wechat-profile-light.svg" alt="微信小程序个人主页浅色（海珠蓝）" width="260" />
-  <img src="assets/screenshots/wechat-appearance-dark.svg" alt="微信小程序外观设置深色（木棉丹）" width="260" />
+  <img src="assets/screenshots/wechat-lostfound-light.png" alt="微信小程序失物招领设计稿" width="260" />
+  <img src="assets/screenshots/wechat-messages-light.png" alt="微信小程序消息设计稿" width="260" />
+  <img src="assets/screenshots/wechat-profile-light.png" alt="微信小程序“我的”设计稿" width="260" />
 </p>
 
 ## 工程目录
