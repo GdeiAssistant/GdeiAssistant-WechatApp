@@ -1,47 +1,61 @@
 @import "../../common/lib/weui.wxss";
 
-/* Sub-group label inside "feature display": quieter than a section title, indented to the cell text. */
+.settings_v4_page {
+  background-color: var(--color-bg-primary);
+}
+
+.settings_v4_row {
+  justify-content: space-between;
+  padding: 24rpx 0;
+}
+
+.settings_v4_row_body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.settings_v4_label {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-text-primary);
+  font-size: calc(30rpx * var(--font-scale, 1));
+  font-weight: 400;
+  line-height: 1.4;
+}
+
 .section_title {
-  margin: 32rpx 0 0;
-  padding: 0 calc(var(--gutter) + 32rpx) 12rpx;
-  color: var(--color-text-tertiary);
-  font-size: var(--font-caption);
+  margin: 28rpx 0 8rpx;
+  color: var(--color-text-secondary);
+  font-size: calc(25rpx * var(--font-scale, 1));
   font-weight: 600;
   line-height: 1.4;
 }
 
 .mock_hint,
 .status_hint {
-  display: block;
-  margin: 16rpx calc(var(--gutter) + 8rpx) 0;
-  color: var(--color-text-secondary);
-  font-size: var(--font-meta);
-  line-height: 1.55;
-  text-align: left;
+  margin-top: 16rpx;
 }
 
-/* Credential state: three equal facts in one segmented strip, active ones tinted. */
+/* Credential state: three equal facts in one flat surface card, active ones tinted. */
 .credential_summary {
   display: flex;
-  margin: 0 var(--gutter) 16rpx;
-  padding: 6rpx;
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
+  gap: 10rpx;
+  margin-bottom: 12rpx;
+  padding: 12rpx;
 }
 
 .credential_summary_item {
   flex: 1;
   min-width: 0;
-  padding: 18rpx 20rpx;
-  border-radius: 22rpx;
-}
-
-.credential_summary_item + .credential_summary_item {
-  margin-left: 6rpx;
+  padding: 18rpx 16rpx;
+  border-radius: 20rpx;
 }
 
 .credential_summary_item.is_active {
-  background: var(--color-primary-soft);
+  background-color: var(--color-primary-soft);
 }
 
 .credential_summary_label,
@@ -50,18 +64,18 @@
 }
 
 .credential_summary_label {
-  color: var(--color-text-tertiary);
-  font-size: var(--font-caption);
+  color: var(--color-text-secondary);
+  font-size: calc(23rpx * var(--font-scale, 1));
   line-height: 1.3;
 }
 
 .credential_summary_value {
   margin-top: 8rpx;
-  color: var(--color-text-secondary);
-  font-size: var(--font-meta);
+  color: var(--color-text-primary);
+  font-size: calc(26rpx * var(--font-scale, 1));
   font-weight: 600;
   line-height: 1.35;
-  word-break: break-all;
+  word-break: break-word;
 }
 
 .credential_summary_item.is_active .credential_summary_value {
@@ -69,23 +83,21 @@
 }
 
 .credential_cell_note {
-  margin-top: 6rpx;
-  color: var(--color-text-tertiary);
-  font-size: var(--font-meta);
+  color: var(--color-text-secondary);
+  font-size: calc(24rpx * var(--font-scale, 1));
   line-height: 1.45;
 }
 
 .danger_title {
-  margin: 48rpx 0 0;
-  padding: 0 calc(var(--gutter) + 8rpx) 16rpx;
-  color: var(--color-danger-ink);
-  font-size: var(--font-meta);
+  margin: 36rpx 0 16rpx;
+  color: var(--color-kapok);
+  font-size: calc(26rpx * var(--font-scale, 1));
   font-weight: 600;
 }
 
 .action_group {
   display: flex;
-  padding: 0 var(--gutter);
+  gap: 20rpx;
 }
 
 .action_group button {
@@ -93,6 +105,17 @@
   margin: 0;
 }
 
-.action_group button + button {
-  margin-left: 20rpx;
+.settings_v4_logout_wrap {
+  margin-top: 44rpx;
+}
+
+.settings_v4_logout_btn {
+  display: flex;
+  width: 100%;
+  margin-top: 0;
+  padding: 22rpx 0;
+  border-radius: 28rpx;
+  box-sizing: border-box;
+  font-size: calc(30rpx * var(--font-scale, 1));
+  font-weight: 600;
 }

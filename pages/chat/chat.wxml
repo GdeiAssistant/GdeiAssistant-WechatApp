@@ -1,5 +1,5 @@
-<view class="page {{themeClass}}" style="{{fontStyle}}">
-  <view class="weui-toptips weui-toptips_warn" wx:if="{{errorMessage}}">{{errorMessage}}</view>
+<view class="page chat_v4_page {{themeClass}}" style="{{fontStyle}}">
+  <view class="v4-alert chat_v4_alert" wx:if="{{errorMessage && !(loadFailed && conversation) && !earlierFailed}}">{{errorMessage}}</view>
 
   <view class="chat_header" wx:if="{{conversation}}">
     <image
@@ -9,21 +9,64 @@
     ></image>
     <view class="chat_header_meta">
       <view class="chat_header_name">{{conversation.peer.nickname}}</view>
-      <view class="chat_header_sub">{{sendHint || t.navTitle}}</view>
+      <view class="chat_header_sub" wx:if="{{sendHint}}">{{sendHint}}</view>
     </view>
   </view>
 
+  <view class="v4-retry-banner chat_v4_banner" wx:if="{{loadFailed && conversation}}">
+    <text class="v4-retry-banner-text">{{loadError || t.loadFailed}}</text>
+    <view
+      class="v4-retry-btn"
+      hover-class="v4-retry-btn--active"
+      bindtap="retryBootstrap"
+      role="button"
+    >{{t.retry}}</view>
+  </view>
+
+  <view class="v4-retry-banner chat_v4_banner" wx:if="{{earlierFailed && conversation}}">
+    <text class="v4-retry-banner-text">{{earlierError || t.loadFailed}}</text>
+    <view
+      class="v4-retry-btn"
+      hover-class="v4-retry-btn--active"
+      bindtap="loadEarlier"
+      role="button"
+    >{{t.retry}}</view>
+  </view>
+
+  <view class="v4-loading-state chat_v4_center_state" wx:if="{{bootstrapLoading && !conversation}}">
+    <i class="weui-loading"></i>
+    <text>{{t.loading}}</text>
+  </view>
+
+  <view class="v4-empty-wrap chat_v4_center_state" wx:if="{{!bootstrapLoading && loadFailed && !conversation}}">
+    <empty-state category="error">
+      <text class="v4-empty-title">{{loadError || t.loadFailed}}</text>
+      <view
+        class="v4-btn-ghost"
+        hover-class="v4-btn-ghost--active"
+        bindtap="retryBootstrap"
+        role="button"
+      >{{t.retry}}</view>
+    </empty-state>
+  </view>
+
   <scroll-view
+    wx:if="{{conversation || messages.length}}"
     class="messages"
     scroll-y
     scroll-into-view="{{scrollIntoView}}"
     scroll-with-animation="{{true}}"
   >
     <view class="load_earlier" wx:if="{{hasMoreEarlier}}" bindtap="loadEarlier">{{t.loadEarlier}}</view>
+    <view class="v4-empty-wrap" wx:if="{{!bootstrapLoading && !loadFailed && conversation && !messages.length}}">
+      <empty-state category="messages">
+        <text class="v4-empty-title">{{t.empty}}</text>
+      </empty-state>
+    </view>
     <block wx:for="{{messages}}" wx:key="localKey">
       <view id="msg-{{item.localKey}}" class="bubble_row {{item.mine ? 'mine' : ''}}">
         <view class="bubble_wrap">
-          <view class="time" wx:if="{{item.timeText}}">{{item.timeText}}</view>
+          <view class="time tabular-num" wx:if="{{item.timeText}}">{{item.timeText}}</view>
           <view
             wx:if="{{item.isImage}}"
             class="bubble bubble_image {{item.status === 'failed' ? 'bubble_failed' : ''}}"
@@ -47,7 +90,12 @@
           >
             {{item.content}}
           </view>
-          <view class="status" wx:if="{{item.mine}}">{{item.statusLabel}}</view>
+          <view
+            class="status {{item.status === 'failed' ? 'status_failed' : ''}}"
+            wx:if="{{item.mine}}"
+            data-client-id="{{item.clientMessageId}}"
+            bindtap="retryMessage"
+          >{{item.statusLabel}}</view>
         </view>
       </view>
     </block>

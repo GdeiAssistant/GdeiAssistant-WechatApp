@@ -174,7 +174,8 @@ module.exports = {
           "type": 4,
           "label": "学术动态"
         }
-      ]
+      ],
+      "eyebrow": "要闻 · 通知 · 动态"
     },
     "profilePage": {
       "navTitle": "个人中心",
@@ -218,7 +219,8 @@ module.exports = {
       "editNicknameTitle": "修改昵称",
       "editNicknamePlaceholder": "请输入新的昵称",
       "facultyInvalid": "院系选项无效，请刷新后重试",
-      "shareTitle": "个人中心"
+      "shareTitle": "个人中心",
+      "accountSection": "账号"
     },
     "upload": {
       "readLocalFileFailed": "读取本地文件失败",
@@ -311,7 +313,9 @@ module.exports = {
       "campusCredentialActionFailed": "校园凭证操作失败，请稍后重试。",
       "featureDisplayTitle": "首页模块展示设置",
       "switchSuccess": "切换成功",
-      "switchSuccessContent": "数据源已切换，请重新登录后继续使用。"
+      "switchSuccessContent": "数据源已切换，请重新登录后继续使用。",
+      "eyebrow": "偏好 · 账号 · 隐私",
+      "preferencesSection": "偏好"
     },
     "sparePage": {
       "navTitle": "空教室查询",
@@ -376,7 +380,8 @@ module.exports = {
       "actionSent": "我发出的",
       "actionReceived": "我收到的",
       "actionPosts": "我的发布",
-      "actionNew": "新动态"
+      "actionNew": "新动态",
+      "eyebrow": "通知 · 互动 · 私信"
     },
     "appearance": {
       "title": "界面和外观",
@@ -396,7 +401,8 @@ module.exports = {
       },
       "language": {
         "label": "语言"
-      }
+      },
+      "eyebrow": "主题 · 字号 · 语言"
     },
     "mock": {
       "credentialsHint": "Mock 账号：{{username}} / {{password}}"
@@ -1269,7 +1275,10 @@ module.exports = {
         "navTitle": "私信",
         "empty": "暂无私信会话",
         "noMessage": "暂无消息",
-        "imageMessage": "[图片]"
+        "imageMessage": "[图片]",
+        "eyebrow": "通知 · 互动 · 私信",
+        "openInbox": "收件箱",
+        "inboxDesc": "系统公告与互动消息"
       },
       "chat": {
         "navTitle": "聊天",
@@ -1283,7 +1292,9 @@ module.exports = {
         "imageDisabled": "图片私信暂未启用",
         "pending": "发送中",
         "sent": "已发送",
-        "failedRetry": "发送失败，点击重试"
+        "failedRetry": "发送失败，点击重试",
+        "empty": "暂无聊天记录",
+        "loadFailed": "加载聊天记录失败，请稍后重试"
       },
       "privacy": {
         "navTitle": "谁可以私信我",
@@ -1593,7 +1604,8 @@ module.exports = {
           "type": 4,
           "label": "學術動態"
         }
-      ]
+      ],
+      "eyebrow": "要聞 · 通知 · 動態"
     },
     "profilePage": {
       "navTitle": "個人中心",
@@ -1637,7 +1649,8 @@ module.exports = {
       "editNicknameTitle": "修改暱稱",
       "editNicknamePlaceholder": "請輸入新的暱稱",
       "facultyInvalid": "院系選項無效，請重新整理之後再試",
-      "shareTitle": "個人中心"
+      "shareTitle": "個人中心",
+      "accountSection": "賬號"
     },
     "upload": {
       "readLocalFileFailed": "讀取本機檔案失敗",
@@ -1730,7 +1743,9 @@ module.exports = {
       "campusCredentialActionFailed": "校園憑證操作失敗，請稍後再試。",
       "featureDisplayTitle": "首頁模塊展示設定",
       "switchSuccess": "切換成功",
-      "switchSuccessContent": "數據源已經切換，請重新登入之後再繼續用。"
+      "switchSuccessContent": "數據源已經切換，請重新登入之後再繼續用。",
+      "eyebrow": "偏好 · 賬號 · 私隱",
+      "preferencesSection": "偏好"
     },
     "sparePage": {
       "navTitle": "空課室查詢",
@@ -1795,7 +1810,8 @@ module.exports = {
       "actionSent": "我發出的",
       "actionReceived": "我收到的",
       "actionPosts": "我的發佈",
-      "actionNew": "新動態"
+      "actionNew": "新動態",
+      "eyebrow": "通知 · 互動 · 私信"
     },
     "appearance": {
       "title": "介面和外觀",
@@ -1815,7 +1831,8 @@ module.exports = {
       },
       "language": {
         "label": "語言"
-      }
+      },
+      "eyebrow": "主題 · 字體 · 語言"
     },
     "mock": {
       "credentialsHint": "Mock 賬號：{{username}} / {{password}}"
@@ -2688,7 +2705,10 @@ module.exports = {
         "navTitle": "私信",
         "empty": "暫無私信會話",
         "noMessage": "暫無消息",
-        "imageMessage": "[圖片]"
+        "imageMessage": "[圖片]",
+        "eyebrow": "通知 · 互動 · 私信",
+        "openInbox": "收件箱",
+        "inboxDesc": "系統公告同互動消息"
       },
       "chat": {
         "navTitle": "聊天",
@@ -2702,7 +2722,9 @@ module.exports = {
         "imageDisabled": "圖片私信暫未啟用",
         "pending": "發送中",
         "sent": "已發送",
-        "failedRetry": "發送失敗，點擊重試"
+        "failedRetry": "發送失敗，點擊重試",
+        "empty": "仲未有傾偈記錄",
+        "loadFailed": "載入唔到傾偈記錄，一陣再試吓啦"
       },
       "privacy": {
         "navTitle": "邊個可以私訊我",
@@ -3012,7 +3034,8 @@ module.exports = {
           "type": 4,
           "label": "學術動態"
         }
-      ]
+      ],
+      "eyebrow": "要聞 · 通知 · 動態"
     },
     "profilePage": {
       "navTitle": "個人中心",
@@ -3056,7 +3079,8 @@ module.exports = {
       "editNicknameTitle": "修改暱稱",
       "editNicknamePlaceholder": "請輸入新的暱稱",
       "facultyInvalid": "院系選項無效，請重新整理後重試",
-      "shareTitle": "個人中心"
+      "shareTitle": "個人中心",
+      "accountSection": "帳號"
     },
     "upload": {
       "readLocalFileFailed": "讀取本機檔案失敗",
@@ -3149,7 +3173,9 @@ module.exports = {
       "campusCredentialActionFailed": "校園憑證操作失敗，請稍後再試。",
       "featureDisplayTitle": "首頁模組顯示設定",
       "switchSuccess": "切換成功",
-      "switchSuccessContent": "資料源已切換，請重新登入後繼續使用。"
+      "switchSuccessContent": "資料源已切換，請重新登入後繼續使用。",
+      "eyebrow": "偏好 · 帳號 · 隱私",
+      "preferencesSection": "偏好"
     },
     "sparePage": {
       "navTitle": "空教室查詢",
@@ -3214,7 +3240,8 @@ module.exports = {
       "actionSent": "我發出的",
       "actionReceived": "我收到的",
       "actionPosts": "我的發佈",
-      "actionNew": "新動態"
+      "actionNew": "新動態",
+      "eyebrow": "通知 · 互動 · 私訊"
     },
     "appearance": {
       "title": "介面和外觀",
@@ -3234,7 +3261,8 @@ module.exports = {
       },
       "language": {
         "label": "語言"
-      }
+      },
+      "eyebrow": "主題 · 字級 · 語言"
     },
     "mock": {
       "credentialsHint": "Mock 帳號：{{username}} / {{password}}"
@@ -4107,7 +4135,10 @@ module.exports = {
         "navTitle": "私訊",
         "empty": "暫無私訊會話",
         "noMessage": "暫無訊息",
-        "imageMessage": "[圖片]"
+        "imageMessage": "[圖片]",
+        "eyebrow": "通知 · 互動 · 私訊",
+        "openInbox": "收件匣",
+        "inboxDesc": "系統公告與互動訊息"
       },
       "chat": {
         "navTitle": "聊天",
@@ -4121,7 +4152,9 @@ module.exports = {
         "imageDisabled": "圖片私訊暫未啟用",
         "pending": "傳送中",
         "sent": "已傳送",
-        "failedRetry": "傳送失敗，點擊重試"
+        "failedRetry": "傳送失敗，點擊重試",
+        "empty": "尚無聊天紀錄",
+        "loadFailed": "載入聊天紀錄失敗，請稍後重試"
       },
       "privacy": {
         "navTitle": "誰可以私訊我",
@@ -4431,7 +4464,8 @@ module.exports = {
           "type": 4,
           "label": "Academic News"
         }
-      ]
+      ],
+      "eyebrow": "News · Notices · Updates"
     },
     "profilePage": {
       "navTitle": "Profile",
@@ -4475,7 +4509,8 @@ module.exports = {
       "editNicknameTitle": "Edit Nickname",
       "editNicknamePlaceholder": "Enter new nickname",
       "facultyInvalid": "Invalid faculty option, please refresh and try again",
-      "shareTitle": "Profile"
+      "shareTitle": "Profile",
+      "accountSection": "Account"
     },
     "upload": {
       "readLocalFileFailed": "Failed to read the local file",
@@ -4568,7 +4603,9 @@ module.exports = {
       "campusCredentialActionFailed": "Campus credential action failed. Please try again later.",
       "featureDisplayTitle": "Home Module Display Settings",
       "switchSuccess": "Switched",
-      "switchSuccessContent": "Data source has been switched. Please log in again to continue."
+      "switchSuccessContent": "Data source has been switched. Please log in again to continue.",
+      "eyebrow": "Preferences · Account · Privacy",
+      "preferencesSection": "Preferences"
     },
     "sparePage": {
       "navTitle": "Spare Rooms",
@@ -4633,7 +4670,8 @@ module.exports = {
       "actionSent": "Sent",
       "actionReceived": "Received",
       "actionPosts": "My Posts",
-      "actionNew": "New Activity"
+      "actionNew": "New Activity",
+      "eyebrow": "Notices · Activity · Direct"
     },
     "appearance": {
       "title": "Interface & Appearance",
@@ -4653,7 +4691,8 @@ module.exports = {
       },
       "language": {
         "label": "Language"
-      }
+      },
+      "eyebrow": "Theme · Font Size · Language"
     },
     "mock": {
       "credentialsHint": "Mock account: {{username}} / {{password}}"
@@ -5526,7 +5565,10 @@ module.exports = {
         "navTitle": "Messages",
         "empty": "No conversations yet",
         "noMessage": "No messages",
-        "imageMessage": "[Image]"
+        "imageMessage": "[Image]",
+        "eyebrow": "Notices · Activity · Direct",
+        "openInbox": "Inbox",
+        "inboxDesc": "Announcements and activity notices"
       },
       "chat": {
         "navTitle": "Chat",
@@ -5540,7 +5582,9 @@ module.exports = {
         "imageDisabled": "Image messaging is not enabled",
         "pending": "Sending",
         "sent": "Sent",
-        "failedRetry": "Failed. Tap to retry"
+        "failedRetry": "Failed. Tap to retry",
+        "empty": "No messages yet",
+        "loadFailed": "Couldn't load messages. Please try again."
       },
       "privacy": {
         "navTitle": "Who can message me",
@@ -5850,7 +5894,8 @@ module.exports = {
           "type": 4,
           "label": "学術動向"
         }
-      ]
+      ],
+      "eyebrow": "ニュース · お知らせ · 最新情報"
     },
     "profilePage": {
       "navTitle": "マイページ",
@@ -5894,7 +5939,8 @@ module.exports = {
       "editNicknameTitle": "ニックネームを変更",
       "editNicknamePlaceholder": "新しいニックネームを入力",
       "facultyInvalid": "学部オプションが無効です。更新してからやり直してください",
-      "shareTitle": "マイページ"
+      "shareTitle": "マイページ",
+      "accountSection": "アカウント"
     },
     "upload": {
       "readLocalFileFailed": "ローカルファイルの読み込みに失敗しました",
@@ -5987,7 +6033,9 @@ module.exports = {
       "campusCredentialActionFailed": "学内資格情報の操作に失敗しました。",
       "featureDisplayTitle": "ホームモジュール表示設定",
       "switchSuccess": "切替完了",
-      "switchSuccessContent": "データソースが切り替わりました。再度ログインしてください。"
+      "switchSuccessContent": "データソースが切り替わりました。再度ログインしてください。",
+      "eyebrow": "設定 · アカウント · プライバシー",
+      "preferencesSection": "環境設定"
     },
     "sparePage": {
       "navTitle": "空き教室検索",
@@ -6052,7 +6100,8 @@ module.exports = {
       "actionSent": "送信済み",
       "actionReceived": "受信済み",
       "actionPosts": "マイ投稿",
-      "actionNew": "新着"
+      "actionNew": "新着",
+      "eyebrow": "お知らせ · 交流 · メッセージ"
     },
     "appearance": {
       "title": "インターフェースと外観",
@@ -6072,7 +6121,8 @@ module.exports = {
       },
       "language": {
         "label": "言語"
-      }
+      },
+      "eyebrow": "テーマ · 文字サイズ · 言語"
     },
     "mock": {
       "credentialsHint": "Mockアカウント：{{username}} / {{password}}"
@@ -6945,7 +6995,10 @@ module.exports = {
         "navTitle": "メッセージ",
         "empty": "会話はまだありません",
         "noMessage": "メッセージなし",
-        "imageMessage": "[画像]"
+        "imageMessage": "[画像]",
+        "eyebrow": "お知らせ · 交流 · メッセージ",
+        "openInbox": "受信箱",
+        "inboxDesc": "お知らせと交流通知"
       },
       "chat": {
         "navTitle": "チャット",
@@ -6959,7 +7012,9 @@ module.exports = {
         "imageDisabled": "画像メッセージは未対応です",
         "pending": "送信中",
         "sent": "送信済み",
-        "failedRetry": "失敗。タップで再試行"
+        "failedRetry": "失敗。タップで再試行",
+        "empty": "メッセージはまだありません",
+        "loadFailed": "メッセージを読み込めませんでした。もう一度お試しください。"
       },
       "privacy": {
         "navTitle": "メッセージを受け取れる相手",
@@ -7269,7 +7324,8 @@ module.exports = {
           "type": 4,
           "label": "학술 동향"
         }
-      ]
+      ],
+      "eyebrow": "뉴스 · 공지 · 소식"
     },
     "profilePage": {
       "navTitle": "마이페이지",
@@ -7313,7 +7369,8 @@ module.exports = {
       "editNicknameTitle": "닉네임 변경",
       "editNicknamePlaceholder": "새 닉네임을 입력하세요",
       "facultyInvalid": "학과 옵션이 유효하지 않습니다. 새로고침 후 다시 시도하세요",
-      "shareTitle": "마이페이지"
+      "shareTitle": "마이페이지",
+      "accountSection": "계정"
     },
     "upload": {
       "readLocalFileFailed": "로컬 파일을 읽지 못했습니다",
@@ -7406,7 +7463,9 @@ module.exports = {
       "campusCredentialActionFailed": "캠퍼스 자격정보 작업에 실패했습니다.",
       "featureDisplayTitle": "홈 모듈 표시 설정",
       "switchSuccess": "전환 완료",
-      "switchSuccessContent": "데이터 소스가 전환되었습니다. 다시 로그인해 주세요."
+      "switchSuccessContent": "데이터 소스가 전환되었습니다. 다시 로그인해 주세요.",
+      "eyebrow": "설정 · 계정 · 개인정보",
+      "preferencesSection": "환경설정"
     },
     "sparePage": {
       "navTitle": "빈 강의실 검색",
@@ -7471,7 +7530,8 @@ module.exports = {
       "actionSent": "보냄",
       "actionReceived": "받음",
       "actionPosts": "내 게시물",
-      "actionNew": "새 소식"
+      "actionNew": "새 소식",
+      "eyebrow": "알림 · 소통 · 쪽지"
     },
     "appearance": {
       "title": "인터페이스 및 외관",
@@ -7491,7 +7551,8 @@ module.exports = {
       },
       "language": {
         "label": "언어"
-      }
+      },
+      "eyebrow": "테마 · 글꼴 크기 · 언어"
     },
     "mock": {
       "credentialsHint": "Mock 계정: {{username}} / {{password}}"
@@ -8364,7 +8425,10 @@ module.exports = {
         "navTitle": "쪽지",
         "empty": "쪽지 대화가 없습니다",
         "noMessage": "메시지 없음",
-        "imageMessage": "[이미지]"
+        "imageMessage": "[이미지]",
+        "eyebrow": "알림 · 소통 · 쪽지",
+        "openInbox": "받은 편지함",
+        "inboxDesc": "공지사항 및 소통 알림"
       },
       "chat": {
         "navTitle": "채팅",
@@ -8378,7 +8442,9 @@ module.exports = {
         "imageDisabled": "이미지 쪽지가 아직 켜져 있지 않습니다",
         "pending": "보내는 중",
         "sent": "전송됨",
-        "failedRetry": "실패. 눌러서 재시도"
+        "failedRetry": "실패. 눌러서 재시도",
+        "empty": "아직 메시지가 없습니다",
+        "loadFailed": "메시지를 불러오지 못했습니다. 다시 시도해 주세요."
       },
       "privacy": {
         "navTitle": "누구에게 쪽지를 받을까요",

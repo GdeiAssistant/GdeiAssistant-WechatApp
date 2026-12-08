@@ -8,6 +8,7 @@ const i18n = require('../../../utils/i18n.js')
 Page({
   data: {
     themeClass: '',
+    fontStyle: '',
     t: {},
     userId: '',
     user: null,
@@ -15,15 +16,21 @@ Page({
     permissionHint: '',
     isFollowing: false,
     loading: true,
+    loadFailed: false,
+    loadError: '',
     acting: false,
     errorMessage: null
   },
+
+  _loadSeq: 0,
 
   refreshI18n: function () {
     this.setData({
       t: {
         navTitle: i18n.t('social.profile.navTitle'),
         loading: i18n.t('common.loading'),
+        retry: i18n.t('common.retry'),
+        loadFailed: i18n.t('common.loadFailed'),
         noIntro: i18n.t('social.common.noIntro'),
         following: i18n.t('social.stats.following'),
         followers: i18n.t('social.stats.followers'),
@@ -39,8 +46,11 @@ Page({
     wx.setNavigationBarTitle({ title: this.data.t.navTitle })
   },
 
-  applyUser: function (user) {
+  applyUser: function (user, expectedSeq) {
     return socialAvatar.attachDisplayAvatar(user).then((resolved) => {
+      if (typeof expectedSeq === 'number' && expectedSeq !== this._loadSeq) {
+        return
+      }
       this.setData({
         user: resolved,
         relationshipText: socialUtils.relationshipLabel(resolved && resolved.relationship),
@@ -49,24 +59,49 @@ Page({
           resolved &&
           (resolved.relationship === 'FOLLOWING' || resolved.relationship === 'MUTUAL')
         ),
-        loading: false
+        loading: false,
+        loadFailed: false,
+        loadError: '',
+        errorMessage: null
       })
     })
   },
 
   loadUser: function () {
+    const seq = (this._loadSeq || 0) + 1
+    this._loadSeq = seq
+    if (!this.data.user) {
+      this.setData({ loading: true, loadFailed: false, loadError: '' })
+    }
     return pageUtils
-      .runWithNavigationLoading(this, () => socialApi.getUser(this.data.userId))
+      .runWithNavigationLoading(this, () => socialApi.getUser(this.data.userId), {
+        loadingKey: ''
+      })
       .then((result) => {
-        if (!result.success) {
-          throw new Error(result.message)
+        if (seq !== this._loadSeq) {
+          return
         }
-        return this.applyUser(result.data)
+        if (!result || !result.success) {
+          throw new Error((result && result.message) || i18n.t('common.loadFailed'))
+        }
+        return this.applyUser(result.data, seq)
       })
       .catch((error) => {
-        this.setData({ loading: false, user: null })
-        pageUtils.showTopTips(this, error.message)
+        if (seq !== this._loadSeq) {
+          return
+        }
+        const message = (error && error.message) || i18n.t('common.loadFailed')
+        this.setData({
+          loading: false,
+          loadFailed: true,
+          loadError: message
+        })
+        pageUtils.showTopTips(this, message)
       })
+  },
+
+  retryLoad: function () {
+    return this.loadUser()
   },
 
   toggleFollow: function () {
@@ -79,8 +114,8 @@ Page({
       : socialApi.followUser(this.data.userId)
     action
       .then((result) => {
-        if (!result.success) {
-          throw new Error(result.message)
+        if (!result || !result.success) {
+          throw new Error((result && result.message) || i18n.t('common.loadFailed'))
         }
         return this.applyUser(result.data)
       })
@@ -113,8 +148,8 @@ Page({
           : socialApi.blockUser(self.data.userId)
         action
           .then((result) => {
-            if (!result.success) {
-              throw new Error(result.message)
+            if (!result || !result.success) {
+              throw new Error((result && result.message) || i18n.t('common.loadFailed'))
             }
             return self.loadUser()
           })
@@ -136,8 +171,8 @@ Page({
     socialApi
       .createConversation(this.data.userId)
       .then((result) => {
-        if (!result.success) {
-          throw new Error(result.message)
+        if (!result || !result.success) {
+          throw new Error((result && result.message) || i18n.t('common.loadFailed'))
         }
         socialUtils.openChat(result.data.id, this.data.userId)
       })
@@ -159,6 +194,7 @@ Page({
 
   onLoad: function (options) {
     this.setData({ userId: String((options && options.id) || '') })
+    this.refreshI18n()
     this.loadUser()
   },
 

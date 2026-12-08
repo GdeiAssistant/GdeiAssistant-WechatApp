@@ -19,12 +19,12 @@ function buildFeatureSections() {
     typeof getExtraFeatureSections === 'function' ? getExtraFeatureSections() : []
   return getFeatureSections()
     .concat(extraSections)
-    .map(function(section) {
+    .map(function (section) {
       return {
         id: section.id,
         title: section.title,
         features: section.featureIds
-          .map(function(featureId) {
+          .map(function (featureId) {
             const feature = featureMap[featureId]
             if (!feature) return null
             return {
@@ -36,7 +36,7 @@ function buildFeatureSections() {
           .filter(Boolean)
       }
     })
-    .filter(function(section) {
+    .filter(function (section) {
       return section.features.length > 0
     })
 }
@@ -63,6 +63,8 @@ Page({
   data: {
     t: {},
     themeClass: '',
+    themeColor: '#2F6B4F',
+    fontStyle: '',
     useMockData: false,
     canUseDemoMode: false,
     dataSourceLabel: '',
@@ -70,12 +72,15 @@ Page({
     featureSections: [],
     errorMessage: null,
     campusCredentialLoading: false,
+    campusCredentialFailed: false,
     campusCredentialMessage: '',
     campusCredentialActionLoading: false,
     campusCredential: createCampusCredentialState()
   },
 
-  refreshPageState: function() {
+  _credentialSeq: 0,
+
+  refreshPageState: function () {
     this.setData({
       canUseDemoMode: dataSource.canUseDemoMode(),
       useMockData: dataSource.isMockMode(),
@@ -85,7 +90,7 @@ Page({
     })
   },
 
-  normalizeCampusCredentialStatus: function(rawStatus) {
+  normalizeCampusCredentialStatus: function (rawStatus) {
     return createCampusCredentialState({
       hasSession: true,
       loaded: true,
@@ -101,38 +106,56 @@ Page({
     })
   },
 
-  loadCampusCredentialStatus: function(showErrorTip) {
+  loadCampusCredentialStatus: function (showErrorTip) {
+    const seq = (this._credentialSeq || 0) + 1
+    this._credentialSeq = seq
     var hasSession = !!auth.getSessionToken()
     if (!hasSession) {
       this.setData({
         campusCredential: createCampusCredentialState(),
+        campusCredentialFailed: false,
         campusCredentialMessage: this.data.t.campusCredentialLoginFirst
       })
       return Promise.resolve()
     }
 
+    this.setData({ campusCredentialLoading: true })
     return pageUtils
       .runWithNavigationLoading(
         this,
         () => {
           return campusCredentialApi.getCampusCredentialStatus()
         },
-        { loadingKey: 'campusCredentialLoading' }
+        { loadingKey: '' }
       )
       .then((result) => {
-        if (!result.success) {
-          throw new Error(result.message || this.data.t.campusCredentialLoadFailed)
+        if (seq !== this._credentialSeq) {
+          return
+        }
+        if (!result || !result.success) {
+          throw new Error((result && result.message) || this.data.t.campusCredentialLoadFailed)
         }
 
         this.setData({
           campusCredential: this.normalizeCampusCredentialStatus(result.data || {}),
+          campusCredentialLoading: false,
+          campusCredentialFailed: false,
           campusCredentialMessage: ''
         })
       })
       .catch((error) => {
+        if (seq !== this._credentialSeq) {
+          return
+        }
         var message = (error && error.message) || this.data.t.campusCredentialLoadFailed
+        var nextCredential =
+          this.data.campusCredential && this.data.campusCredential.loaded
+            ? Object.assign({}, this.data.campusCredential, { hasSession: true })
+            : createCampusCredentialState({ hasSession: true })
         this.setData({
-          campusCredential: createCampusCredentialState({ hasSession: true }),
+          campusCredential: nextCredential,
+          campusCredentialLoading: false,
+          campusCredentialFailed: true,
           campusCredentialMessage: message
         })
         if (showErrorTip) {
@@ -141,7 +164,11 @@ Page({
       })
   },
 
-  runCampusCredentialAction: function(task, successMessage) {
+  retryCampusCredential: function () {
+    return this.loadCampusCredentialStatus(true)
+  },
+
+  runCampusCredentialAction: function (task, successMessage, localPatch) {
     if (this.data.campusCredentialActionLoading) {
       return Promise.resolve()
     }
@@ -150,8 +177,8 @@ Page({
     return Promise.resolve()
       .then(task)
       .then((result) => {
-        if (!result.success) {
-          throw new Error(result.message || this.data.t.campusCredentialActionFailed)
+        if (!result || !result.success) {
+          throw new Error((result && result.message) || this.data.t.campusCredentialActionFailed)
         }
 
         if (successMessage && wx.showToast) {
@@ -161,6 +188,38 @@ Page({
           })
         }
 
+        if (localPatch) {
+          this._credentialSeq = (this._credentialSeq || 0) + 1
+          const confirmed = result.data && typeof result.data === 'object' ? result.data : null
+          const responsePatch = confirmed
+            ? this.normalizeCampusCredentialStatus(
+                Object.assign({}, this.data.campusCredential, confirmed)
+              )
+            : {}
+          const patch = {}
+          Object.keys(responsePatch).forEach(function (key) {
+            if (key === 'hasSession' || key === 'loaded' || key in confirmed) {
+              patch[key] = responsePatch[key]
+            }
+          })
+          const local = Object.assign({}, localPatch)
+          if (patch.revokedAt) {
+            delete local.revokedAt
+          }
+          // Identity fields must not survive revoke/delete even if the refresh fails; a quick-auth
+          // toggle keeps the saved credential, so its identity fields stay.
+          const clearsCredential = localPatch.hasSavedCredential === false
+          this.setData({
+            campusCredential: Object.assign(
+              {},
+              this.data.campusCredential,
+              clearsCredential ? { consentedAt: '', maskedCampusAccount: '', revokedAt: '' } : {},
+              patch,
+              local
+            ),
+            campusCredentialLoading: false
+          })
+        }
         return this.loadCampusCredentialStatus(false)
       })
       .catch((error) => {
@@ -175,7 +234,7 @@ Page({
       })
   },
 
-  handleDataSourceChange: function(event) {
+  handleDataSourceChange: function (event) {
     if (!dataSource.canUseDemoMode()) {
       dataSource.setDataSourceMode(dataSource.DATA_SOURCE_MODES.remote)
       this.refreshPageState()
@@ -183,14 +242,16 @@ Page({
     }
 
     const useMockData = !!event.detail.value
-    dataSource.setDataSourceMode(useMockData ? dataSource.DATA_SOURCE_MODES.mock : dataSource.DATA_SOURCE_MODES.remote)
+    dataSource.setDataSourceMode(
+      useMockData ? dataSource.DATA_SOURCE_MODES.mock : dataSource.DATA_SOURCE_MODES.remote
+    )
     auth.clearSession()
     this.refreshPageState()
     wx.showModal({
       title: this.data.t.switchSuccess,
       content: this.data.t.switchSuccessContent,
       showCancel: false,
-      success: function() {
+      success: function () {
         wx.reLaunch({
           url: '/pages/login/login'
         })
@@ -198,14 +259,14 @@ Page({
     })
   },
 
-  handleFeatureSwitch: function(event) {
+  handleFeatureSwitch: function (event) {
     const featureId = event.currentTarget.dataset.featureId
     const visible = !!event.detail.value
     featureConfig.setFeatureVisible(featureId, visible)
     this.refreshPageState()
   },
 
-  handleCampusCredentialRevoke: function() {
+  handleCampusCredentialRevoke: function () {
     if (this.data.campusCredentialActionLoading || !this.data.campusCredential.hasSession) {
       return
     }
@@ -218,16 +279,22 @@ Page({
           return
         }
         this.runCampusCredentialAction(
-          function() {
+          function () {
             return campusCredentialApi.revokeCampusCredentialConsent()
           },
-          this.data.t.campusCredentialRevokeSuccess
+          this.data.t.campusCredentialRevokeSuccess,
+          {
+            hasActiveConsent: false,
+            hasSavedCredential: false,
+            quickAuthEnabled: false,
+            revokedAt: new Date().toISOString()
+          }
         )
       }
     })
   },
 
-  handleCampusCredentialDelete: function() {
+  handleCampusCredentialDelete: function () {
     if (this.data.campusCredentialActionLoading || !this.data.campusCredential.hasSession) {
       return
     }
@@ -240,24 +307,51 @@ Page({
           return
         }
         this.runCampusCredentialAction(
-          function() {
+          function () {
             return campusCredentialApi.deleteCampusCredential()
           },
-          this.data.t.campusCredentialDeleteSuccess
+          this.data.t.campusCredentialDeleteSuccess,
+          { hasActiveConsent: false, hasSavedCredential: false, quickAuthEnabled: false }
         )
       }
     })
   },
 
-  openDmPrivacy: function() {
+  openAppearance: function () {
+    wx.navigateTo({ url: '/pages/appearance/appearance' })
+  },
+
+  openDmPrivacy: function () {
     wx.navigateTo({ url: '/subpackages/social/dmPrivacy/dmPrivacy' })
   },
 
-  openBlockList: function() {
+  openBlockList: function () {
     wx.navigateTo({ url: '/subpackages/social/blockList/blockList' })
   },
 
-  handleQuickAuthSwitch: function(event) {
+  handleLogout: function () {
+    if (!this.data.campusCredential.hasSession) {
+      return
+    }
+    wx.showModal({
+      title: this.data.t.logoutTitle || i18n.t('index.logoutTitle'),
+      content: this.data.t.logoutContent || i18n.t('index.logoutContent'),
+      success: (res) => {
+        if (!res.confirm) {
+          return
+        }
+        const logoutTask =
+          typeof auth.logout === 'function' ? auth.logout() : Promise.resolve(auth.clearSession())
+        Promise.resolve(logoutTask).finally(() => {
+          wx.reLaunch({
+            url: '/pages/login/login'
+          })
+        })
+      }
+    })
+  },
+
+  handleQuickAuthSwitch: function (event) {
     if (!this.data.campusCredential.hasSession || this.data.campusCredentialActionLoading) {
       this.setData({
         'campusCredential.quickAuthEnabled': !!this.data.campusCredential.quickAuthEnabled
@@ -279,32 +373,39 @@ Page({
     }
 
     this.runCampusCredentialAction(
-      function() {
+      function () {
         return campusCredentialApi.updateQuickAuth(enabled)
       },
       enabled
         ? this.data.t.campusCredentialQuickAuthEnabled
-        : this.data.t.campusCredentialQuickAuthDisabled
+        : this.data.t.campusCredentialQuickAuthDisabled,
+      { quickAuthEnabled: enabled }
     )
   },
 
-  onLoad: function() {
+  onLoad: function () {
     this.refreshI18n()
     this.refreshPageState()
     this.loadCampusCredentialStatus(false)
   },
 
-  onShow: function() {
+  onShow: function () {
     themeUtil.applyTheme(this)
     this.refreshI18n()
     this.refreshPageState()
     this.loadCampusCredentialStatus(false)
   },
 
-  refreshI18n: function() {
+  refreshI18n: function () {
     this.setData({
       t: {
         navTitle: i18n.t('settingsPage.navTitle'),
+        eyebrow: i18n.t('settingsPage.eyebrow'),
+        preferencesSection: i18n.t('settingsPage.preferencesSection'),
+        appearanceTitle: i18n.t('appearance.title'),
+        logoutTitle: i18n.t('index.logoutTitle'),
+        logoutContent: i18n.t('index.logoutContent'),
+        retry: i18n.t('common.retry'),
         dataSourceTitle: i18n.t('settingsPage.dataSourceTitle'),
         useMockData: i18n.t('settingsPage.useMockData'),
         currentMode: i18n.t('settingsPage.currentMode'),
@@ -334,7 +435,9 @@ Page({
         campusCredentialQuickAuthEnabled: i18n.t('settingsPage.campusCredentialQuickAuthEnabled'),
         campusCredentialQuickAuthDisabled: i18n.t('settingsPage.campusCredentialQuickAuthDisabled'),
         campusCredentialEnableNeedConsent: i18n.t('settingsPage.campusCredentialEnableNeedConsent'),
-        campusCredentialEnableNeedCredential: i18n.t('settingsPage.campusCredentialEnableNeedCredential'),
+        campusCredentialEnableNeedCredential: i18n.t(
+          'settingsPage.campusCredentialEnableNeedCredential'
+        ),
         campusCredentialActionFailed: i18n.t('settingsPage.campusCredentialActionFailed'),
         featureDisplayTitle: i18n.t('settingsPage.featureDisplayTitle'),
         privacySection: i18n.t('social.entry.privacy'),

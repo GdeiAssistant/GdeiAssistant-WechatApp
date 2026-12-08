@@ -1,19 +1,40 @@
-<view class="page {{themeClass}}" style="{{fontStyle}}">
-  <view class="weui-toptips weui-toptips_warn" wx:if="{{errorMessage}}">{{errorMessage}}</view>
-  <view class="hint">{{t.hint}}</view>
-  <view class="weui-cells">
+<view class="v4-page privacy_v4_page {{themeClass}}" style="{{fontStyle}}">
+  <view class="v4-alert" wx:if="{{errorMessage && !loadFailed}}">{{errorMessage}}</view>
+
+  <view class="v4-plaque">
+    <view class="v4-plaque-main">
+      <text class="v4-plaque-title">{{t.navTitle}}</text>
+    </view>
+  </view>
+
+  <text class="v4-fine privacy_v4_hint">{{t.hint}}</text>
+
+  <view class="v4-retry-banner" wx:if="{{loadFailed}}">
+    <text class="v4-retry-banner-text">{{loadError || t.loadFailed}}</text>
     <view
-      class="weui-cell weui-cell_access"
+      class="v4-retry-btn"
+      hover-class="v4-retry-btn--active"
+      bindtap="retryLoad"
+      role="button"
+    >{{t.retry}}</view>
+  </view>
+
+  <view class="ds-list" role="radiogroup">
+    <view
+      class="ds-list-row privacy_v4_row"
+      hover-class="ds-list-row--active"
       wx:for="{{options}}"
       wx:key="value"
       data-value="{{item.value}}"
       bindtap="selectPolicy"
+      role="radio"
+      aria-checked="{{item.value === dmPolicy}}"
     >
-      <view class="weui-cell__bd option">
-        <view class="option_title">{{item.label}}</view>
-        <view class="option_desc">{{item.desc}}</view>
+      <view class="privacy_v4_option">
+        <text class="privacy_v4_title">{{item.label}}</text>
+        <text class="privacy_v4_desc">{{item.desc}}</text>
       </view>
-      <view class="weui-cell__ft checked" wx:if="{{item.value === dmPolicy}}">{{t.selected}}</view>
+      <text class="v4-pill-tag" wx:if="{{item.value === dmPolicy}}">{{t.selected}}</text>
     </view>
   </view>
 </view>

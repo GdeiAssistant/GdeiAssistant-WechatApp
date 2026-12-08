@@ -1,68 +1,41 @@
 @import "../../common/lib/weui.wxss";
 
-.profile_page {
-  min-height: 100vh;
-  background: var(--color-bg-primary);
+.profile_v4_page {
+  background-color: var(--color-bg-primary);
+  padding-bottom: calc(152rpx + env(safe-area-inset-bottom));
 }
 
-.loading_box {
-  margin: 48rpx var(--gutter) 0;
-  padding: 64rpx 32rpx;
-  border: 1rpx solid var(--color-border);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
-  color: var(--color-text-tertiary);
-  font-size: var(--font-meta);
-  text-align: center;
-}
-
-.loading_box text {
-  display: block;
-  margin-top: 16rpx;
-}
-
-/* Identity sits in the brand band, the same signature as the home screen. */
-.profile_card {
-  display: flex;
-  flex-direction: column;
-  padding: 40rpx var(--gutter) 32rpx;
-  background: var(--color-band);
-  border-radius: 0 0 var(--radius-card) var(--radius-card);
-}
-
-.profile_card_main {
+.profile_v4_head {
   display: flex;
   align-items: flex-start;
-  width: 100%;
+  gap: 28rpx;
 }
 
 .profile_avatar_wrap {
   position: relative;
   flex-shrink: 0;
-  padding-bottom: 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
 }
 
 .profile_avatar {
-  width: 136rpx;
-  height: 136rpx;
+  width: 128rpx;
+  height: 128rpx;
   border-radius: 50%;
-  background: var(--color-band-chip);
-  border: 4rpx solid var(--color-band-chip);
+  background-color: var(--color-primary-soft);
+  display: block;
 }
 
 .avatar_badge {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  transform: translateX(-50%);
   min-width: 96rpx;
-  max-width: 168rpx;
-  padding: 8rpx 16rpx;
+  max-width: 160rpx;
+  padding: 6rpx 16rpx;
   border-radius: var(--radius-full);
-  background: var(--color-surface);
+  background-color: var(--color-bg-primary);
   color: var(--color-primary-ink);
-  font-size: var(--font-caption);
+  font-size: calc(22rpx * var(--font-scale, 1));
   font-weight: 600;
   line-height: 1.25;
   text-align: center;
@@ -73,52 +46,50 @@
 .profile_meta {
   flex: 1;
   min-width: 0;
-  margin-left: 28rpx;
   padding-top: 4rpx;
 }
 
 .profile_name {
-  color: var(--color-on-band);
-  font-family: var(--font-serif);
-  font-size: var(--font-size-display);
-  font-weight: 700;
-  line-height: 1.2;
+  color: var(--color-text-primary);
+  font-size: calc(44rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.25;
   word-break: break-word;
 }
 
 .profile_subtitle {
-  margin-top: 8rpx;
-  color: var(--color-on-band-muted);
-  font-size: var(--font-meta);
-  line-height: 1.4;
+  margin-top: 6rpx;
+  color: var(--color-text-secondary);
+  font-size: calc(25rpx * var(--font-scale, 1));
+  line-height: 1.45;
   word-break: break-word;
 }
 
 .profile_status {
   display: inline-block;
-  margin-top: 12rpx;
+  margin-top: 10rpx;
   padding: 4rpx 16rpx;
   border-radius: var(--radius-full);
-  background: var(--color-band-chip);
-  color: var(--color-on-band);
-  font-size: var(--font-caption);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-ink);
+  font-size: calc(22rpx * var(--font-scale, 1));
 }
 
 .profile_intro {
-  margin-top: 16rpx;
-  color: var(--color-on-band);
-  font-size: var(--font-meta);
-  line-height: 1.65;
+  margin-top: 12rpx;
+  color: var(--color-text-secondary);
+  font-size: calc(26rpx * var(--font-scale, 1));
+  line-height: 1.55;
   word-break: break-word;
 }
 
-/* Follow counts: one tinted strip split by hairlines, each segment tappable. */
+/* Follow counts separated by top hairline inside the flat surface card */
 .profile_stats {
   display: flex;
   width: 100%;
-  margin-top: 32rpx;
-  border-radius: var(--radius-control);
-  background: var(--color-band-chip);
+  margin-top: 28rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid var(--color-divider);
 }
 
 .social_stat {
@@ -130,33 +101,46 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 14rpx 8rpx;
+  padding: 8rpx;
   text-align: center;
 }
 
-.social_stat + .social_stat {
-  border-left: 1rpx solid var(--color-band-chip);
-}
-
 .social_stat_value {
-  color: var(--color-on-band);
-  font-size: var(--font-title);
-  font-weight: 700;
-  line-height: 1.2;
+  color: var(--color-text-primary);
+  font-size: calc(36rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.25;
   font-variant-numeric: tabular-nums;
 }
 
 .social_stat_label {
   margin-top: 4rpx;
-  color: var(--color-on-band-muted);
-  font-size: var(--font-caption);
+  color: var(--color-text-secondary);
+  font-size: calc(24rpx * var(--font-scale, 1));
   line-height: 1.35;
   white-space: normal;
   word-break: break-word;
 }
 
-.profile_cells {
-  overflow: hidden;
+.profile_v4_info_row {
+  padding: 24rpx 0;
+}
+
+.profile_v4_info_label {
+  width: 184rpx;
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+  font-size: calc(28rpx * var(--font-scale, 1));
+  line-height: 1.45;
+}
+
+.profile_v4_info_value {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-text-primary);
+  font-size: calc(28rpx * var(--font-scale, 1));
+  line-height: 1.45;
+  word-break: break-word;
 }
 
 .multi_line_value {
@@ -164,43 +148,48 @@
   word-break: break-word;
 }
 
-/* Introduction: label above a full-width field instead of a squeezed right column. */
-.introduction_cell {
+.profile_v4_intro_block {
+  display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 12rpx;
-}
-
-.introduction_cell .weui-cell__bd {
-  color: var(--color-text-primary);
-}
-
-.textarea_wrap {
-  width: 100%;
-  max-width: 100%;
-  margin-top: 16rpx;
-  padding: 20rpx 24rpx;
-  box-sizing: border-box;
-  border-radius: var(--radius-control);
-  background: var(--color-surface-sunken);
-  text-align: left;
+  gap: 16rpx;
+  padding: 24rpx 0 12rpx;
 }
 
 .profile_textarea {
   width: 100%;
-  min-height: 140rpx;
-  box-sizing: border-box;
-  color: var(--color-text-primary);
-  font-size: var(--font-body);
-  line-height: 1.6;
-  text-align: left;
-}
-
-.save_wrap {
-  margin: 40rpx var(--gutter) 0;
-  padding-bottom: calc(48rpx + env(safe-area-inset-bottom));
+  min-height: 136rpx;
 }
 
 .save_btn {
   width: 100%;
+  margin-top: 4rpx;
+}
+
+.profile_v4_entry_row {
+  justify-content: space-between;
+  padding: 26rpx 0;
+}
+
+.profile_v4_entry_title {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-text-primary);
+  font-size: calc(30rpx * var(--font-scale, 1));
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.profile_v4_logout_wrap {
+  margin-top: 40rpx;
+}
+
+.profile_v4_logout_btn {
+  display: flex;
+  width: 100%;
+  margin-top: 0;
+  padding: 22rpx 0;
+  border-radius: 28rpx;
+  box-sizing: border-box;
+  font-size: calc(30rpx * var(--font-scale, 1));
+  font-weight: 600;
 }

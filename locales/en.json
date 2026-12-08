@@ -172,7 +172,8 @@
         "type": 4,
         "label": "Academic News"
       }
-    ]
+    ],
+    "eyebrow": "News · Notices · Updates"
   },
   "profilePage": {
     "navTitle": "Profile",
@@ -216,7 +217,8 @@
     "editNicknameTitle": "Edit Nickname",
     "editNicknamePlaceholder": "Enter new nickname",
     "facultyInvalid": "Invalid faculty option, please refresh and try again",
-    "shareTitle": "Profile"
+    "shareTitle": "Profile",
+    "accountSection": "Account"
   },
   "upload": {
     "readLocalFileFailed": "Failed to read the local file",
@@ -309,7 +311,9 @@
     "campusCredentialActionFailed": "Campus credential action failed. Please try again later.",
     "featureDisplayTitle": "Home Module Display Settings",
     "switchSuccess": "Switched",
-    "switchSuccessContent": "Data source has been switched. Please log in again to continue."
+    "switchSuccessContent": "Data source has been switched. Please log in again to continue.",
+    "eyebrow": "Preferences · Account · Privacy",
+    "preferencesSection": "Preferences"
   },
   "sparePage": {
     "navTitle": "Spare Rooms",
@@ -374,7 +378,8 @@
     "actionSent": "Sent",
     "actionReceived": "Received",
     "actionPosts": "My Posts",
-    "actionNew": "New Activity"
+    "actionNew": "New Activity",
+    "eyebrow": "Notices · Activity · Direct"
   },
   "appearance": {
     "title": "Interface & Appearance",
@@ -394,7 +399,8 @@
     },
     "language": {
       "label": "Language"
-    }
+    },
+    "eyebrow": "Theme · Font Size · Language"
   },
   "mock": {
     "credentialsHint": "Mock account: {{username}} / {{password}}"
@@ -1267,7 +1273,10 @@
       "navTitle": "Messages",
       "empty": "No conversations yet",
       "noMessage": "No messages",
-      "imageMessage": "[Image]"
+      "imageMessage": "[Image]",
+      "eyebrow": "Notices · Activity · Direct",
+      "openInbox": "Inbox",
+      "inboxDesc": "Announcements and activity notices"
     },
     "chat": {
       "navTitle": "Chat",
@@ -1281,7 +1290,9 @@
       "imageDisabled": "Image messaging is not enabled",
       "pending": "Sending",
       "sent": "Sent",
-      "failedRetry": "Failed. Tap to retry"
+      "failedRetry": "Failed. Tap to retry",
+      "empty": "No messages yet",
+      "loadFailed": "Couldn't load messages. Please try again."
     },
     "privacy": {
       "navTitle": "Who can message me",

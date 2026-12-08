@@ -172,7 +172,8 @@
         "type": 4,
         "label": "学術動向"
       }
-    ]
+    ],
+    "eyebrow": "ニュース · お知らせ · 最新情報"
   },
   "profilePage": {
     "navTitle": "マイページ",
@@ -216,7 +217,8 @@
     "editNicknameTitle": "ニックネームを変更",
     "editNicknamePlaceholder": "新しいニックネームを入力",
     "facultyInvalid": "学部オプションが無効です。更新してからやり直してください",
-    "shareTitle": "マイページ"
+    "shareTitle": "マイページ",
+    "accountSection": "アカウント"
   },
   "upload": {
     "readLocalFileFailed": "ローカルファイルの読み込みに失敗しました",
@@ -309,7 +311,9 @@
     "campusCredentialActionFailed": "学内資格情報の操作に失敗しました。",
     "featureDisplayTitle": "ホームモジュール表示設定",
     "switchSuccess": "切替完了",
-    "switchSuccessContent": "データソースが切り替わりました。再度ログインしてください。"
+    "switchSuccessContent": "データソースが切り替わりました。再度ログインしてください。",
+    "eyebrow": "設定 · アカウント · プライバシー",
+    "preferencesSection": "環境設定"
   },
   "sparePage": {
     "navTitle": "空き教室検索",
@@ -374,7 +378,8 @@
     "actionSent": "送信済み",
     "actionReceived": "受信済み",
     "actionPosts": "マイ投稿",
-    "actionNew": "新着"
+    "actionNew": "新着",
+    "eyebrow": "お知らせ · 交流 · メッセージ"
   },
   "appearance": {
     "title": "インターフェースと外観",
@@ -394,7 +399,8 @@
     },
     "language": {
       "label": "言語"
-    }
+    },
+    "eyebrow": "テーマ · 文字サイズ · 言語"
   },
   "mock": {
     "credentialsHint": "Mockアカウント：{{username}} / {{password}}"
@@ -1267,7 +1273,10 @@
       "navTitle": "メッセージ",
       "empty": "会話はまだありません",
       "noMessage": "メッセージなし",
-      "imageMessage": "[画像]"
+      "imageMessage": "[画像]",
+      "eyebrow": "お知らせ · 交流 · メッセージ",
+      "openInbox": "受信箱",
+      "inboxDesc": "お知らせと交流通知"
     },
     "chat": {
       "navTitle": "チャット",
@@ -1281,7 +1290,9 @@
       "imageDisabled": "画像メッセージは未対応です",
       "pending": "送信中",
       "sent": "送信済み",
-      "failedRetry": "失敗。タップで再試行"
+      "failedRetry": "失敗。タップで再試行",
+      "empty": "メッセージはまだありません",
+      "loadFailed": "メッセージを読み込めませんでした。もう一度お試しください。"
     },
     "privacy": {
       "navTitle": "メッセージを受け取れる相手",

@@ -33,10 +33,21 @@ Page({
     wx.setNavigationBarTitle({ title: i18n.t('appearance.title') })
   },
 
+  onShow: function () {
+    themeUtil.applyTheme(this)
+    this.refreshI18n()
+    this.setData({
+      themeMode: themeUtil.getThemeMode(),
+      fontScaleStep: themeUtil.getFontScaleStep(),
+      currentLocale: i18n.getCurrentLocale()
+    })
+  },
+
   refreshI18n: function () {
     this.setData({
       t: {
         title: i18n.t('appearance.title'),
+        eyebrow: i18n.t('appearance.eyebrow'),
         themeLabel: i18n.t('appearance.theme.label'),
         themeSystem: i18n.t('appearance.theme.system'),
         themeLight: i18n.t('appearance.theme.light'),

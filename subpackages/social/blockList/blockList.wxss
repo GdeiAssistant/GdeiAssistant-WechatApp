@@ -1,54 +1,44 @@
 @import "../../../common/lib/weui.wxss";
 
-.page {
-  min-height: 100vh;
-  padding-bottom: calc(48rpx + env(safe-area-inset-bottom));
-  box-sizing: border-box;
-  background: var(--color-bg-primary);
+.blocks_v4_page {
+  background-color: var(--color-bg-primary);
 }
 
-.page > .weui-cells {
-  margin-top: 24rpx;
+.blocks_v4_row {
+  align-items: center;
+  padding: 24rpx 0;
 }
 
-.user_row {
+.blocks_v4_user {
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
-  min-width: 0;
+  gap: 24rpx;
 }
 
-.avatar {
+.blocks_v4_avatar {
   width: 80rpx;
   height: 80rpx;
-  margin-right: 24rpx;
   border-radius: 50%;
-  background: var(--color-surface-sunken);
+  background-color: var(--color-surface);
   flex-shrink: 0;
 }
 
-.user_row view {
+.blocks_v4_nickname {
   color: var(--color-text-primary);
-  font-weight: 600;
+  font-size: calc(30rpx * var(--font-scale, 1));
+  font-weight: 500;
   word-break: break-word;
 }
 
-.weui-cell__ft button {
+.blocks_v4_unblock {
+  flex-shrink: 0;
   margin: 0;
-  background: var(--color-primary-soft);
+  background-color: var(--color-primary-soft);
   color: var(--color-primary-ink);
 }
 
-.weui-cell__ft button::after {
+.blocks_v4_unblock::after {
   border-color: transparent;
-}
-
-/* Empty state: a quiet left-aligned note inside the gutter, not a centered splash. */
-.empty {
-  margin: 32rpx var(--gutter) 0;
-  padding: 40rpx 32rpx;
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-  color: var(--color-text-secondary);
-  font-size: var(--font-meta);
-  line-height: 1.6;
 }

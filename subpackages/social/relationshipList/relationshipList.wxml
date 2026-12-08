@@ -1,25 +1,58 @@
-<view class="page {{themeClass}}" style="{{fontStyle}}">
-  <view class="weui-toptips weui-toptips_warn" wx:if="{{errorMessage}}">{{errorMessage}}</view>
-  <view class="weui-cells" wx:if="{{users.length}}">
+<view class="v4-page rel_v4_page {{themeClass}}" style="{{fontStyle}}">
+  <view class="v4-plaque">
+    <view class="v4-plaque-main">
+      <text class="v4-plaque-title">{{t.navTitle}}</text>
+    </view>
+  </view>
+
+  <view class="v4-retry-banner" wx:if="{{loadFailed && users.length}}">
+    <text class="v4-retry-banner-text">{{loadError || t.loadFailed}}</text>
     <view
-      class="weui-cell weui-cell_access"
+      class="v4-retry-btn"
+      hover-class="v4-retry-btn--active"
+      bindtap="retryLoad"
+      role="button"
+    >{{t.retry}}</view>
+  </view>
+
+  <view class="ds-list" wx:if="{{users.length}}">
+    <view
+      class="ds-list-row rel_v4_row"
+      hover-class="ds-list-row--active"
       wx:for="{{users}}"
       wx:key="id"
       data-id="{{item.id}}"
       bindtap="openProfile"
     >
-      <view class="weui-cell__bd user_row">
-        <image class="avatar" src="{{item.displayAvatar || '/image/default.png'}}" mode="aspectFill"></image>
-        <view>
-          <view class="nickname">{{item.nickname}}</view>
-          <view class="meta" wx:if="{{item.subtitle}}">{{item.subtitle}}</view>
-        </view>
+      <image class="rel_v4_avatar" src="{{item.displayAvatar || '/image/default.png'}}" mode="aspectFill"></image>
+      <view class="rel_v4_body">
+        <text class="rel_v4_nickname">{{item.nickname}}</text>
+        <text class="rel_v4_meta" wx:if="{{item.subtitle}}">{{item.subtitle}}</text>
       </view>
+      <text class="v4-chevron" aria-hidden="true">›</text>
     </view>
   </view>
-  <view class="empty" wx:if="{{!loading && !users.length}}"><empty-state category="community">{{t.empty}}</empty-state></view>
-  <view class="weui-loadmore" wx:if="{{loading}}">
+
+  <view class="v4-loading-state" wx:if="{{loading}}">
     <i class="weui-loading"></i>
-    <view class="weui-loadmore__tips">{{t.loading}}</view>
+    <text>{{t.loading}}</text>
+  </view>
+
+  <view class="v4-empty-wrap" wx:if="{{!loading && loadFailed && !users.length}}">
+    <empty-state category="error">
+      <text class="v4-empty-title">{{loadError || t.loadFailed}}</text>
+      <view
+        class="v4-btn-ghost"
+        hover-class="v4-btn-ghost--active"
+        bindtap="retryLoad"
+        role="button"
+      >{{t.retry}}</view>
+    </empty-state>
+  </view>
+
+  <view class="v4-empty-wrap" wx:if="{{!loading && !loadFailed && !users.length}}">
+    <empty-state category="community">
+      <text class="v4-empty-title">{{t.empty}}</text>
+    </empty-state>
   </view>
 </view>

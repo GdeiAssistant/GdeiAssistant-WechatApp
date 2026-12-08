@@ -53,6 +53,11 @@ function clearSession() {
     // Ignore realtime cleanup failures.
   }
   try {
+    require('../utils/tab-bar.js').resetMessagesUnread()
+  } catch (error) {
+    // Ignore tab bar cleanup failures.
+  }
+  try {
     const socialAvatar = require('./social-avatar.js')
     socialAvatar.clearCache()
   } catch (error) {
@@ -106,6 +111,11 @@ function ensureSessionToken(options) {
 
 function logout() {
   const token = getSessionToken()
+  try {
+    require('../utils/tab-bar.js').resetMessagesUnread()
+  } catch (error) {
+    // Ignore tab bar cleanup failures.
+  }
   try {
     const socialRealtime = require('./social-realtime.js')
     socialRealtime.disconnect()
