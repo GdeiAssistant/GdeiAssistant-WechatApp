@@ -206,12 +206,14 @@ Page({
           if (patch.revokedAt) {
             delete local.revokedAt
           }
-          // Identity fields must not survive revoke/delete even if the refresh fails.
+          // Identity fields must not survive revoke/delete even if the refresh fails; a quick-auth
+          // toggle keeps the saved credential, so its identity fields stay.
+          const clearsCredential = localPatch.hasSavedCredential === false
           this.setData({
             campusCredential: Object.assign(
               {},
               this.data.campusCredential,
-              { consentedAt: '', maskedCampusAccount: '', revokedAt: '' },
+              clearsCredential ? { consentedAt: '', maskedCampusAccount: '', revokedAt: '' } : {},
               patch,
               local
             ),

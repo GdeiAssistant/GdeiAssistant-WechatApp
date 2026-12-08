@@ -147,6 +147,25 @@ test('settings: delete + failed refresh clears masked account and consent time',
   assert.equal(cred.hasSavedCredential, false)
 })
 
+test('settings: quick-auth toggle + failed refresh keeps the saved credential identity', async function (t) {
+  const rt = settingsRuntime({
+    updateQuickAuth: () => Promise.resolve({ success: true })
+  })
+  t.after(rt.restore)
+  const page = rt.mountPage('pages/settings/settings.js')
+  page.onLoad()
+  await settle()
+
+  page.handleQuickAuthSwitch({ detail: { value: false } })
+  await settle()
+
+  const cred = page.data.campusCredential
+  assert.equal(cred.quickAuthEnabled, false)
+  assert.equal(cred.hasSavedCredential, true)
+  assert.equal(cred.maskedCampusAccount, '20****01')
+  assert.equal(cred.consentedAt, '2026-01-01T00:00:00Z')
+})
+
 test('tab bar: logout resets the shared unread count so sync does not push it', function () {
   const tabBarPath = path.join(ROOT, 'utils/tab-bar.js')
   const authPath = path.join(ROOT, 'services/auth.js')
