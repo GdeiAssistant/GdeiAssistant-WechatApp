@@ -249,3 +249,95 @@
 .trade-v4 .trade_v4_upload_note {
   margin-top: 4rpx;
 }
+
+/* Campus social (topic, express, secret, dating, photograph) v4 publish form layout (v4-16) */
+.social-v4.publish_page {
+  padding: 20rpx 40rpx calc(56rpx + env(safe-area-inset-bottom));
+}
+
+.social-v4 .social_v4_mode_seg {
+  margin-bottom: 0;
+}
+
+.social-v4 .social_v4_picker_field,
+.social-v4 .social_v4_switch_field {
+  justify-content: space-between;
+}
+
+.social-v4 .social_v4_picker_text {
+  color: var(--color-text-primary);
+  font-size: calc(30rpx * var(--font-scale, 1));
+  line-height: 1.4;
+}
+
+.social-v4 .social_v4_picker_caret {
+  color: var(--color-text-secondary);
+  font-size: calc(26rpx * var(--font-scale, 1));
+  flex-shrink: 0;
+}
+
+.social-v4 .social_v4_voice_panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.social-v4 .social_v4_upload_grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.social-v4 .social_v4_upload_item,
+.social-v4 .social_v4_upload_add {
+  position: relative;
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.social-v4 .social_v4_upload_item {
+  background-color: var(--color-surface-sunken);
+}
+
+.social-v4 .social_v4_upload_preview {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.social-v4 .social_v4_upload_remove {
+  position: absolute;
+  top: 8rpx;
+  right: 8rpx;
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background-color: var(--color-overlay);
+  color: var(--color-on-band);
+  font-size: 28rpx;
+  line-height: 40rpx;
+  text-align: center;
+}
+
+.social-v4 .social_v4_upload_add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3rpx dashed var(--color-border);
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  font-size: 56rpx;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.social-v4 .social_v4_upload_add--active {
+  background-color: var(--color-surface);
+}
+
+.social-v4 .social_v4_upload_note {
+  margin-top: 4rpx;
+}

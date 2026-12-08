@@ -1,4 +1,4 @@
-<view class="page__bd center_page {{moduleId === 'delivery' ? 'v4-page delivery-v4' : (moduleId === 'marketplace' || moduleId === 'lostandfound' ? 'v4-page trade-v4' : '')}} {{themeClass}}" style="{{fontStyle}}">
+<view class="page__bd center_page {{moduleId === 'delivery' ? 'v4-page delivery-v4' : (moduleId === 'marketplace' || moduleId === 'lostandfound' ? 'v4-page trade-v4' : (moduleId === 'topic' || moduleId === 'express' || moduleId === 'secret' || moduleId === 'dating' || moduleId === 'photograph' ? 'v4-page social-v4' : ''))}} {{themeClass}}" style="{{fontStyle}}">
   <block wx:if="{{moduleId === 'delivery'}}">
     <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
 
@@ -211,6 +211,194 @@
         </view>
       </view>
       <view class="trade_v4_state" wx:if="{{!hasMore && activeItems.length > 0}}">
+        <text>{{t.noMore}}</text>
+      </view>
+    </block>
+
+    <view
+      wx:if="{{moduleConfig && moduleConfig.publishEnabled !== false}}"
+      class="v4-fab"
+      hover-class="v4-fab--active"
+      bindtap="openPublish"
+      role="button"
+      aria-label="{{t.continuePublish}}"
+    >+</view>
+  </block>
+
+  <block wx:elif="{{moduleId === 'topic' || moduleId === 'express' || moduleId === 'secret' || moduleId === 'dating' || moduleId === 'photograph'}}">
+    <view class="v4-alert" wx:if="{{errorMessage && !(loadFailed && activeItems.length)}}">{{errorMessage}}</view>
+
+    <view class="v4-plaque" wx:if="{{moduleConfig}}">
+      <view class="v4-plaque-main">
+        <text class="v4-plaque-eyebrow">{{moduleConfig.summary}}</text>
+        <text class="v4-plaque-title">{{moduleConfig.title}}</text>
+      </view>
+    </view>
+
+    <view class="v4-underline-tabs" wx:if="{{tabs.length}}" role="tablist">
+      <view
+        wx:for="{{tabs}}"
+        wx:key="key"
+        wx:for-item="tab"
+        data-key="{{tab.key}}"
+        bindtap="switchTab"
+        class="v4-underline-tab {{activeTabKey === tab.key ? 'v4-underline-tab--active' : ''}}"
+        role="tab"
+        aria-selected="{{activeTabKey === tab.key}}"
+      >{{tab.label}}</view>
+    </view>
+
+    <view class="social_v4_state" wx:if="{{loading && !activeItems.length}}">
+      <i class="weui-loading"></i>
+      <text>{{t.loading}}</text>
+    </view>
+
+    <view class="v4-empty-wrap" wx:elif="{{loadFailed && !activeItems.length}}">
+      <empty-state category="error">
+        <text class="v4-empty-title">{{t.loadFailedTitle}}</text>
+        <text class="v4-empty-desc">{{loadErrorText || t.loadFailedHint}}</text>
+        <view
+          class="v4-btn-ghost"
+          hover-class="v4-btn-ghost--active"
+          bindtap="retryLoad"
+        >{{t.retry}}</view>
+      </empty-state>
+    </view>
+
+    <view class="v4-empty-wrap" wx:elif="{{!loading && activeItems.length === 0}}">
+      <empty-state category="community">
+        <text class="v4-empty-title">{{t.emptyTitle}}</text>
+        <text class="v4-empty-desc">{{t.emptySummaryCenter}}</text>
+      </empty-state>
+    </view>
+
+    <block wx:else>
+      <view
+        class="social_v4_retry_banner"
+        wx:if="{{!loading && loadFailed && activeItems.length}}"
+        role="alert"
+      >
+        <text class="social_v4_retry_text">{{loadErrorText || t.loadFailedTitle}}</text>
+        <view
+          class="social_v4_retry_btn"
+          hover-class="social_v4_retry_btn--active"
+          bindtap="retryLoad"
+          role="button"
+        >{{t.retry}}</view>
+      </view>
+
+      <view class="social_v4_picks" wx:if="{{moduleId === 'dating' && (activeTabKey === 'received' || activeTabKey === 'sent')}}">
+        <block wx:for="{{activeItems}}" wx:key="id" wx:for-item="item">
+          <view wx:if="{{activeTabKey === 'received'}}" class="ds-card social_v4_pick_card">
+            <view class="social_v4_pick_head">
+              <text class="social_v4_center_title">{{item.title}}</text>
+              <text class="social_v4_center_time tabular-num" wx:if="{{item.subtitle}}">{{item.subtitle}}</text>
+            </view>
+            <text class="social_v4_center_sub" wx:if="{{item.summary}}">{{item.summary}}</text>
+            <view class="social_v4_center_actions" wx:if="{{item.actions.length}}">
+              <view
+                wx:for="{{item.actions}}"
+                wx:key="id"
+                wx:for-item="actionItem"
+                class="social_v4_action_pill {{actionItem.id === 'acceptPick' ? 'social_v4_action_pill--primary' : ''}}"
+                hover-class="social_v4_action_pill--active"
+                data-id="{{item.id}}"
+                data-action="{{actionItem.id}}"
+                bindtap="handleAction"
+                role="button"
+              >{{actionItem.label}}</view>
+            </view>
+          </view>
+
+          <view wx:else class="ds-card social_v4_pick_card">
+            <view class="social_v4_pick_head">
+              <text class="social_v4_center_title">{{item.title}}</text>
+              <text class="social_v4_center_time tabular-num" wx:if="{{item.subtitle}}">{{item.subtitle}}</text>
+            </view>
+            <text class="social_v4_center_sub" wx:if="{{item.summary}}">{{item.summary}}</text>
+            <view class="social_v4_contact_list" wx:if="{{item.qq || item.wechat}}">
+              <view class="social_v4_contact_line" wx:if="{{item.qq}}">
+                <text class="social_v4_contact_text tabular-num">{{t.contactQQ}}{{item.qq}}</text>
+                <view
+                  class="social_v4_action_pill"
+                  hover-class="social_v4_action_pill--active"
+                  data-value="{{item.qq}}"
+                  bindtap="copyValue"
+                  role="button"
+                >{{t.copy}}</view>
+              </view>
+              <view class="social_v4_contact_line" wx:if="{{item.wechat}}">
+                <text class="social_v4_contact_text">{{t.contactWechat}}{{item.wechat}}</text>
+                <view
+                  class="social_v4_action_pill"
+                  hover-class="social_v4_action_pill--active"
+                  data-value="{{item.wechat}}"
+                  bindtap="copyValue"
+                  role="button"
+                >{{t.copy}}</view>
+              </view>
+            </view>
+            <text class="v4-fine social_v4_pending_note" wx:else>{{t.contactPending}}</text>
+          </view>
+        </block>
+      </view>
+
+      <view class="ds-list" wx:else>
+        <view
+          wx:for="{{activeItems}}"
+          wx:key="id"
+          wx:for-item="item"
+          data-id="{{item.id}}"
+          data-index="{{index}}"
+          bindtap="openDetail"
+          class="ds-list-row social_v4_center_row"
+          hover-class="{{item.canOpenDetail ? 'ds-list-row--active' : ''}}"
+        >
+          <image
+            wx:if="{{item.cover}}"
+            class="social_v4_center_cover"
+            src="{{item.cover}}"
+            mode="aspectFill"
+          ></image>
+          <view class="social_v4_center_main">
+            <text class="social_v4_center_title">{{item.title}}</text>
+            <text
+              class="social_v4_center_sub {{moduleId === 'secret' || moduleId === 'express' ? 'ds-serif' : ''}}"
+              wx:if="{{item.summary}}"
+            >{{item.summary}}</text>
+            <text class="social_v4_center_time tabular-num" wx:if="{{item.subtitle}}">{{item.subtitle}}</text>
+            <view class="social_v4_center_actions" wx:if="{{item.actions.length}}">
+              <view
+                wx:for="{{item.actions}}"
+                wx:key="id"
+                wx:for-item="actionItem"
+                class="social_v4_action_pill"
+                hover-class="social_v4_action_pill--active"
+                data-id="{{item.id}}"
+                data-action="{{actionItem.id}}"
+                catchtap="handleAction"
+                role="button"
+              >{{actionItem.label}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view
+        class="social_v4_state social_v4_more"
+        wx:if="{{loadMoreFailed && hasMore}}"
+        bindtap="loadMoreCenter"
+      >
+        <text>{{t.loadMoreFailed}}</text>
+      </view>
+      <view class="social_v4_state social_v4_more" wx:elif="{{hasMore}}" bindtap="loadMoreCenter">
+        <text wx:if="{{!loadingMore}}">{{t.loadMore}}</text>
+        <view wx:else class="social_v4_more_loading">
+          <i class="weui-loading"></i>
+          <text>{{t.loadingMore}}</text>
+        </view>
+      </view>
+      <view class="social_v4_state" wx:elif="{{!hasMore && activeItems.length > 0}}">
         <text>{{t.noMore}}</text>
       </view>
     </block>

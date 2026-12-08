@@ -1103,7 +1103,9 @@
       "share": "공유",
       "copyContact": "연락처 복사",
       "copiedToast": "연락처를 복사했습니다",
-      "loadFailedTitle": "상세 정보를 불러오지 못했습니다"
+      "loadFailedTitle": "상세 정보를 불러오지 못했습니다",
+      "noComments": "아직 댓글이 없습니다. 첫 댓글을 남겨 보세요.",
+      "commentsLoadFailed": "댓글을 불러오지 못했습니다. 다시 시도해 주세요."
     },
     "publish": {
       "basicInfo": "기본 정보",

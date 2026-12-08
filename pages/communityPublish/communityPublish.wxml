@@ -1,4 +1,4 @@
-<view class="page__bd publish_page {{moduleId === 'delivery' ? 'v4-page delivery-v4' : (moduleId === 'marketplace' || moduleId === 'lostandfound' ? 'v4-page trade-v4' : '')}} {{themeClass}}" style="{{fontStyle}}">
+<view class="page__bd publish_page {{moduleId === 'delivery' ? 'v4-page delivery-v4' : (moduleId === 'marketplace' || moduleId === 'lostandfound' ? 'v4-page trade-v4' : (moduleId === 'topic' || moduleId === 'express' || moduleId === 'secret' || moduleId === 'dating' || moduleId === 'photograph' ? 'v4-page social-v4' : ''))}} {{themeClass}}" style="{{fontStyle}}">
   <block wx:if="{{moduleId === 'delivery'}}">
     <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
 
@@ -477,6 +477,425 @@
         >{{isEditMode ? t.saveChanges : t.submitPublish}}</button>
       </view>
     </block>
+  </block>
+
+  <block wx:elif="{{moduleId === 'topic' || moduleId === 'express' || moduleId === 'secret' || moduleId === 'dating' || moduleId === 'photograph'}}">
+    <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
+
+    <view class="v4-plaque" wx:if="{{moduleConfig}}">
+      <view class="v4-plaque-main">
+        <text class="v4-plaque-eyebrow">{{moduleConfig.title}}</text>
+        <text class="v4-plaque-title">{{t.pageTitle || moduleConfig.title}}</text>
+        <text class="v4-fine social_v4_publish_summary">{{isEditMode ? t.editHeroSummary : moduleConfig.summary}}</text>
+      </view>
+    </view>
+
+    <view class="v4-form">
+      <block wx:if="{{moduleId === 'topic'}}">
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.topicKeyword}}</text>
+          <view class="v4-field">
+            <input
+              class="v4-field-input"
+              placeholder="{{t.topicKeyword}}"
+              placeholder-class="input-placeholder"
+              maxlength="15"
+              value="{{form.topic}}"
+              data-field="topic"
+              bindinput="setFieldValue"
+            />
+          </view>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.topicContent}}</text>
+          <view class="v4-field v4-field--textarea">
+            <textarea
+              class="v4-textarea"
+              placeholder="{{t.topicContent}}"
+              placeholder-class="input-placeholder"
+              maxlength="250"
+              value="{{form.content}}"
+              data-field="content"
+              bindinput="setFieldValue"
+            ></textarea>
+          </view>
+        </view>
+      </block>
+
+      <block wx:elif="{{moduleId === 'secret'}}">
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.theme}}</text>
+          <picker
+            range="{{secretThemeOptions}}"
+            range-key="label"
+            value="{{secretThemeIndex}}"
+            data-field="secretThemeIndex"
+            bindchange="handlePickerChange"
+          >
+            <view class="v4-field social_v4_picker_field">
+              <text class="social_v4_picker_text">{{secretThemeOptions[secretThemeIndex].label}}</text>
+              <text class="social_v4_picker_caret">▾</text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.contentType}}</text>
+          <view class="v4-seg social_v4_mode_seg" role="radiogroup">
+            <view
+              wx:for="{{secretTypeOptions}}"
+              wx:key="value"
+              wx:for-item="typeItem"
+              data-index="{{index}}"
+              bindtap="selectSecretType"
+              class="v4-seg-pill {{secretTypeIndex === index ? 'v4-seg-pill--active' : ''}}"
+              role="radio"
+              aria-checked="{{secretTypeIndex === index}}"
+            >{{typeItem.label}}</view>
+          </view>
+        </view>
+
+        <view class="v4-field-group">
+          <view class="v4-field social_v4_switch_field">
+            <text class="social_v4_picker_text">{{t.autoDelete24h}}</text>
+            <switch
+              checked="{{secretDeleteAfter24Hours}}"
+              color="{{themeColor || '#2F6B4F'}}"
+              bindchange="handleSecretTimerChange"
+            />
+          </view>
+        </view>
+
+        <view class="v4-field-group" wx:if="{{secretTypeIndex === 0}}">
+          <text class="v4-field-label">{{t.secretPlaceholder}}</text>
+          <view class="v4-field v4-field--textarea">
+            <textarea
+              class="v4-textarea"
+              placeholder="{{t.secretPlaceholder}}"
+              placeholder-class="input-placeholder"
+              maxlength="100"
+              value="{{form.content}}"
+              data-field="content"
+              bindinput="setFieldValue"
+            ></textarea>
+          </view>
+        </view>
+
+        <view class="social_v4_voice_panel" wx:if="{{secretTypeIndex === 1}}">
+          <button class="v4-btn" type="primary" wx:if="{{!recording}}" bindtap="startSecretRecord">{{t.startRecording}}</button>
+          <button class="v4-btn" type="warn" wx:if="{{recording}}" bindtap="stopSecretRecord">{{t.stopRecording}}</button>
+          <text class="v4-fine" wx:if="{{voiceFile}}">{{t.recordedDuration}}</text>
+          <button class="v4-btn v4-btn-secondary" wx:if="{{voiceFile}}" bindtap="toggleSecretVoicePreview">{{voicePlaying ? t.stopPreview : t.previewVoice}}</button>
+        </view>
+      </block>
+
+      <block wx:elif="{{moduleId === 'express'}}">
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.yourNickname}}</text>
+          <view class="v4-field">
+            <input
+              class="v4-field-input"
+              placeholder="{{t.yourNickname}}"
+              placeholder-class="input-placeholder"
+              maxlength="10"
+              value="{{form.nickname}}"
+              data-field="nickname"
+              bindinput="setFieldValue"
+            />
+          </view>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.yourRealname}}</text>
+          <view class="v4-field">
+            <input
+              class="v4-field-input"
+              placeholder="{{t.yourRealname}}"
+              placeholder-class="input-placeholder"
+              maxlength="10"
+              value="{{form.realname}}"
+              data-field="realname"
+              bindinput="setFieldValue"
+            />
+          </view>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.yourGender}}</text>
+          <picker
+            range="{{expressGenderOptions}}"
+            range-key="label"
+            value="{{expressSelfGenderIndex}}"
+            data-field="expressSelfGenderIndex"
+            bindchange="handlePickerChange"
+          >
+            <view class="v4-field social_v4_picker_field">
+              <text class="social_v4_picker_text">{{expressGenderOptions[expressSelfGenderIndex].label}}</text>
+              <text class="social_v4_picker_caret">▾</text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.targetName}}</text>
+          <view class="v4-field">
+            <input
+              class="v4-field-input"
+              placeholder="{{t.targetName}}"
+              placeholder-class="input-placeholder"
+              maxlength="10"
+              value="{{form.targetName}}"
+              data-field="targetName"
+              bindinput="setFieldValue"
+            />
+          </view>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.targetGender}}</text>
+          <picker
+            range="{{expressGenderOptions}}"
+            range-key="label"
+            value="{{expressTargetGenderIndex}}"
+            data-field="expressTargetGenderIndex"
+            bindchange="handlePickerChange"
+          >
+            <view class="v4-field social_v4_picker_field">
+              <text class="social_v4_picker_text">{{expressGenderOptions[expressTargetGenderIndex].label}}</text>
+              <text class="social_v4_picker_caret">▾</text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.confessionContent}}</text>
+          <view class="v4-field v4-field--textarea">
+            <textarea
+              class="v4-textarea"
+              placeholder="{{t.confessionContent}}"
+              placeholder-class="input-placeholder"
+              maxlength="250"
+              value="{{form.content}}"
+              data-field="content"
+              bindinput="setFieldValue"
+            ></textarea>
+          </view>
+        </view>
+      </block>
+
+      <block wx:elif="{{moduleId === 'dating'}}">
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.displayArea}}</text>
+          <view class="v4-seg social_v4_mode_seg" role="radiogroup">
+            <view
+              wx:for="{{datingAreaOptions}}"
+              wx:key="value"
+              wx:for-item="areaItem"
+              data-index="{{index}}"
+              bindtap="selectDatingArea"
+              class="v4-seg-pill {{datingAreaIndex === index ? 'v4-seg-pill--active' : ''}}"
+              role="radio"
+              aria-checked="{{datingAreaIndex === index}}"
+            >{{areaItem.label}}</view>
+          </view>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.nickname}}</text>
+          <view class="v4-field">
+            <input
+              class="v4-field-input"
+              placeholder="{{t.nickname}}"
+              placeholder-class="input-placeholder"
+              maxlength="15"
+              value="{{form.nickname}}"
+              data-field="nickname"
+              bindinput="setFieldValue"
+            />
+          </view>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.grade}}</text>
+          <picker
+            range="{{datingGradeOptions}}"
+            range-key="label"
+            value="{{datingGradeIndex}}"
+            data-field="datingGradeIndex"
+            bindchange="handlePickerChange"
+          >
+            <view class="v4-field social_v4_picker_field">
+              <text class="social_v4_picker_text">{{datingGradeOptions[datingGradeIndex].label}}</text>
+              <text class="social_v4_picker_caret">▾</text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.major}}</text>
+          <view class="v4-field">
+            <input
+              class="v4-field-input"
+              placeholder="{{t.major}}"
+              placeholder-class="input-placeholder"
+              maxlength="12"
+              value="{{form.faculty}}"
+              data-field="faculty"
+              bindinput="setFieldValue"
+            />
+          </view>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.hometown}}</text>
+          <view class="v4-field">
+            <input
+              class="v4-field-input"
+              placeholder="{{t.hometown}}"
+              placeholder-class="input-placeholder"
+              maxlength="10"
+              value="{{form.hometown}}"
+              data-field="hometown"
+              bindinput="setFieldValue"
+            />
+          </view>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.qqOptional}}</text>
+          <view class="v4-field">
+            <input
+              class="v4-field-input tabular-num"
+              placeholder="{{t.qqOptional}}"
+              placeholder-class="input-placeholder"
+              maxlength="15"
+              value="{{form.qq}}"
+              data-field="qq"
+              bindinput="setFieldValue"
+            />
+          </view>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.wechatOptional}}</text>
+          <view class="v4-field">
+            <input
+              class="v4-field-input"
+              placeholder="{{t.wechatOptional}}"
+              placeholder-class="input-placeholder"
+              maxlength="20"
+              value="{{form.wechat}}"
+              data-field="wechat"
+              bindinput="setFieldValue"
+            />
+          </view>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.roommateIntro}}</text>
+          <view class="v4-field v4-field--textarea">
+            <textarea
+              class="v4-textarea"
+              placeholder="{{t.roommateIntro}}"
+              placeholder-class="input-placeholder"
+              maxlength="100"
+              value="{{form.content}}"
+              data-field="content"
+              bindinput="setFieldValue"
+            ></textarea>
+          </view>
+        </view>
+      </block>
+
+      <block wx:elif="{{moduleId === 'photograph'}}">
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.workType}}</text>
+          <view class="v4-seg social_v4_mode_seg" role="radiogroup">
+            <view
+              wx:for="{{photographTypeOptions}}"
+              wx:key="publishValue"
+              wx:for-item="photoType"
+              data-index="{{index}}"
+              bindtap="selectPhotographType"
+              class="v4-seg-pill {{photographTypeIndex === index ? 'v4-seg-pill--active' : ''}}"
+              role="radio"
+              aria-checked="{{photographTypeIndex === index}}"
+            >{{photoType.label}}</view>
+          </view>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.workTitle}}</text>
+          <view class="v4-field">
+            <input
+              class="v4-field-input"
+              placeholder="{{t.workTitle}}"
+              placeholder-class="input-placeholder"
+              maxlength="25"
+              value="{{form.title}}"
+              data-field="title"
+              bindinput="setFieldValue"
+            />
+          </view>
+        </view>
+
+        <view class="v4-field-group">
+          <text class="v4-field-label">{{t.shootingDesc}}</text>
+          <view class="v4-field v4-field--textarea">
+            <textarea
+              class="v4-textarea"
+              placeholder="{{t.shootingDesc}}"
+              placeholder-class="input-placeholder"
+              maxlength="50"
+              value="{{form.content}}"
+              data-field="content"
+              bindinput="setFieldValue"
+            ></textarea>
+          </view>
+        </view>
+      </block>
+
+      <view class="v4-field-group" wx:if="{{moduleId === 'topic' || moduleId === 'dating' || moduleId === 'photograph'}}">
+        <text class="v4-field-label">{{t.imageUpload}}</text>
+        <view class="social_v4_upload_grid">
+          <view wx:for="{{images}}" wx:key="path" wx:for-item="imageItem" class="social_v4_upload_item">
+            <image
+              class="social_v4_upload_preview"
+              src="{{imageItem.path}}"
+              mode="aspectFill"
+              data-index="{{index}}"
+              bindtap="previewUploadImage"
+            ></image>
+            <text
+              class="social_v4_upload_remove"
+              wx:if="{{!isEditMode}}"
+              data-index="{{index}}"
+              catchtap="removeImage"
+            >×</text>
+          </view>
+          <view
+            class="social_v4_upload_add"
+            hover-class="social_v4_upload_add--active"
+            wx:if="{{!isEditMode && images.length < imageLimit}}"
+            bindtap="chooseImages"
+            role="button"
+            aria-label="{{t.imageUpload}}"
+          >+</view>
+        </view>
+        <text class="v4-fine social_v4_upload_note" wx:if="{{moduleId === 'dating'}}">{{t.datingImageHint}}</text>
+      </view>
+    </view>
+
+    <view class="v4-actions">
+      <button
+        class="v4-btn"
+        type="primary"
+        loading="{{submitting}}"
+        disabled="{{pageLoading}}"
+        bindtap="submitPublish"
+      >{{t.submitPublish}}</button>
+    </view>
   </block>
 
   <block wx:else>

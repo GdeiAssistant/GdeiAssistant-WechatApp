@@ -253,6 +253,42 @@ Page({
     })
   },
 
+  selectDatingArea: function(event) {
+    const nextIndex = Number(event && event.currentTarget && event.currentTarget.dataset
+      ? event.currentTarget.dataset.index
+      : 0)
+    if (Number.isNaN(nextIndex) || nextIndex < 0 || nextIndex >= (this.data.datingAreaOptions || []).length) {
+      return
+    }
+    this.setData({
+      datingAreaIndex: nextIndex
+    })
+  },
+
+  selectPhotographType: function(event) {
+    const nextIndex = Number(event && event.currentTarget && event.currentTarget.dataset
+      ? event.currentTarget.dataset.index
+      : 0)
+    if (Number.isNaN(nextIndex) || nextIndex < 0 || nextIndex >= (this.data.photographTypeOptions || []).length) {
+      return
+    }
+    this.setData({
+      photographTypeIndex: nextIndex
+    })
+  },
+
+  selectSecretType: function(event) {
+    const nextIndex = Number(event && event.currentTarget && event.currentTarget.dataset
+      ? event.currentTarget.dataset.index
+      : 0)
+    if (Number.isNaN(nextIndex) || nextIndex < 0 || nextIndex >= (this.data.secretTypeOptions || []).length) {
+      return
+    }
+    this.setData({
+      secretTypeIndex: nextIndex
+    })
+  },
+
   previewUploadImage: function(event) {
     const index = Number(event && event.currentTarget && event.currentTarget.dataset
       ? event.currentTarget.dataset.index

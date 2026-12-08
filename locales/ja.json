@@ -1103,7 +1103,9 @@
       "share": "共有",
       "copyContact": "連絡先をコピー",
       "copiedToast": "連絡先をコピーしました",
-      "loadFailedTitle": "詳細の読み込みに失敗しました"
+      "loadFailedTitle": "詳細の読み込みに失敗しました",
+      "noComments": "まだコメントはありません。最初にコメントしてみましょう。",
+      "commentsLoadFailed": "コメントの読み込みに失敗しました。もう一度お試しください。"
     },
     "publish": {
       "basicInfo": "基本情報",

@@ -781,3 +781,374 @@
 .trade-v4 .trade_v4_retry_btn--active {
   opacity: 0.78;
 }
+
+/* Campus social (topic, express, secret, dating, photograph) v4 list styling */
+.social-v4.community-page {
+  padding: 20rpx 40rpx calc(176rpx + env(safe-area-inset-bottom));
+}
+
+.social-v4 .social_v4_stats {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+  padding: 24rpx 0;
+}
+
+.social-v4 .social_v4_stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  border-left: 1rpx solid var(--color-divider);
+}
+
+.social-v4 .social_v4_stat:first-child {
+  border-left: 0;
+}
+
+.social-v4 .social_v4_stat_val {
+  color: var(--color-text-primary);
+  font-size: calc(40rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.social-v4 .social_v4_stat_label {
+  margin-top: 4rpx;
+  color: var(--color-text-secondary);
+  font-size: calc(23rpx * var(--font-scale, 1));
+  line-height: 1.35;
+}
+
+.social-v4 .social_v4_search {
+  min-height: 84rpx;
+  padding: 10rpx 16rpx 10rpx 28rpx;
+  margin-bottom: 20rpx;
+}
+
+.social-v4 .social_v4_search_clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52rpx;
+  height: 52rpx;
+  color: var(--color-text-tertiary);
+  font-size: 36rpx;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.social-v4 .social_v4_search_btn {
+  padding: 10rpx 24rpx;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: calc(25rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.social-v4 .social_v4_search_btn--active {
+  opacity: 0.85;
+}
+
+.social-v4 .social_v4_retry_banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  margin: 16rpx 0 20rpx;
+  padding: 20rpx 24rpx;
+  border-radius: var(--radius-v4-field);
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger-ink);
+}
+
+.social-v4 .social_v4_retry_text {
+  flex: 1;
+  min-width: 0;
+  font-size: calc(26rpx * var(--font-scale, 1));
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.social-v4 .social_v4_retry_btn {
+  flex-shrink: 0;
+  padding: 10rpx 24rpx;
+  border-radius: var(--radius-full);
+  border: 1rpx solid var(--color-danger-ink);
+  color: var(--color-danger-ink);
+  font-size: calc(25rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.social-v4 .social_v4_retry_btn--active {
+  opacity: 0.78;
+}
+
+/* Topic hairline feed rows (v4-12) */
+.social-v4 .social_v4_topic_row {
+  align-items: flex-start;
+  padding: 26rpx 0;
+}
+
+.social-v4 .social_v4_topic_main {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+  min-width: 0;
+  flex: 1;
+}
+
+.social-v4 .social_v4_topic_head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.social-v4 .social_v4_topic_title {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-text-primary);
+  font-size: calc(30rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.social-v4 .social_v4_topic_body {
+  color: var(--color-text-primary);
+  font-size: calc(28rpx * var(--font-scale, 1));
+  line-height: 1.65;
+  word-break: break-word;
+}
+
+.social-v4 .social_v4_topic_cover {
+  display: block;
+  width: 100%;
+  height: 320rpx;
+  margin-top: 6rpx;
+  border-radius: 20rpx;
+  background-color: var(--color-surface-sunken);
+}
+
+/* Tree hole / confession wall flat surface notes (v4-17) */
+.social-v4 .social_v4_notes {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  margin-top: 12rpx;
+}
+
+.social-v4 .social_v4_note_card {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+  padding: 28rpx 32rpx;
+  border-radius: 28rpx;
+}
+
+.social-v4 .social_v4_note_card--active {
+  background-color: var(--color-surface-sunken);
+}
+
+.social-v4 .social_v4_note_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.social-v4 .social_v4_note_title {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-text-secondary);
+  font-size: calc(26rpx * var(--font-scale, 1));
+  font-weight: 500;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.social-v4 .social_v4_note_body {
+  color: var(--color-text-primary);
+  font-size: calc(32rpx * var(--font-scale, 1));
+  font-weight: 400;
+  line-height: 1.7;
+  word-break: break-word;
+}
+
+.social-v4 .social_v4_note_footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-top: 4rpx;
+}
+
+.social-v4 .social_v4_time {
+  color: var(--color-text-tertiary);
+  font-size: calc(23rpx * var(--font-scale, 1));
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+.social-v4 .social_v4_metrics {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  flex-shrink: 0;
+}
+
+.social-v4 .social_v4_metric {
+  color: var(--color-text-secondary);
+  font-size: calc(24rpx * var(--font-scale, 1));
+  line-height: 1.4;
+}
+
+/* Roommate match 2-column grid */
+.social-v4 .social_v4_dating_grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28rpx 24rpx;
+  margin-top: 20rpx;
+}
+
+.social-v4 .social_v4_dating_item {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  min-width: 0;
+}
+
+.social-v4 .social_v4_dating_item--active {
+  opacity: 0.85;
+}
+
+.social-v4 .social_v4_dating_cover {
+  display: block;
+  width: 100%;
+  height: 280rpx;
+  border-radius: 20rpx;
+  background-color: var(--color-surface-sunken);
+}
+
+.social-v4 .social_v4_dating_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8rpx;
+  margin-top: 4rpx;
+}
+
+.social-v4 .social_v4_dating_name {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-text-primary);
+  font-size: calc(28rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.social-v4 .social_v4_dating_meta {
+  color: var(--color-text-secondary);
+  font-size: calc(23rpx * var(--font-scale, 1));
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.social-v4 .social_v4_dating_summary {
+  color: var(--color-text-secondary);
+  font-size: calc(24rpx * var(--font-scale, 1));
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+/* Photograph editorial feed (v4-19) */
+.social-v4 .social_v4_photo_list {
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+  margin-top: 20rpx;
+}
+
+.social-v4 .social_v4_photo_item {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.social-v4 .social_v4_photo_item--active {
+  opacity: 0.88;
+}
+
+.social-v4 .social_v4_photo_cover {
+  display: block;
+  width: 100%;
+  height: 440rpx;
+  border-radius: 24rpx;
+  background-color: var(--color-surface-sunken);
+}
+
+.social-v4 .social_v4_photo_meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16rpx;
+  padding: 6rpx 4rpx 0;
+}
+
+.social-v4 .social_v4_photo_title {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-text-primary);
+  font-size: calc(30rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.social-v4 .social_v4_photo_stats {
+  color: var(--color-text-secondary);
+  font-size: calc(24rpx * var(--font-scale, 1));
+  line-height: 1.4;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.social-v4 .social_v4_photo_desc {
+  padding: 0 4rpx;
+  color: var(--color-text-secondary);
+  font-size: calc(26rpx * var(--font-scale, 1));
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.social-v4 .social_v4_state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  padding: 32rpx 0;
+  color: var(--color-text-secondary);
+  font-size: calc(26rpx * var(--font-scale, 1));
+}
+
+.social-v4 .social_v4_state--action {
+  color: var(--color-primary-ink);
+  font-weight: 600;
+}

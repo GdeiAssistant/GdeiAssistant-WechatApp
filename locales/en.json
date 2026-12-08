@@ -1103,7 +1103,9 @@
       "share": "Share",
       "copyContact": "Copy contact",
       "copiedToast": "Contact copied",
-      "loadFailedTitle": "Failed to load details"
+      "loadFailedTitle": "Failed to load details",
+      "noComments": "No comments yet. Be the first to reply.",
+      "commentsLoadFailed": "Failed to load comments. Please try again."
     },
     "publish": {
       "basicInfo": "Basic Info",
