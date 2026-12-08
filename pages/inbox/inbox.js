@@ -528,7 +528,10 @@ Page({
     }
 
     this._interactionMetaSeq = (this._interactionMetaSeq || 0) + 1
+    // Drop in-flight list responses: they may still carry unread items.
+    this._interactionSeq = (this._interactionSeq || 0) + 1
     this.setData({
+      interactionLoading: false,
       interactionUnreadCount: 0,
       interactionList: (this.data.interactionList || []).map(function (item) {
         return Object.assign({}, item, {
@@ -547,7 +550,8 @@ Page({
         }
         // Queries started while the write was pending may carry the old count.
         this._interactionMetaSeq = (this._interactionMetaSeq || 0) + 1
-        this.setData({ interactionUnreadCount: 0 })
+        this._interactionSeq = (this._interactionSeq || 0) + 1
+        this.setData({ interactionLoading: false, interactionUnreadCount: 0 })
         this.syncSharedUnreadBadge(0, this.data.directUnreadCount)
       })
       .catch(() => {

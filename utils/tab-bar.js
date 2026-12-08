@@ -12,6 +12,10 @@ function getMessagesUnread() {
   return latestMessagesUnread
 }
 
+function resetMessagesUnread() {
+  latestMessagesUnread = 0
+}
+
 function setMessagesUnread(count, page) {
   latestMessagesUnread = normalizeUnreadCount(count)
   if (!page || typeof page.getTabBar !== 'function') {
@@ -42,5 +46,6 @@ function syncTabBar(page, selected, options) {
 module.exports = {
   syncTabBar: syncTabBar,
   setMessagesUnread: setMessagesUnread,
-  getMessagesUnread: getMessagesUnread
+  getMessagesUnread: getMessagesUnread,
+  resetMessagesUnread: resetMessagesUnread
 }

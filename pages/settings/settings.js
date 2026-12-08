@@ -202,8 +202,19 @@ Page({
               patch[key] = responsePatch[key]
             }
           })
+          const local = Object.assign({}, localPatch)
+          if (patch.revokedAt) {
+            delete local.revokedAt
+          }
+          // Identity fields must not survive revoke/delete even if the refresh fails.
           this.setData({
-            campusCredential: Object.assign({}, this.data.campusCredential, patch, localPatch),
+            campusCredential: Object.assign(
+              {},
+              this.data.campusCredential,
+              { consentedAt: '', maskedCampusAccount: '', revokedAt: '' },
+              patch,
+              local
+            ),
             campusCredentialLoading: false
           })
         }
@@ -270,7 +281,12 @@ Page({
             return campusCredentialApi.revokeCampusCredentialConsent()
           },
           this.data.t.campusCredentialRevokeSuccess,
-          { hasActiveConsent: false, hasSavedCredential: false, quickAuthEnabled: false }
+          {
+            hasActiveConsent: false,
+            hasSavedCredential: false,
+            quickAuthEnabled: false,
+            revokedAt: new Date().toISOString()
+          }
         )
       }
     })
