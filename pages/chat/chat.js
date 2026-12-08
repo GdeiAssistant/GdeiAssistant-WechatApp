@@ -37,6 +37,7 @@ function formatTimeText(value) {
 Page({
   data: {
     themeClass: '',
+    fontStyle: '',
     t: {},
     conversationId: '',
     peerId: '',
@@ -45,11 +46,16 @@ Page({
     peerDisplayAvatar: '/image/default.png',
     messages: [],
     draft: '',
-    canSend: true,
+    canSend: false,
     imageMessagingEnabled: false,
     sendHint: '',
     hasMoreEarlier: false,
     earlierCursor: null,
+    bootstrapLoading: false,
+    loadFailed: false,
+    loadError: '',
+    earlierFailed: false,
+    earlierError: '',
     sending: false,
     scrollIntoView: '',
     errorMessage: null,
@@ -58,6 +64,8 @@ Page({
 
   _pageVisible: false,
   _pageEpoch: 0,
+  _bootstrapSeq: 0,
+  _earlierSeq: 0,
 
   refreshI18n: function () {
     this.setData({
@@ -74,7 +82,11 @@ Page({
         imageLoading: i18n.t('social.chat.imageLoading'),
         imageTooLarge: i18n.t('social.chat.imageTooLarge') + ' · ≤ 4096 px · ≤ 16 MP',
         imageTypeInvalid: i18n.t('social.chat.imageTypeInvalid'),
-        imageDisabled: i18n.t('social.chat.imageDisabled')
+        imageDisabled: i18n.t('social.chat.imageDisabled'),
+        empty: i18n.t('social.chat.empty'),
+        loadFailed: i18n.t('social.chat.loadFailed'),
+        loading: i18n.t('common.loading'),
+        retry: i18n.t('common.retry')
       }
     })
     if (this.data.conversation && this.data.conversation.peer) {
@@ -127,7 +139,15 @@ Page({
       ) {
         return
       }
-      const messages = resolved.map((item) => this.decorateMessage(item, this.data.selfId))
+      let finalList = resolved
+      if (config.keepLocalUnsent) {
+        // Read local state now: sends may have started or failed while images downloaded.
+        const unsent = (this.data.messages || []).filter(function (item) {
+          return !!item && !item.id && (item.status === 'pending' || item.status === 'failed')
+        })
+        finalList = socialUtils.mergeMessagesById([], unsent.concat(resolved))
+      }
+      const messages = finalList.map((item) => this.decorateMessage(item, this.data.selfId))
       let scrollIntoView = ''
       if (config.preserveFirstVisible && previousFirstKey) {
         scrollIntoView = 'msg-' + previousFirstKey
@@ -160,7 +180,17 @@ Page({
     return socialApi.createConversation(this.data.peerId)
   },
 
-  bindConversation: function (conversation) {
+  bindConversation: function (conversation, convSeq) {
+    if (convSeq !== undefined && convSeq !== this._convSeq) {
+      // A stale answer may only tighten permission, never relax it.
+      if (!conversation.canSend) {
+        this.setData({
+          canSend: false,
+          sendHint: socialUtils.permissionMessage(conversation.sendPermissionReason)
+        })
+      }
+      return Promise.resolve()
+    }
     const peer = conversation.peer || {}
     this.setData({
       conversationId: conversation.id,
@@ -172,7 +202,7 @@ Page({
     })
     this.refreshI18n()
     return socialAvatar.attachDisplayAvatar(peer).then((resolved) => {
-      if (!this._pageVisible) {
+      if (!this._pageVisible || (convSeq !== undefined && convSeq !== this._convSeq)) {
         return
       }
       this.setData({
@@ -182,40 +212,89 @@ Page({
     })
   },
 
+  nextConversationSeq: function () {
+    this._convSeq = (this._convSeq || 0) + 1
+    return this._convSeq
+  },
+
   loadBootstrap: function () {
+    const seq = (this._bootstrapSeq || 0) + 1
+    this._bootstrapSeq = seq
+    let convSeq
+    this.setData({
+      bootstrapLoading: true,
+      loadFailed: false,
+      loadError: ''
+    })
     return socialApi
       .getMe()
       .then((meResult) => {
-        if (!meResult.success) {
-          throw new Error(meResult.message)
+        if (seq !== this._bootstrapSeq || this._unloaded) {
+          return null
+        }
+        if (!meResult || !meResult.success) {
+          throw new Error((meResult && meResult.message) || i18n.t('social.chat.loadFailed'))
         }
         this.setData({ selfId: meResult.data.id })
+        convSeq = this.nextConversationSeq()
         return this.ensureConversation()
       })
       .then((result) => {
-        if (!result.success) {
-          throw new Error(result.message)
+        if (!result || seq !== this._bootstrapSeq || this._unloaded) {
+          return null
         }
-        return this.bindConversation(result.data).then(() => {
+        if (!result.success) {
+          throw new Error(result.message || i18n.t('social.chat.loadFailed'))
+        }
+        return this.bindConversation(result.data, convSeq).then(() => {
+          if (seq !== this._bootstrapSeq || this._unloaded) {
+            return null
+          }
           return socialApi.getMessages(result.data.id, { limit: 20 })
         })
       })
       .then((result) => {
+        if (!result || seq !== this._bootstrapSeq || this._unloaded) {
+          return
+        }
         if (!result.success) {
-          throw new Error(result.message)
+          throw new Error(result.message || i18n.t('social.chat.loadFailed'))
         }
         const page = socialUtils.normalizePage(result.data)
-        return this.setMessages(page.items).then(() => {
+        const merged = socialUtils.mergeMessagesById([], page.items)
+        return this.applyMessages(merged, { keepLocalUnsent: true }).then(() => {
+          if (seq !== this._bootstrapSeq || this._unloaded) {
+            return
+          }
           this.setData({
             hasMoreEarlier: page.hasMore,
-            earlierCursor: page.nextCursor
+            earlierCursor: page.nextCursor,
+            bootstrapLoading: false,
+            loadFailed: false,
+            loadError: ''
           })
           return this.markReadLatest()
         })
       })
       .catch((error) => {
-        pageUtils.showTopTips(this, error.message || socialUtils.permissionMessage(error.errorCode))
+        if (seq !== this._bootstrapSeq || this._unloaded) {
+          return
+        }
+        const message =
+          (error && error.message) ||
+          socialUtils.permissionMessage(error && error.errorCode) ||
+          i18n.t('social.chat.loadFailed')
+        this.setData({
+          bootstrapLoading: false,
+          loadFailed: true,
+          loadError: message
+        })
+        pageUtils.showTopTips(this, message)
       })
+  },
+
+  retryBootstrap: function () {
+    return this.loadBootstrap()
   },
 
   markReadLatest: function () {
@@ -250,9 +329,15 @@ Page({
       return
     }
     const epoch = this._pageEpoch
+    const seq = (this._earlierSeq || 0) + 1
+    this._earlierSeq = seq
     const token = auth.getSessionToken()
     const isCurrent = () =>
-      !this._unloaded && epoch === this._pageEpoch && token === auth.getSessionToken()
+      !this._unloaded &&
+      epoch === this._pageEpoch &&
+      seq === this._earlierSeq &&
+      token === auth.getSessionToken()
+    this.setData({ earlierFailed: false, earlierError: '' })
     socialApi
       .getMessages(this.data.conversationId, {
         beforeSeq: this.data.earlierCursor || (this.data.messages[0] && this.data.messages[0].seq),
@@ -260,21 +345,28 @@ Page({
       })
       .then((result) => {
         if (!isCurrent()) return
-        if (!result.success) {
-          throw new Error(result.message)
+        if (!result || !result.success) {
+          throw new Error((result && result.message) || i18n.t('social.chat.loadFailed'))
         }
         const page = socialUtils.normalizePage(result.data)
         return this.appendOrReplaceMessages(page.items, { preserveFirstVisible: true }).then(() => {
           if (!isCurrent()) return
           this.setData({
             hasMoreEarlier: page.hasMore,
-            earlierCursor: page.nextCursor
+            earlierCursor: page.nextCursor,
+            earlierFailed: false,
+            earlierError: ''
           })
         })
       })
       .catch((error) => {
         if (!isCurrent()) return
-        pageUtils.showTopTips(this, error.message)
+        const message = (error && error.message) || i18n.t('social.chat.loadFailed')
+        this.setData({
+          earlierFailed: true,
+          earlierError: message
+        })
+        pageUtils.showTopTips(this, message)
       })
   },
 
@@ -295,6 +387,7 @@ Page({
       return socialUtils.maxSeq(max, item.seq)
     }, '0')
 
+    const convSeq = this.nextConversationSeq()
     return Promise.all([
       socialApi.getConversation(this.data.conversationId),
       socialApi.getMessages(this.data.conversationId, {
@@ -309,7 +402,7 @@ Page({
         const conversationResult = results[0]
         const messagesResult = results[1]
         const chain = conversationResult.success
-          ? this.bindConversation(conversationResult.data)
+          ? this.bindConversation(conversationResult.data, convSeq)
           : Promise.resolve()
         return chain.then(() => {
           if (!messagesResult.success) {
@@ -334,6 +427,9 @@ Page({
   },
 
   sendWithClientId: function (clientMessageId, content) {
+    if (!this.data.canSend) {
+      return Promise.resolve()
+    }
     const conversationId = this.data.conversationId
     const selfId = this.data.selfId
     const local = this.decorateMessage(
@@ -415,7 +511,9 @@ Page({
       this._pageVisible &&
       epoch === this._pageEpoch &&
       imageSessionMatches(token)
-    if (!isCurrent() || !socialChatImage.canUseLocalFile(filePath)) return Promise.resolve()
+    if (!this.data.canSend || !isCurrent() || !socialChatImage.canUseLocalFile(filePath)) {
+      return Promise.resolve()
+    }
     const conversationId = this.data.conversationId
     const selfId = this.data.selfId
     const local = this.decorateMessage(
@@ -585,7 +683,7 @@ Page({
     const target = (this.data.messages || []).filter(function (item) {
       return item.clientMessageId === clientMessageId && item.status === 'failed'
     })[0]
-    if (!target || !target.clientMessageId || this.data.sending) {
+    if (!target || !target.clientMessageId || this.data.sending || !this.data.canSend) {
       return
     }
     if (socialUtils.isImageMessage(target)) {

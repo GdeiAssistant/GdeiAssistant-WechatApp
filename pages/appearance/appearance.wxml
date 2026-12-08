@@ -1,37 +1,79 @@
-<view class="page {{themeClass}}" style="{{fontStyle}}">
-  <view class="section-title">{{t.themeLabel}}</view>
-  <view class="option-list">
-    <view class="option-item" data-mode="system" bindtap="onThemeSelect">
-      <text>{{t.themeSystem}}</text>
-      <text class="check" wx:if="{{themeMode === 'system'}}">✓</text>
-    </view>
-    <view class="option-item" data-mode="light" bindtap="onThemeSelect">
-      <text>{{t.themeLight}}</text>
-      <text class="check" wx:if="{{themeMode === 'light'}}">✓</text>
-    </view>
-    <view class="option-item" data-mode="dark" bindtap="onThemeSelect">
-      <text>{{t.themeDark}}</text>
-      <text class="check" wx:if="{{themeMode === 'dark'}}">✓</text>
+<view class="v4-page appearance_v4_page {{themeClass}}" style="{{fontStyle}}">
+  <view class="v4-plaque">
+    <view class="v4-plaque-main">
+      <text class="v4-plaque-eyebrow">{{t.eyebrow}}</text>
+      <text class="v4-plaque-title">{{t.title}}</text>
     </view>
   </view>
 
-  <view class="section-title">{{t.fontLabel}}</view>
-  <view class="font-card">
-    <slider min="0" max="3" step="1" value="{{fontScaleStep}}" activeColor="{{themeColor || '#2F6B4F'}}" block-size="24" bindchange="onFontChange" />
-    <view class="font-labels">
+  <section-title title="{{t.themeLabel}}" />
+  <view class="appearance_v4_themes" role="radiogroup">
+    <view
+      class="appearance_v4_theme_card {{themeMode === 'system' ? 'appearance_v4_theme_card--active' : ''}}"
+      data-mode="system"
+      bindtap="onThemeSelect"
+      role="radio"
+      aria-checked="{{themeMode === 'system'}}"
+    >
+      <view class="appearance_v4_swatch appearance_v4_swatch--system"></view>
+      <text class="appearance_v4_theme_label">{{t.themeSystem}}</text>
+    </view>
+    <view
+      class="appearance_v4_theme_card {{themeMode === 'light' ? 'appearance_v4_theme_card--active' : ''}}"
+      data-mode="light"
+      bindtap="onThemeSelect"
+      role="radio"
+      aria-checked="{{themeMode === 'light'}}"
+    >
+      <view class="appearance_v4_swatch appearance_v4_swatch--light"></view>
+      <text class="appearance_v4_theme_label">{{t.themeLight}}</text>
+    </view>
+    <view
+      class="appearance_v4_theme_card {{themeMode === 'dark' ? 'appearance_v4_theme_card--active' : ''}}"
+      data-mode="dark"
+      bindtap="onThemeSelect"
+      role="radio"
+      aria-checked="{{themeMode === 'dark'}}"
+    >
+      <view class="appearance_v4_swatch appearance_v4_swatch--dark"></view>
+      <text class="appearance_v4_theme_label">{{t.themeDark}}</text>
+    </view>
+  </view>
+
+  <section-title title="{{t.fontLabel}}" />
+  <view class="appearance_v4_font">
+    <slider
+      min="0"
+      max="3"
+      step="1"
+      value="{{fontScaleStep}}"
+      activeColor="{{themeColor || '#2F6B4F'}}"
+      block-size="22"
+      bindchange="onFontChange"
+    />
+    <view class="appearance_v4_font_labels">
       <text>{{t.fontSmall}}</text>
       <text>{{t.fontStandard}}</text>
       <text>{{t.fontLarge}}</text>
       <text>{{t.fontXlarge}}</text>
     </view>
-    <text class="font-preview" style="font-size: {{fontScales[fontScaleStep] * 28}}rpx">{{t.fontPreview}}</text>
+    <text class="appearance_v4_preview" style="font-size: {{fontScales[fontScaleStep] * 28}}rpx">{{t.fontPreview}}</text>
   </view>
 
-  <view class="section-title">{{t.langLabel}}</view>
-  <view class="option-list">
-    <view class="option-item" wx:for="{{locales}}" wx:key="code" data-code="{{item.code}}" bindtap="onLocaleSelect">
-      <text>{{item.label}}</text>
-      <text class="check" wx:if="{{currentLocale === item.code}}">✓</text>
+  <section-title title="{{t.langLabel}}" />
+  <view class="ds-list" role="radiogroup">
+    <view
+      class="ds-list-row appearance_v4_lang_row"
+      hover-class="ds-list-row--active"
+      wx:for="{{locales}}"
+      wx:key="code"
+      data-code="{{item.code}}"
+      bindtap="onLocaleSelect"
+      role="radio"
+      aria-checked="{{currentLocale === item.code}}"
+    >
+      <text class="appearance_v4_lang_label">{{item.label}}</text>
+      <text class="appearance_v4_check" wx:if="{{currentLocale === item.code}}">✓</text>
     </view>
   </view>
 </view>

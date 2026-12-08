@@ -1,52 +1,36 @@
 @import "../../../common/lib/weui.wxss";
 
-.page {
-  min-height: 100vh;
-  padding-bottom: calc(48rpx + env(safe-area-inset-bottom));
-  box-sizing: border-box;
-  background: var(--color-bg-primary);
+.privacy_v4_page {
+  background-color: var(--color-bg-primary);
 }
 
-.page > .weui-cells {
-  margin-top: 24rpx;
-}
-
-.hint {
-  margin: 32rpx calc(var(--gutter) + 8rpx) 16rpx;
-  color: var(--color-text-secondary);
-  font-size: var(--font-meta);
-  line-height: 1.6;
-}
-
-.page > .hint + .weui-cells {
+.privacy_v4_hint {
   margin-top: 0;
+  margin-bottom: 24rpx;
 }
 
-.option {
+.privacy_v4_row {
+  align-items: center;
+  padding: 24rpx 0;
+}
+
+.privacy_v4_option {
+  flex: 1;
   min-width: 0;
-  padding: 4rpx 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
 }
 
-.option_title {
+.privacy_v4_title {
   color: var(--color-text-primary);
-  font-size: var(--font-body);
-  font-weight: 600;
+  font-size: calc(30rpx * var(--font-scale, 1));
+  font-weight: 500;
+  line-height: 1.4;
 }
 
-.option_desc {
-  margin-top: 6rpx;
-  color: var(--color-text-tertiary);
-  font-size: var(--font-meta);
+.privacy_v4_desc {
+  color: var(--color-text-secondary);
+  font-size: calc(25rpx * var(--font-scale, 1));
   line-height: 1.5;
-}
-
-/* Selected policy: a soft emerald pill next to the chevron. */
-.checked {
-  flex-shrink: 0;
-  padding: 4rpx 16rpx;
-  border-radius: var(--radius-full);
-  background: var(--color-primary-soft);
-  color: var(--color-primary-ink);
-  font-size: var(--font-caption);
-  font-weight: 600;
 }

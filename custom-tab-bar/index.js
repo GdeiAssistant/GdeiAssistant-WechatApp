@@ -1,10 +1,21 @@
 var i18n = require('../utils/i18n')
 var themeUtil = require('../utils/theme')
 
+function formatBadgeText(count) {
+  var numeric = Number(count)
+  if (!isFinite(numeric) || numeric <= 0) {
+    return ''
+  }
+  var floored = Math.floor(numeric)
+  return floored > 99 ? '99+' : String(floored)
+}
+
 Component({
   data: {
     themeClass: '',
     selected: 0,
+    messagesUnread: 0,
+    messagesBadgeText: '',
     list: [
       { pagePath: '/pages/index/index', icon: 'home', labelKey: 'home' },
       {
@@ -28,7 +39,7 @@ Component({
   },
 
   methods: {
-    // Called by tab pages on show so labels, theme and selection stay fresh.
+    // Called by tab pages on show so labels, theme, unread badge and selection stay fresh.
     update: function (options) {
       var themeClass = themeUtil.getThemeClass()
       var patch = {
@@ -41,6 +52,11 @@ Component({
       }
       if (options && typeof options.selected === 'number') {
         patch.selected = options.selected
+      }
+      if (options && typeof options.messagesUnread === 'number') {
+        var unread = Math.max(0, Math.floor(options.messagesUnread))
+        patch.messagesUnread = unread
+        patch.messagesBadgeText = formatBadgeText(unread)
       }
       this.setData(patch)
     },

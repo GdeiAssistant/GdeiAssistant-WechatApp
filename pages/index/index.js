@@ -1046,6 +1046,9 @@ Page({
           inboxUnreadCount: unreadCount,
           inboxBadgeText: formatInboxBadge(unreadCount)
         })
+        if (typeof tabBarUtil.setMessagesUnread === 'function') {
+          tabBarUtil.setMessagesUnread(unreadCount, this)
+        }
       })
       .catch(() => {
         this.setData({

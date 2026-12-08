@@ -1,26 +1,60 @@
-<view class="page__bd {{themeClass}}" style="{{fontStyle}}">
-  <view class="weui-toptips weui-toptips_warn" wx:if="{{errorMessage}}">{{errorMessage}}</view>
+<view class="v4-page settings_v4_page {{themeClass}}" style="{{fontStyle}}">
+  <view class="v4-alert" wx:if="{{errorMessage && !campusCredentialFailed}}">{{errorMessage}}</view>
+
+  <view class="v4-plaque">
+    <view class="v4-plaque-main">
+      <text class="v4-plaque-eyebrow">{{t.eyebrow}}</text>
+      <text class="v4-plaque-title">{{t.navTitle}}</text>
+    </view>
+  </view>
 
   <block wx:if="{{canUseDemoMode}}">
-    <view class="weui-cells__title">{{t.dataSourceTitle}}</view>
-    <view class="weui-cells weui-cells_after-title">
-      <view class="weui-cell weui-cell_switch">
-        <view class="weui-cell__bd">{{t.useMockData}}</view>
-        <view class="weui-cell__ft">
-          <switch checked="{{useMockData}}" color="{{themeColor || '#2F6B4F'}}" bindchange="handleDataSourceChange" />
-        </view>
+    <section-title title="{{t.dataSourceTitle}}" />
+    <view class="ds-list">
+      <view class="ds-list-row settings_v4_row">
+        <text class="settings_v4_label">{{t.useMockData}}</text>
+        <switch checked="{{useMockData}}" color="{{themeColor || '#2F6B4F'}}" bindchange="handleDataSourceChange" />
       </view>
-      <view class="weui-cell">
-        <view class="weui-cell__bd">{{t.currentMode}}</view>
-        <view class="weui-cell__ft">{{dataSourceLabel}}</view>
+      <view class="v4-kv-row">
+        <text class="v4-kv-label">{{t.currentMode}}</text>
+        <text class="v4-kv-value">{{dataSourceLabel}}</text>
       </view>
     </view>
-
-    <text wx:if="{{useMockData}}" class="mock_hint">{{mockCredentialsHint}}</text>
+    <text wx:if="{{useMockData}}" class="v4-fine mock_hint">{{mockCredentialsHint}}</text>
   </block>
 
-  <view class="weui-cells__title">{{t.campusCredentialTitle}}</view>
-  <view class="credential_summary">
+  <section-title title="{{t.preferencesSection}}" />
+  <view class="ds-list">
+    <view class="ds-list-row settings_v4_row" hover-class="ds-list-row--active" bindtap="openAppearance">
+      <text class="settings_v4_label">{{t.appearanceTitle}}</text>
+      <text class="v4-chevron" aria-hidden="true">›</text>
+    </view>
+  </view>
+
+  <section-title title="{{t.privacySection}}" />
+  <view class="ds-list">
+    <view class="ds-list-row settings_v4_row" hover-class="ds-list-row--active" bindtap="openDmPrivacy">
+      <text class="settings_v4_label">{{t.dmPrivacy}}</text>
+      <text class="v4-chevron" aria-hidden="true">›</text>
+    </view>
+    <view class="ds-list-row settings_v4_row" hover-class="ds-list-row--active" bindtap="openBlockList">
+      <text class="settings_v4_label">{{t.blockList}}</text>
+      <text class="v4-chevron" aria-hidden="true">›</text>
+    </view>
+  </view>
+
+  <section-title title="{{t.campusCredentialTitle}}" />
+  <view class="v4-retry-banner" wx:if="{{campusCredentialFailed}}">
+    <text class="v4-retry-banner-text">{{campusCredentialMessage || t.campusCredentialLoadFailed}}</text>
+    <view
+      class="v4-retry-btn"
+      hover-class="v4-retry-btn--active"
+      bindtap="retryCampusCredential"
+      role="button"
+    >{{t.retry}}</view>
+  </view>
+
+  <view class="ds-card credential_summary">
     <view class="credential_summary_item {{campusCredential.hasActiveConsent ? 'is_active' : ''}}">
       <text class="credential_summary_label">{{t.campusCredentialAuthStatus}}</text>
       <text class="credential_summary_value">{{campusCredential.hasActiveConsent ? t.campusCredentialAuthorized : t.campusCredentialUnauthorized}}</text>
@@ -35,37 +69,35 @@
     </view>
   </view>
 
-  <view class="weui-cells weui-cells_after-title">
-    <view class="weui-cell weui-cell_switch">
-      <view class="weui-cell__bd">
-        <view>{{t.campusCredentialQuickAuth}}</view>
-        <view class="credential_cell_note">{{campusCredential.quickAuthEnabled ? t.campusCredentialQuickAuthEnabled : t.campusCredentialQuickAuthDisabled}}</view>
+  <view class="ds-list">
+    <view class="ds-list-row settings_v4_row">
+      <view class="settings_v4_row_body">
+        <text class="settings_v4_label">{{t.campusCredentialQuickAuth}}</text>
+        <text class="credential_cell_note">{{campusCredential.quickAuthEnabled ? t.campusCredentialQuickAuthEnabled : t.campusCredentialQuickAuthDisabled}}</text>
       </view>
-      <view class="weui-cell__ft">
-        <switch
-          checked="{{campusCredential.quickAuthEnabled}}"
-          disabled="{{!campusCredential.hasSession || campusCredentialLoading || campusCredentialActionLoading || (!campusCredential.quickAuthEnabled && (!campusCredential.hasActiveConsent || !campusCredential.hasSavedCredential))}}"
-          color="{{themeColor || '#2F6B4F'}}"
-          bindchange="handleQuickAuthSwitch"
-        />
-      </view>
+      <switch
+        checked="{{campusCredential.quickAuthEnabled}}"
+        disabled="{{!campusCredential.hasSession || campusCredentialLoading || campusCredentialActionLoading || (!campusCredential.quickAuthEnabled && (!campusCredential.hasActiveConsent || !campusCredential.hasSavedCredential))}}"
+        color="{{themeColor || '#2F6B4F'}}"
+        bindchange="handleQuickAuthSwitch"
+      />
     </view>
-    <view class="weui-cell">
-      <view class="weui-cell__bd">{{t.campusCredentialConsentedAt}}</view>
-      <view class="weui-cell__ft">{{campusCredential.consentedAt || '-'}}</view>
+    <view class="v4-kv-row">
+      <text class="v4-kv-label">{{t.campusCredentialConsentedAt}}</text>
+      <text class="v4-kv-value tabular-num">{{campusCredential.consentedAt || '-'}}</text>
     </view>
-    <view class="weui-cell" wx:if="{{campusCredential.revokedAt}}">
-      <view class="weui-cell__bd">{{t.campusCredentialRevokedAt}}</view>
-      <view class="weui-cell__ft">{{campusCredential.revokedAt}}</view>
+    <view class="v4-kv-row" wx:if="{{campusCredential.revokedAt}}">
+      <text class="v4-kv-label">{{t.campusCredentialRevokedAt}}</text>
+      <text class="v4-kv-value tabular-num">{{campusCredential.revokedAt}}</text>
     </view>
-    <view class="weui-cell" wx:if="{{campusCredential.maskedCampusAccount}}">
-      <view class="weui-cell__bd">{{t.campusCredentialAccount}}</view>
-      <view class="weui-cell__ft">{{campusCredential.maskedCampusAccount}}</view>
+    <view class="v4-kv-row" wx:if="{{campusCredential.maskedCampusAccount}}">
+      <text class="v4-kv-label">{{t.campusCredentialAccount}}</text>
+      <text class="v4-kv-value">{{campusCredential.maskedCampusAccount}}</text>
     </view>
   </view>
 
-  <view class="status_hint" wx:if="{{campusCredentialLoading}}">{{t.campusCredentialLoadingText}}</view>
-  <view class="status_hint" wx:if="{{!campusCredentialLoading && campusCredentialMessage}}">{{campusCredentialMessage}}</view>
+  <text class="v4-fine status_hint" wx:if="{{campusCredentialLoading}}">{{t.campusCredentialLoadingText}}</text>
+  <text class="v4-fine status_hint" wx:if="{{!campusCredentialLoading && !campusCredentialFailed && campusCredentialMessage}}">{{campusCredentialMessage}}</text>
 
   <view class="danger_title">{{t.campusCredentialDangerTitle}}</view>
   <view class="action_group">
@@ -86,28 +118,23 @@
     </button>
   </view>
 
-  <view class="weui-cells__title">{{t.privacySection}}</view>
-  <view class="weui-cells weui-cells_after-title">
-    <view class="weui-cell weui-cell_access" bindtap="openDmPrivacy">
-      <view class="weui-cell__bd">{{t.dmPrivacy}}</view>
-      <view class="weui-cell__ft"></view>
-    </view>
-    <view class="weui-cell weui-cell_access" bindtap="openBlockList">
-      <view class="weui-cell__bd">{{t.blockList}}</view>
-      <view class="weui-cell__ft"></view>
-    </view>
-  </view>
-
-  <view class="weui-cells__title">{{t.featureDisplayTitle}}</view>
+  <section-title title="{{t.featureDisplayTitle}}" />
   <block wx:for="{{featureSections}}" wx:key="id" wx:for-item="section">
     <view class="section_title">{{section.title}}</view>
-    <view class="weui-cells weui-cells_after-title">
-      <view wx:for="{{section.features}}" wx:key="id" wx:for-item="feature" class="weui-cell weui-cell_switch">
-        <view class="weui-cell__bd">{{feature.title}}</view>
-        <view class="weui-cell__ft">
-          <switch checked="{{feature.visible}}" color="{{themeColor || '#2F6B4F'}}" data-feature-id="{{feature.id}}" bindchange="handleFeatureSwitch" />
-        </view>
+    <view class="ds-list">
+      <view wx:for="{{section.features}}" wx:key="id" wx:for-item="feature" class="ds-list-row settings_v4_row">
+        <text class="settings_v4_label">{{feature.title}}</text>
+        <switch checked="{{feature.visible}}" color="{{themeColor || '#2F6B4F'}}" data-feature-id="{{feature.id}}" bindchange="handleFeatureSwitch" />
       </view>
     </view>
   </block>
+
+  <view class="settings_v4_logout_wrap" wx:if="{{campusCredential.hasSession}}">
+    <view
+      class="v4-btn-ghost v4-btn-ghost--kapok settings_v4_logout_btn"
+      hover-class="v4-btn-ghost--kapok-active"
+      bindtap="handleLogout"
+      role="button"
+    >{{t.logoutTitle}}</view>
+  </view>
 </view>

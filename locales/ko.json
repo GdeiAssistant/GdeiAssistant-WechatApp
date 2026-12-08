@@ -172,7 +172,8 @@
         "type": 4,
         "label": "학술 동향"
       }
-    ]
+    ],
+    "eyebrow": "뉴스 · 공지 · 소식"
   },
   "profilePage": {
     "navTitle": "마이페이지",
@@ -216,7 +217,8 @@
     "editNicknameTitle": "닉네임 변경",
     "editNicknamePlaceholder": "새 닉네임을 입력하세요",
     "facultyInvalid": "학과 옵션이 유효하지 않습니다. 새로고침 후 다시 시도하세요",
-    "shareTitle": "마이페이지"
+    "shareTitle": "마이페이지",
+    "accountSection": "계정"
   },
   "upload": {
     "readLocalFileFailed": "로컬 파일을 읽지 못했습니다",
@@ -309,7 +311,9 @@
     "campusCredentialActionFailed": "캠퍼스 자격정보 작업에 실패했습니다.",
     "featureDisplayTitle": "홈 모듈 표시 설정",
     "switchSuccess": "전환 완료",
-    "switchSuccessContent": "데이터 소스가 전환되었습니다. 다시 로그인해 주세요."
+    "switchSuccessContent": "데이터 소스가 전환되었습니다. 다시 로그인해 주세요.",
+    "eyebrow": "설정 · 계정 · 개인정보",
+    "preferencesSection": "환경설정"
   },
   "sparePage": {
     "navTitle": "빈 강의실 검색",
@@ -374,7 +378,8 @@
     "actionSent": "보냄",
     "actionReceived": "받음",
     "actionPosts": "내 게시물",
-    "actionNew": "새 소식"
+    "actionNew": "새 소식",
+    "eyebrow": "알림 · 소통 · 쪽지"
   },
   "appearance": {
     "title": "인터페이스 및 외관",
@@ -394,7 +399,8 @@
     },
     "language": {
       "label": "언어"
-    }
+    },
+    "eyebrow": "테마 · 글꼴 크기 · 언어"
   },
   "mock": {
     "credentialsHint": "Mock 계정: {{username}} / {{password}}"
@@ -1267,7 +1273,10 @@
       "navTitle": "쪽지",
       "empty": "쪽지 대화가 없습니다",
       "noMessage": "메시지 없음",
-      "imageMessage": "[이미지]"
+      "imageMessage": "[이미지]",
+      "eyebrow": "알림 · 소통 · 쪽지",
+      "openInbox": "받은 편지함",
+      "inboxDesc": "공지사항 및 소통 알림"
     },
     "chat": {
       "navTitle": "채팅",
@@ -1281,7 +1290,9 @@
       "imageDisabled": "이미지 쪽지가 아직 켜져 있지 않습니다",
       "pending": "보내는 중",
       "sent": "전송됨",
-      "failedRetry": "실패. 눌러서 재시도"
+      "failedRetry": "실패. 눌러서 재시도",
+      "empty": "아직 메시지가 없습니다",
+      "loadFailed": "메시지를 불러오지 못했습니다. 다시 시도해 주세요."
     },
     "privacy": {
       "navTitle": "누구에게 쪽지를 받을까요",

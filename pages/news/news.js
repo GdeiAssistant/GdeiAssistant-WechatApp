@@ -12,6 +12,7 @@ Page({
     themeUtil.applyTheme(this)
     this.refreshI18n()
   },
+
   data: {
     themeClass: '',
     fontStyle: '',
@@ -22,8 +23,12 @@ Page({
     currentPage: 1,
     finished: false,
     loading: false,
+    loadFailed: false,
+    loadError: '',
     errorMessage: null
   },
+
+  _loadSeq: 0,
 
   refreshI18n: function () {
     var tabs = i18n.t('info.newsTabs')
@@ -34,42 +39,80 @@ Page({
       tabs: tabs,
       t: {
         navTitle: i18n.t('info.navTitle'),
+        eyebrow: i18n.t('info.eyebrow'),
         loadingNews: i18n.t('info.loadingNews'),
         noMoreNews: i18n.t('info.noMoreNews'),
-        noNews: i18n.t('info.noNews')
+        noNews: i18n.t('info.noNews'),
+        loadNewsFailed: i18n.t('info.loadNewsFailed'),
+        retry: i18n.t('common.retry')
       }
     })
     wx.setNavigationBarTitle({ title: i18n.t('info.navTitle') })
   },
 
-  loadNews: function(pageNumber, reset) {
-    if (this.data.loading) {
+  loadNews: function (pageNumber, reset) {
+    if (!reset && this.data.loading) {
       return Promise.resolve()
     }
 
-    return pageUtils.runWithNavigationLoading(this, () => {
-      return infoApi.getNewsList(this.data.activeType, (pageNumber - 1) * PAGE_SIZE, PAGE_SIZE)
-    }, {
-      loadingKey: 'loading'
-    }).then((result) => {
-      if (!result.success) {
-        throw new Error(result.message || i18n.t('info.loadNewsFailed'))
-      }
+    const seq = (this._loadSeq || 0) + 1
+    this._loadSeq = seq
+    const requestType = this.data.activeType
+    this.setData({ loading: true })
 
-      const nextList = Array.isArray(result.data) ? result.data : []
-      this.setData({
-        newsList: reset ? nextList : this.data.newsList.concat(nextList),
-        currentPage: pageNumber,
-        finished: nextList.length < PAGE_SIZE
+    return pageUtils
+      .runWithNavigationLoading(
+        this,
+        () => {
+          return infoApi.getNewsList(requestType, (pageNumber - 1) * PAGE_SIZE, PAGE_SIZE)
+        },
+        {
+          loadingKey: ''
+        }
+      )
+      .then((result) => {
+        if (seq !== this._loadSeq) {
+          return
+        }
+        if (!result || !result.success) {
+          throw new Error((result && result.message) || i18n.t('info.loadNewsFailed'))
+        }
+
+        const nextList = Array.isArray(result.data) ? result.data : []
+        this.setData({
+          newsList: reset ? nextList : this.data.newsList.concat(nextList),
+          currentPage: pageNumber,
+          finished: nextList.length < PAGE_SIZE,
+          loading: false,
+          loadFailed: false,
+          loadError: '',
+          errorMessage: null
+        })
       })
-    }).catch((error) => {
-      pageUtils.showTopTips(this, error.message)
-    }).finally(() => {
-      wx.stopPullDownRefresh()
-    })
+      .catch((error) => {
+        if (seq !== this._loadSeq) {
+          return
+        }
+        const message = (error && error.message) || i18n.t('info.loadNewsFailed')
+        this.setData({
+          loading: false,
+          loadFailed: true,
+          loadError: message
+        })
+        pageUtils.showTopTips(this, message)
+      })
+      .finally(() => {
+        if (typeof wx !== 'undefined' && typeof wx.stopPullDownRefresh === 'function') {
+          wx.stopPullDownRefresh()
+        }
+      })
   },
 
-  switchTab: function(event) {
+  retryLoad: function () {
+    return this.loadNews(1, true)
+  },
+
+  switchTab: function (event) {
     const nextType = Number(event.currentTarget.dataset.type)
     if (!nextType || nextType === this.data.activeType) {
       return
@@ -79,36 +122,41 @@ Page({
       activeType: nextType,
       newsList: [],
       currentPage: 1,
-      finished: false
+      finished: false,
+      loadFailed: false,
+      loadError: ''
     })
     this.loadNews(1, true)
   },
 
-  openNewsDetail: function(event) {
+  openNewsDetail: function (event) {
     const index = Number(event.currentTarget.dataset.index)
     const item = this.data.newsList[index]
     if (!item) {
       return
     }
 
-    wx.setStorageSync(storageKeys.newsDetailItem, Object.assign({}, item, {
-      navigationTitle: i18n.t('info.news')
-    }))
+    wx.setStorageSync(
+      storageKeys.newsDetailItem,
+      Object.assign({}, item, {
+        navigationTitle: i18n.t('info.news')
+      })
+    )
     wx.navigateTo({
       url: `/pages/newsDetail/newsDetail?mode=news&id=${encodeURIComponent(item.id)}`
     })
   },
 
-  onLoad: function() {
+  onLoad: function () {
     this.refreshI18n()
     this.loadNews(1, true)
   },
 
-  onPullDownRefresh: function() {
+  onPullDownRefresh: function () {
     this.loadNews(1, true)
   },
 
-  onReachBottom: function() {
+  onReachBottom: function () {
     if (this.data.finished || this.data.loading) {
       return
     }
@@ -116,7 +164,7 @@ Page({
     this.loadNews(this.data.currentPage + 1, false)
   },
 
-  onShareAppMessage: function() {
+  onShareAppMessage: function () {
     return {
       title: i18n.t('info.news'),
       path: '/pages/news/news'

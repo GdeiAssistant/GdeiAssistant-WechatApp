@@ -1,79 +1,99 @@
-.page {
-  min-height: 100vh;
-  padding-bottom: calc(48rpx + env(safe-area-inset-bottom));
-  box-sizing: border-box;
-  background: var(--color-bg-primary);
+.appearance_v4_page {
+  background-color: var(--color-bg-primary);
   color: var(--color-text-primary);
 }
 
-.section-title {
-  margin: 48rpx 0 0;
-  padding: 0 calc(var(--gutter) + 8rpx) 16rpx;
-  color: var(--color-text-secondary);
-  font-size: var(--font-meta);
+.appearance_v4_themes {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 8rpx;
+}
+
+.appearance_v4_theme_card {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  padding: 20rpx 12rpx;
+  border-radius: 24rpx;
+  border: 2rpx solid var(--color-border);
+  background-color: transparent;
+  color: var(--color-text-primary);
+  box-sizing: border-box;
+}
+
+.appearance_v4_theme_card--active {
+  border: 4rpx solid var(--color-primary);
+  color: var(--color-primary);
   font-weight: 600;
-  line-height: 1.4;
 }
 
-.option-list,
-.font-card {
-  margin: 0 var(--gutter);
-  border-radius: var(--radius-card);
+.appearance_v4_swatch {
+  width: 88rpx;
+  height: 56rpx;
+  border-radius: 12rpx;
   border: 1rpx solid var(--color-border);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
 }
 
-.option-item {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 104rpx;
-  box-sizing: border-box;
-  padding: 26rpx 32rpx;
-  color: var(--color-text-primary);
-  font-size: var(--font-body);
+.appearance_v4_swatch--system {
+  background: linear-gradient(135deg, #FBF4EC 50%, #15130F 50%);
 }
 
-.option-item + .option-item {
-  border-top: 1rpx solid var(--color-divider);
+.appearance_v4_swatch--light {
+  background-color: #FBF4EC;
 }
 
-/* Selected state: a filled emerald disc behind the check glyph. */
-.check {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40rpx;
-  height: 40rpx;
-  border-radius: 50%;
-  background: var(--color-fill-primary);
-  color: var(--color-on-fill-primary);
-  font-size: 24rpx;
-  font-weight: 700;
-  line-height: 1;
+.appearance_v4_swatch--dark {
+  background-color: #15130F;
 }
 
-.font-card {
-  padding: 24rpx 32rpx 32rpx;
+.appearance_v4_theme_label {
+  font-size: calc(26rpx * var(--font-scale, 1));
+  line-height: 1.35;
+  text-align: center;
 }
 
-.font-labels {
+.appearance_v4_font {
+  padding-top: 4rpx;
+}
+
+.appearance_v4_font_labels {
   display: flex;
   justify-content: space-between;
   margin-top: 4rpx;
-  color: var(--color-text-tertiary);
-  font-size: var(--font-caption);
+  color: var(--color-text-secondary);
+  font-size: calc(24rpx * var(--font-scale, 1));
 }
 
-.font-preview {
+.appearance_v4_preview {
   display: block;
-  margin-top: 28rpx;
-  padding: 28rpx;
-  border-radius: var(--radius-control);
-  background: var(--color-surface-sunken);
+  margin-top: 20rpx;
+  padding: 22rpx 26rpx;
+  border-radius: 20rpx;
+  background-color: var(--color-surface);
   color: var(--color-text-primary);
   line-height: 1.5;
+}
+
+.appearance_v4_lang_row {
+  justify-content: space-between;
+  padding: 26rpx 0;
+}
+
+.appearance_v4_lang_label {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-text-primary);
+  font-size: calc(30rpx * var(--font-scale, 1));
+  line-height: 1.4;
+}
+
+.appearance_v4_check {
+  color: var(--color-primary);
+  font-size: calc(32rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1;
+  flex-shrink: 0;
 }

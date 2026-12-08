@@ -1,3 +1,4 @@
+const auth = require('../../services/auth.js')
 const userApi = require('../../services/apis/user.js')
 const socialApi = require('../../services/apis/social.js')
 const uploadService = require('../../services/upload.js')
@@ -25,7 +26,6 @@ const {
   buildLocationRanges,
   buildLocationSelection,
   normalizeProfile,
-  createEmptyProfile,
   syncProfileLocationDisplay,
   applyProfilePatchToProfile,
   displayValue,
@@ -74,6 +74,13 @@ Page({
         updatingAvatar: i18n.t('profilePage.updatingAvatar'),
         savingProfile: i18n.t('profilePage.savingProfile'),
         accountInfo: i18n.t('profilePage.accountInfo'),
+        accountSection: i18n.t('profilePage.accountSection'),
+        appearanceTitle: i18n.t('appearance.title'),
+        settingsTitle: i18n.t('settingsPage.navTitle'),
+        logoutTitle: i18n.t('index.logoutTitle'),
+        logoutContent: i18n.t('index.logoutContent'),
+        retry: i18n.t('common.retry'),
+        loadProfileFailed: i18n.t('profilePage.loadProfileFailed'),
         nickname: i18n.t('profilePage.nickname'),
         birthday: i18n.t('profilePage.birthday'),
         faculty: i18n.t('profilePage.faculty'),
@@ -152,8 +159,11 @@ Page({
   },
   data: {
     themeClass: '',
+    fontStyle: '',
     t: {},
     loading: true,
+    loadFailed: false,
+    loadError: '',
     errorMessage: null,
     todayDate: '',
     profile: null,
@@ -269,18 +279,33 @@ Page({
     return this._saveQueue
   },
 
+  _loadSeq: 0,
+  _hasLoadedProfile: false,
+
   loadProfilePage: function() {
+    const seq = (this._loadSeq || 0) + 1
+    this._loadSeq = seq
+    if (!this._hasLoadedProfile) {
+      this.setData({ loading: true, loadFailed: false, loadError: '' })
+    }
     return pageUtils
-      .runWithNavigationLoading(this, function() {
-        return Promise.allSettled([
-          userApi.getAvatar(),
-          userApi.getProfile(),
-          fetchProfileOptions(),
-          socialApi.getMe(),
-          loadLocationRegions()
-        ])
-      })
+      .runWithNavigationLoading(
+        this,
+        function() {
+          return Promise.allSettled([
+            userApi.getAvatar(),
+            userApi.getProfile(),
+            fetchProfileOptions(),
+            socialApi.getMe(),
+            loadLocationRegions()
+          ])
+        },
+        { loadingKey: '' }
+      )
       .then((results) => {
+        if (seq !== this._loadSeq) {
+          return
+        }
         const avatarResult = results[0] && results[0].status === 'fulfilled' ? results[0].value : null
         const profileResult =
           results[1] && results[1].status === 'fulfilled' ? results[1].value : null
@@ -297,59 +322,88 @@ Page({
         }
         const locationTree = this.getLocationTree()
         const avatarValue = avatarResult && avatarResult.success ? avatarResult.data : ''
+        const profileSucceeded = !!(profileResult && profileResult.success)
         const profileErrorMessage =
-          profileResult && !profileResult.success
+          profileResult && !profileResult.success && profileResult.message
             ? profileResult.message
             : i18n.t('profilePage.loadProfileFailed')
-        const normalizedProfile =
-          profileResult && profileResult.success
-            ? normalizeProfile(profileResult.data, avatarValue, locationTree)
-            : createEmptyProfile(avatarValue, locationTree)
+
+        if (!profileSucceeded) {
+          this.setData({
+            loading: false,
+            loadFailed: true,
+            loadError: profileErrorMessage
+          })
+          pageUtils.showTopTips(this, profileErrorMessage)
+          return
+        }
+
+        const normalizedProfile = normalizeProfile(profileResult.data, avatarValue, locationTree)
         const facultyPicker = getFacultyPickerState()
+        this._hasLoadedProfile = true
 
         this.setData(
           Object.assign(
             {
               profile: normalizedProfile,
-              socialMe: socialResult && socialResult.success ? socialResult.data : null,
+              socialMe: socialResult && socialResult.success ? socialResult.data : this.data.socialMe,
               todayDate: buildTodayDate(),
               facultyOptions: facultyPicker.facultyOptions,
-              facultyDisplayOptions: facultyPicker.facultyDisplayOptions
+              facultyDisplayOptions: facultyPicker.facultyDisplayOptions,
+              loading: false,
+              loadFailed: false,
+              loadError: '',
+              errorMessage: null
             },
             buildEditableState(normalizedProfile, locationTree)
           )
         )
-
-        if (!profileResult || !profileResult.success) {
-          pageUtils.showTopTips(this, profileErrorMessage)
-        }
 
         if (!profileOptionsResult) {
           pageUtils.showTopTips(this, i18n.t('profilePage.optionsFallback'))
         }
       })
       .catch((error) => {
-        const locationTree = this.getLocationTree()
-        const fallbackProfile = createEmptyProfile('', locationTree)
-        const facultyPicker = getFacultyPickerState()
-        this.setData(
-          Object.assign(
-            {
-              profile: fallbackProfile,
-              todayDate: buildTodayDate(),
-              facultyOptions: facultyPicker.facultyOptions,
-              facultyDisplayOptions: facultyPicker.facultyDisplayOptions
-            },
-            buildEditableState(fallbackProfile, locationTree)
-          )
-        )
-        pageUtils.showTopTips(this, error.message)
-      })
-      .finally(() => {
+        if (seq !== this._loadSeq) {
+          return
+        }
+        const message = (error && error.message) || i18n.t('profilePage.loadProfileFailed')
         this.setData({
-          loading: false
+          loading: false,
+          loadFailed: true,
+          loadError: message
         })
+        pageUtils.showTopTips(this, message)
       })
+  },
+
+  retryLoad: function() {
+    return this.loadProfilePage()
+  },
+
+  openAppearance: function() {
+    wx.navigateTo({ url: '/pages/appearance/appearance' })
+  },
+
+  openSettings: function() {
+    wx.navigateTo({ url: '/pages/settings/settings' })
+  },
+
+  handleLogout: function() {
+    wx.showModal({
+      title: i18n.t('index.logoutTitle'),
+      content: i18n.t('index.logoutContent'),
+      success: (res) => {
+        if (!res.confirm) {
+          return
+        }
+        auth.logout().finally(() => {
+          wx.reLaunch({
+            url: '/pages/login/login'
+          })
+        })
+      }
+    })
   },
 
   openSocialEntry: function(event) {

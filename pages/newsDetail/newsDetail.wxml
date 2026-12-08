@@ -1,12 +1,34 @@
-<view class="page__bd {{themeClass}}" style="{{fontStyle}}">
-  <view class="weui-toptips weui-toptips_warn" wx:if="{{errorMessage}}">{{errorMessage}}</view>
-  <view class="container detail-loading" wx:if="{{loading && !newsItem}}">
-    <i class="weui-loading"></i>
-    <view>{{t.loadingDetail}}</view>
+<view class="v4-page notice_v4_page {{themeClass}}" style="{{fontStyle}}">
+  <view class="v4-retry-banner" wx:if="{{loadFailed && newsItem}}">
+    <text class="v4-retry-banner-text">{{loadError || t.loadFailed}}</text>
+    <view
+      class="v4-retry-btn"
+      hover-class="v4-retry-btn--active"
+      bindtap="retryLoad"
+      role="button"
+    >{{t.retry}}</view>
   </view>
-  <view class="container" wx:if="{{newsItem}}">
-    <view class="detail_title">{{newsItem.title}}</view>
-    <view class="detail_date">{{newsItem.publishDate || newsItem.publishTime}}</view>
-    <view class="detail_content">{{newsItem.content || t.noContent}}</view>
+
+  <view class="v4-loading-state" wx:if="{{loading && !newsItem}}">
+    <i class="weui-loading"></i>
+    <text>{{t.loadingDetail}}</text>
+  </view>
+
+  <view class="v4-empty-wrap" wx:if="{{!loading && loadFailed && !newsItem}}">
+    <empty-state category="error">
+      <text class="v4-empty-title">{{loadError || t.loadFailed}}</text>
+      <view
+        class="v4-btn-ghost"
+        hover-class="v4-btn-ghost--active"
+        bindtap="retryLoad"
+        role="button"
+      >{{t.retry}}</view>
+    </empty-state>
+  </view>
+
+  <view class="notice_v4_article" wx:if="{{newsItem}}">
+    <text class="notice_v4_meta tabular-num">{{newsItem.navigationTitle || (mode === 'announcement' ? t.announcement : t.news)}}{{newsItem.publishDate || newsItem.publishTime ? ' · ' + (newsItem.publishDate || newsItem.publishTime) : ''}}</text>
+    <text class="notice_v4_title ds-serif">{{newsItem.title}}</text>
+    <text class="notice_v4_content ds-serif">{{newsItem.content || t.noContent}}</text>
   </view>
 </view>

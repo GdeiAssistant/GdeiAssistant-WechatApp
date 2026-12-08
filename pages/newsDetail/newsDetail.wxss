@@ -1,39 +1,37 @@
 @import "../../common/lib/weui.wxss";
 
-.detail-loading {
-  align-items: flex-start;
-  margin: 48rpx var(--gutter) 0;
-  padding: 48rpx 32rpx;
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-  color: var(--color-text-secondary);
-  font-size: var(--font-meta);
+.notice_v4_page {
+  background-color: var(--color-bg-primary);
 }
 
-/* Article: reading column on the canvas, generous line height, meta line under the headline. */
-.detail_title {
-  padding: 48rpx var(--gutter) 0;
+.notice_v4_article {
+  display: flex;
+  flex-direction: column;
+  padding-top: 12rpx;
+}
+
+.notice_v4_meta {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: calc(26rpx * var(--font-scale, 1));
+  line-height: 1.45;
+}
+
+.notice_v4_title {
+  display: block;
+  margin: 14rpx 0 28rpx;
   color: var(--color-text-primary);
-  font-size: var(--font-size-display);
-  font-weight: 700;
-  line-height: 1.3;
+  font-size: calc(46rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.45;
   word-break: break-word;
 }
 
-.detail_date {
-  margin: 20rpx var(--gutter) 0;
-  padding-bottom: 32rpx;
-  border-bottom: 1rpx solid var(--color-divider);
-  color: var(--color-text-tertiary);
-  font-size: var(--font-meta);
-  font-variant-numeric: tabular-nums;
-}
-
-.detail_content {
-  padding: 32rpx var(--gutter) 64rpx;
+.notice_v4_content {
+  display: block;
+  color: var(--color-text-primary);
+  font-size: calc(32rpx * var(--font-scale, 1));
+  line-height: 1.85;
   white-space: pre-wrap;
   word-break: break-word;
-  color: var(--color-text-primary);
-  font-size: var(--font-body);
-  line-height: 1.85;
 }

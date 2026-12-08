@@ -1,48 +1,75 @@
-<view class="page__bd news_page {{themeClass}}" style="{{fontStyle}}">
-  <view class="weui-toptips weui-toptips_warn" wx:if="{{errorMessage}}">{{errorMessage}}</view>
+<view class="v4-page news_v4_page {{themeClass}}" style="{{fontStyle}}">
+  <view class="v4-plaque">
+    <view class="v4-plaque-main">
+      <text class="v4-plaque-eyebrow">{{t.eyebrow}}</text>
+      <text class="v4-plaque-title">{{t.navTitle}}</text>
+    </view>
+  </view>
 
-  <scroll-view scroll-x class="news_type_scroll" enable-flex>
-    <view class="news_type_row">
+  <scroll-view scroll-x class="news_v4_tabs_scroll" enable-flex wx:if="{{tabs.length}}">
+    <view class="v4-underline-tabs news_v4_tabs" role="tablist">
       <view
         wx:for="{{tabs}}"
         wx:key="type"
         wx:for-item="tab"
         data-type="{{tab.type}}"
         bindtap="switchTab"
-        class="news_type_item {{activeType === tab.type ? 'news_type_item_active' : ''}}"
-      >
-        {{tab.label}}
-      </view>
+        class="v4-underline-tab {{activeType === tab.type ? 'v4-underline-tab--active' : ''}}"
+        role="tab"
+        aria-selected="{{activeType === tab.type}}"
+      >{{tab.label}}</view>
     </view>
   </scroll-view>
 
-  <view class="section_card">
-    <view class="weui-cells news_cells" wx:if="{{newsList.length}}">
-      <view
-        wx:for="{{newsList}}"
-        wx:key="id"
-        wx:for-item="newsItem"
-        data-index="{{index}}"
-        bindtap="openNewsDetail"
-        class="weui-cell weui-cell_access"
-        hover-class="weui-cell_active"
-      >
-        <view class="weui-cell__bd">
-          <view class="news_title">{{newsItem.title}}</view>
-        </view>
-        <view class="weui-cell__ft news_date">{{newsItem.publishDate}}</view>
-      </view>
-    </view>
+  <view class="v4-retry-banner" wx:if="{{loadFailed && newsList.length}}">
+    <text class="v4-retry-banner-text">{{loadError || t.loadNewsFailed}}</text>
+    <view
+      class="v4-retry-btn"
+      hover-class="v4-retry-btn--active"
+      bindtap="retryLoad"
+      role="button"
+    >{{t.retry}}</view>
+  </view>
 
-    <view class="weui-loadmore" wx:if="{{loading}}">
-      <i class="weui-loading"></i>
-      <view class="weui-loadmore__tips">{{t.loadingNews}}</view>
+  <view class="ds-list" wx:if="{{newsList.length}}">
+    <view
+      wx:for="{{newsList}}"
+      wx:key="id"
+      wx:for-item="newsItem"
+      data-index="{{index}}"
+      bindtap="openNewsDetail"
+      class="ds-list-row news_v4_row"
+      hover-class="ds-list-row--active"
+    >
+      <view class="news_v4_body">
+        <text class="news_v4_title">{{newsItem.title}}</text>
+        <text class="news_v4_date tabular-num" wx:if="{{newsItem.publishDate}}">{{newsItem.publishDate}}</text>
+      </view>
+      <text class="v4-chevron" aria-hidden="true">›</text>
     </view>
-    <view class="weui-loadmore" wx:if="{{!loading && finished && newsList.length}}">
-      <view class="weui-loadmore__tips">{{t.noMoreNews}}</view>
-    </view>
-    <view class="weui-loadmore" wx:if="{{!loading && finished && !newsList.length}}">
-      <empty-state category="messages"><view class="weui-loadmore__tips">{{t.noNews}}</view></empty-state>
-    </view>
+  </view>
+
+  <view class="v4-loading-state" wx:if="{{loading}}">
+    <i class="weui-loading"></i>
+    <text>{{t.loadingNews}}</text>
+  </view>
+  <view class="v4-loading-state" wx:if="{{!loading && !loadFailed && finished && newsList.length}}">
+    <text>{{t.noMoreNews}}</text>
+  </view>
+  <view class="v4-empty-wrap" wx:if="{{!loading && loadFailed && !newsList.length}}">
+    <empty-state category="error">
+      <text class="v4-empty-title">{{loadError || t.loadNewsFailed}}</text>
+      <view
+        class="v4-btn-ghost"
+        hover-class="v4-btn-ghost--active"
+        bindtap="retryLoad"
+        role="button"
+      >{{t.retry}}</view>
+    </empty-state>
+  </view>
+  <view class="v4-empty-wrap" wx:if="{{!loading && !loadFailed && finished && !newsList.length}}">
+    <empty-state category="messages">
+      <text class="v4-empty-title">{{t.noNews}}</text>
+    </empty-state>
   </view>
 </view>

@@ -1,133 +1,227 @@
-<view class="page__bd inbox_page {{themeClass}}" style="{{fontStyle}}">
-  <view class="weui-toptips weui-toptips_warn" wx:if="{{errorMessage}}">{{errorMessage}}</view>
+<view class="v4-page inbox_v4_page {{themeClass}}" style="{{fontStyle}}">
+  <view class="v4-plaque">
+    <view class="v4-plaque-main">
+      <text class="v4-plaque-eyebrow">{{t.eyebrow}}</text>
+      <text class="v4-plaque-title">{{t.navTitle}}</text>
+    </view>
+    <view
+      class="v4-plaque-action"
+      hover-class="v4-plaque-action--active"
+      bindtap="openUserSearch"
+      role="button"
+    >{{t.searchUsers}}</view>
+  </view>
 
-  <view class="weui-navbar inbox_tabs">
+  <view class="v4-underline-tabs inbox_v4_tabs" role="tablist">
     <view
       wx:for="{{inboxTabs}}"
       wx:key="key"
       wx:for-item="tab"
       data-key="{{tab.key}}"
       bindtap="switchTab"
-      class="weui-navbar__item {{activeTab === tab.key ? 'weui-bar__item_on' : ''}}"
+      class="v4-underline-tab inbox_v4_tab {{activeTab === tab.key ? 'v4-underline-tab--active' : ''}}"
+      role="tab"
+      aria-selected="{{activeTab === tab.key}}"
     >
-      <view class="weui-navbar__title">{{tab.label}}</view>
+      <text>{{tab.label}}</text>
+      <text
+        class="v4-badge-dot inbox_v4_tab_badge"
+        wx:if="{{tab.key === 'direct' && directUnreadCount > 0}}"
+      >{{directUnreadCount > 99 ? '99+' : directUnreadCount}}</text>
+      <text
+        class="v4-badge-dot inbox_v4_tab_badge"
+        wx:if="{{tab.key === 'interaction' && interactionUnreadCount > 0}}"
+      >{{interactionUnreadCount > 99 ? '99+' : interactionUnreadCount}}</text>
     </view>
   </view>
 
   <block wx:if="{{activeTab === 'announcement'}}">
-    <view class="section_card">
-      <view class="weui-cells" wx:if="{{announcementList.length}}">
-        <view
-          wx:for="{{announcementList}}"
-          wx:key="id"
-          wx:for-item="announcementItem"
-          data-index="{{index}}"
-          bindtap="openAnnouncementDetail"
-          class="weui-cell weui-cell_access"
-          hover-class="weui-cell_active"
-        >
-          <view class="weui-cell__bd">
-            <view class="item_title">{{announcementItem.title}}</view>
-            <view class="item_summary">{{announcementItem.content}}</view>
-          </view>
-          <view class="weui-cell__ft item_date">{{announcementItem.publishDate}}</view>
-        </view>
-      </view>
+    <view class="v4-retry-banner" wx:if="{{announcementFailed && announcementList.length}}">
+      <text class="v4-retry-banner-text">{{announcementError || t.loadFailed}}</text>
+      <view
+        class="v4-retry-btn"
+        hover-class="v4-retry-btn--active"
+        bindtap="retryAnnouncement"
+        role="button"
+      >{{t.retry}}</view>
+    </view>
 
-      <view class="weui-loadmore" wx:if="{{announcementLoading}}">
-        <i class="weui-loading"></i>
-        <view class="weui-loadmore__tips">{{t.loadingAnnouncement}}</view>
+    <view class="ds-list" wx:if="{{announcementList.length}}">
+      <view
+        wx:for="{{announcementList}}"
+        wx:key="id"
+        wx:for-item="announcementItem"
+        data-index="{{index}}"
+        bindtap="openAnnouncementDetail"
+        class="ds-list-row inbox_v4_row"
+        hover-class="ds-list-row--active"
+      >
+        <view class="inbox_v4_icon_box">
+          <image class="inbox_v4_icon_img" src="/image/mono/inbox.png" mode="aspectFit" />
+        </view>
+        <view class="inbox_v4_body">
+          <text class="inbox_v4_title">{{announcementItem.title}}</text>
+          <text class="inbox_v4_summary" wx:if="{{announcementItem.content}}">{{announcementItem.content}}</text>
+        </view>
+        <text class="inbox_v4_date tabular-num">{{announcementItem.publishDate}}</text>
       </view>
-      <view class="weui-loadmore" wx:if="{{!announcementLoading && announcementFinished && announcementList.length}}">
-        <view class="weui-loadmore__tips">{{t.noMoreAnnouncement}}</view>
-      </view>
-      <view class="weui-loadmore" wx:if="{{!announcementLoading && announcementFinished && !announcementList.length}}">
-        <empty-state category="messages"><view class="weui-loadmore__tips">{{t.noAnnouncement}}</view></empty-state>
-      </view>
+    </view>
+
+    <view class="v4-loading-state" wx:if="{{announcementLoading}}">
+      <i class="weui-loading"></i>
+      <text>{{t.loadingAnnouncement}}</text>
+    </view>
+    <view class="v4-loading-state" wx:if="{{!announcementLoading && !announcementFailed && announcementFinished && announcementList.length}}">
+      <text>{{t.noMoreAnnouncement}}</text>
+    </view>
+    <view class="v4-empty-wrap" wx:if="{{!announcementLoading && announcementFailed && !announcementList.length}}">
+      <empty-state category="error">
+        <text class="v4-empty-title">{{announcementError || t.loadFailed}}</text>
+        <view
+          class="v4-btn-ghost"
+          hover-class="v4-btn-ghost--active"
+          bindtap="retryAnnouncement"
+          role="button"
+        >{{t.retry}}</view>
+      </empty-state>
+    </view>
+    <view class="v4-empty-wrap" wx:if="{{!announcementLoading && !announcementFailed && announcementFinished && !announcementList.length}}">
+      <empty-state category="messages">
+        <text class="v4-empty-title">{{t.noAnnouncement}}</text>
+      </empty-state>
     </view>
   </block>
 
   <block wx:elif="{{activeTab === 'direct'}}">
-    <view class="section_card">
-      <view class="interaction_meta">
-        <view class="meta_badge" wx:if="{{directUnreadCount}}">{{directUnreadCount}} {{t.unreadCount}}</view>
-        <view class="meta_badge" wx:else>{{t.openAllDirect}}</view>
-        <view class="meta_action" bindtap="openUserSearch">{{t.searchUsers}}</view>
+    <view class="inbox_v4_meta">
+      <text class="inbox_v4_meta_label" wx:if="{{directUnreadCount}}">{{directUnreadCount}} {{t.unreadCount}}</text>
+      <text class="inbox_v4_meta_label" wx:else>{{t.openAllDirect}}</text>
+      <view class="inbox_v4_meta_actions">
+        <text class="inbox_v4_meta_action" bindtap="openUserSearch">{{t.searchUsers}}</text>
+        <text class="inbox_v4_meta_action" bindtap="openConversationList">{{t.openAllDirect}}</text>
       </view>
+    </view>
 
-      <view class="interaction_list" wx:if="{{directList.length}}">
-        <view
-          wx:for="{{directList}}"
-          wx:key="id"
-          wx:for-item="conversationItem"
-          data-id="{{conversationItem.id}}"
-          data-peer="{{conversationItem.peer.id}}"
-          bindtap="openDirectConversation"
-          class="interaction_card"
-          hover-class="interaction_card_active"
-        >
-          <view class="interaction_header">
-            <view class="interaction_title">{{conversationItem.peer.nickname}}</view>
-            <view class="interaction_read {{conversationItem.unreadCount ? 'interaction_read_pending' : 'interaction_read_done'}}">
-              {{conversationItem.unreadCount || ''}}
-            </view>
+    <view class="v4-retry-banner" wx:if="{{directFailed && directList.length}}">
+      <text class="v4-retry-banner-text">{{directError || t.loadFailed}}</text>
+      <view
+        class="v4-retry-btn"
+        hover-class="v4-retry-btn--active"
+        bindtap="retryDirect"
+        role="button"
+      >{{t.retry}}</view>
+    </view>
+
+    <view class="ds-list" wx:if="{{directList.length}}">
+      <view
+        wx:for="{{directList}}"
+        wx:key="id"
+        wx:for-item="conversationItem"
+        data-id="{{conversationItem.id}}"
+        data-peer="{{conversationItem.peer.id}}"
+        bindtap="openDirectConversation"
+        class="ds-list-row inbox_v4_row"
+        hover-class="ds-list-row--active"
+      >
+        <view class="inbox_v4_avatar_wrap">
+          <view class="inbox_v4_icon_box">
+            <text class="inbox_v4_initial ds-serif">{{conversationItem.peer.nickname ? conversationItem.peer.nickname[0] : '·'}}</text>
           </view>
-          <view class="interaction_content">{{conversationItem.previewText}}</view>
-          <view class="interaction_time">{{conversationItem.updatedAtText}}</view>
+          <view class="v4-badge-dot inbox_v4_badge" wx:if="{{conversationItem.unreadCount > 0}}">{{conversationItem.unreadCount > 99 ? '99+' : conversationItem.unreadCount}}</view>
         </view>
+        <view class="inbox_v4_body">
+          <text class="inbox_v4_title">{{conversationItem.peer.nickname}}</text>
+          <text class="inbox_v4_summary">{{conversationItem.previewText}}</text>
+        </view>
+        <text class="inbox_v4_date tabular-num">{{conversationItem.updatedAtText}}</text>
       </view>
+    </view>
 
-      <view class="weui-loadmore" wx:if="{{directLoading}}">
-        <i class="weui-loading"></i>
-        <view class="weui-loadmore__tips">{{t.loadingDirect}}</view>
-      </view>
-      <view class="weui-loadmore" wx:if="{{!directLoading && !directList.length}}">
-        <view class="weui-loadmore__tips">{{t.noDirect}}</view>
-      </view>
-      <view class="meta_action direct_all" bindtap="openConversationList">{{t.openAllDirect}}</view>
+    <view class="v4-loading-state" wx:if="{{directLoading}}">
+      <i class="weui-loading"></i>
+      <text>{{t.loadingDirect}}</text>
+    </view>
+    <view class="v4-empty-wrap" wx:if="{{!directLoading && directFailed && !directList.length}}">
+      <empty-state category="error">
+        <text class="v4-empty-title">{{directError || t.loadFailed}}</text>
+        <view
+          class="v4-btn-ghost"
+          hover-class="v4-btn-ghost--active"
+          bindtap="retryDirect"
+          role="button"
+        >{{t.retry}}</view>
+      </empty-state>
+    </view>
+    <view class="v4-empty-wrap" wx:if="{{!directLoading && !directFailed && !directList.length}}">
+      <empty-state category="messages">
+        <text class="v4-empty-title">{{t.noDirect}}</text>
+      </empty-state>
     </view>
   </block>
 
   <block wx:else>
-    <view class="section_card">
-      <view class="interaction_meta" wx:if="{{interactionUnreadCount}}">
-        <view class="meta_badge">{{interactionUnreadCount}} {{t.unreadCount}}</view>
-        <view class="meta_action" bindtap="markAllInteractionRead">{{t.markAllRead}}</view>
-      </view>
+    <view class="inbox_v4_meta" wx:if="{{interactionUnreadCount}}">
+      <text class="inbox_v4_meta_label">{{interactionUnreadCount}} {{t.unreadCount}}</text>
+      <text class="inbox_v4_meta_action" bindtap="markAllInteractionRead">{{t.markAllRead}}</text>
+    </view>
 
-      <view class="interaction_list" wx:if="{{interactionList.length}}">
-        <view
-          wx:for="{{interactionList}}"
-          wx:key="id"
-          wx:for-item="messageItem"
-          data-index="{{index}}"
-          bindtap="openInteractionItem"
-          class="interaction_card"
-          hover-class="interaction_card_active"
-        >
-          <view class="interaction_header">
-            <view class="interaction_title">{{messageItem.title}}</view>
-            <view class="interaction_read {{messageItem.isRead ? 'interaction_read_done' : 'interaction_read_pending'}}">{{messageItem.readLabel}}</view>
+    <view class="v4-retry-banner" wx:if="{{interactionFailed && interactionList.length}}">
+      <text class="v4-retry-banner-text">{{interactionError || t.loadFailed}}</text>
+      <view
+        class="v4-retry-btn"
+        hover-class="v4-retry-btn--active"
+        bindtap="retryInteraction"
+        role="button"
+      >{{t.retry}}</view>
+    </view>
+
+    <view class="ds-list" wx:if="{{interactionList.length}}">
+      <view
+        wx:for="{{interactionList}}"
+        wx:key="id"
+        wx:for-item="messageItem"
+        data-index="{{index}}"
+        bindtap="openInteractionItem"
+        class="ds-list-row inbox_v4_interaction_row"
+        hover-class="ds-list-row--active"
+      >
+        <view class="inbox_v4_body">
+          <view class="inbox_v4_interaction_head">
+            <text class="inbox_v4_title">{{messageItem.title}}</text>
+            <text class="v4-pill-tag {{messageItem.isRead ? 'v4-pill-tag--muted' : ''}}">{{messageItem.readLabel}}</text>
           </view>
-          <view class="interaction_tags">
-            <text class="interaction_tag">{{messageItem.moduleLabel}}</text>
-            <text class="interaction_tag interaction_tag_secondary">{{messageItem.actionLabel}}</text>
+          <view class="inbox_v4_tags">
+            <text class="v4-pill-tag v4-pill-tag--muted">{{messageItem.moduleLabel}}</text>
+            <text class="v4-pill-tag v4-pill-tag--muted">{{messageItem.actionLabel}}</text>
           </view>
-          <view class="interaction_content">{{messageItem.content}}</view>
-          <view class="interaction_time">{{messageItem.createdAt}}</view>
+          <text class="inbox_v4_summary">{{messageItem.content}}</text>
+          <text class="inbox_v4_time tabular-num">{{messageItem.createdAt}}</text>
         </view>
       </view>
+    </view>
 
-      <view class="weui-loadmore" wx:if="{{interactionLoading}}">
-        <i class="weui-loading"></i>
-        <view class="weui-loadmore__tips">{{t.loadingInteraction}}</view>
-      </view>
-      <view class="weui-loadmore" wx:if="{{!interactionLoading && interactionFinished && interactionList.length}}">
-        <view class="weui-loadmore__tips">{{t.noMoreInteraction}}</view>
-      </view>
-      <view class="weui-loadmore" wx:if="{{!interactionLoading && interactionFinished && !interactionList.length}}">
-        <empty-state category="messages"><view class="weui-loadmore__tips">{{t.noInteraction}}</view></empty-state>
-      </view>
+    <view class="v4-loading-state" wx:if="{{interactionLoading}}">
+      <i class="weui-loading"></i>
+      <text>{{t.loadingInteraction}}</text>
+    </view>
+    <view class="v4-loading-state" wx:if="{{!interactionLoading && !interactionFailed && interactionFinished && interactionList.length}}">
+      <text>{{t.noMoreInteraction}}</text>
+    </view>
+    <view class="v4-empty-wrap" wx:if="{{!interactionLoading && interactionFailed && !interactionList.length}}">
+      <empty-state category="error">
+        <text class="v4-empty-title">{{interactionError || t.loadFailed}}</text>
+        <view
+          class="v4-btn-ghost"
+          hover-class="v4-btn-ghost--active"
+          bindtap="retryInteraction"
+          role="button"
+        >{{t.retry}}</view>
+      </empty-state>
+    </view>
+    <view class="v4-empty-wrap" wx:if="{{!interactionLoading && !interactionFailed && interactionFinished && !interactionList.length}}">
+      <empty-state category="messages">
+        <text class="v4-empty-title">{{t.noInteraction}}</text>
+      </empty-state>
     </view>
   </block>
 </view>

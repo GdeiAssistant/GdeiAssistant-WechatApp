@@ -301,6 +301,14 @@ test('chat page chooseMedia preview send IMAGE dedupes and privacy retry keeps c
   })
   page.retryMessage({ currentTarget: { dataset: { clientId: clientMessageId } } })
   await wait(400)
+  const blocked = page.data.messages.filter(function (item) {
+    return item.clientMessageId === clientMessageId
+  })[0]
+  assert.equal(blocked.status, 'failed')
+  assert.equal(blocked.id, undefined)
+  page.setData({ canSend: true })
+  page.retryMessage({ currentTarget: { dataset: { clientId: clientMessageId } } })
+  await wait(400)
   const recovered = page.data.messages.filter(function (item) {
     return item.clientMessageId === clientMessageId
   })[0]
@@ -565,6 +573,10 @@ test('remote upload malformed JSON preserves original bytes and client id for a 
   assert.equal(page.data.messages[0].localPath, copy)
   assert.ok(page.data.errorMessage)
   page.setData({ canSend: false })
+  page.retryMessage({ currentTarget: { dataset: { clientId: clientId } } })
+  await wait(0)
+  assert.equal(uploads.length, 1)
+  page.setData({ canSend: true })
   page.retryMessage({ currentTarget: { dataset: { clientId: clientId } } })
   await wait(0)
   assert.equal(uploads.length, 2)
@@ -1079,6 +1091,13 @@ test('onImageTap previews the tapped image when senders reuse clientMessageId', 
     sending: false,
     messages: [first, second, failed]
   })
+  await page.onImageTap({
+    currentTarget: {
+      dataset: { clientId: failed.clientMessageId, localKey: failed.localKey }
+    }
+  })
+  assert.equal(retried, null)
+  page.setData({ canSend: true })
   await page.onImageTap({
     currentTarget: {
       dataset: { clientId: failed.clientMessageId, localKey: failed.localKey }

@@ -122,7 +122,7 @@ function createPageInstance(pageConfig) {
   return instance
 }
 
-test('chat retry with canSend=false reuses clientMessageId and merges committed mock result', async function () {
+test('chat retry is refused while canSend=false and keeps the failed bubble', async function () {
   const env = setupRuntime()
   const socialData = require(SOCIAL_DATA)
   const token = await login(env.mock, env.storage)
@@ -190,9 +190,10 @@ test('chat retry with canSend=false reuses clientMessageId and merges committed 
   assert.equal(page.data.sending, false)
   assert.equal(page.data.canSend, false)
   assert.equal(page.data.messages.length, 1)
-  assert.equal(page.data.messages[0].id, committedId)
+  assert.equal(page.data.messages[0].id, undefined)
   assert.equal(page.data.messages[0].clientMessageId, clientMessageId)
-  assert.equal(page.data.messages[0].status, 'sent')
+  assert.equal(page.data.messages[0].status, 'failed')
+  assert.notEqual(committedId, undefined)
   assert.deepEqual(beforeIds, [clientMessageId])
 
   // New drafts remain blocked by canSend; must not mint another clientMessageId.

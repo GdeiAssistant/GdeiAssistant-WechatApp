@@ -1,100 +1,86 @@
 @import "../../common/lib/weui.wxss";
 
-.page {
-  min-height: 100vh;
-  padding-bottom: calc(48rpx + env(safe-area-inset-bottom));
-  box-sizing: border-box;
-  background: var(--color-bg-primary);
+.conv_v4_page {
+  padding-bottom: calc(140rpx + env(safe-area-inset-bottom));
 }
 
-.page > .weui-cells {
-  margin-top: 24rpx;
-}
-
-.search_cells {
-  margin-top: 24rpx;
-}
-
-.search_hint {
-  color: var(--color-text-tertiary);
-}
-
-.item {
-  display: flex;
+.conv_v4_row {
   align-items: center;
-  min-width: 0;
+  padding: 24rpx 0;
 }
 
-.avatar {
-  width: 88rpx;
-  height: 88rpx;
-  margin-right: 24rpx;
-  border-radius: 50%;
-  background: var(--color-surface-sunken);
+.conv_v4_avatar_wrap {
+  position: relative;
+  width: 80rpx;
+  height: 80rpx;
   flex-shrink: 0;
 }
 
-.body {
+.conv_v4_icon_box {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 20rpx;
+  background-color: var(--color-primary-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.conv_v4_icon_img {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+.theme-dark .conv_v4_icon_img {
+  filter: invert(1) brightness(1.1);
+}
+
+.conv_v4_avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 20rpx;
+  background-color: var(--color-surface);
+  display: block;
+}
+
+.conv_v4_badge {
+  position: absolute;
+  top: -10rpx;
+  right: -12rpx;
+}
+
+.conv_v4_body {
   flex: 1;
   min-width: 0;
-}
-
-.name_row {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  gap: 6rpx;
 }
 
-.name {
-  min-width: 0;
+.conv_v4_name {
   color: var(--color-text-primary);
-  font-size: var(--font-body);
-  font-weight: 600;
+  font-size: calc(30rpx * var(--font-scale, 1));
+  font-weight: 500;
+  line-height: 1.35;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.time {
-  flex-shrink: 0;
-  margin-left: 16rpx;
-  color: var(--color-text-tertiary);
-  font-size: var(--font-caption);
-  font-variant-numeric: tabular-nums;
-}
-
-.preview {
-  flex: 1;
-  min-width: 0;
-  margin-top: 6rpx;
+.conv_v4_preview {
   color: var(--color-text-secondary);
-  font-size: var(--font-meta);
+  font-size: calc(25rpx * var(--font-scale, 1));
+  line-height: 1.4;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.badge {
+.conv_v4_time {
   flex-shrink: 0;
-  margin-left: 12rpx;
-  min-width: 36rpx;
-  padding: 2rpx 10rpx;
-  box-sizing: border-box;
-  border-radius: var(--radius-full);
-  background: var(--color-danger);
-  color: var(--color-on-band);
-  font-size: var(--font-caption);
-  font-weight: 700;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-}
-
-.empty {
-  margin: 32rpx var(--gutter) 0;
-  padding: 40rpx 32rpx;
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
+  align-self: flex-start;
+  margin-top: 4rpx;
   color: var(--color-text-secondary);
-  font-size: var(--font-meta);
-  line-height: 1.6;
+  font-size: calc(24rpx * var(--font-scale, 1));
+  line-height: 1.4;
 }

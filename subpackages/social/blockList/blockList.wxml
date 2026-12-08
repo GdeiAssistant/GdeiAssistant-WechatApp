@@ -1,15 +1,52 @@
-<view class="page {{themeClass}}" style="{{fontStyle}}">
-  <view class="weui-toptips weui-toptips_warn" wx:if="{{errorMessage}}">{{errorMessage}}</view>
-  <view class="weui-cells" wx:if="{{users.length}}">
-    <view class="weui-cell" wx:for="{{users}}" wx:key="id">
-      <view class="weui-cell__bd user_row" data-id="{{item.id}}" bindtap="openProfile">
-        <image class="avatar" src="{{item.displayAvatar || '/image/default.png'}}" mode="aspectFill"></image>
-        <view>{{item.nickname}}</view>
-      </view>
-      <view class="weui-cell__ft">
-        <button size="mini" data-id="{{item.id}}" bindtap="unblock">{{t.unblock}}</button>
-      </view>
+<view class="v4-page blocks_v4_page {{themeClass}}" style="{{fontStyle}}">
+  <view class="v4-plaque">
+    <view class="v4-plaque-main">
+      <text class="v4-plaque-title">{{t.navTitle}}</text>
     </view>
   </view>
-  <view class="empty" wx:if="{{!loading && !users.length}}"><empty-state category="community">{{t.empty}}</empty-state></view>
+
+  <view class="v4-alert" wx:if="{{errorMessage && !(loadFailed && !users.length)}}">{{errorMessage}}</view>
+
+  <view class="v4-retry-banner" wx:if="{{loadFailed && users.length}}">
+    <text class="v4-retry-banner-text">{{loadError || t.loadFailed}}</text>
+    <view
+      class="v4-retry-btn"
+      hover-class="v4-retry-btn--active"
+      bindtap="retryLoad"
+      role="button"
+    >{{t.retry}}</view>
+  </view>
+
+  <view class="ds-list" wx:if="{{users.length}}">
+    <view class="ds-list-row blocks_v4_row" wx:for="{{users}}" wx:key="id">
+      <view class="blocks_v4_user" data-id="{{item.id}}" bindtap="openProfile">
+        <image class="blocks_v4_avatar" src="{{item.displayAvatar || '/image/default.png'}}" mode="aspectFill"></image>
+        <text class="blocks_v4_nickname">{{item.nickname}}</text>
+      </view>
+      <button class="blocks_v4_unblock" size="mini" data-id="{{item.id}}" bindtap="unblock">{{t.unblock}}</button>
+    </view>
+  </view>
+
+  <view class="v4-loading-state" wx:if="{{loading}}">
+    <i class="weui-loading"></i>
+    <text>{{t.loading}}</text>
+  </view>
+
+  <view class="v4-empty-wrap" wx:if="{{!loading && loadFailed && !users.length}}">
+    <empty-state category="error">
+      <text class="v4-empty-title">{{loadError || t.loadFailed}}</text>
+      <view
+        class="v4-btn-ghost"
+        hover-class="v4-btn-ghost--active"
+        bindtap="retryLoad"
+        role="button"
+      >{{t.retry}}</view>
+    </empty-state>
+  </view>
+
+  <view class="v4-empty-wrap" wx:if="{{!loading && !loadFailed && !users.length}}">
+    <empty-state category="community">
+      <text class="v4-empty-title">{{t.empty}}</text>
+    </empty-state>
+  </view>
 </view>

@@ -172,7 +172,8 @@
         "type": 4,
         "label": "学术动态"
       }
-    ]
+    ],
+    "eyebrow": "要闻 · 通知 · 动态"
   },
   "profilePage": {
     "navTitle": "个人中心",
@@ -216,7 +217,8 @@
     "editNicknameTitle": "修改昵称",
     "editNicknamePlaceholder": "请输入新的昵称",
     "facultyInvalid": "院系选项无效，请刷新后重试",
-    "shareTitle": "个人中心"
+    "shareTitle": "个人中心",
+    "accountSection": "账号"
   },
   "upload": {
     "readLocalFileFailed": "读取本地文件失败",
@@ -309,7 +311,9 @@
     "campusCredentialActionFailed": "校园凭证操作失败，请稍后重试。",
     "featureDisplayTitle": "首页模块展示设置",
     "switchSuccess": "切换成功",
-    "switchSuccessContent": "数据源已切换，请重新登录后继续使用。"
+    "switchSuccessContent": "数据源已切换，请重新登录后继续使用。",
+    "eyebrow": "偏好 · 账号 · 隐私",
+    "preferencesSection": "偏好"
   },
   "sparePage": {
     "navTitle": "空教室查询",
@@ -374,7 +378,8 @@
     "actionSent": "我发出的",
     "actionReceived": "我收到的",
     "actionPosts": "我的发布",
-    "actionNew": "新动态"
+    "actionNew": "新动态",
+    "eyebrow": "通知 · 互动 · 私信"
   },
   "appearance": {
     "title": "界面和外观",
@@ -394,7 +399,8 @@
     },
     "language": {
       "label": "语言"
-    }
+    },
+    "eyebrow": "主题 · 字号 · 语言"
   },
   "mock": {
     "credentialsHint": "Mock 账号：{{username}} / {{password}}"
@@ -1267,7 +1273,10 @@
       "navTitle": "私信",
       "empty": "暂无私信会话",
       "noMessage": "暂无消息",
-      "imageMessage": "[图片]"
+      "imageMessage": "[图片]",
+      "eyebrow": "通知 · 互动 · 私信",
+      "openInbox": "收件箱",
+      "inboxDesc": "系统公告与互动消息"
     },
     "chat": {
       "navTitle": "聊天",
@@ -1281,7 +1290,9 @@
       "imageDisabled": "图片私信暂未启用",
       "pending": "发送中",
       "sent": "已发送",
-      "failedRetry": "发送失败，点击重试"
+      "failedRetry": "发送失败，点击重试",
+      "empty": "暂无聊天记录",
+      "loadFailed": "加载聊天记录失败，请稍后重试"
     },
     "privacy": {
       "navTitle": "谁可以私信我",

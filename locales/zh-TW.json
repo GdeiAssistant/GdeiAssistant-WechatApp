@@ -172,7 +172,8 @@
         "type": 4,
         "label": "學術動態"
       }
-    ]
+    ],
+    "eyebrow": "要聞 · 通知 · 動態"
   },
   "profilePage": {
     "navTitle": "個人中心",
@@ -216,7 +217,8 @@
     "editNicknameTitle": "修改暱稱",
     "editNicknamePlaceholder": "請輸入新的暱稱",
     "facultyInvalid": "院系選項無效，請重新整理後重試",
-    "shareTitle": "個人中心"
+    "shareTitle": "個人中心",
+    "accountSection": "帳號"
   },
   "upload": {
     "readLocalFileFailed": "讀取本機檔案失敗",
@@ -309,7 +311,9 @@
     "campusCredentialActionFailed": "校園憑證操作失敗，請稍後再試。",
     "featureDisplayTitle": "首頁模組顯示設定",
     "switchSuccess": "切換成功",
-    "switchSuccessContent": "資料源已切換，請重新登入後繼續使用。"
+    "switchSuccessContent": "資料源已切換，請重新登入後繼續使用。",
+    "eyebrow": "偏好 · 帳號 · 隱私",
+    "preferencesSection": "偏好"
   },
   "sparePage": {
     "navTitle": "空教室查詢",
@@ -374,7 +378,8 @@
     "actionSent": "我發出的",
     "actionReceived": "我收到的",
     "actionPosts": "我的發佈",
-    "actionNew": "新動態"
+    "actionNew": "新動態",
+    "eyebrow": "通知 · 互動 · 私訊"
   },
   "appearance": {
     "title": "介面和外觀",
@@ -394,7 +399,8 @@
     },
     "language": {
       "label": "語言"
-    }
+    },
+    "eyebrow": "主題 · 字級 · 語言"
   },
   "mock": {
     "credentialsHint": "Mock 帳號：{{username}} / {{password}}"
@@ -1267,7 +1273,10 @@
       "navTitle": "私訊",
       "empty": "暫無私訊會話",
       "noMessage": "暫無訊息",
-      "imageMessage": "[圖片]"
+      "imageMessage": "[圖片]",
+      "eyebrow": "通知 · 互動 · 私訊",
+      "openInbox": "收件匣",
+      "inboxDesc": "系統公告與互動訊息"
     },
     "chat": {
       "navTitle": "聊天",
@@ -1281,7 +1290,9 @@
       "imageDisabled": "圖片私訊暫未啟用",
       "pending": "傳送中",
       "sent": "已傳送",
-      "failedRetry": "傳送失敗，點擊重試"
+      "failedRetry": "傳送失敗，點擊重試",
+      "empty": "尚無聊天紀錄",
+      "loadFailed": "載入聊天紀錄失敗，請稍後重試"
     },
     "privacy": {
       "navTitle": "誰可以私訊我",

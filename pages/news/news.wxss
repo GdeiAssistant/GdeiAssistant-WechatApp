@@ -1,64 +1,40 @@
 @import "../../common/lib/weui.wxss";
 
-.news_page {
-  min-height: 100vh;
-  background: var(--color-bg-primary);
+.news_v4_page {
+  background-color: var(--color-bg-primary);
 }
 
-/* Category filter: a sticky row of chips on the canvas. */
-.news_type_scroll {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  box-sizing: border-box;
-  padding: 20rpx var(--gutter);
-  background: var(--color-bg-primary);
+.news_v4_tabs_scroll {
+  margin-bottom: 12rpx;
 }
 
-.news_type_row {
+.news_v4_tabs {
+  margin-bottom: 0;
+}
+
+.news_v4_row {
+  align-items: center;
+  padding: 24rpx 0;
+}
+
+.news_v4_body {
+  flex: 1;
+  min-width: 0;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 8rpx;
 }
 
-.news_type_item {
-  margin: 0 12rpx 12rpx 0;
-  padding: 12rpx 28rpx;
-  border-radius: var(--radius-full);
-  background: var(--color-surface);
-  color: var(--color-text-secondary);
-  font-size: var(--font-meta);
-  line-height: 1.4;
-}
-
-.news_type_item_active {
-  background: var(--color-fill-primary);
-  color: var(--color-on-fill-primary);
-  font-weight: 600;
-}
-
-.section_card {
-  margin: 0 var(--gutter);
-}
-
-.section_card .weui-cells {
-  margin: 0;
-}
-
-.news_title {
-  padding-right: 16rpx;
+.news_v4_title {
   color: var(--color-text-primary);
+  font-size: calc(30rpx * var(--font-scale, 1));
   font-weight: 500;
   line-height: 1.5;
   word-break: break-word;
 }
 
-.news_date {
-  flex-shrink: 0;
-  font-size: var(--font-caption);
-  font-variant-numeric: tabular-nums;
-}
-
-.section_card .weui-loadmore {
-  margin-left: 0;
-  margin-right: 0;
+.news_v4_date {
+  color: var(--color-text-secondary);
+  font-size: calc(24rpx * var(--font-scale, 1));
+  line-height: 1.4;
 }

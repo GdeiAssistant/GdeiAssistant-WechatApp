@@ -8,29 +8,39 @@ const i18n = require('../../../utils/i18n.js')
 Page({
   data: {
     themeClass: '',
+    fontStyle: '',
     t: {},
     users: [],
     nextCursor: null,
     hasMore: false,
     loading: false,
+    loadFailed: false,
+    loadError: '',
     errorMessage: null
   },
+
+  _loadSeq: 0,
 
   refreshI18n: function () {
     this.setData({
       t: {
         navTitle: i18n.t('social.blocks.navTitle'),
         empty: i18n.t('social.blocks.empty'),
-        unblock: i18n.t('social.actions.unblock')
+        unblock: i18n.t('social.actions.unblock'),
+        loading: i18n.t('common.loading'),
+        retry: i18n.t('common.retry'),
+        loadFailed: i18n.t('common.loadFailed')
       }
     })
     wx.setNavigationBarTitle({ title: this.data.t.navTitle })
   },
 
   loadList: function (reset) {
-    if (this.data.loading) {
+    if (!reset && this.data.loading) {
       return Promise.resolve()
     }
+    const seq = (this._loadSeq || 0) + 1
+    this._loadSeq = seq
     this.setData({ loading: true })
     return socialApi
       .getBlocks({
@@ -38,23 +48,44 @@ Page({
         limit: 20
       })
       .then((result) => {
-        if (!result.success) {
-          throw new Error(result.message)
+        if (seq !== this._loadSeq) {
+          return
+        }
+        if (!result || !result.success) {
+          throw new Error((result && result.message) || i18n.t('common.loadFailed'))
         }
         const page = socialUtils.normalizePage(result.data)
         return socialAvatar.attachDisplayAvatars(page.items).then((users) => {
+          if (seq !== this._loadSeq) {
+            return
+          }
           this.setData({
             users: reset ? users : this.data.users.concat(users),
             nextCursor: page.nextCursor,
             hasMore: page.hasMore,
-            loading: false
+            loading: false,
+            loadFailed: false,
+            loadError: '',
+            errorMessage: null
           })
         })
       })
       .catch((error) => {
-        this.setData({ loading: false })
-        pageUtils.showTopTips(this, error.message)
+        if (seq !== this._loadSeq) {
+          return
+        }
+        const message = (error && error.message) || i18n.t('common.loadFailed')
+        this.setData({
+          loading: false,
+          loadFailed: true,
+          loadError: message
+        })
+        pageUtils.showTopTips(this, message)
       })
+  },
+
+  retryLoad: function () {
+    return this.loadList(true)
   },
 
   openProfile: function (event) {
@@ -66,13 +97,13 @@ Page({
     socialApi
       .unblockUser(userId)
       .then((result) => {
-        if (!result.success) {
-          throw new Error(result.message)
+        if (!result || !result.success) {
+          throw new Error((result && result.message) || i18n.t('common.loadFailed'))
         }
         return this.loadList(true)
       })
       .catch((error) => {
-        pageUtils.showTopTips(this, error.message)
+        pageUtils.showTopTips(this, (error && error.message) || i18n.t('common.loadFailed'))
       })
   },
 

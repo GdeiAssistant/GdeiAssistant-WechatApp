@@ -8,15 +8,20 @@ const i18n = require('../../../utils/i18n.js')
 Page({
   data: {
     themeClass: '',
+    fontStyle: '',
     t: {},
     query: '',
     users: [],
     nextCursor: null,
     hasMore: false,
     loading: false,
+    loadFailed: false,
+    loadError: '',
     searched: false,
     errorMessage: null
   },
+
+  _searchSeq: 0,
 
   refreshI18n: function () {
     this.setData({
@@ -27,7 +32,9 @@ Page({
         searchHint: i18n.t('social.search.hint'),
         empty: i18n.t('social.search.empty'),
         loading: i18n.t('common.loading'),
-        loadMore: i18n.t('common.more')
+        loadMore: i18n.t('common.more'),
+        retry: i18n.t('common.retry'),
+        loadFailed: i18n.t('common.loadFailed')
       }
     })
     wx.setNavigationBarTitle({ title: this.data.t.navTitle })
@@ -42,9 +49,11 @@ Page({
   },
 
   loadUsers: function (reset) {
-    if (this.data.loading) {
+    if (!reset && this.data.loading) {
       return Promise.resolve()
     }
+    const seq = (this._searchSeq || 0) + 1
+    this._searchSeq = seq
     const query = String(this.data.query || '').trim()
     this.setData({ loading: true, searched: true })
     return socialApi
@@ -54,23 +63,44 @@ Page({
         limit: 20
       })
       .then((result) => {
-        if (!result.success) {
-          throw new Error(result.message)
+        if (seq !== this._searchSeq) {
+          return
+        }
+        if (!result || !result.success) {
+          throw new Error((result && result.message) || i18n.t('common.loadFailed'))
         }
         const page = socialUtils.normalizePage(result.data)
         return socialAvatar.attachDisplayAvatars(page.items).then((users) => {
+          if (seq !== this._searchSeq) {
+            return
+          }
           this.setData({
             users: reset ? users : this.data.users.concat(users),
             nextCursor: page.nextCursor,
             hasMore: page.hasMore,
-            loading: false
+            loading: false,
+            loadFailed: false,
+            loadError: '',
+            errorMessage: null
           })
         })
       })
       .catch((error) => {
-        this.setData({ loading: false })
-        pageUtils.showTopTips(this, error.message)
+        if (seq !== this._searchSeq) {
+          return
+        }
+        const message = (error && error.message) || i18n.t('common.loadFailed')
+        this.setData({
+          loading: false,
+          loadFailed: true,
+          loadError: message
+        })
+        pageUtils.showTopTips(this, message)
       })
+  },
+
+  retryLoad: function () {
+    return this.loadUsers(true)
   },
 
   loadMore: function () {
@@ -89,6 +119,7 @@ Page({
   },
 
   onLoad: function () {
+    this.refreshI18n()
     this.loadUsers(true)
   },
 

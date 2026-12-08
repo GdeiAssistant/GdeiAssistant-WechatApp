@@ -528,3 +528,82 @@ page,
 .v4-btn-ghost--active {
   background-color: var(--color-primary-soft);
 }
+
+.v4-btn-ghost--kapok {
+  border-color: var(--color-kapok);
+  color: var(--color-kapok);
+}
+
+.v4-btn-ghost--kapok-active {
+  background-color: var(--color-danger-soft);
+}
+
+/* Inline retry banner when a refresh fails while content is already shown */
+.v4-retry-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  margin-bottom: 24rpx;
+  padding: 18rpx 24rpx;
+  border-radius: var(--radius-v4-field);
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger-ink);
+  font-size: calc(26rpx * var(--font-scale, 1));
+  line-height: 1.45;
+  box-sizing: border-box;
+}
+
+.v4-retry-banner-text {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.v4-retry-btn {
+  flex-shrink: 0;
+  padding: 8rpx 24rpx;
+  border-radius: var(--radius-full);
+  border: 2rpx solid var(--color-danger-ink);
+  color: var(--color-danger-ink);
+  font-size: calc(24rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.v4-retry-btn--active {
+  opacity: 0.72;
+}
+
+/* Kapok unread count pill badge */
+.v4-badge-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34rpx;
+  height: 34rpx;
+  padding: 0 10rpx;
+  box-sizing: border-box;
+  border-radius: var(--radius-full);
+  background-color: var(--color-kapok);
+  color: #ffffff;
+  font-size: calc(22rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Quiet loading / end-of-list row on canvas */
+.v4-loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  padding: 36rpx 0;
+  color: var(--color-text-secondary);
+  font-size: calc(26rpx * var(--font-scale, 1));
+  line-height: 1.5;
+}
