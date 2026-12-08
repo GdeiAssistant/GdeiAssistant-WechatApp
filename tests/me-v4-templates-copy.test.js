@@ -232,6 +232,14 @@ test('phase 4 templates preserve every binding, contain no arch shapes or extra 
   })
 })
 
+test('custom-tab-bar imports design tokens and defaults to theme-light in isolated component scope', function () {
+  const wxml = read('custom-tab-bar/index.wxml')
+  const wxss = read('custom-tab-bar/index.wxss')
+  assert.match(wxss, /@import\s+['"]\.\.\/styles\/design-tokens\.wxss['"];/)
+  assert.match(wxss, /@import\s+['"]\.\.\/styles\/theme\.wxss['"];/)
+  assert.match(wxml, /themeClass\s*\|\|\s*'theme-light'/)
+})
+
 function openingTags(source, attr) {
   return (source.match(/<view\b[^>]*>/g) || []).filter(function (tag) {
     return tag.includes(attr)
