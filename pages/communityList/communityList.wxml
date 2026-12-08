@@ -1,4 +1,4 @@
-<view class="page__bd community-page {{moduleId === 'delivery' ? 'v4-page delivery-v4' : (moduleId === 'marketplace' || moduleId === 'lostandfound' ? 'v4-page trade-v4' : '')}} {{themeClass}}" style="{{fontStyle}}">
+<view class="page__bd community-page {{moduleId === 'delivery' ? 'v4-page delivery-v4' : (moduleId === 'marketplace' || moduleId === 'lostandfound' ? 'v4-page trade-v4' : (moduleId === 'topic' || moduleId === 'express' || moduleId === 'secret' || moduleId === 'dating' || moduleId === 'photograph' ? 'v4-page social-v4' : ''))}} {{themeClass}}" style="{{fontStyle}}">
   <block wx:if="{{moduleId === 'delivery'}}">
     <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
 
@@ -391,6 +391,235 @@
     </view>
     <view class="v4-empty-wrap" wx:elif="{{loaded && finished && !items.length}}">
       <empty-state category="life">
+        <text class="v4-empty-title">{{t.emptyTitle}}</text>
+        <text class="v4-empty-desc">{{t.emptySummary}}</text>
+      </empty-state>
+    </view>
+
+    <view
+      wx:if="{{moduleConfig && moduleConfig.publishEnabled !== false}}"
+      class="v4-fab"
+      hover-class="v4-fab--active"
+      bindtap="openPublish"
+      role="button"
+      aria-label="{{t.publishBtn}}"
+    >+</view>
+  </block>
+
+  <block wx:elif="{{moduleId === 'topic' || moduleId === 'express' || moduleId === 'secret' || moduleId === 'dating' || moduleId === 'photograph'}}">
+    <view class="v4-alert" wx:if="{{errorMessage && !(loadFailed && items.length)}}">{{errorMessage}}</view>
+
+    <view class="v4-plaque" wx:if="{{moduleConfig}}">
+      <view class="v4-plaque-main">
+        <text class="v4-plaque-eyebrow">{{moduleConfig.summary}}</text>
+        <text class="v4-plaque-title">{{moduleConfig.title}}</text>
+      </view>
+      <view
+        wx:if="{{moduleConfig.centerEnabled}}"
+        class="v4-plaque-action"
+        hover-class="v4-plaque-action--active"
+        bindtap="openCenter"
+      >{{t.myBtn}}</view>
+    </view>
+
+    <view class="ds-card social_v4_stats" wx:if="{{moduleId === 'photograph' && stats}}">
+      <view class="social_v4_stat">
+        <text class="social_v4_stat_val ds-num">{{stats.photos}}</text>
+        <text class="social_v4_stat_label">{{t.statPhotos}}</text>
+      </view>
+      <view class="social_v4_stat">
+        <text class="social_v4_stat_val ds-num">{{stats.comments}}</text>
+        <text class="social_v4_stat_label">{{t.statComments}}</text>
+      </view>
+      <view class="social_v4_stat">
+        <text class="social_v4_stat_val ds-num">{{stats.likes}}</text>
+        <text class="social_v4_stat_label">{{t.statLikes}}</text>
+      </view>
+    </view>
+
+    <view class="v4-field social_v4_search" wx:if="{{moduleConfig && moduleConfig.supportsSearch}}" role="search">
+      <input
+        class="v4-field-input"
+        type="text"
+        value="{{inputKeyword}}"
+        placeholder="{{moduleConfig.searchPlaceholder}}"
+        placeholder-class="input-placeholder"
+        confirm-type="search"
+        bindinput="handleSearchInput"
+        bindconfirm="submitSearch"
+      />
+      <view
+        class="social_v4_search_clear"
+        wx:if="{{inputKeyword || searchKeyword}}"
+        bindtap="clearSearch"
+        role="button"
+        aria-label="{{t.clear}}"
+      >×</view>
+      <view
+        class="social_v4_search_btn"
+        hover-class="social_v4_search_btn--active"
+        bindtap="submitSearch"
+        role="button"
+      >{{t.search}}</view>
+    </view>
+
+    <view class="v4-underline-tabs" wx:if="{{tabs.length}}" role="tablist">
+      <view
+        wx:for="{{tabs}}"
+        wx:key="label"
+        wx:for-item="tab"
+        data-index="{{index}}"
+        bindtap="switchTab"
+        class="v4-underline-tab {{activeTabIndex === index ? 'v4-underline-tab--active' : ''}}"
+        role="tab"
+        aria-selected="{{activeTabIndex === index}}"
+      >{{tab.label}}</view>
+    </view>
+
+    <view
+      class="social_v4_retry_banner"
+      wx:if="{{!loading && loadFailed && items.length}}"
+      role="alert"
+    >
+      <text class="social_v4_retry_text">{{loadErrorText || t.loadFailedTitle}}</text>
+      <view
+        class="social_v4_retry_btn"
+        hover-class="social_v4_retry_btn--active"
+        bindtap="retryLoad"
+        role="button"
+      >{{t.retry}}</view>
+    </view>
+
+    <view class="ds-list" wx:if="{{moduleId === 'topic' && items.length}}">
+      <view
+        wx:for="{{items}}"
+        wx:key="id"
+        wx:for-item="item"
+        data-index="{{index}}"
+        bindtap="openDetail"
+        class="ds-list-row social_v4_topic_row"
+        hover-class="ds-list-row--active"
+      >
+        <view class="social_v4_topic_main">
+          <view class="social_v4_topic_head">
+            <text class="social_v4_topic_title">{{item.title}}</text>
+            <text class="social_v4_time tabular-num" wx:if="{{item.timeText}}">{{item.timeText}}</text>
+          </view>
+          <text class="social_v4_topic_body" wx:if="{{item.summary}}">{{item.summary}}</text>
+          <image wx:if="{{item.cover}}" class="social_v4_topic_cover" src="{{item.cover}}" mode="aspectFill"></image>
+          <view class="social_v4_metrics">
+            <text class="social_v4_metric tabular-num" wx:if="{{item.likeCount !== undefined}}">{{t.like}} {{item.likeCount}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="social_v4_notes" wx:elif="{{(moduleId === 'secret' || moduleId === 'express') && items.length}}">
+      <view
+        wx:for="{{items}}"
+        wx:key="id"
+        wx:for-item="item"
+        data-index="{{index}}"
+        bindtap="openDetail"
+        class="ds-card social_v4_note_card"
+        hover-class="social_v4_note_card--active"
+      >
+        <view class="social_v4_note_head">
+          <text class="social_v4_note_title">{{item.title}}</text>
+          <text
+            wx:if="{{moduleId === 'secret' && item.raw && item.raw.type === 1}}"
+            class="v4-pill-tag"
+          >{{item.title}}</text>
+        </view>
+        <text class="ds-serif social_v4_note_body" wx:if="{{item.summary}}">{{item.summary}}</text>
+        <view class="social_v4_note_footer">
+          <text class="social_v4_time tabular-num" wx:if="{{item.timeText}}">{{item.timeText}}</text>
+          <view class="social_v4_metrics">
+            <text class="social_v4_metric tabular-num">{{t.like}} {{item.likeCount}}</text>
+            <text class="social_v4_metric tabular-num">{{t.comment}} {{item.commentCount}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="social_v4_dating_grid" wx:elif="{{moduleId === 'dating' && items.length}}">
+      <view
+        wx:for="{{items}}"
+        wx:key="id"
+        wx:for-item="item"
+        data-index="{{index}}"
+        bindtap="openDetail"
+        class="social_v4_dating_item"
+        hover-class="social_v4_dating_item--active"
+      >
+        <image class="social_v4_dating_cover" src="{{item.cover}}" mode="aspectFill"></image>
+        <view class="social_v4_dating_head">
+          <text class="social_v4_dating_name">{{item.title}}</text>
+          <text class="v4-pill-tag" wx:if="{{item.badgeText}}">{{item.badgeText}}</text>
+        </view>
+        <text class="social_v4_dating_meta" wx:if="{{item.metaText || item.timeText}}">{{item.metaText}}{{item.metaText && item.timeText ? ' · ' : ''}}{{item.timeText}}</text>
+        <text class="social_v4_dating_summary" wx:if="{{item.summary}}">{{item.summary}}</text>
+      </view>
+    </view>
+
+    <view class="social_v4_photo_list" wx:elif="{{moduleId === 'photograph' && items.length}}">
+      <view
+        wx:for="{{items}}"
+        wx:key="id"
+        wx:for-item="item"
+        data-index="{{index}}"
+        bindtap="openDetail"
+        class="social_v4_photo_item"
+        hover-class="social_v4_photo_item--active"
+      >
+        <image class="social_v4_photo_cover" src="{{item.cover}}" mode="aspectFill"></image>
+        <view class="social_v4_photo_meta">
+          <text class="social_v4_photo_title">{{item.title}}</text>
+          <text class="social_v4_photo_stats tabular-num">{{t.like}} {{item.likeCount}} · {{t.comment}} {{item.commentCount}}</text>
+        </view>
+        <text class="social_v4_photo_desc" wx:if="{{item.summary}}">{{item.summary}}</text>
+        <text class="social_v4_time tabular-num" wx:if="{{item.timeText}}">{{item.timeText}}</text>
+      </view>
+    </view>
+
+    <view class="social_v4_state" wx:if="{{loading}}">
+      <i class="weui-loading"></i>
+      <text>{{t.loading}}</text>
+    </view>
+    <view
+      class="social_v4_state social_v4_state--action"
+      wx:elif="{{loadMoreFailed && items.length}}"
+      bindtap="retryLoadMore"
+    >
+      <text>{{t.loadMoreFailed}}</text>
+    </view>
+    <view class="social_v4_state" wx:elif="{{finished && items.length}}">
+      <text>{{t.noMore}}</text>
+    </view>
+    <view class="v4-empty-wrap" wx:elif="{{loadFailed && !items.length}}">
+      <empty-state category="error">
+        <text class="v4-empty-title">{{t.loadFailedTitle}}</text>
+        <text class="v4-empty-desc">{{loadErrorText || t.loadFailedHint}}</text>
+        <view
+          class="v4-btn-ghost"
+          hover-class="v4-btn-ghost--active"
+          bindtap="retryLoad"
+        >{{t.retry}}</view>
+      </empty-state>
+    </view>
+    <view class="v4-empty-wrap" wx:elif="{{loaded && finished && !items.length && hasActiveFilter}}">
+      <empty-state category="no-results">
+        <text class="v4-empty-title">{{searchKeyword ? noResultsText : t.noResultsTitle}}</text>
+        <text class="v4-empty-desc">{{t.noResultsHint}}</text>
+        <view
+          class="v4-btn-ghost"
+          hover-class="v4-btn-ghost--active"
+          bindtap="resetFilter"
+        >{{t.clearFilter}}</view>
+      </empty-state>
+    </view>
+    <view class="v4-empty-wrap" wx:elif="{{loaded && finished && !items.length}}">
+      <empty-state category="community">
         <text class="v4-empty-title">{{t.emptyTitle}}</text>
         <text class="v4-empty-desc">{{t.emptySummary}}</text>
       </empty-state>

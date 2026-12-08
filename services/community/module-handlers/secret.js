@@ -110,10 +110,24 @@ module.exports = {
     return Promise.reject(new Error(i18n.t('community.publish.v.moduleNotSupported')))
   },
 
-  buildDetailView: function () {
+  buildDetailView: function (payload) {
+    var item = payload || {}
+    var isVoice = Number(item.type) === 1
     return {
-      title: i18n.t('community.detail.detail'),
-      description: ''
+      type: Number(item.type || 0),
+      theme: Number(item.theme || 1),
+      timer: Number(item.timer || 0),
+      title: isVoice ? i18n.t('community.list.voiceSecret') : i18n.t('community.list.anonSecret'),
+      badgeText: isVoice
+        ? i18n.t('community.center.voiceSecret')
+        : i18n.t('community.center.textSecret'),
+      description: isVoice ? i18n.t('community.detail.voiceSecretDesc') : item.content || '',
+      publishTime: formatSecretPublishText(item.publishTime, item.timer),
+      voiceURL: item.voiceURL || '',
+      liked: Boolean(Number(item.liked)),
+      likeCount: Number(item.likeCount || 0),
+      commentCount: Number(item.commentCount || 0),
+      canLike: true
     }
   },
 

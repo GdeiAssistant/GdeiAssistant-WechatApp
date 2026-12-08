@@ -1,7 +1,9 @@
 const endpoints = require('../../endpoints.js')
+const { findLabel } = require('../format.js')
 const { requestForm, postForm } = require('../../request-form.js')
 const { request } = require('../../request.js')
 const { encodeForm } = require('../../../utils/form.js')
+const { getExpressGenderOptions } = require('../../../constants/community.js')
 const i18n = require('../../../utils/i18n.js')
 
 module.exports = {
@@ -99,10 +101,33 @@ module.exports = {
     return Promise.reject(new Error(i18n.t('community.publish.v.moduleNotSupported')))
   },
 
-  buildDetailView: function () {
+  buildDetailView: function (payload) {
+    var item = payload || {}
+    var genderOptions = getExpressGenderOptions()
+    var selfGenderText =
+      item.selfGender !== undefined && item.selfGender !== null
+        ? findLabel(genderOptions, item.selfGender, '')
+        : ''
+    var personGenderText =
+      item.personGender !== undefined && item.personGender !== null
+        ? findLabel(genderOptions, item.personGender, '')
+        : ''
+    var subtitle =
+      selfGenderText && personGenderText
+        ? selfGenderText + ' -> ' + personGenderText
+        : selfGenderText || personGenderText
     return {
-      title: i18n.t('community.detail.detail'),
-      description: ''
+      title: (item.nickname || i18n.t('community.list.anonStudent')) + ' -> ' + (item.name || 'TA'),
+      subtitle: subtitle,
+      description: item.content || '',
+      publishTime: item.publishTime || '',
+      likeCount: Number(item.likeCount || 0),
+      commentCount: Number(item.commentCount || 0),
+      liked: !!item.liked,
+      canLike: true,
+      canGuess: !!item.canGuess,
+      guessCount: Number(item.guessSum || 0),
+      correctCount: Number(item.guessCount || 0)
     }
   },
 

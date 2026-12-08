@@ -147,6 +147,7 @@ module.exports = {
     return {
       title: item.topic ? '#' + item.topic : i18n.t('community.detail.detail'),
       description: item.content || '',
+      images: Array.isArray(item.imageUrls) ? item.imageUrls : [],
       publishTime: item.publishTime || '',
       likeCount: Number(item.likeCount || 0),
       liked: !!item.liked,
@@ -163,7 +164,11 @@ module.exports = {
     return Promise.reject(new Error(i18n.t('community.common.commentUnsupported')))
   },
 
-  toggleLike: function () {
-    return Promise.reject(new Error(i18n.t('community.common.likeUnsupported')))
+  toggleLike: function (id) {
+    return request({
+      url: endpoints.community.topic.like(id),
+      method: 'POST',
+      authRequired: true
+    })
   }
 }

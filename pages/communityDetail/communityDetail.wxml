@@ -1,4 +1,4 @@
-<view class="page__bd detail_page {{moduleId === 'delivery' ? 'v4-page delivery-v4' : (moduleId === 'marketplace' || moduleId === 'lostandfound' ? 'trade-v4' : '')}} {{themeClass}}" style="{{fontStyle}}">
+<view class="page__bd detail_page {{moduleId === 'delivery' ? 'v4-page delivery-v4' : (moduleId === 'marketplace' || moduleId === 'lostandfound' ? 'trade-v4' : (moduleId === 'topic' || moduleId === 'express' || moduleId === 'secret' || moduleId === 'dating' || moduleId === 'photograph' ? 'social-v4' : ''))}} {{themeClass}}" style="{{fontStyle}}">
   <block wx:if="{{moduleId === 'delivery'}}">
     <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
 
@@ -216,6 +216,248 @@
           data-value="{{detail.qq || detail.wechat}}"
           bindtap="copyValue"
         >{{t.copyContact}}</button>
+      </view>
+    </block>
+  </block>
+
+  <block wx:elif="{{moduleId === 'topic' || moduleId === 'express' || moduleId === 'secret' || moduleId === 'dating' || moduleId === 'photograph'}}">
+    <view class="social_v4_alert_wrap" wx:if="{{errorMessage && !(loadFailed && detail)}}">
+      <view class="v4-alert">{{errorMessage}}</view>
+    </view>
+
+    <view class="social_v4_loading" wx:if="{{loading && !detail}}">
+      <i class="weui-loading"></i>
+      <text>{{t.loading}}</text>
+    </view>
+
+    <view class="social_v4_detail_body" wx:elif="{{loadFailed && !detail}}">
+      <view class="v4-empty-wrap">
+        <empty-state category="error">
+          <text class="v4-empty-title">{{t.loadFailedTitle}}</text>
+          <text class="v4-empty-desc">{{loadErrorText || t.loadFailedHint}}</text>
+          <view
+            class="v4-btn-ghost"
+            hover-class="v4-btn-ghost--active"
+            bindtap="retryLoad"
+          >{{t.retry}}</view>
+        </empty-state>
+      </view>
+    </view>
+
+    <block wx:elif="{{detail}}">
+      <view class="social_v4_alert_wrap" wx:if="{{!loading && loadFailed && detail}}">
+        <view class="social_v4_retry_banner" role="alert">
+          <text class="social_v4_retry_text">{{loadErrorText || t.loadFailedTitle}}</text>
+          <view
+            class="social_v4_retry_btn"
+            hover-class="social_v4_retry_btn--active"
+            bindtap="retryLoad"
+            role="button"
+          >{{t.retry}}</view>
+        </view>
+      </view>
+
+      <view class="social_v4_gallery" wx:if="{{detail.images && detail.images.length}}">
+        <swiper
+          class="social_v4_swiper"
+          indicator-dots
+          autoplay="{{false}}"
+          bindchange="handleImageSwiperChange"
+        >
+          <block wx:for="{{detail.images}}" wx:key="*this" wx:for-item="imageItem">
+            <swiper-item data-index="{{index}}" bindtap="previewImages">
+              <image class="social_v4_swiper_image" src="{{imageItem}}" mode="aspectFit"></image>
+            </swiper-item>
+          </block>
+        </swiper>
+        <view class="social_v4_swiper_count tabular-num">{{imageSwiperIndex + 1}} / {{detail.images.length}}</view>
+      </view>
+
+      <view class="social_v4_detail_body">
+        <view class="social_v4_detail_badges">
+          <text class="v4-pill-tag" wx:if="{{moduleConfig}}">{{moduleConfig.title}}</text>
+          <text class="v4-pill-tag v4-pill-tag--muted" wx:if="{{detail.badgeText}}">{{detail.badgeText}}</text>
+          <text class="v4-pill-tag v4-pill-tag--muted" wx:if="{{detail.typeLabel}}">{{detail.typeLabel}}</text>
+        </view>
+
+        <text class="social_v4_detail_title">{{detail.title}}</text>
+        <text class="social_v4_detail_meta" wx:if="{{detail.publishTime || detail.subtitle}}">{{detail.publishTime ? t.publishTime + detail.publishTime : ''}}{{detail.publishTime && detail.subtitle ? ' · ' : ''}}{{detail.subtitle}}</text>
+
+        <text
+          class="social_v4_detail_desc {{moduleId === 'secret' || moduleId === 'express' ? 'ds-serif' : ''}}"
+          wx:if="{{detail.description}}"
+        >{{detail.description}}</text>
+
+        <view
+          class="social_v4_author"
+          wx:if="{{(moduleId === 'topic' || moduleId === 'photograph') && detail.authorId}}"
+          hover-class="ds-list-row--active"
+          bindtap="openAuthorProfile"
+          data-author-id="{{detail.authorId}}"
+        >
+          <text class="social_v4_author_label">{{t.authorProfile}}</text>
+          <text class="v4-chevron">›</text>
+        </view>
+
+        <view class="social_v4_voice_wrap" wx:if="{{moduleId === 'secret' && detail.type === 1 && detail.voiceURL}}">
+          <surface-card>
+            <text class="v4-hero-eyebrow">{{t.secretInteraction}}</text>
+            <view class="v4-actions social_v4_voice_actions">
+              <button class="v4-btn" type="primary" bindtap="toggleSecretVoice">
+                {{playingVoice ? t.stopVoice : t.playVoice}}
+              </button>
+            </view>
+          </surface-card>
+        </view>
+
+        <view
+          class="social_v4_interact_bar"
+          wx:if="{{moduleId === 'secret' || moduleId === 'express' || moduleId === 'topic' || moduleId === 'photograph'}}"
+        >
+          <view
+            class="social_v4_pill_btn {{detail.liked ? 'social_v4_pill_btn--active' : ''}}"
+            hover-class="social_v4_pill_btn--pressed"
+            bindtap="toggleLike"
+            role="button"
+          >{{moduleId === 'secret' ? (detail.liked ? t.cancelLike : t.like) : (detail.liked ? t.liked : t.like)}} {{detail.likeCount}}</view>
+          <text
+            class="social_v4_interact_metric tabular-num"
+            wx:if="{{moduleId === 'secret' || moduleId === 'express' || moduleId === 'photograph'}}"
+          >{{t.comment}} {{detail.commentCount}}</text>
+          <button class="social_v4_share_pill" open-type="share">{{t.share}}</button>
+        </view>
+
+        <block wx:if="{{moduleId === 'express' && detail.canGuess}}">
+          <section-title title="{{t.interactionData}}" />
+          <surface-card>
+            <view class="v4-field social_v4_guess_field">
+              <input
+                class="v4-field-input"
+                placeholder="{{t.guessPlaceholder}}"
+                placeholder-class="input-placeholder"
+                maxlength="10"
+                value="{{guessInput}}"
+                data-field="guessInput"
+                bindinput="setFieldValue"
+              />
+              <view
+                class="social_v4_inline_btn"
+                hover-class="social_v4_inline_btn--active"
+                bindtap="submitGuess"
+                role="button"
+              >{{t.submitBtn}}</view>
+            </view>
+            <text class="v4-fine social_v4_guess_hint">{{guessHintText || t.guessHint}}</text>
+          </surface-card>
+        </block>
+
+        <block wx:if="{{moduleId === 'dating'}}">
+          <section-title title="{{t.contactInfo}}" />
+          <view class="ds-list">
+            <view class="v4-kv-row">
+              <text class="v4-kv-label">{{t.hometown}}</text>
+              <text class="v4-kv-value">{{detail.hometown}}</text>
+            </view>
+            <view class="v4-kv-row social_v4_contact_row" wx:if="{{detail.contactVisible && detail.qq}}">
+              <text class="v4-kv-label">{{t.contactQQ}}</text>
+              <view class="social_v4_contact_val">
+                <text class="v4-kv-value tabular-num">{{detail.qq}}</text>
+                <view
+                  class="social_v4_contact_action"
+                  hover-class="social_v4_contact_action--active"
+                  data-value="{{detail.qq}}"
+                  bindtap="copyValue"
+                  role="button"
+                >{{t.copy}}</view>
+              </view>
+            </view>
+            <view class="v4-kv-row social_v4_contact_row" wx:if="{{detail.contactVisible && detail.wechat}}">
+              <text class="v4-kv-label">{{t.contactWechat}}</text>
+              <view class="social_v4_contact_val">
+                <text class="v4-kv-value">{{detail.wechat}}</text>
+                <view
+                  class="social_v4_contact_action"
+                  hover-class="social_v4_contact_action--active"
+                  data-value="{{detail.wechat}}"
+                  bindtap="copyValue"
+                  role="button"
+                >{{t.copy}}</view>
+              </view>
+            </view>
+          </view>
+          <text class="v4-fine" wx:if="{{!detail.contactVisible}}">{{t.contactNotVisible}}</text>
+
+          <block wx:if="{{detail.canSubmitPick}}">
+            <section-title title="{{t.sendPick}}" />
+            <view class="v4-field v4-field--textarea">
+              <textarea
+                class="v4-textarea"
+                placeholder="{{t.pickPlaceholder}}"
+                placeholder-class="input-placeholder"
+                maxlength="50"
+                value="{{pickInput}}"
+                data-field="pickInput"
+                bindinput="setFieldValue"
+              ></textarea>
+            </view>
+            <view class="v4-actions">
+              <button class="v4-btn" type="primary" bindtap="submitPick">{{t.sendPick}}</button>
+            </view>
+          </block>
+
+          <view class="v4-actions">
+            <button class="v4-btn v4-btn-secondary" open-type="share">{{t.share}}</button>
+          </view>
+        </block>
+
+        <block wx:if="{{moduleId === 'secret' || moduleId === 'express' || moduleId === 'photograph'}}">
+          <section-title title="{{t.commentSection}}" meta="{{comments.length ? comments.length : ''}}" />
+
+          <view class="social_v4_retry_banner" wx:if="{{commentsLoadFailed}}" role="alert">
+            <text class="social_v4_retry_text">{{commentsErrorText || t.commentsLoadFailed}}</text>
+            <view
+              class="social_v4_retry_btn"
+              hover-class="social_v4_retry_btn--active"
+              bindtap="retryComments"
+              role="button"
+            >{{t.retry}}</view>
+          </view>
+
+          <view class="ds-list" wx:if="{{comments.length}}">
+            <view
+              wx:for="{{comments}}"
+              wx:key="id"
+              wx:for-item="commentItem"
+              class="ds-list-row social_v4_comment_row"
+            >
+              <view class="social_v4_comment_main">
+                <view class="social_v4_comment_head">
+                  <text class="social_v4_comment_name">{{commentItem.nickname}}</text>
+                  <text class="social_v4_comment_time tabular-num">{{commentItem.publishTime || commentItem.createTime}}</text>
+                </view>
+                <text class="social_v4_comment_text">{{commentItem.comment}}</text>
+              </view>
+            </view>
+          </view>
+          <text class="v4-fine social_v4_comments_empty" wx:elif="{{commentsLoading}}">{{t.loading}}</text>
+          <text class="v4-fine social_v4_comments_empty" wx:elif="{{!commentsLoadFailed}}">{{t.noComments}}</text>
+
+          <section-title title="{{t.postComment}}" />
+          <view class="v4-field v4-field--textarea">
+            <textarea
+              class="v4-textarea"
+              placeholder="{{t.commentPlaceholder}}"
+              placeholder-class="input-placeholder"
+              maxlength="50"
+              value="{{commentInput}}"
+              data-field="commentInput"
+              bindinput="setFieldValue"
+            ></textarea>
+          </view>
+          <view class="v4-actions">
+            <button class="v4-btn" type="primary" bindtap="submitComment">{{t.submitComment}}</button>
+          </view>
+        </block>
       </view>
     </block>
   </block>

@@ -163,11 +163,17 @@ module.exports = {
 
   buildDetailView: function (payload) {
     var item = payload || {}
+    var images =
+      Array.isArray(item.imageUrls) && item.imageUrls.length
+        ? item.imageUrls
+        : item.firstImageUrl
+          ? [item.firstImageUrl]
+          : []
     return {
       title: item.title || i18n.t('community.detail.detail'),
       description: item.content || '',
-      images: item.imageUrls || [],
-      publishTime: item.publishTime || '',
+      images: images,
+      publishTime: item.publishTime || item.createTime || '',
       likeCount: Number(item.likeCount || 0),
       commentCount: Number(item.commentCount || 0),
       liked: !!item.liked,

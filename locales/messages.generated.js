@@ -1105,7 +1105,9 @@ module.exports = {
         "share": "分享",
         "copyContact": "复制联系方式",
         "copiedToast": "已复制联系方式",
-        "loadFailedTitle": "详情加载失败"
+        "loadFailedTitle": "详情加载失败",
+        "noComments": "暂无评论，来说第一句吧",
+        "commentsLoadFailed": "评论加载失败，请重试"
       },
       "publish": {
         "basicInfo": "基础信息",
@@ -2522,7 +2524,9 @@ module.exports = {
         "share": "分享",
         "copyContact": "複製聯絡方法",
         "copiedToast": "已經複製咗聯絡方法",
-        "loadFailedTitle": "載入唔到詳情"
+        "loadFailedTitle": "載入唔到詳情",
+        "noComments": "仲未有評論，嚟講第一句啦",
+        "commentsLoadFailed": "載入唔到評論，再試吓啦"
       },
       "publish": {
         "basicInfo": "基礎資訊",
@@ -3939,7 +3943,9 @@ module.exports = {
         "share": "分享",
         "copyContact": "複製聯絡方式",
         "copiedToast": "已複製聯絡方式",
-        "loadFailedTitle": "詳情載入失敗"
+        "loadFailedTitle": "詳情載入失敗",
+        "noComments": "暫無評論，來說第一句吧",
+        "commentsLoadFailed": "評論載入失敗，請重試"
       },
       "publish": {
         "basicInfo": "基礎資訊",
@@ -5356,7 +5362,9 @@ module.exports = {
         "share": "Share",
         "copyContact": "Copy contact",
         "copiedToast": "Contact copied",
-        "loadFailedTitle": "Failed to load details"
+        "loadFailedTitle": "Failed to load details",
+        "noComments": "No comments yet. Be the first to reply.",
+        "commentsLoadFailed": "Failed to load comments. Please try again."
       },
       "publish": {
         "basicInfo": "Basic Info",
@@ -6773,7 +6781,9 @@ module.exports = {
         "share": "共有",
         "copyContact": "連絡先をコピー",
         "copiedToast": "連絡先をコピーしました",
-        "loadFailedTitle": "詳細の読み込みに失敗しました"
+        "loadFailedTitle": "詳細の読み込みに失敗しました",
+        "noComments": "まだコメントはありません。最初にコメントしてみましょう。",
+        "commentsLoadFailed": "コメントの読み込みに失敗しました。もう一度お試しください。"
       },
       "publish": {
         "basicInfo": "基本情報",
@@ -8190,7 +8200,9 @@ module.exports = {
         "share": "공유",
         "copyContact": "연락처 복사",
         "copiedToast": "연락처를 복사했습니다",
-        "loadFailedTitle": "상세 정보를 불러오지 못했습니다"
+        "loadFailedTitle": "상세 정보를 불러오지 못했습니다",
+        "noComments": "아직 댓글이 없습니다. 첫 댓글을 남겨 보세요.",
+        "commentsLoadFailed": "댓글을 불러오지 못했습니다. 다시 시도해 주세요."
       },
       "publish": {
         "basicInfo": "기본 정보",

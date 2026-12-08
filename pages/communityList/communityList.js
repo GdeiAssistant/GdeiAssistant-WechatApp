@@ -58,6 +58,49 @@ function hasFilterActive(moduleId, searchKeyword, activeTabIndex, activeItemType
   return false
 }
 
+function getRawItemId(item) {
+  if (!item || typeof item !== 'object') {
+    return null
+  }
+  if (item.id !== undefined && item.id !== null) {
+    return String(item.id)
+  }
+  if (item.profileId !== undefined && item.profileId !== null) {
+    return String(item.profileId)
+  }
+  if (item.orderId !== undefined && item.orderId !== null) {
+    return String(item.orderId)
+  }
+  return null
+}
+
+var SOCIAL_MODULES = ['topic', 'express', 'secret', 'dating', 'photograph']
+
+function appendUniqueRawItems(baseList, pageList) {
+  var existing = Array.isArray(baseList) ? baseList : []
+  var incoming = Array.isArray(pageList) ? pageList : []
+  var seen = {}
+  existing.forEach(function (item) {
+    var itemId = getRawItemId(item)
+    if (itemId !== null) {
+      seen[itemId] = true
+    }
+  })
+  return existing.concat(
+    incoming.filter(function (item) {
+      var itemId = getRawItemId(item)
+      if (itemId === null) {
+        return true
+      }
+      if (seen[itemId]) {
+        return false
+      }
+      seen[itemId] = true
+      return true
+    })
+  )
+}
+
 function buildNoResultsText(searchKeyword) {
   var trimmed = String(searchKeyword || '').trim()
   if (!trimmed) {
@@ -129,13 +172,39 @@ Page({
       return
     }
 
+    const requestId = (this._statsRequestSeq || 0) + 1
+    this._statsRequestSeq = requestId
+
     communityApi.getPhotographStats().then((result) => {
-      if (result.success) {
-        this.setData({
-          stats: result.data || null
-        })
+      if (requestId !== this._statsRequestSeq) {
+        return
       }
-    }).catch(() => {})
+      if (result && result.success) {
+        const patch = { stats: result.data || null }
+        if (this._statsError && this.data.errorMessage === this._statsError) {
+          patch.errorMessage = null
+        }
+        this._statsError = null
+        this.setData(patch)
+        return
+      }
+      this.showStatsError((result && result.message) || i18n.t('common.loadFailed'))
+    }).catch((error) => {
+      if (requestId !== this._statsRequestSeq) {
+        return
+      }
+      this.showStatsError((error && error.message) || i18n.t('common.loadFailed'))
+    })
+  },
+
+  showStatsError: function(message) {
+    this._statsError = message
+    pageUtils.showTopTips(this, message)
+  },
+
+  // A feed response must not clear a stats failure tip it did not cause.
+  keptStatsError: function() {
+    return this._statsError && this.data.errorMessage === this._statsError ? this._statsError : null
   },
 
   loadFeed: function(pageNumber, reset, autoPageCount, carriedRawItems) {
@@ -156,7 +225,7 @@ Page({
     if (reset) {
       startPatch.loadFailed = false
       startPatch.loadErrorText = ''
-      startPatch.errorMessage = null
+      startPatch.errorMessage = this.keptStatsError()
     }
     this.setData(startPatch)
 
@@ -191,8 +260,7 @@ Page({
             loaded: hasExistingItems ? this.data.loaded : false,
             loadFailed: true,
             loadMoreFailed: false,
-            loadErrorText: message,
-            finished: hasExistingItems ? this.data.finished : false
+            loadErrorText: message
           })
         } else {
           this.setData({
@@ -207,7 +275,10 @@ Page({
 
       const rawPageList = Array.isArray(result.data) ? result.data : []
       const baseRawItems = reset ? (carriedRawItems || []) : (this.data.rawItems || [])
-      const nextRawItems = baseRawItems.concat(rawPageList)
+      const isTradeModule = moduleId === 'marketplace' || moduleId === 'lostandfound'
+      const nextRawItems = SOCIAL_MODULES.indexOf(moduleId) !== -1
+        ? appendUniqueRawItems(baseRawItems, rawPageList)
+        : baseRawItems.concat(rawPageList)
       const filteredList = filterFeedList(
         moduleId,
         nextRawItems,
@@ -218,7 +289,6 @@ Page({
         return normalizeItem(moduleId, item)
       })
       const isFinished = rawPageList.length < this.data.pageSize
-      const isTradeModule = moduleId === 'marketplace' || moduleId === 'lostandfound'
       const shouldAutoLoadMore =
         isTradeModule &&
         !isFinished &&
@@ -238,7 +308,7 @@ Page({
             loadFailed: false,
             loadMoreFailed: false,
             loadErrorText: '',
-            errorMessage: null
+            errorMessage: this.keptStatsError()
           })
         }
         return this.loadFeed(pageNumber + 1, reset, autoDepth + 1, nextRawItems)
@@ -261,7 +331,7 @@ Page({
         loadFailed: false,
         loadMoreFailed: false,
         loadErrorText: '',
-        errorMessage: null
+        errorMessage: this.keptStatsError()
       })
     }).catch((error) => {
       if (requestId !== this._feedRequestSeq) {
@@ -281,8 +351,7 @@ Page({
           loaded: hasExistingItems ? this.data.loaded : false,
           loadFailed: true,
           loadMoreFailed: false,
-          loadErrorText: message,
-          finished: hasExistingItems ? this.data.finished : false
+          loadErrorText: message
         })
       } else {
         this.setData({
@@ -379,13 +448,19 @@ Page({
 
   submitSearch: function() {
     const nextKeyword = String(this.data.inputKeyword || '').trim()
-    this.setData({
+    const keepShown =
+      SOCIAL_MODULES.indexOf(this.data.moduleId) !== -1 && nextKeyword === this.data.searchKeyword
+    const resetPatch = keepShown
+      ? {}
+      : {
+          rawItems: [],
+          items: [],
+          currentPage: 1,
+          finished: false,
+          loaded: false
+        }
+    this.setData(Object.assign({
       searchKeyword: nextKeyword,
-      rawItems: [],
-      items: [],
-      currentPage: 1,
-      finished: false,
-      loaded: false,
       loadFailed: false,
       loadMoreFailed: false,
       loadErrorText: '',
@@ -396,7 +471,7 @@ Page({
         this.data.activeItemType
       ),
       noResultsText: buildNoResultsText(nextKeyword)
-    })
+    }, resetPatch))
     this.loadFeed(1, true)
   },
 
@@ -585,6 +660,7 @@ Page({
 
   onUnload: function() {
     this._feedRequestSeq = (this._feedRequestSeq || 0) + 1
+    this._statsRequestSeq = (this._statsRequestSeq || 0) + 1
   },
 
   onPullDownRefresh: function() {

@@ -78,6 +78,8 @@ Page({
     loadFailed: false,
     loadErrorText: '',
     loadingMore: false,
+    loadMoreFailed: false,
+    loadMoreErrorText: '',
     hasMore: true,
     pageStart: 0,
     pageSize: 20,
@@ -151,11 +153,11 @@ Page({
     self.setData({
       loading: true,
       loadingMore: false,
+      loadMoreFailed: false,
+      loadMoreErrorText: '',
       loadFailed: false,
       loadErrorText: '',
-      errorMessage: null,
-      pageStart: 0,
-      hasMore: true
+      errorMessage: null
     })
     if (typeof wx.showNavigationBarLoading === 'function') {
       wx.showNavigationBarLoading()
@@ -189,6 +191,7 @@ Page({
       }
 
       var items = result.data || []
+      var isPagedArray = Array.isArray(items)
       self._centerPages = [items]
       const itemsByTab = self.normalizeCenterData(self.data.moduleId, items)
       const defaultTab = self.data.tabs.length ? self.data.tabs[0].key : 'default'
@@ -197,9 +200,11 @@ Page({
         loading: false,
         loadFailed: false,
         loadErrorText: '',
+        loadMoreFailed: false,
+        loadMoreErrorText: '',
         errorMessage: null,
-        pageStart: items.length,
-        hasMore: items.length >= self.data.pageSize
+        pageStart: isPagedArray ? items.length : 0,
+        hasMore: isPagedArray ? items.length >= self.data.pageSize : false
       })
       self.setActiveTab(self.data.activeTabKey || defaultTab)
     }).catch((error) => {
@@ -230,13 +235,13 @@ Page({
 
   loadMoreCenter: function() {
     var self = this
-    if (self.data.loadingMore || !self.data.hasMore) return Promise.resolve()
+    if (self.data.loading || self.data.loadingMore || !self.data.hasMore) return Promise.resolve()
 
     const requestId = self._centerRequestSeq || 0
     const loadMoreSeq = (self._loadMoreRequestSeq || 0) + 1
     self._loadMoreRequestSeq = loadMoreSeq
     self._activeLoadMoreSeq = loadMoreSeq
-    self.setData({ loadingMore: true })
+    self.setData({ loadingMore: true, loadMoreFailed: false, loadMoreErrorText: '' })
 
     return communityApi.getCenter(self.data.moduleId, { start: self.data.pageStart, size: self.data.pageSize })
       .then(function(result) {
@@ -254,8 +259,9 @@ Page({
         }
         self._activeLoadMoreSeq = 0
         if (!result || !result.success) {
-          pageUtils.showTopTips(self, (result && result.message) || i18n.t('common.loadFailed'))
-          self.setData({ loadingMore: false })
+          const message = (result && result.message) || i18n.t('common.loadFailed')
+          pageUtils.showTopTips(self, message)
+          self.setData({ loadingMore: false, loadMoreFailed: true, loadMoreErrorText: message })
           return
         }
 
@@ -267,8 +273,10 @@ Page({
         self.setData({
           itemsByTab: mergedItems,
           loadingMore: false,
-          pageStart: self.data.pageStart + newItems.length,
-          hasMore: newItems.length >= self.data.pageSize
+          loadMoreFailed: false,
+          loadMoreErrorText: '',
+          pageStart: self.data.pageStart + (Array.isArray(newItems) ? newItems.length : 0),
+          hasMore: Array.isArray(newItems) ? newItems.length >= self.data.pageSize : false
         })
         self.setActiveTab(self.data.activeTabKey)
       })
@@ -286,8 +294,9 @@ Page({
           return
         }
         self._activeLoadMoreSeq = 0
-        self.setData({ loadingMore: false })
-        pageUtils.showTopTips(self, (error && error.message) || i18n.t('common.loadFailed'))
+        const message = (error && error.message) || i18n.t('common.loadFailed')
+        self.setData({ loadingMore: false, loadMoreFailed: true, loadMoreErrorText: message })
+        pageUtils.showTopTips(self, message)
       })
   },
 
@@ -381,6 +390,28 @@ Page({
     }
   },
 
+  copyValue: function(event) {
+    const value = String(event && event.currentTarget && event.currentTarget.dataset
+      ? event.currentTarget.dataset.value || ''
+      : '').trim()
+    if (!value) {
+      return
+    }
+    const toastTitle =
+      (this.data.t && this.data.t.copiedToast) || i18n.t('community.detail.copiedToast')
+    wx.setClipboardData({
+      data: value,
+      success: function() {
+        if (typeof wx.showToast === 'function') {
+          wx.showToast({
+            title: toastTitle,
+            icon: 'success'
+          })
+        }
+      }
+    })
+  },
+
   openPublish: function() {
     if (!this.data.moduleConfig || this.data.moduleConfig.publishEnabled === false) {
       pageUtils.showTopTips(this, i18n.t('community.publish.v.moduleNotSupported'))
@@ -408,6 +439,9 @@ Page({
       contactPending: i18n.t('community.center.contactPending'),
       loadFailedTitle: i18n.t('community.list.loadFailedTitle'),
       loadFailedHint: i18n.t('community.list.loadFailedHint'),
+      loadMoreFailed: i18n.t('community.list.loadMoreFailed'),
+      copy: i18n.t('community.detail.copy'),
+      copiedToast: i18n.t('community.detail.copiedToast'),
       retry: i18n.t('community.list.retry')
     }
 

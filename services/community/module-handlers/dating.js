@@ -53,6 +53,16 @@ module.exports = {
       })
     ])
       .then(function (resultList) {
+        var failed = resultList.filter(function (res) {
+          return !res || !res.success
+        })[0]
+        if (failed) {
+          return {
+            success: false,
+            message: (failed && failed.message) || i18n.t('common.loadFailed'),
+            data: null
+          }
+        }
         return {
           success: true,
           data: {
@@ -62,8 +72,12 @@ module.exports = {
           }
         }
       })
-      .catch(function () {
-        return { success: false, data: { profiles: [], sent: [], received: [] } }
+      .catch(function (error) {
+        return {
+          success: false,
+          message: (error && error.message) || i18n.t('common.loadFailed'),
+          data: null
+        }
       })
   },
 
@@ -276,10 +290,32 @@ module.exports = {
     )
   },
 
-  buildDetailView: function () {
+  buildDetailView: function (payload) {
+    var data = payload || {}
+    var profile = data.profile || data
+    var pictureURL = data.pictureURL || profile.pictureURL || ''
+    var contactVisible = Boolean(data.isContactVisible)
     return {
-      title: i18n.t('community.detail.detail'),
-      description: ''
+      title: profile.nickname || i18n.t('community.modules.dating.title'),
+      badgeText: findLabel(
+        getDatingGradeOptions(),
+        profile.grade,
+        i18n.t('community.list.unknownGrade')
+      ),
+      typeLabel:
+        profile.area !== undefined && profile.area !== null
+          ? findLabel(getDatingAreaOptions(), profile.area, '')
+          : '',
+      subtitle: profile.faculty || '',
+      description: profile.content || '',
+      images: pictureURL ? [pictureURL] : [],
+      publishTime: profile.createTime || '',
+      hometown: profile.hometown || i18n.t('community.detail.notFilled'),
+      contactVisible: contactVisible,
+      qq: contactVisible ? profile.qq || '' : '',
+      wechat: contactVisible ? profile.wechat || '' : '',
+      canSubmitPick: !data.isPickNotAvailable,
+      canLike: false
     }
   },
 

@@ -22,6 +22,17 @@ const COMMENT_MAX_LENGTH = 50
 const EXPRESS_GUESS_MAX_LENGTH = 10
 const DATING_PICK_MAX_LENGTH = 50
 
+function isSocialModule(moduleId) {
+  return ['topic', 'express', 'secret', 'dating', 'photograph'].indexOf(moduleId) !== -1
+}
+
+function formatExpressGuessHint(detail) {
+  return i18n.tReplace('community.detail.guessHint', {
+    guessCount: Number((detail && detail.guessCount) || 0),
+    correctCount: Number((detail && detail.correctCount) || 0)
+  })
+}
+
 function buildDetail(moduleId, payload) {
   var handler = getModuleHandler(moduleId)
   if (handler && handler.buildDetailView) {
@@ -46,6 +57,10 @@ Page({
     detail: null,
     imageSwiperIndex: 0,
     comments: [],
+    commentsLoading: false,
+    commentsLoadFailed: false,
+    commentsErrorText: '',
+    guessHintText: '',
     loading: true,
     loadFailed: false,
     loadErrorText: '',
@@ -107,6 +122,8 @@ Page({
       loadFailedTitle: i18n.t('community.detail.loadFailedTitle'),
       loadFailedHint: i18n.t('community.list.loadFailedHint'),
       retry: i18n.t('community.list.retry'),
+      noComments: i18n.t('community.detail.noComments'),
+      commentsLoadFailed: i18n.t('community.detail.commentsLoadFailed'),
       authorProfile: i18n.t('social.entry.authorProfile')
     }
 
@@ -138,6 +155,23 @@ Page({
           sellerAvatar: this.data.detail.sellerAvatar || localizedDetail.sellerAvatar
         })
       })
+    } else if (isSocialModule(this.data.moduleId) && this.data.detail && this._detailPayload) {
+      const localizedDetail = buildDetail(this.data.moduleId, this._detailPayload)
+      const current = this.data.detail
+      const mergedDetail = Object.assign({}, localizedDetail, {
+        liked: current.liked !== undefined ? current.liked : localizedDetail.liked,
+        likeCount: current.likeCount !== undefined ? current.likeCount : localizedDetail.likeCount,
+        commentCount:
+          current.commentCount !== undefined ? current.commentCount : localizedDetail.commentCount,
+        guessCount:
+          current.guessCount !== undefined ? current.guessCount : localizedDetail.guessCount,
+        correctCount:
+          current.correctCount !== undefined ? current.correctCount : localizedDetail.correctCount
+      })
+      this.setData({
+        detail: mergedDetail,
+        guessHintText: formatExpressGuessHint(mergedDetail)
+      })
     }
 
     if (moduleConfig && this.data.moduleId) {
@@ -152,6 +186,14 @@ Page({
       return Promise.resolve()
     }
 
+    const commentsRequestId = (this._commentsRequestSeq || 0) + 1
+    this._commentsRequestSeq = commentsRequestId
+    this.setData({
+      commentsLoading: true,
+      commentsLoadFailed: false,
+      commentsErrorText: ''
+    })
+
     var request
     try {
       request = Promise.resolve(communityApi.getComments(this.data.moduleId, this.data.detailId))
@@ -161,6 +203,9 @@ Page({
 
     return request
       .then((result) => {
+        if (commentsRequestId !== this._commentsRequestSeq) {
+          return
+        }
         if (result && result.success) {
           const normalizedComments = (Array.isArray(result.data) ? result.data : []).map(
             function (item, index) {
@@ -176,21 +221,51 @@ Page({
             }
           )
           this.setData({
-            comments: normalizedComments
+            comments: normalizedComments,
+            commentsLoading: false,
+            commentsLoadFailed: false,
+            commentsErrorText: ''
           })
+          return
         }
+        const message = (result && result.message) || i18n.t('community.detail.commentsLoadFailed')
+        this.setData({
+          commentsLoading: false,
+          commentsLoadFailed: true,
+          commentsErrorText: message
+        })
+        pageUtils.showTopTips(this, message)
       })
-      .catch(() => {})
+      .catch((error) => {
+        if (commentsRequestId !== this._commentsRequestSeq) {
+          return
+        }
+        const message = (error && error.message) || i18n.t('community.detail.commentsLoadFailed')
+        this.setData({
+          commentsLoading: false,
+          commentsLoadFailed: true,
+          commentsErrorText: message
+        })
+        pageUtils.showTopTips(this, message)
+      })
+  },
+
+  retryComments: function () {
+    return this.loadComments()
   },
 
   loadDetail: function () {
     const requestId = (this._detailRequestSeq || 0) + 1
     this._detailRequestSeq = requestId
+    this._commentsRequestSeq = (this._commentsRequestSeq || 0) + 1
 
     this.setData({
       loading: true,
       loadFailed: false,
       loadErrorText: '',
+      commentsLoading: false,
+      commentsLoadFailed: false,
+      commentsErrorText: '',
       errorMessage: null
     })
     if (typeof wx.showNavigationBarLoading === 'function') {
@@ -239,8 +314,13 @@ Page({
         }
         this._detailPayload = payload
         detailRendered = true
+        var commentsHandler = getModuleHandler(this.data.moduleId)
         this.setData({
+          commentsLoading:
+            ['secret', 'express', 'photograph'].indexOf(this.data.moduleId) !== -1 &&
+            !(commentsHandler && commentsHandler.commentsInDetail),
           detail: detail,
+          guessHintText: formatExpressGuessHint(detail),
           imageSwiperIndex: 0,
           loading: false,
           loadFailed: false,
@@ -389,8 +469,12 @@ Page({
     if (this.data.moduleId !== 'secret' && this.data.detail.liked) {
       return
     }
+    if (this._likeInFlight) {
+      return
+    }
+    this._likeInFlight = true
 
-    communityApi
+    return communityApi
       .toggleLike(this.data.moduleId, this.data.detailId, nextValue)
       .then((result) => {
         if (!result.success) {
@@ -415,6 +499,9 @@ Page({
       })
       .catch((error) => {
         pageUtils.showTopTips(this, error.message)
+      })
+      .then(() => {
+        this._likeInFlight = false
       })
   },
 
@@ -505,7 +592,8 @@ Page({
         }
         this.setData({
           guessInput: '',
-          detail: currentDetail
+          detail: currentDetail,
+          guessHintText: formatExpressGuessHint(currentDetail)
         })
       })
       .catch((error) => {
@@ -672,6 +760,7 @@ Page({
 
   onUnload: function () {
     this._detailRequestSeq = (this._detailRequestSeq || 0) + 1
+    this._commentsRequestSeq = (this._commentsRequestSeq || 0) + 1
     this._detailPayload = null
     if (secretVoicePlayer) {
       secretVoicePlayer.stop()

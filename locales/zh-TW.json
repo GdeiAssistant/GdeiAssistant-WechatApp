@@ -1103,7 +1103,9 @@
       "share": "分享",
       "copyContact": "複製聯絡方式",
       "copiedToast": "已複製聯絡方式",
-      "loadFailedTitle": "詳情載入失敗"
+      "loadFailedTitle": "詳情載入失敗",
+      "noComments": "暫無評論，來說第一句吧",
+      "commentsLoadFailed": "評論載入失敗，請重試"
     },
     "publish": {
       "basicInfo": "基礎資訊",

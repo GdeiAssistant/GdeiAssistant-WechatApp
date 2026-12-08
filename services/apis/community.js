@@ -178,6 +178,16 @@ function getPhotographStats() {
     })
   ])
     .then(function (resultList) {
+      const failed = resultList.find(function (item) {
+        return !item || !item.success
+      })
+      if (failed) {
+        return {
+          success: false,
+          message: failed && failed.message,
+          data: null
+        }
+      }
       return {
         success: true,
         data: {
@@ -188,7 +198,7 @@ function getPhotographStats() {
       }
     })
     .catch(function () {
-      return { success: false, data: { photos: 0, comments: 0, likes: 0 } }
+      return { success: false, data: null }
     })
 }
 
