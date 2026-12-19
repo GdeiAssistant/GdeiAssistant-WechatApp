@@ -349,3 +349,44 @@ test('mock smoke covers community feature flows', async function () {
   )
   assert.ok(Array.isArray(photographComments.data))
 })
+
+test('mock school without a term calendar answers week 0 with every course', async function () {
+  const router = setupMockRouter()
+  const exampleSchool = require(path.join(ROOT, 'mock/example-school.js'))
+  const login = await request(router, '/api/auth/login', {
+    method: 'POST',
+    data: {
+      username: exampleSchool.ACCOUNT.username,
+      password: exampleSchool.ACCOUNT.password
+    }
+  })
+  const token = login.data.token
+
+  const all = (await request(router, '/api/schedule', { token })).data
+  assert.equal(all.week, 0)
+  assert.equal(all.scheduleList.length, 5)
+  const sharedSlot = all.scheduleList.filter((item) => item.column === 0 && item.row === 0)
+  assert.deepEqual(
+    sharedSlot.map((item) => [item.minScheduleWeek, item.maxScheduleWeek]),
+    [
+      [1, 8],
+      [9, 16]
+    ]
+  )
+  assert.equal(sharedSlot[0].scheduleLesson, sharedSlot[1].scheduleLesson)
+
+  const week9 = (await request(router, '/api/schedule?week=9', { token })).data
+  assert.equal(week9.week, 9)
+  assert.ok(week9.scheduleList.length > 0 && week9.scheduleList.length < all.scheduleList.length)
+  week9.scheduleList.forEach(function (item) {
+    assert.ok(item.minScheduleWeek <= 9 && item.maxScheduleWeek >= 9)
+  })
+})
+
+test('the default mock account keeps its current week', async function () {
+  const router = setupMockRouter()
+  const token = await login(router)
+  const schedule = (await request(router, '/api/schedule', { token })).data
+  assert.equal(schedule.week, 5)
+  assert.equal(schedule.scheduleList.length, 6)
+})

@@ -21,6 +21,7 @@ function buildDefaultState(locale) {
   var normalizedLocale = i18n.normalizeLocale(locale || i18n.getCurrentLocale())
   return {
     token: '',
+    schoolId: '',
     savedCetNumber: '',
     savedCetName: '',
     cardLostState: 'normal',
@@ -58,6 +59,7 @@ function readState() {
     if (state && typeof state === 'object') {
       return {
         token: state.token || '',
+        schoolId: state.schoolId || '',
         savedCetNumber: state.savedCetNumber || '',
         savedCetName: state.savedCetName || '',
         cardLostState: data.normalizeCardLostState(state.cardLostState),

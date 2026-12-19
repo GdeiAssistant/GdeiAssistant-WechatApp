@@ -2,7 +2,7 @@ const endpoints = require('../endpoints.js')
 const { request } = require('../request.js')
 const auth = require('../auth.js')
 const dataSource = require('../data-source.js')
-const { isValidSectionTimes } = require('../../utils/schedule.js')
+const { isValidSectionTimes, scheduleWeekParams } = require('../../utils/schedule.js')
 
 let sectionTimesCache = null
 let sectionTimesInflight = null
@@ -33,7 +33,7 @@ function getSchedule(week) {
     url: endpoints.campus.schedule,
     method: 'GET',
     authRequired: true,
-    data: week ? { week } : {}
+    data: scheduleWeekParams(week)
   })
 }
 

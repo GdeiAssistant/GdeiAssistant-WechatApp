@@ -1,4 +1,5 @@
 var data = require('./mock-data.js')
+var exampleSchool = require('./example-school.js')
 
 function buildBorrowedBooks(state) {
   return data.getDefaultBorrowedBooks().map(function (item) {
@@ -50,6 +51,9 @@ function handleSchedule(token, query, utils) {
     return authError
   }
 
+  if (utils.readState().schoolId === exampleSchool.SCHOOL_ID) {
+    return exampleSchool.handleSchedule(query, utils)
+  }
   var week = query && query.week ? Number(query.week) : 5
   return utils.resolveWithDelay(
     utils.buildSuccess({

@@ -106,6 +106,7 @@ function setup() {
     tReplace: translate
   })
   stubModule(path.join(ROOT, 'utils/schedule.js'), {
+    homeScheduleOutcome: require(path.join(ROOT, 'utils/schedule-weeks.js')).homeScheduleOutcome,
     formatHomeDate() {
       return 'March 16'
     },

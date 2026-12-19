@@ -979,15 +979,11 @@ Page({
           if (isStale()) {
             return
           }
-          if (res && res.success && res.data) {
-            page.applyScheduleSuccess(res.data)
-            return
-          }
-          if (res && res.success && !res.data) {
-            page.applyScheduleUnavailable()
-            return
-          }
-          page.applyScheduleFailure()
+          // A week-0 (all weeks) timetable cannot say what is on today.
+          var outcome = homeSchedule.homeScheduleOutcome(res)
+          if (outcome === 'loaded') page.applyScheduleSuccess(res.data)
+          else if (outcome === 'unavailable') page.applyScheduleUnavailable()
+          else page.applyScheduleFailure()
         })
         .catch(function () {
           if (!isStale()) {

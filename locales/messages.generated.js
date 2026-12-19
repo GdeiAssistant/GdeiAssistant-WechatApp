@@ -81,6 +81,9 @@ module.exports = {
       "weekRulerLabel": "第 {{week}} 周，共 {{total}} 周",
       "firstClassToday": "今天第一节",
       "noClassesToday": "今天没有课",
+      "allWeeks": "全部周次",
+      "weekUnknown": "当前教学周未知",
+      "noClassesAllWeeks": "这一天没有课程安排",
       "retry": "重试",
       "unavailable": "课表暂时无法获取",
       "today": "今天"
@@ -1511,6 +1514,9 @@ module.exports = {
       "weekRulerLabel": "第 {{week}} 週，共 {{total}} 週",
       "firstClassToday": "今日第一堂",
       "noClassesToday": "今天沒有課",
+      "allWeeks": "全部週次",
+      "weekUnknown": "當前教學週未知",
+      "noClassesAllWeeks": "這一天沒有課程安排",
       "retry": "重試",
       "unavailable": "課表暫時無法獲取",
       "today": "今天"
@@ -2941,6 +2947,9 @@ module.exports = {
       "weekRulerLabel": "第 {{week}} 週，共 {{total}} 週",
       "firstClassToday": "今天第一節",
       "noClassesToday": "今天沒有課",
+      "allWeeks": "全部週次",
+      "weekUnknown": "目前教學週未知",
+      "noClassesAllWeeks": "這一天沒有課程安排",
       "retry": "重試",
       "unavailable": "課表暫時無法取得",
       "today": "今天"
@@ -4371,6 +4380,9 @@ module.exports = {
       "weekRulerLabel": "Week {{week}} of {{total}}",
       "firstClassToday": "First class today",
       "noClassesToday": "No classes today",
+      "allWeeks": "All weeks",
+      "weekUnknown": "Current week unknown",
+      "noClassesAllWeeks": "No classes on this day",
       "retry": "Retry",
       "unavailable": "Timetable is temporarily unavailable",
       "today": "Today"
@@ -5801,6 +5813,9 @@ module.exports = {
       "weekRulerLabel": "第{{week}}週（全{{total}}週）",
       "firstClassToday": "今日の最初の授業",
       "noClassesToday": "今日の授業はありません",
+      "allWeeks": "全週",
+      "weekUnknown": "現在の週は不明",
+      "noClassesAllWeeks": "この日の授業はありません",
       "retry": "再試行",
       "unavailable": "時間割を取得できません",
       "today": "今日"
@@ -7231,6 +7246,9 @@ module.exports = {
       "weekRulerLabel": "{{week}}주차 / 총 {{total}}주",
       "firstClassToday": "오늘 첫 수업",
       "noClassesToday": "오늘은 수업이 없습니다",
+      "allWeeks": "전체 주차",
+      "weekUnknown": "현재 주차를 알 수 없음",
+      "noClassesAllWeeks": "이 날은 수업이 없습니다",
       "retry": "다시 시도",
       "unavailable": "시간표를 불러올 수 없습니다",
       "today": "오늘"

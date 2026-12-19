@@ -16,12 +16,13 @@
 <view class="v4-page schedule-page {{themeClass}} {{langClass}}" style="{{fontStyle}}">
   <view class="v4-plaque schedule_header">
     <view class="v4-plaque-main">
-      <text class="v4-plaque-eyebrow" wx:if="{{weekRulerLabel}}">{{weekRulerLabel}}</text>
+      <text class="v4-plaque-eyebrow" wx:if="{{allWeeks}}">{{t.weekUnknown}}</text>
+      <text class="v4-plaque-eyebrow" wx:elif="{{weekRulerLabel}}">{{weekRulerLabel}}</text>
       <text class="v4-plaque-title">{{t.title}}</text>
     </view>
     <picker bindchange="bindPickerChange" value="{{index}}" range="{{array}}">
       <view class="v4-plaque-action schedule_week_button">
-        {{scheduleHelper.formatWeekButton(week, t.weekLabel)}}
+        {{allWeeks ? t.allWeeks : scheduleHelper.formatWeekButton(week, t.weekLabel)}}
       </view>
     </picker>
   </view>
@@ -117,7 +118,7 @@
       <view class="schedule_state schedule_state--empty schedule_state--motif" wx:if="{{!dayItems.length}}">
         <empty-state category="study">
           <view class="schedule_state_row">
-            <text class="schedule_state_text">{{t.noClassesToday}}</text>
+            <text class="schedule_state_text">{{allWeeks ? t.noClassesAllWeeks : t.noClassesToday}}</text>
           </view>
         </empty-state>
       </view>
