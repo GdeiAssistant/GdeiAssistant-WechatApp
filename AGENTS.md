@@ -11,12 +11,14 @@
 ## 目录
 
 - `pages/` — 主包页面。
-- `subpackages/` — 分包页面（campus、social）。
-- `services/` — 接口调用。
-- `utils/` — 共用工具。
-- `locales/` — 文案。
+- `subpackages/` — 分包页面（campus、social、location）；`mock/entry` 也是一个分包。
+- `components/`、`custom-tab-bar/`、`styles/` — 组件、自定义底栏、主题变量。
+- `services/` — 接口调用与 mock/remote 切换；`mock/` 为 mock 数据。
+- `utils/`、`config/`、`constants/` — 共用工具、环境配置、常量。
+- `locales/` — 文案（`*.json` 为源，`messages.generated.js` 由 `npm run locales:generate` 生成）。
+- `scripts/` — 词条生成、结构冒烟、部署上传。
 - `tests/` — 单元测试。
-- `docs/` — `deployment.md` 部署说明。
+- `docs/` — 架构、部署、首页与课表设计、地区名称来源。
 
 ## 本地验证
 
