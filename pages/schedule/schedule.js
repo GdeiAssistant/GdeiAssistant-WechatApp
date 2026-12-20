@@ -43,6 +43,10 @@ Page({
     week: null,
     currentWeek: 0,
     weekKnown: false,
+    // weekUnknown: the server answered `week: 0` (no school calendar), so the picker
+    // offers "All weeks"; allWeeks: the current view holds every course of the term.
+    weekUnknown: false,
+    allWeeks: false,
     weekRuler: [],
     weekRulerLabel: '',
     langClass: '',
@@ -117,7 +121,12 @@ Page({
       : scheduleLogic.buildScheduleDays(this.data.scheduleList, displayWeek, locale)
     var dayItems = scheduleCleared
       ? []
-      : this.buildDayItems(this.data.scheduleList, this.data.activeIndex, locale)
+      : this.buildDayItems(
+          this.data.scheduleList,
+          this.data.activeIndex,
+          locale,
+          this.data.allWeeks
+        )
     var dayHeader = this.computeSelectedDayHeader(days, this.data.activeIndex, dayItems, tabs)
     this.setData({
       tabs: tabs,
@@ -126,12 +135,19 @@ Page({
       dayItems: dayItems,
       selectedDayTitle: dayHeader.selectedDayTitle,
       selectedDayMeta: dayHeader.selectedDayMeta,
+      array: scheduleLogic.buildWeekPickerOptions(
+        this.data.weekUnknown,
+        i18n.t('schedule.allWeeks')
+      ),
       t: {
         navTitle: i18n.t('schedule.navTitle'),
         title: i18n.t('schedule.title'),
         weekLabel: i18n.t('schedule.currentWeek'),
         weekRange: i18n.t('schedule.weekRange'),
         noClassesToday: i18n.t('schedule.noClassesToday'),
+        allWeeks: i18n.t('schedule.allWeeks'),
+        weekUnknown: i18n.t('schedule.weekUnknown'),
+        noClassesAllWeeks: i18n.t('schedule.noClassesAllWeeks'),
         firstClassToday: i18n.t('schedule.firstClassToday'),
         retry: i18n.t('schedule.retry'),
         unavailable: i18n.t('schedule.unavailable'),
@@ -149,17 +165,21 @@ Page({
     return i18n.tReplace('schedule.weekRange', { min: min, max: max })
   },
 
-  buildDayItems: function (scheduleList, index, locale) {
+  buildDayItems: function (scheduleList, index, locale, allWeeks) {
     if (!scheduleList || !scheduleList[index]) {
       return []
     }
     var sectionTimes = this._sectionTimes
-    return scheduleList[index].map(function (item, itemIndex) {
+    var courses = allWeeks
+      ? scheduleLogic.orderAllWeeksDay(scheduleList[index])
+      : scheduleList[index]
+    return courses.map(function (item, itemIndex) {
       const enriched = scheduleLogic.enrichScheduleItem(item, itemIndex, locale, sectionTimes)
       if (locale === 'en') {
         enriched.sectionUnit = ''
       }
-      enriched.isFirst = itemIndex === 0
+      // No "first class today" in the all-weeks view: it does not describe one day.
+      enriched.isFirst = !allWeeks && itemIndex === 0
       enriched.toneIndex = courseToneIndex(item, itemIndex)
       enriched.metaLine = buildCourseMetaLine(item)
       return enriched
@@ -168,7 +188,12 @@ Page({
 
   refreshDay: function () {
     var locale = i18n.getCurrentLocale()
-    var dayItems = this.buildDayItems(this.data.scheduleList, this.data.activeIndex, locale)
+    var dayItems = this.buildDayItems(
+      this.data.scheduleList,
+      this.data.activeIndex,
+      locale,
+      this.data.allWeeks
+    )
     var dayHeader = this.computeSelectedDayHeader(
       this.data.days,
       this.data.activeIndex,
@@ -184,7 +209,7 @@ Page({
 
   bindPickerChange: function (e) {
     this.setData({
-      week: parseInt(e.detail.value, 10) + 1,
+      week: scheduleLogic.weekForPickerIndex(parseInt(e.detail.value, 10), this.data.weekUnknown),
       loading: true,
       loadFailed: false,
       unavailable: false
@@ -243,15 +268,11 @@ Page({
           return
         }
 
-        const list = [[], [], [], [], [], [], []]
-        result.data.scheduleList.forEach(function (item) {
-          const column = Number(item.column)
-          if (column >= 0 && column < 7) {
-            list[column].push(item)
-          }
-        })
+        const list = scheduleLogic.groupCoursesByColumn(result.data.scheduleList)
 
         const rawWeek = result.data.week
+        const allWeeks = scheduleLogic.isAllWeeks(rawWeek)
+        const weekUnknown = page.data.weekUnknown || allWeeks
         const weekKnown = rawWeek !== undefined && rawWeek !== null && Number(rawWeek) > 0
         const weekValue = weekKnown ? Number(rawWeek) : null
         if (unscopedRequest && page.serverWeek === undefined && weekKnown) {
@@ -260,7 +281,7 @@ Page({
         const rulerWeek = page.serverWeek || 0
         const highlightedWeek = weekValue !== null && rulerWeek === weekValue ? weekValue : null
         const days = scheduleLogic.buildScheduleDays(list, highlightedWeek, locale)
-        const dayItems = page.buildDayItems(list, page.data.activeIndex, locale)
+        const dayItems = page.buildDayItems(list, page.data.activeIndex, locale, allWeeks)
         const dayHeader = page.computeSelectedDayHeader(
           days,
           page.data.activeIndex,
@@ -271,7 +292,8 @@ Page({
         const rulerLabel = rulerWeek ? scheduleLogic.getWeekRulerLabel(rulerWeek, 20, locale) : ''
 
         page.setData({
-          index: weekValue ? weekValue - 1 : 0
+          array: scheduleLogic.buildWeekPickerOptions(weekUnknown, i18n.t('schedule.allWeeks')),
+          index: scheduleLogic.pickerIndexForWeek(allWeeks ? 0 : weekValue, weekUnknown)
         })
 
         page.setData({
@@ -279,6 +301,8 @@ Page({
           week: weekValue,
           currentWeek: rulerWeek || 0,
           weekKnown: Boolean(rulerWeek),
+          weekUnknown: weekUnknown,
+          allWeeks: allWeeks,
           weekRuler: ruler,
           weekRulerLabel: rulerLabel,
           days: days,

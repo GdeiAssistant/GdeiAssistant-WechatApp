@@ -79,6 +79,9 @@
     "weekRulerLabel": "第 {{week}} 周，共 {{total}} 周",
     "firstClassToday": "今天第一节",
     "noClassesToday": "今天没有课",
+    "allWeeks": "全部周次",
+    "weekUnknown": "当前教学周未知",
+    "noClassesAllWeeks": "这一天没有课程安排",
     "retry": "重试",
     "unavailable": "课表暂时无法获取",
     "today": "今天"

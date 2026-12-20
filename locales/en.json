@@ -79,6 +79,9 @@
     "weekRulerLabel": "Week {{week}} of {{total}}",
     "firstClassToday": "First class today",
     "noClassesToday": "No classes today",
+    "allWeeks": "All weeks",
+    "weekUnknown": "Current week unknown",
+    "noClassesAllWeeks": "No classes on this day",
     "retry": "Retry",
     "unavailable": "Timetable is temporarily unavailable",
     "today": "Today"

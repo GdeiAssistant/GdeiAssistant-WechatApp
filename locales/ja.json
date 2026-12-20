@@ -79,6 +79,9 @@
     "weekRulerLabel": "第{{week}}週（全{{total}}週）",
     "firstClassToday": "今日の最初の授業",
     "noClassesToday": "今日の授業はありません",
+    "allWeeks": "全週",
+    "weekUnknown": "現在の週は不明",
+    "noClassesAllWeeks": "この日の授業はありません",
     "retry": "再試行",
     "unavailable": "時間割を取得できません",
     "today": "今日"

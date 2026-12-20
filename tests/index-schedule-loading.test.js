@@ -175,3 +175,33 @@ test('home schedule retry leaves the loading state on success', async () => {
   assert.equal(page.data.scheduleLoading, false)
   assert.equal(page.data.scheduleLoaded, true)
 })
+
+test('home today card is unavailable, not empty, when the current week is unknown', async () => {
+  const { page, requests } = createIndexPage()
+  page.loadEditorialSummary()
+  requests[0].resolve({
+    success: true,
+    data: {
+      week: 0,
+      scheduleList: [0, 1, 2, 3, 4, 5, 6].map((column) => ({
+        column,
+        scheduleName: 'Any week',
+        row: 0,
+        length: 2,
+        minScheduleWeek: 1,
+        maxScheduleWeek: 8
+      }))
+    }
+  })
+  await flush()
+
+  assert.equal(page.data.scheduleLoading, false)
+  assert.equal(page.data.scheduleLoaded, false)
+  assert.equal(page.data.scheduleUnavailable, true)
+  assert.equal(page.data.scheduleFailed, false)
+  assert.equal(page.data.firstClass, null)
+  assert.equal(page.data.todayClassCount, 0)
+  assert.equal(page.data.weekKnown, false)
+  assert.equal(page.data.weekBadgeText, '')
+  assert.equal(page.data.todayWeekSideText, '')
+})

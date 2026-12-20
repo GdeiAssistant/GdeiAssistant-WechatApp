@@ -1,5 +1,6 @@
 var data = require('./mock-data.js')
 var campusCredentialHandlers = require('./campus-credential-handlers.js')
+var exampleSchool = require('./example-school.js')
 
 function handleLogin(payload, utils) {
   var username = String(payload.username || '').trim()
@@ -18,7 +19,10 @@ function handleLogin(payload, utils) {
     )
   }
 
-  if (username !== data.MOCK_ACCOUNT_DATA.username || password !== data.MOCK_ACCOUNT_DATA.password) {
+  var isExampleSchool = exampleSchool.isExampleAccount(username, password)
+  var isDefaultAccount =
+    username === data.MOCK_ACCOUNT_DATA.username && password === data.MOCK_ACCOUNT_DATA.password
+  if (!isDefaultAccount && !isExampleSchool) {
     return utils.rejectWithMessage(
       data.localizedMockText(
         '账号或密码错误，请检查后重试',
@@ -34,6 +38,7 @@ function handleLogin(payload, utils) {
 
   var nextState = utils.readState()
   nextState.token = 'mock-session-token'
+  nextState.schoolId = isExampleSchool ? exampleSchool.SCHOOL_ID : ''
   campusCredentialHandlers.applyLoginCampusCredentialState(nextState, username, payload)
   utils.writeState(nextState)
   return utils.resolveWithDelay(utils.buildSuccess({ token: nextState.token }))
