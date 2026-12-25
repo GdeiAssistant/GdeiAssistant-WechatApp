@@ -1,5 +1,5 @@
 <view class="page chat_v4_page {{themeClass}}" style="{{fontStyle}}">
-  <page-bar compact title="{{conversation ? conversation.peer.nickname : t.navTitle}}">
+  <page-bar compact="{{true}}" title="{{conversation ? conversation.peer.nickname : t.navTitle}}">
     <image
       wx:if="{{conversation}}"
       slot="lead"
