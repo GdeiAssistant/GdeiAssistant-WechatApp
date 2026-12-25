@@ -95,7 +95,7 @@ module.exports = {
       id: rawItem.profileId,
       title: rawItem.nickname || i18n.t('community.list.anonStudent'),
       summary: rawItem.content || '',
-      cover: rawItem.pictureURL || '/image/dating.png',
+      cover: rawItem.pictureURL || '/image/cover-empty.svg',
       badgeText: findLabel(
         getDatingGradeOptions(),
         rawItem.grade,
@@ -130,7 +130,7 @@ module.exports = {
           title: profile.nickname || item.username || i18n.t('community.list.anonStudent'),
           subtitle: item.createTime || '',
           summary: item.content || '',
-          cover: profile.pictureURL || '/image/dating.png',
+          cover: profile.pictureURL || '/image/cover-empty.svg',
           status: Number(item.state || 0),
           actions:
             Number(item.state || 0) === 0
@@ -148,7 +148,7 @@ module.exports = {
           title: profile.nickname || i18n.t('community.list.anonStudent'),
           subtitle: item.createTime || '',
           summary: item.content || '',
-          cover: profile.pictureURL || '/image/dating.png',
+          cover: profile.pictureURL || '/image/cover-empty.svg',
           status: Number(item.state || 0),
           qq: Number(item.state || 0) === 1 ? profile.qq || '' : '',
           wechat: Number(item.state || 0) === 1 ? profile.wechat || '' : '',
@@ -161,7 +161,7 @@ module.exports = {
           title: item.nickname || i18n.t('community.modules.dating.title'),
           subtitle: item.createTime || '',
           summary: item.content || '',
-          cover: item.pictureURL || '/image/dating.png',
+          cover: item.pictureURL || '/image/cover-empty.svg',
           status: Number(item.state || 0),
           actions: [{ id: 'hideProfile', label: i18n.t('community.center.actionHide') }]
         }

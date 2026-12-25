@@ -7,7 +7,7 @@ const PHASE4_TEMPLATES = [
   {
     file: 'pages/conversationList/conversationList.wxml',
     tokens: [
-      'v4-plaque',
+      '<page-bar',
       'bindtap="openUserSearch"',
       'v4-retry-banner',
       'bindtap="retryLoad"',
@@ -21,7 +21,7 @@ const PHASE4_TEMPLATES = [
   {
     file: 'pages/inbox/inbox.wxml',
     tokens: [
-      'v4-plaque',
+      '<page-bar',
       'v4-underline-tabs',
       'bindtap="switchTab"',
       'bindtap="openAnnouncementDetail"',
@@ -40,7 +40,7 @@ const PHASE4_TEMPLATES = [
   {
     file: 'pages/news/news.wxml',
     tokens: [
-      'v4-plaque',
+      '<page-bar',
       'v4-underline-tabs',
       'bindtap="switchTab"',
       'v4-retry-banner',
@@ -57,13 +57,13 @@ const PHASE4_TEMPLATES = [
       'bindtap="retryLoad"',
       '<empty-state category="error">',
       'notice_v4_title ds-serif',
-      'notice_v4_content ds-serif'
+      'notice_v4_content'
     ]
   },
   {
     file: 'pages/chat/chat.wxml',
     tokens: [
-      'chat_header',
+      '<page-bar compact',
       'bindtap="retryBootstrap"',
       'bindtap="loadEarlier"',
       'bindtap="onImageTap"',
@@ -114,7 +114,7 @@ const PHASE4_TEMPLATES = [
   {
     file: 'pages/settings/settings.wxml',
     tokens: [
-      'v4-plaque',
+      '<page-bar',
       'wx:if="{{canUseDemoMode}}"',
       'bindchange="handleDataSourceChange"',
       'wx:if="{{useMockData}}"',
@@ -132,7 +132,7 @@ const PHASE4_TEMPLATES = [
   {
     file: 'pages/appearance/appearance.wxml',
     tokens: [
-      'v4-plaque',
+      '<page-bar',
       'data-mode="system"',
       'data-mode="light"',
       'data-mode="dark"',
@@ -144,12 +144,12 @@ const PHASE4_TEMPLATES = [
   },
   {
     file: 'subpackages/social/dmPrivacy/dmPrivacy.wxml',
-    tokens: ['v4-plaque', 'v4-retry-banner', 'bindtap="retryLoad"', 'bindtap="selectPolicy"']
+    tokens: ['<page-bar', 'v4-retry-banner', 'bindtap="retryLoad"', 'bindtap="selectPolicy"']
   },
   {
     file: 'subpackages/social/blockList/blockList.wxml',
     tokens: [
-      'v4-plaque',
+      '<page-bar',
       'v4-retry-banner',
       'bindtap="retryLoad"',
       'bindtap="openProfile"',
@@ -161,7 +161,7 @@ const PHASE4_TEMPLATES = [
   {
     file: 'subpackages/social/relationshipList/relationshipList.wxml',
     tokens: [
-      'v4-plaque',
+      '<page-bar',
       'v4-retry-banner',
       'bindtap="retryLoad"',
       'bindtap="openProfile"',
@@ -186,7 +186,7 @@ const PHASE4_TEMPLATES = [
   {
     file: 'subpackages/social/userSearch/userSearch.wxml',
     tokens: [
-      'v4-plaque',
+      '<page-bar',
       'bindinput="onQueryInput"',
       'bindconfirm="onSearch"',
       'v4-retry-banner',
@@ -210,7 +210,7 @@ function assertTemplateBindings(source, tokens, file) {
   })
 }
 
-test('phase 4 templates preserve every binding, contain no arch shapes or extra motifs, and mutation guards fail on removal', function () {
+test('phase 4 templates preserve every binding and contain no arch shapes, and mutation guards fail on removal', function () {
   PHASE4_TEMPLATES.forEach(function (entry) {
     const wxml = read(entry.file)
     const wxss = read(entry.file.replace(/\.wxml$/, '.wxss'))
@@ -220,7 +220,6 @@ test('phase 4 templates preserve every binding, contain no arch shapes or extra 
       false,
       `arch style found in ${entry.file.replace(/\.wxml$/, '.wxss')}`
     )
-    assert.doesNotMatch(wxml, /<motif-art\b/, `extra motif-art found in ${entry.file}`)
     assertTemplateBindings(wxml, entry.tokens, entry.file)
 
     // Mutation guard: removing the first bindtap/required token must fail verification
@@ -287,13 +286,8 @@ test('phase 4 new locale strings exist in all six locales and zh-HK stays colloq
   }, {})
 
   const newKeys = [
-    ['inboxPage', 'eyebrow'],
-    ['info', 'eyebrow'],
-    ['settingsPage', 'eyebrow'],
     ['settingsPage', 'preferencesSection'],
-    ['appearance', 'eyebrow'],
     ['profilePage', 'accountSection'],
-    ['social', 'conversations', 'eyebrow'],
     ['social', 'conversations', 'openInbox'],
     ['social', 'conversations', 'inboxDesc'],
     ['social', 'chat', 'empty'],

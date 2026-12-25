@@ -16,8 +16,6 @@
     "delete": "刪除",
     "back": "返回",
     "more": "更多",
-    "noData": "暫無資料",
-    "networkError": "網路異常，請稍後再試",
     "networkTimeout": "網路連線逾時，請重試",
     "loadFailed": "載入失敗",
     "serviceUnavailable": "服務暫不可用，請稍後再試",
@@ -33,7 +31,7 @@
     "button": "登入",
     "loading": "登入中……",
     "appName": "廣東二師助手",
-    "subtitle": "校園服務 · 課表 · 成績 · 生活",
+    "subtitle": "課表、成績、校園卡，都在這裡。",
     "accountLabel": "帳號",
     "showPassword": "顯示密碼",
     "hidePassword": "隱藏密碼",
@@ -44,7 +42,6 @@
     "passwordEmpty": "密碼不能為空",
     "loginFailed": "登入失敗",
     "defaultError": "帳號或密碼錯誤",
-    "debugSettings": "資料來源設定",
     "useMockData": "使用示範資料",
     "moreSettings": "更多功能設定",
     "campusCredentialConsentText": "我已閱讀並單獨同意平台在必要範圍內處理我的校園帳號憑證，用於校園身分認證、快速認證、校園資料查詢及與學校系統的必要會話同步。我知悉可在設定中撤回授權、刪除已保存憑證或關閉快速認證；關閉或刪除後，部分校園查詢功能可能需要重新登入或重新授權。",
@@ -76,50 +73,31 @@
     "weekRange": "第{{min}}週至第{{max}}週",
     "sectionUnit": "節",
     "room": "教室",
-    "weekRulerLabel": "第 {{week}} 週，共 {{total}} 週",
-    "firstClassToday": "今天第一節",
     "noClassesToday": "今天沒有課",
     "allWeeks": "全部週次",
     "weekUnknown": "目前教學週未知",
     "noClassesAllWeeks": "這一天沒有課程安排",
     "retry": "重試",
-    "unavailable": "課表暫時無法取得",
-    "today": "今天"
+    "unavailable": "課表暫時無法取得"
   },
   "index": {
     "navTitle": "廣東二師助手",
     "appName": "廣東二師助手",
-    "viewProfile": "查看個人資料",
-    "defaultNickname": "廣東二師助手使用者",
-    "settingsSection": "功能設定",
     "logoutTitle": "登出帳號",
     "logoutContent": "你確定要登出目前帳號嗎？",
-    "unreadFailed": "取得未讀訊息失敗",
-    "campusTagline": "廣東第二師範學院 · 校園服務通",
-    "campusCardTitle": "校園一卡通 · Campus Pass",
-    "cardBalanceLabel": "目前餘額 (元)",
-    "cardStatusNormal": "卡狀態正常",
-    "cardStatusAbnormal": "卡狀態異常",
-    "cardDetailBtn": "校園卡詳情",
+    "cardBalanceLabel": "校園卡餘額",
     "weekBadge": "第 {{week}} 週",
-    "todayAgendaTitle": "今日課表",
     "todayClassCount": "{{count}} 堂課程",
-    "noAgendaToday": "今日暫無排課，可前往自習或查看整週課表",
-    "viewFullSchedule": "整週課表",
-    "noticeLabel": "公告",
-    "inboxLabel": "訊息",
-    "footerNote": "廣東第二師範學院 · 嶺南書院校園助手",
+    "noAgendaToday": "今天沒有課",
+    "footerNote": "廣東第二師範學院 · 校園助手",
     "headlineWithRoom": "今天 {{count}} 節課，第一節在{{room}}",
     "headlineOneWithRoom": "今天 {{count}} 節課，第一節在{{room}}",
     "headlineNoRoom": "今天 {{count}} 節課",
     "headlineOneNoRoom": "今天 {{count}} 節課",
     "headlineNoClasses": "今天沒有課",
-    "firstClassToday": "今天第一節",
     "weekRulerLabel": "第 {{week}} 週，共 {{total}} 週",
-    "todayDateFormat": "{{month}} 月 {{day}} 日 · {{weekday}}",
-    "scheduleUnavailable": "課表暫時無法取得",
-    "retry": "重試",
-    "sectionUnit": "節"
+    "todayDateFormat": "{{month}}月{{day}}日",
+    "retry": "重試"
   },
   "grade": {
     "navTitle": "成績查詢",
@@ -147,7 +125,7 @@
     "feedback": "協助與回饋"
   },
   "info": {
-    "navTitle": "新聞",
+    "navTitle": "校園新聞",
     "news": "新聞",
     "announcement": "系統公告",
     "interaction": "互動訊息",
@@ -175,8 +153,7 @@
         "type": 4,
         "label": "學術動態"
       }
-    ],
-    "eyebrow": "要聞 · 通知 · 動態"
+    ]
   },
   "profilePage": {
     "navTitle": "個人中心",
@@ -232,27 +209,20 @@
   "cardPage": {
     "navTitle": "校園卡",
     "transactionHistory": "消費紀錄",
-    "transactionHistoryDesc": "查看校園卡消費明細",
     "reportLost": "校園卡掛失",
-    "reportLostDesc": "卡片異常時可在這裡立即掛失",
     "basicInfo": "基本資訊",
     "name": "姓名",
     "studentId": "學號",
     "cardNumber": "卡號",
-    "balanceInfo": "餘額資訊",
     "balance": "餘額",
     "interimBalance": "過渡餘額",
-    "statusInfo": "狀態資訊",
     "freezeStatus": "凍結狀態",
     "lostStatus": "掛失狀態",
     "queryFailed": "查詢失敗",
-    "shareTitle": "校園卡",
-    "eyebrow": "餘額 · 消費 · 掛失",
-    "actionsTitle": "常用操作"
+    "shareTitle": "校園卡"
   },
   "cetPage": {
     "navTitle": "四六級查詢",
-    "queryInfo": "查詢資訊",
     "ticketNumber": "考號",
     "ticketPlaceholder": "請輸入 15 位准考證號",
     "name": "姓名",
@@ -315,12 +285,10 @@
     "featureDisplayTitle": "首頁模組顯示設定",
     "switchSuccess": "切換成功",
     "switchSuccessContent": "資料源已切換，請重新登入後繼續使用。",
-    "eyebrow": "偏好 · 帳號 · 隱私",
     "preferencesSection": "偏好"
   },
   "sparePage": {
     "navTitle": "空教室查詢",
-    "queryConditions": "查詢條件",
     "campus": "校區",
     "roomType": "教室類型",
     "weekDay": "星期",
@@ -333,8 +301,6 @@
     "queryResult": "查詢結果",
     "noResult": "沒有符合條件的空教室",
     "roomNumber": "教室編號",
-    "roomTypeLabel": "教室類型",
-    "campusLabel": "校區",
     "sectionLabel": "節次",
     "classCapacity": "上課容量",
     "examCapacity": "考試容量",
@@ -381,8 +347,7 @@
     "actionSent": "我發出的",
     "actionReceived": "我收到的",
     "actionPosts": "我的發佈",
-    "actionNew": "新動態",
-    "eyebrow": "通知 · 互動 · 私訊"
+    "actionNew": "新動態"
   },
   "appearance": {
     "title": "介面和外觀",
@@ -402,8 +367,7 @@
     },
     "language": {
       "label": "語言"
-    },
-    "eyebrow": "主題 · 字級 · 語言"
+    }
   },
   "mock": {
     "credentialsHint": "Mock 帳號：{{username}} / {{password}}"
@@ -466,8 +430,8 @@
       "desc": "查詢校內辦公電話與地點"
     },
     "news": {
-      "title": "資訊中心",
-      "desc": "查看校園新聞、系統公告與互動訊息"
+      "title": "校園新聞",
+      "desc": "查看學校要聞、通知公告和學術動態"
     },
     "marketplace": {
       "title": "二手交易",
@@ -502,26 +466,9 @@
       "desc": "查看與分享校園攝影"
     },
     "sections": {
-      "campus": "校園服務",
-      "information": "資訊中心",
-      "community": "校園社區",
       "study": "學業",
       "life": "生活服務",
       "social": "校園社交"
-    },
-    "actions": {
-      "appearance": {
-        "title": "介面和外觀",
-        "desc": "主題、字體大小、語言"
-      },
-      "settings": {
-        "title": "功能設定",
-        "desc": "管理首頁模組"
-      },
-      "logout": {
-        "title": "登出帳號",
-        "desc": "登出目前帳號"
-      }
     },
     "pe": {
       "title": "體測成績",
@@ -571,7 +518,6 @@
   },
   "graduateExamPage": {
     "navTitle": "考研查詢",
-    "queryInfo": "查詢資訊",
     "nameLabel": "姓名",
     "namePlaceholder": "請輸入姓名",
     "examNumberLabel": "考號",
@@ -594,7 +540,6 @@
   },
   "dataPage": {
     "navTitle": "資料查詢",
-    "selectProject": "選擇查詢項目",
     "electricityQuery": "電費查詢",
     "yellowPageQuery": "黃頁查詢",
     "shareTitle": "資料查詢",
@@ -610,12 +555,10 @@
     "warning": "注意：掛失後需要到辦卡處進行補辦校園卡",
     "successTitle": "掛失成功",
     "successContent": "請儘快前往辦卡處進行校園卡補辦",
-    "shareTitle": "校園卡掛失",
-    "eyebrow": "校園卡"
+    "shareTitle": "校園卡掛失"
   },
   "electricityPage": {
     "navTitle": "電費查詢",
-    "queryInfo": "查詢資訊",
     "yearLabel": "年份",
     "nameLabel": "姓名",
     "namePlaceholder": "請輸入姓名",
@@ -635,13 +578,11 @@
     "totalBill": "總電費",
     "averageBill": "平均電費",
     "reQuery": "重新查詢",
-    "shareTitle": "電費查詢",
-    "eyebrow": "宿舍用電"
+    "shareTitle": "電費查詢"
   },
   "collectionPage": {
     "navTitle": "圖書館",
     "myLoans": "我的借閱",
-    "myLoansDesc": "查詢借閱紀錄並完成續借",
     "bookNameLabel": "書名",
     "bookNamePlaceholder": "請輸入圖書資訊",
     "bookNameValidation": "請填寫要查詢的書名",
@@ -657,7 +598,6 @@
   "yellowPagePage": {
     "navTitle": "黃頁查詢",
     "shareTitle": "黃頁查詢",
-    "eyebrow": "電話 · 辦公地點",
     "searchPlaceholder": "搜尋部門、電話或地點",
     "categoryAll": "全部",
     "call": "撥打",
@@ -682,7 +622,6 @@
   },
   "collectionDetailPage": {
     "basicInfo": "基本資訊",
-    "bookName": "書名",
     "author": "作者",
     "heading": "題名",
     "responsible": "負責者",
@@ -706,15 +645,12 @@
   },
   "evaluatePage": {
     "navTitle": "一鍵評量",
-    "autoSubmitTitle": "自動送出",
     "autoSubmitLabel": "直接送出評量資訊",
     "submitButton": "送出",
     "successTitle": "一鍵評量成功",
     "successWithSubmit": "一鍵評量成功，評量資訊已送出",
     "successWithoutSubmit": "一鍵評量成功，請登入教務系統進行最終確認",
     "shareTitle": "教學評量",
-    "modeDirect": "直接提交",
-    "modeDraft": "儲存待確認",
     "modeDirectHint": "開啟後將在教務系統自動提交全部待評課程。",
     "modeDraftHint": "關閉時僅儲存評教結果，可登入教務系統做最終確認。"
   },
@@ -924,40 +860,40 @@
     },
     "pageTitle": {
       "marketplace": {
-        "center": "個人中心",
+        "center": "我的二手",
         "detail": "商品詳情",
         "publish": "發佈商品",
         "edit": "編輯商品"
       },
       "lostandfound": {
-        "center": "個人中心",
-        "detail": "詳情",
+        "center": "我的啟事",
+        "detail": "啟事詳情",
         "publish": "發佈資訊",
         "edit": "編輯資訊"
       },
       "secret": {
         "center": "我的樹洞",
-        "detail": "匿名詳情",
+        "detail": "樹洞詳情",
         "publish": "發佈樹洞"
       },
       "express": {
-        "center": "我的",
-        "detail": "詳情",
+        "center": "我的表白",
+        "detail": "表白詳情",
         "publish": "發佈表白"
       },
       "topic": {
-        "center": "我的",
+        "center": "我的話題",
         "detail": "話題詳情",
         "publish": "發佈話題"
       },
       "delivery": {
-        "center": "我的快遞",
+        "center": "我的代取",
         "detail": "任務詳情",
         "publish": "發佈快遞代取"
       },
       "dating": {
         "center": "互動中心",
-        "detail": "賣室友",
+        "detail": "室友資料",
         "publish": "發佈資料"
       },
       "photograph": {
@@ -1045,7 +981,6 @@
       "detail": "詳情",
       "productDetail": "商品詳情",
       "lostDetail": "失物詳情",
-      "workDetail": "作品詳情",
       "lostLocation": "遺失地點",
       "foundLocation": "拾取地點",
       "notFilled": "未填寫",
@@ -1054,7 +989,6 @@
       "contactInfo": "聯絡資訊",
       "copy": "複製",
       "call": "撥打",
-      "publisher": "發佈者：",
       "secretInteraction": "樹洞互動",
       "playVoice": "播放語音",
       "stopVoice": "停止播放語音",
@@ -1064,15 +998,15 @@
       "guessPlaceholder": "輸入你猜的名字",
       "guessHint": "已猜 {{guessCount}} 次，猜中 {{correctCount}} 次",
       "taskInfo": "任務資訊",
-      "myRole": "我的角色：",
-      "pickupPoint": "取件點：",
-      "deliveryAddr": "送達地址：",
-      "pickupCode": "取件碼：",
-      "contactPhone": "聯絡電話：",
-      "errandFee": "跑腿費：",
+      "myRole": "我的角色",
+      "pickupPoint": "取件點",
+      "deliveryAddr": "送達地址",
+      "pickupCode": "取件碼",
+      "contactPhone": "聯絡電話",
+      "errandFee": "跑腿費",
       "acceptOrder": "立即接單",
       "confirmComplete": "確認完成",
-      "hometown": "家鄉：",
+      "hometown": "家鄉",
       "contactNotVisible": "對方同意後才會顯示聯絡方式",
       "pickPlaceholder": "說點什麼吧，不超過 50 字",
       "sendPick": "傳送撩一下",
@@ -1114,7 +1048,9 @@
       "copiedToast": "已複製聯絡方式",
       "loadFailedTitle": "詳情載入失敗",
       "noComments": "暫無評論，來說第一句吧",
-      "commentsLoadFailed": "評論載入失敗，請重試"
+      "commentsLoadFailed": "評論載入失敗，請重試",
+      "contactQQ": "QQ",
+      "contactWechat": "微信"
     },
     "publish": {
       "basicInfo": "基礎資訊",
@@ -1127,21 +1063,21 @@
       "editHeroSummary": "修改目前已發佈內容",
       "productName": "商品名稱",
       "productPrice": "商品價格",
-      "productCategory": "商品分類：",
+      "productCategory": "商品分類",
       "tradeLocation": "交易地點",
       "qqNumber": "QQ 號",
       "phoneOptional": "手機號（選填）",
       "productDesc": "商品描述",
-      "infoType": "資訊類型：",
-      "itemCategory": "物品分類：",
+      "infoType": "資訊類型",
+      "itemCategory": "物品分類",
       "itemName": "物品名稱",
       "location": "地點",
       "qqOptional": "QQ（選填）",
       "wechatOptional": "微信（選填）",
       "phoneOptional2": "電話（選填）",
       "itemDesc": "物品描述",
-      "theme": "主題：",
-      "contentType": "內容類型：",
+      "theme": "主題",
+      "contentType": "內容類型",
       "secretPlaceholder": "說點心裡話吧",
       "startRecording": "開始錄音",
       "stopRecording": "結束錄音",
@@ -1150,9 +1086,9 @@
       "stopPreview": "停止試聽",
       "yourNickname": "你的暱稱",
       "yourRealname": "你的真名（選填）",
-      "yourGender": "你的性別：",
+      "yourGender": "你的性別",
       "targetName": "TA 的名字",
-      "targetGender": "TA 的性別：",
+      "targetGender": "TA 的性別",
       "confessionContent": "表白內容",
       "topicKeyword": "話題關鍵字",
       "topicContent": "聊聊你的想法",
@@ -1163,13 +1099,13 @@
       "errandFee": "跑腿費",
       "remarksOptional": "備註說明（選填）",
       "nickname": "暱稱",
-      "grade": "年級：",
-      "displayArea": "展示區：",
+      "grade": "年級",
+      "displayArea": "展示區",
       "major": "專業",
       "hometown": "家鄉",
       "roommateIntro": "介紹一下你想推薦的室友",
       "workTitle": "作品標題",
-      "workType": "作品類型：",
+      "workType": "作品類型",
       "shootingDesc": "拍攝說明（選填）",
       "imageLimit": "最多只能上傳 {{max}} 張圖片",
       "recordingFailed": "錄音失敗",
@@ -1273,11 +1209,9 @@
     },
     "conversations": {
       "searchUsers": "搜尋使用者",
-      "navTitle": "私訊",
       "empty": "暫無私訊會話",
       "noMessage": "暫無訊息",
       "imageMessage": "[圖片]",
-      "eyebrow": "通知 · 互動 · 私訊",
       "openInbox": "收件匣",
       "inboxDesc": "系統公告與互動訊息"
     },
@@ -1346,15 +1280,8 @@
     "searchLabel": "搜尋校園入口",
     "searchPlaceholder": "搜尋校園入口",
     "searchClear": "清除搜尋",
-    "categoryLabel": "入口分類",
-    "categoryAll": "全部",
-    "categoryService": "校園服務",
-    "categoryLife": "校園生活",
     "nextClassTitle": "今日第一節",
     "sectionPrefix": "第 {{range}} 節",
-    "otherClasses": "其餘課程",
-    "moreClassesOne": "其餘 {{count}} 節課",
-    "moreClassesOther": "其餘 {{count}} 節課",
     "months": [
       "一月",
       "二月",
@@ -1378,50 +1305,24 @@
       "星期六",
       "星期日"
     ],
-    "weekSideLabel": "第 {{week}} 週 · 共 {{total}} 週",
-    "greetingMorning": "早安",
-    "greetingNoon": "午安",
-    "greetingAfternoon": "午安",
-    "greetingEvening": "晚安",
-    "greetingWithName": "{{greeting}}，{{name}}。",
-    "greetingNoName": "{{greeting}}。",
-    "greetingClassesZero": "今日暫無課程。",
-    "greetingClassesOne": "今日有 {{count}} 節課。",
-    "greetingClassesOther": "今日有 {{count}} 節課。",
     "openWeek": "整週課表",
     "todayUnavailable": "課表暫時無法取得",
-    "todoTitle": "待辦事項",
-    "todoCountOne": "{{count}} 項",
-    "todoCount": "{{count}} 項",
     "todoDelivery": "待完成的快遞代取",
-    "todoDeliveryMeta": "{{count}} 單進行中",
-    "todoTagDelivery": "快遞代取",
     "todoInteraction": "未讀互動訊息",
-    "todoUnread": "{{count}} 條未讀",
-    "todoTagMessage": "訊息",
     "todoService": "未讀服務通知",
     "todoAnnouncements": "未讀公告",
-    "todoTagNotice": "公告",
-    "todoOpen": "去處理",
-    "entriesTitle": "常用服務",
-    "entriesCountOne": "{{count}} 項",
-    "entriesCount": "{{count}} 項",
+    "entriesTitle": "校園功能",
     "entriesEmpty": "沒有符合的入口",
-    "sectionService": "校園服務",
-    "sectionLife": "校園生活",
     "nextClassUpcoming": "下一節課",
     "nextClassWithTime": "下一節課 · {{start}}",
     "allClassesEnded": "今日課程已結束",
     "categoryStudy": "學業",
     "categoryLifeService": "生活服務",
     "categorySocial": "校園社交",
-    "entriesEmptyHint": "換個關鍵詞，或清除搜尋條件查看全部功能。",
-    "clearSearchBtn": "清除搜尋條件",
-    "moreSection": "更多入口"
+    "noticesMore": "查看更多"
   },
   "pePage": {
     "navTitle": "體測成績",
-    "eyebrow": "學校體測系統",
     "title": "體測成績",
     "lead": "體測成績由學校體測系統提供，需要在微信中開啟。",
     "hint": "複製連結後，在微信任意聊天中貼上並點開。",

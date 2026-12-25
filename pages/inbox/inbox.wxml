@@ -1,16 +1,5 @@
 <view class="v4-page inbox_v4_page {{themeClass}}" style="{{fontStyle}}">
-  <view class="v4-plaque">
-    <view class="v4-plaque-main">
-      <text class="v4-plaque-eyebrow">{{t.eyebrow}}</text>
-      <text class="v4-plaque-title">{{t.navTitle}}</text>
-    </view>
-    <view
-      class="v4-plaque-action"
-      hover-class="v4-plaque-action--active"
-      bindtap="openUserSearch"
-      role="button"
-    >{{t.searchUsers}}</view>
-  </view>
+  <page-bar landmark="tower" title="{{t.navTitle}}" />
 
   <view class="v4-underline-tabs inbox_v4_tabs" role="tablist">
     <view
@@ -56,9 +45,6 @@
         class="ds-list-row inbox_v4_row"
         hover-class="ds-list-row--active"
       >
-        <view class="inbox_v4_icon_box">
-          <image class="inbox_v4_icon_img" src="/image/mono/inbox.png" mode="aspectFit" />
-        </view>
         <view class="inbox_v4_body">
           <text class="inbox_v4_title">{{announcementItem.title}}</text>
           <text class="inbox_v4_summary" wx:if="{{announcementItem.content}}">{{announcementItem.content}}</text>
@@ -68,7 +54,7 @@
     </view>
 
     <view class="v4-loading-state" wx:if="{{announcementLoading}}">
-      <i class="weui-loading"></i>
+      <view class="loading-ring" aria-hidden="true"></view>
       <text>{{t.loadingAnnouncement}}</text>
     </view>
     <view class="v4-loading-state" wx:if="{{!announcementLoading && !announcementFailed && announcementFinished && announcementList.length}}">
@@ -138,7 +124,7 @@
     </view>
 
     <view class="v4-loading-state" wx:if="{{directLoading}}">
-      <i class="weui-loading"></i>
+      <view class="loading-ring" aria-hidden="true"></view>
       <text>{{t.loadingDirect}}</text>
     </view>
     <view class="v4-empty-wrap" wx:if="{{!directLoading && directFailed && !directList.length}}">
@@ -201,7 +187,7 @@
     </view>
 
     <view class="v4-loading-state" wx:if="{{interactionLoading}}">
-      <i class="weui-loading"></i>
+      <view class="loading-ring" aria-hidden="true"></view>
       <text>{{t.loadingInteraction}}</text>
     </view>
     <view class="v4-loading-state" wx:if="{{!interactionLoading && !interactionFailed && interactionFinished && interactionList.length}}">

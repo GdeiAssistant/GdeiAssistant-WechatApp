@@ -7,6 +7,7 @@ const { setImmediate } = require('node:timers')
 
 const { clearModule, stubModule } = require('./helpers/module.js')
 const i18nUtils = require('../utils/i18n.js')
+const navLoading = require('../utils/nav-loading.js')
 const scheduleUtils = require('../utils/schedule.js')
 
 const ROOT = path.resolve(__dirname, '..')
@@ -39,12 +40,11 @@ function createSchedulePage() {
       definition = page
     },
     wx: {
-      showNavigationBarLoading() {},
-      hideNavigationBarLoading() {},
       setNavigationBarTitle() {}
     },
     require: (module) => {
       if (module.includes('/apis/')) return api
+      if (module.includes('utils/nav-loading')) return navLoading
       if (module.includes('utils/i18n')) return i18nUtils
       if (module.includes('utils/schedule')) return scheduleUtils
       return { showModal() {}, t: () => '' }
@@ -126,7 +126,6 @@ test('week 0 shows every course in an All weeks state without dates or a ruler',
   assert.ok(page.data.t.noClassesAllWeeks)
   assert.equal(courseCount(page), ALL_COURSES.length)
   page.data.days.forEach((day) => assert.equal(day.date, ''))
-  assert.equal(page.data.selectedDayTitle.indexOf('·'), -1, 'no date in the day header')
 
   // Both Monday courses stay visible, ordered by first week, with week ranges.
   assert.deepEqual(
@@ -134,7 +133,6 @@ test('week 0 shows every course in an All weeks state without dates or a ruler',
     ['Mobile', 'Testing']
   )
   page.data.dayItems.forEach((item) => {
-    assert.equal(item.isFirst, false, 'no "first class today" tag in the all-weeks view')
     assert.ok(item.minScheduleWeek && item.maxScheduleWeek)
   })
 
@@ -196,12 +194,13 @@ test('a known current week keeps the original picker, order, dates and requests'
   assert.equal(page.data.weekKnown, true)
   assert.equal(page.data.weekRuler.length, 20)
   page.data.days.forEach((day) => assert.notEqual(day.date, ''))
-  // Server order is kept and the first row still carries the "first class" tag.
+  // Server order is kept.
   assert.deepEqual(
     page.data.dayItems.map((item) => item.scheduleName),
     ['Testing', 'Mobile']
   )
-  assert.equal(page.data.dayItems[0].isFirst, true)
+  // Different courses of the week never share a colour.
+  assert.notEqual(page.data.dayItems[0].toneIndex, page.data.dayItems[1].toneIndex)
 
   page.bindPickerChange({ detail: { value: '6' } })
   assert.equal(requests[1].week, 7)

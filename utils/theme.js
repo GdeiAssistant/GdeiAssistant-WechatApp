@@ -72,8 +72,8 @@ function buildFontStyle(step) {
 
 // Single Lingnan palette (styles/design-tokens.wxss); values mirror --c-primary and --c-bg.
 var THEME_COLORS = {
-  light: { primary: '#2F6B4F', background: '#FBF4EC' },
-  dark: { primary: '#7DBF9E', background: '#15130F' }
+  light: { primary: '#1F6B5C', background: '#F3F6F5' },
+  dark: { primary: '#86CDB8', background: '#0E1D28' }
 }
 // The campus accent picker was removed; drop the value an older version may have saved.
 var LEGACY_ACCENT_KEY = 'themeAccent'

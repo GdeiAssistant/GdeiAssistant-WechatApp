@@ -12,7 +12,6 @@ Page({
     this.setData({
       t: {
         navTitle: i18n.t('graduateExamPage.navTitle'),
-        queryInfo: i18n.t('graduateExamPage.queryInfo'),
         nameLabel: i18n.t('graduateExamPage.nameLabel'),
         namePlaceholder: i18n.t('graduateExamPage.namePlaceholder'),
         examNumberLabel: i18n.t('graduateExamPage.examNumberLabel'),
@@ -20,7 +19,6 @@ Page({
         idNumberLabel: i18n.t('graduateExamPage.idNumberLabel'),
         idNumberPlaceholder: i18n.t('graduateExamPage.idNumberPlaceholder'),
         queryButton: i18n.t('graduateExamPage.queryButton'),
-        fillAllFields: i18n.t('graduateExamPage.fillAllFields'),
         resultTitle: i18n.t('graduateExamPage.resultTitle'),
         resultName: i18n.t('graduateExamPage.resultName'),
         signUpNumber: i18n.t('graduateExamPage.signUpNumber'),
@@ -31,7 +29,6 @@ Page({
         thirdScore: i18n.t('graduateExamPage.thirdScore'),
         fourthScore: i18n.t('graduateExamPage.fourthScore'),
         reQuery: i18n.t('graduateExamPage.reQuery'),
-        shareTitle: i18n.t('graduateExamPage.shareTitle')
       }
     })
     wx.setNavigationBarTitle({ title: this.data.t.navTitle })

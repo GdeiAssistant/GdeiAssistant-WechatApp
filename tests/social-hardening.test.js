@@ -502,7 +502,7 @@ test('social avatar only attaches bearer for same-origin auth avatar path', asyn
 
   const beforeNull = env.downloads.length
   const empty = await socialAvatar.resolve(null)
-  assert.equal(empty, '/image/default.png')
+  assert.equal(empty, '/image/avatar-default.svg')
   assert.equal(env.downloads.length, beforeNull)
 })
 
@@ -516,10 +516,10 @@ test('social avatar ignores stale download after logout', async function () {
   env.auth.clearSession()
   env.flushDeferred('wxfile://tmp-stale-old-account')
   const resolved = await pending
-  assert.equal(resolved, '/image/default.png')
+  assert.equal(resolved, '/image/avatar-default.svg')
 
   const again = await socialAvatar.resolve(null)
-  assert.equal(again, '/image/default.png')
+  assert.equal(again, '/image/avatar-default.svg')
 })
 
 test('mock returns existing message on same clientMessageId even after privacy restriction', async function () {

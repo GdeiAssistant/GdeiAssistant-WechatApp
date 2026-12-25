@@ -1,237 +1,141 @@
 <view class="container {{themeClass}}" style="{{fontStyle}}">
-  <official-account></official-account>
+  <view
+    class="home_strip {{scrolled ? 'home_strip--shown' : ''}}"
+    style="height:{{navHeight - statusBarHeight}}px;padding-top:{{statusBarHeight}}px"
+    aria-hidden="true"
+  >{{t.appName}}</view>
+
+  <!-- The scene runs behind the status bar and the capsule until the page scrolls. -->
+  <view class="home_hero" style="padding-top:{{navHeight}}px">
+    <lingnan-scene />
+    <view class="home_brand" style="top:{{statusBarHeight}}px;height:{{navHeight - statusBarHeight}}px">{{t.appName}}</view>
+    <view class="home_day">
+      <view class="home_weekday" role="heading">{{todayWeekdayText}}</view>
+      <view class="home_date">
+        <text>{{todayDateText}}</text>
+        <text wx:if="{{weekRulerLabel}}">{{weekRulerLabel}}</text>
+      </view>
+      <week-ruler wx:if="{{weekRuler.length}}" class="home_ruler" ticks="{{weekRuler}}" label="{{weekRulerLabel}}" />
+    </view>
+  </view>
 
   <view class="home_page">
-    <!-- v4 signature moment: knockout serif date + month, weekday, teaching week and quiet inbox entry -->
     <view class="home_today">
-      <knockout-date
-        day="{{todayDayText}}"
-        date="{{todayDateKey}}"
-        theme="{{isDarkTheme ? 'dark' : 'light'}}"
-      />
-      <view class="home_today_side">
-        <text class="home_today_month">{{todayMonthText}}</text>
-        <text class="home_today_weekday ds-serif">{{todayWeekdayText}}</text>
-        <text class="home_today_week" wx:if="{{todayWeekSideText}}">{{todayWeekSideText}}</text>
+      <view wx:if="{{scheduleLoaded && firstClass}}" bindtap="openSchedule" hover-class="home_pressed">
+        <view class="home_today_head">
+          <text class="home_today_eyebrow">{{firstClass.eyebrow}}</text>
+          <text class="home_link">{{t.openWeek}}</text>
+        </view>
+        <view class="home_course home_course--first {{firstClass.scheduleName.length > 14 ? 'home_course--long' : ''}}">
+          <text class="home_course_name">{{firstClass.scheduleName}}</text>
+          <view class="home_course_room" wx:if="{{firstClass.roomCode}}">
+            <text class="home_course_building" wx:if="{{firstClass.roomLabel}}">{{firstClass.roomLabel}}</text>
+            <text class="home_course_code">{{firstClass.roomCode}}</text>
+          </view>
+          <text class="home_course_meta" wx:if="{{firstClass.metaLine}}">{{firstClass.metaLine}}</text>
+        </view>
+        <view class="home_course" wx:for="{{otherClasses}}" wx:key="rowKey">
+          <text class="home_course_name">{{item.summary}}</text>
+          <text class="home_course_building" wx:if="{{item.location}}">{{item.location}}</text>
+        </view>
+      </view>
+
+      <view wx:elif="{{scheduleLoading}}">
+        <view class="home_skeleton home_skeleton--short"></view>
+        <view class="home_skeleton home_skeleton--title"></view>
+        <view class="home_skeleton"></view>
+      </view>
+
+      <view class="home_today_state" wx:elif="{{scheduleFailed || scheduleUnavailable}}">
+        <text class="home_today_text">{{scheduleFailed ? t.scheduleLoadFailed : t.todayUnavailable}}</text>
+        <view class="home_link" bindtap="retrySchedule" hover-class="home_pressed" role="button">{{t.retry}}</view>
+      </view>
+
+      <view class="home_today_state" wx:else bindtap="openSchedule" hover-class="home_pressed">
+        <text class="home_today_text">{{allClassesEnded ? t.allClassesEnded : t.noAgendaToday}}</text>
+        <text class="home_link">{{t.openWeek}}</text>
+      </view>
+    </view>
+
+    <!-- What is waiting right now. A failed or empty source simply has no number here. -->
+    <view class="home_counts" wx:if="{{todoLoading && !checklist.length}}">
+      <view class="home_count" wx:for="{{skeletonRows}}" wx:key="*this">
+        <view class="home_skeleton home_skeleton--count"></view>
+      </view>
+    </view>
+    <view class="home_counts" wx:elif="{{checklist.length || cardBalance}}">
+      <navigator
+        wx:for="{{checklist}}"
+        wx:key="key"
+        url="{{item.to}}"
+        class="home_count"
+        hover-class="home_pressed"
+      >
+        <text class="home_count_value home_count_value--todo">{{item.count}}</text>
+        <text class="home_count_label">{{item.title}}</text>
+      </navigator>
+      <view class="home_count" wx:if="{{cardBalance}}" bindtap="openCard" hover-class="home_pressed" role="button">
+        <text class="home_count_value">{{cardBalance}}</text>
+        <text class="home_count_label">{{t.cardBalanceLabel}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{notices.length}}">
+      <view class="home_section_head">
+        <text class="home_section_title">{{t.noticesTitle}}</text>
+        <text class="home_link" bindtap="openInbox" role="button">{{t.noticesMore}}</text>
       </view>
       <view
-        class="home_inbox"
-        bindtap="openInbox"
-        hover-class="home_inbox_active"
+        wx:for="{{notices}}"
+        wx:key="id"
+        class="home_notice"
+        data-index="{{index}}"
+        bindtap="openAnnouncement"
+        hover-class="home_pressed"
         role="button"
-        aria-label="{{t.inboxLabel}}"
       >
-        <image class="home_inbox_icon" src="/image/mono/inbox.png" mode="aspectFit" />
-        <text class="home_inbox_badge tabular-num" wx:if="{{inboxBadgeText}}">{{inboxBadgeText}}</text>
-      </view>
-      <view class="home_me" bindtap="openProfile" hover-class="home_inbox_active" role="button" aria-label="{{t.profileLabel}}">
-        <image class="home_me_avatar" src="{{avatar || '../../image/default.png'}}" mode="aspectFill" />
+        <text class="home_notice_title">{{item.title}}</text>
+        <image class="home_chevron" src="/image/icons/chevron-right.svg" mode="aspectFit" aria-hidden="true" />
       </view>
     </view>
 
-    <!-- One-line greeting -->
-    <view class="home_greet" wx:if="{{greetingText}}">{{greetingText}}</view>
+    <official-account class="home_official"></official-account>
 
-    <!-- Today's first course flat surface card (M2 seasonal kapok sprig removed; knockout date carries the season) -->
-    <surface-card class="home_next_card">
-      <view wx:if="{{scheduleLoaded && firstClass}}" class="home_next_content" bindtap="openSchedule">
-        <view class="home_next_row">
-          <view class="home_next_main">
-            <text class="home_next_eyebrow">{{firstClass.eyebrow}}</text>
-            <text class="home_next_name ds-serif">{{firstClass.scheduleName}}</text>
-            <text class="home_next_meta" wx:if="{{firstClass.metaLine}}">{{firstClass.metaLine}}</text>
-          </view>
-          <room-seal wx:if="{{firstClass.roomCode}}" code="{{firstClass.roomCode}}" />
-        </view>
-
-        <view class="home_later" wx:if="{{otherClasses.length}}">
-          <view class="home_later_head">
-            <text class="home_later_label">{{t.otherClasses}}</text>
-            <text class="home_later_count" wx:if="{{otherCountText}}">{{otherCountText}}</text>
-          </view>
-          <view class="home_later_item" wx:for="{{otherClasses}}" wx:key="rowKey">
-            <text class="home_later_course">{{item.summary}}</text>
-            <text class="home_later_trailing" wx:if="{{item.location}}">{{item.location}}</text>
-          </view>
-        </view>
-      </view>
-
-      <view class="home_next_skeleton" wx:elif="{{scheduleLoading}}">
-        <view class="home_skeleton_line home_skeleton_line--short"></view>
-        <view class="home_skeleton_line home_skeleton_line--title"></view>
-        <view class="home_skeleton_line home_skeleton_line--wide"></view>
-      </view>
-
-      <view class="home_next_state" wx:elif="{{scheduleFailed}}">
-        <text class="home_next_state_text">{{t.scheduleLoadFailed}}</text>
-        <view class="home_next_retry" bindtap="retrySchedule" hover-class="home_next_retry_active">{{t.retry}}</view>
-      </view>
-
-      <view class="home_next_state" wx:elif="{{scheduleUnavailable}}">
-        <text class="home_next_state_text">{{t.todayUnavailable}}</text>
-        <view class="home_next_retry" bindtap="retrySchedule" hover-class="home_next_retry_active">{{t.retry}}</view>
-      </view>
-
-      <view class="home_next_state" wx:elif="{{scheduleLoaded && allClassesEnded}}" bindtap="openSchedule">
-        <text class="home_next_state_text">{{t.allClassesEnded}}</text>
-        <text class="home_next_link">{{t.openWeek}} ›</text>
-      </view>
-
-      <view class="home_next_state" wx:elif="{{scheduleLoaded}}" bindtap="openSchedule">
-        <text class="home_next_state_text">{{t.noAgendaToday}}</text>
-        <text class="home_next_link">{{t.openWeek}} ›</text>
-      </view>
-    </surface-card>
-
-    <!-- 待办事项: real pending items only, hairline rows with status dot -->
-    <view class="home_section" wx:if="{{showChecklist}}">
-      <section-title
-        title="{{t.todoTitle}}"
-        meta="{{!todoLoading && checklist.length ? todoCountText : ''}}"
+    <view class="home_entries_title" role="heading">{{t.entriesTitle}}</view>
+    <view class="home_search" role="search">
+      <image class="home_search_icon" src="/image/icons/search.svg" mode="aspectFit" aria-hidden="true" />
+      <input
+        class="home_search_input"
+        type="text"
+        value="{{searchQuery}}"
+        placeholder="{{t.searchPlaceholder}}"
+        placeholder-class="input-placeholder"
+        aria-label="{{t.searchLabel}}"
+        confirm-type="search"
+        bindinput="onSearchInput"
       />
-
-      <view class="ds-list" wx:if="{{todoLoading}}">
-        <view class="ds-list-row home_todo_row" wx:for="{{skeletonRows}}" wx:key="*this">
-          <view class="ds-dot home_dot_skeleton"></view>
-          <view class="home_todo_body">
-            <view class="home_skeleton_line home_skeleton_line--wide"></view>
-            <view class="home_skeleton_line home_skeleton_line--short"></view>
-          </view>
-        </view>
-      </view>
-
-      <view class="ds-list" wx:else>
-        <navigator
-          wx:for="{{checklist}}"
-          wx:key="key"
-          url="{{item.to}}"
-          class="ds-list-row home_todo_row"
-          hover-class="ds-list-row--active"
-        >
-          <view class="ds-dot ds-dot--{{item.dotTone || 'jade'}}"></view>
-          <view class="home_todo_body">
-            <text class="home_todo_title">{{item.title}}</text>
-            <text class="home_todo_sub">{{item.tag}} · {{item.meta}}</text>
-          </view>
-          <text class="home_chevron" aria-hidden="true">›</text>
-        </navigator>
-      </view>
+      <view class="home_search_clear" wx:if="{{searchQuery}}" bindtap="clearSearch" role="button" aria-label="{{t.searchClear}}">×</view>
     </view>
 
-    <!-- 全部功能: search, three-group filter, and 4-column flat surface tile groups (学业 / 生活服务 / 校园社交) -->
-    <view class="home_section">
-      <view class="home_filter_bar">
-        <view class="home_search" role="search">
-          <input
-            class="home_search_input"
-            type="text"
-            value="{{searchQuery}}"
-            placeholder="{{t.searchPlaceholder}}"
-            placeholder-class="input-placeholder"
-            aria-label="{{t.searchLabel}}"
-            confirm-type="search"
-            bindinput="onSearchInput"
-          />
-          <view class="home_search_clear" wx:if="{{searchQuery}}" bindtap="clearSearch" aria-label="{{t.searchClear}}">×</view>
-        </view>
-        <view class="home_tabs" role="tablist" aria-label="{{t.categoryLabel}}">
-          <view
-            wx:for="{{categories}}"
-            wx:key="id"
-            class="home_tab {{activeCategory == item.id ? 'home_tab--active' : ''}}"
-            data-category="{{item.id}}"
-            bindtap="selectCategory"
-            role="tab"
-            aria-selected="{{activeCategory == item.id}}"
-          >{{item.label}}</view>
-        </view>
-      </view>
-
-      <block wx:if="{{!entriesEmpty}}">
-        <view class="home_feature_group" wx:for="{{entrySections}}" wx:key="id" wx:for-item="group">
-          <section-title title="{{group.title}}" />
-          <view class="home_tiles">
-            <navigator
-              wx:for="{{group.items}}"
-              wx:key="id"
-              wx:for-item="entry"
-              url="{{entry.page}}"
-              class="home_tile"
-              hover-class="home_tile_active"
-            >
-              <image class="home_tile_icon" src="{{entry.icon}}" mode="aspectFit" />
-              <text class="home_tile_label">{{entry.title}}</text>
-            </navigator>
-          </view>
-        </view>
-      </block>
-
-      <view class="v4-empty-wrap" wx:else>
-        <empty-state category="no-results">
-          <text class="v4-empty-title">{{t.entriesEmpty}}</text>
-          <text class="v4-empty-desc">{{t.entriesEmptyHint}}</text>
-          <view
-            wx:if="{{searchQuery || activeCategory !== 'all'}}"
-            class="v4-btn-ghost"
-            hover-class="v4-btn-ghost--active"
-            bindtap="resetEntryFilter"
-          >{{t.clearSearchBtn}}</view>
-        </empty-state>
-      </view>
-    </view>
-
-    <!-- Extra non-group entries kept reachable on home (e.g. 信息中心) -->
-    <view class="home_section" wx:if="{{extraEntries.length}}">
-      <section-title title="{{t.moreSection}}" />
-      <view class="ds-list">
+    <view class="home_group" wx:for="{{entrySections}}" wx:key="id" wx:for-item="group">
+      <view class="home_group_title">{{group.title}}</view>
+      <view class="home_grid">
         <navigator
-          wx:for="{{extraEntries}}"
+          wx:for="{{group.items}}"
           wx:key="id"
-          wx:for-item="extraItem"
-          open-type="navigate"
-          url="{{extraItem.page}}"
-          class="ds-list-row home_action_row"
-          hover-class="ds-list-row--active"
+          wx:for-item="entry"
+          url="{{entry.page}}"
+          class="home_entry"
+          hover-class="home_pressed"
         >
-          <image class="home_action_icon" src="{{extraItem.icon}}" mode="aspectFit" />
-          <text class="home_action_title">{{extraItem.title}}</text>
-          <text class="home_chevron" aria-hidden="true">›</text>
+          <image class="home_entry_icon" src="{{entry.icon}}" mode="aspectFit" aria-hidden="true" />
+          <text class="home_entry_name">{{entry.title}}</text>
         </navigator>
       </view>
     </view>
+    <view class="home_entries_empty" wx:if="{{entriesEmpty}}">{{t.entriesEmpty}}</view>
 
-    <!-- System actions directly on canvas in hairline rows -->
-    <view class="home_section" wx:if="{{systemActions.length}}">
-      <section-title title="{{t.settingsSection}}" />
-      <view class="ds-list">
-        <block wx:for="{{systemActions}}" wx:key="id" wx:for-item="actionItem">
-          <navigator
-            wx:if="{{actionItem.page}}"
-            open-type="navigate"
-            url="{{actionItem.page}}"
-            class="ds-list-row home_action_row"
-            hover-class="ds-list-row--active"
-          >
-            <image class="home_action_icon" src="{{actionItem.icon}}" mode="aspectFit" />
-            <text class="home_action_title">{{actionItem.title}}</text>
-            <text class="home_chevron" aria-hidden="true">›</text>
-          </navigator>
-          <view
-            wx:else
-            data-action="{{actionItem.action}}"
-            bindtap="handleActionTap"
-            class="ds-list-row home_action_row"
-            hover-class="ds-list-row--active"
-          >
-            <image class="home_action_icon" src="{{actionItem.icon}}" mode="aspectFit" />
-            <text class="home_action_title">{{actionItem.title}}</text>
-            <text class="home_chevron" aria-hidden="true">›</text>
-          </view>
-        </block>
-      </view>
-    </view>
-
-    <view class="copyright_info">
+    <view class="home_footer">
       <text>{{t.footerNote}}</text>
       <text>{{t.copyright}} {{t.rightsReserved}}</text>
     </view>

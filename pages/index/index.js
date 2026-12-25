@@ -1,4 +1,3 @@
-const { getSystemActions } = require('../../constants/features.js')
 const storageKeys = require('../../constants/storage.js')
 const auth = require('../../services/auth.js')
 const dataSource = require('../../services/data-source.js')
@@ -7,27 +6,19 @@ const communityApi = require('../../services/apis/community.js')
 const messagesApi = require('../../services/apis/messages.js')
 const socialApi = require('../../services/apis/social.js')
 const socialRealtime = require('../../services/social-realtime.js')
-const userApi = require('../../services/apis/user.js')
 const featureConfig = require('../../services/feature-config.js')
 var themeUtil = require('../../utils/theme')
 var tabBarUtil = require('../../utils/tab-bar')
 var i18n = require('../../utils/i18n')
 var homeSchedule = require('../../utils/schedule.js')
 var homeChecklist = require('../../utils/home-checklist.js')
+var navBar = require('../../utils/nav-bar.js')
 
 var CHECKLIST_TARGETS = {
   delivery: '/pages/communityCenter/communityCenter?module=delivery',
   interaction: '/pages/inbox/inbox',
   service: '/pages/inbox/inbox',
   announcement: '/pages/inbox/inbox'
-}
-
-function formatInboxBadge(unreadCount) {
-  const count = Number(unreadCount || 0)
-  if (count <= 0) {
-    return ''
-  }
-  return count > 99 ? '99+' : String(count)
 }
 
 function resolved(result) {
@@ -69,27 +60,6 @@ function unreadAnnouncementCount(list) {
   }).length
 }
 
-function computeHeaderParts(now, week, locale) {
-  if (typeof homeSchedule.formatHomeHeaderParts === 'function') {
-    return homeSchedule.formatHomeHeaderParts(now, week, 20, locale)
-  }
-  var d = new Date(Date.now() + 8 * 60 * 60 * 1000)
-  return {
-    dayText: String(d.getUTCDate()).padStart(2, '0'),
-    monthText: '',
-    weekdayText: '',
-    weekSideText: '',
-    dateKey: ''
-  }
-}
-
-function computeGreeting(options) {
-  if (typeof homeSchedule.buildHomeGreeting === 'function') {
-    return homeSchedule.buildHomeGreeting(options)
-  }
-  return ''
-}
-
 function computeDateState(now) {
   var dateKey = ''
   var weekKey = ''
@@ -108,67 +78,47 @@ function computeDateState(now) {
 Page({
   data: {
     themeClass: 'theme-light',
-    themeColor: '#2F6B4F',
+    themeColor: '#1F6B5C',
     isDarkTheme: false,
     fontStyle: '',
     t: {},
-    avatar: null,
-    nickname: null,
     homeSections: [],
-    systemActions: [],
     hiddenFeatureIds: [],
-    inboxUnreadCount: 0,
-    inboxBadgeText: '',
-    cardBalance: '--',
-    cardStatusText: '',
-    cardStatusNormal: true,
+    navHeight: 64,
+    statusBarHeight: 20,
+    cardBalance: '',
     currentWeek: 0,
     weekKnown: false,
     weekRuler: [],
     weekRulerLabel: '',
-    weekBadgeText: '',
     scheduleList: [],
     todayDateText: '',
-    todayWeekText: '',
-    todayDayText: '',
     todayDateKey: '',
-    todayMonthText: '',
     todayWeekdayText: '',
-    todayWeekSideText: '',
-    greetingText: '',
     firstClass: null,
     otherClasses: [],
-    otherCountText: '',
     allClassesEnded: false,
     todayClassCount: 0,
-    todayClassCountText: '',
     scheduleLoaded: false,
     scheduleLoading: true,
     scheduleFailed: false,
     scheduleUnavailable: false,
     skeletonRows: [1, 2],
-    latestNotice: null,
+    notices: [],
     searchQuery: '',
-    activeCategory: 'all',
-    categories: [],
     homeEntries: [],
-    homeExtraEntries: [],
-    entries: [],
     entrySections: [],
-    extraEntries: [],
-    entriesCountText: '',
     entriesEmpty: false,
     todoLoading: true,
     checklist: [],
-    showChecklist: true,
-    todoCountText: '',
     checklistCounts: {
       interaction: 0,
       service: 0,
       announcement: 0,
       deliveryPending: 0
     },
-    checklistErrors: {}
+    checklistErrors: {},
+    scrolled: false
   },
 
   clearNextClassTimer: function () {
@@ -227,8 +177,6 @@ Page({
       scheduleLoaded: true,
       now: this._now,
       locale: locale,
-      week: this.data.weekKnown ? this.data.currentWeek : 0,
-      nickname: this.data.nickname,
       sectionTimes: this._sectionTimes
     })
     this.setData(todayView)
@@ -277,110 +225,47 @@ Page({
     }
   },
 
-  refreshGreeting: function () {
-    var locale = i18n.getCurrentLocale()
-    this.setData({
-      greetingText: computeGreeting({
-        nickname: this.data.nickname,
-        todayClassCount: this.data.todayClassCount,
-        scheduleLoaded: this.data.scheduleLoaded,
-        now: this._now,
-        locale: locale
-      })
-    })
-  },
-
   refreshI18n: function () {
-    var scheduleStateText = this.data.scheduleFailed
-      ? i18n.t('common.loadFailed')
-      : this.data.scheduleUnavailable
-        ? i18n.t('index.scheduleUnavailable')
-        : i18n.t('common.loading')
-    var weekBadgeText = this.data.scheduleLoaded
-      ? i18n.tReplace('index.weekBadge', { week: this.data.currentWeek || 1 })
-      : scheduleStateText
     var locale = i18n.getCurrentLocale()
     var weekRulerLabel = ''
-    var todayWeekText = ''
     if (this.data.weekKnown && this.data.currentWeek > 0) {
       weekRulerLabel = homeSchedule.getWeekRulerLabel(this.data.currentWeek, 20, locale)
-      todayWeekText = weekRulerLabel
     }
     var todayView = homeSchedule.buildTodayView({
       scheduleList: this.data.scheduleList,
       scheduleLoaded: this.data.scheduleLoaded,
       now: this._now,
       locale: locale,
-      week: this.data.weekKnown ? this.data.currentWeek : 0,
-      nickname: this.data.nickname,
       sectionTimes: this._sectionTimes
     })
-    if (!this.data.scheduleLoaded) {
-      todayView.todayClassCountText = scheduleStateText
-    }
     this.setData(
       Object.assign(
         {
           t: {
             appName: i18n.t('index.appName'),
             navTitle: i18n.t('index.navTitle'),
-            viewProfile: i18n.t('index.viewProfile'),
-            settingsSection: i18n.t('index.settingsSection'),
-            campusTagline: i18n.t('index.campusTagline'),
-            campusCardTitle: i18n.t('index.campusCardTitle'),
-            cardBalanceLabel: i18n.t('index.cardBalanceLabel'),
-            cardStatusNormal: i18n.t('index.cardStatusNormal'),
-            cardStatusAbnormal: i18n.t('index.cardStatusAbnormal'),
-            cardDetailBtn: i18n.t('index.cardDetailBtn'),
-            todayAgendaTitle: i18n.t('index.todayAgendaTitle'),
             noAgendaToday: i18n.t('index.noAgendaToday'),
             scheduleLoadFailed: i18n.t('common.loadFailed'),
-            scheduleUnavailable: i18n.t('index.scheduleUnavailable'),
             retry: i18n.t('index.retry'),
-            firstClassToday: i18n.t('index.firstClassToday'),
-            loadingText: i18n.t('common.loading'),
-            viewFullSchedule: i18n.t('index.viewFullSchedule'),
-            noticeLabel: i18n.t('index.noticeLabel'),
-            inboxLabel: i18n.t('index.inboxLabel'),
-            profileLabel: i18n.t('tabBar.profile'),
             footerNote: i18n.t('index.footerNote'),
             copyright: i18n.t('common.copyright'),
             rightsReserved: i18n.t('common.rightsReserved'),
+            cardBalanceLabel: i18n.t('index.cardBalanceLabel'),
             searchLabel: i18n.t('home.searchLabel'),
             searchPlaceholder: i18n.t('home.searchPlaceholder'),
             searchClear: i18n.t('home.searchClear'),
-            categoryLabel: i18n.t('home.categoryLabel'),
-            categoryAll: i18n.t('home.categoryAll'),
             categoryStudy: i18n.t('home.categoryStudy'),
             categoryLifeService: i18n.t('home.categoryLifeService'),
             categorySocial: i18n.t('home.categorySocial'),
-            categoryService: i18n.t('home.categoryService'),
-            categoryLife: i18n.t('home.categoryLife'),
-            nextClassTitle: i18n.t('home.nextClassTitle'),
             allClassesEnded: i18n.t('home.allClassesEnded'),
-            otherClasses: i18n.t('home.otherClasses'),
             openWeek: i18n.t('home.openWeek'),
             todayUnavailable: i18n.t('home.todayUnavailable'),
-            todoTitle: i18n.t('home.todoTitle'),
-            todoOpen: i18n.t('home.todoOpen'),
+            noticesTitle: i18n.t('info.announcement'),
+            noticesMore: i18n.t('home.noticesMore'),
             entriesTitle: i18n.t('home.entriesTitle'),
-            entriesEmpty: i18n.t('home.entriesEmpty'),
-            entriesEmptyHint: i18n.t('home.entriesEmptyHint'),
-            clearSearchBtn: i18n.t('home.clearSearchBtn'),
-            moreSection: i18n.t('home.moreSection'),
-            sectionService: i18n.t('home.sectionService'),
-            sectionLife: i18n.t('home.sectionLife')
+            entriesEmpty: i18n.t('home.entriesEmpty')
           },
-          categories: [
-            { id: 'all', label: i18n.t('home.categoryAll') },
-            { id: 'study', label: i18n.t('home.categoryStudy') },
-            { id: 'life', label: i18n.t('home.categoryLifeService') },
-            { id: 'social', label: i18n.t('home.categorySocial') }
-          ],
-          weekBadgeText: weekBadgeText,
-          weekRulerLabel: weekRulerLabel,
-          todayWeekText: todayWeekText,
-          systemActions: getSystemActions()
+          weekRulerLabel: weekRulerLabel
         },
         todayView
       )
@@ -388,38 +273,6 @@ Page({
     this.refreshEntries()
     this.refreshChecklist()
     wx.setNavigationBarTitle({ title: this.data.t.navTitle })
-  },
-
-  logout: function () {
-    wx.showModal({
-      title: i18n.t('index.logoutTitle'),
-      content: i18n.t('index.logoutContent'),
-      success: function (res) {
-        if (!res.confirm) {
-          return
-        }
-
-        auth.logout().finally(() => {
-          auth.clearSession()
-          wx.reLaunch({
-            url: '/pages/login/login'
-          })
-        })
-      }
-    })
-  },
-
-  handleActionTap: function (event) {
-    const action = event.currentTarget.dataset.action
-    if (action === 'logout') {
-      this.logout()
-    }
-  },
-
-  openProfile: function () {
-    wx.switchTab({
-      url: '/pages/profile/profile'
-    })
   },
 
   openInbox: function () {
@@ -440,25 +293,19 @@ Page({
     })
   },
 
-  openAnnouncement: function () {
-    var notice = this.data.latestNotice
-    if (notice && notice.id) {
-      wx.setStorageSync(storageKeys.newsDetailItem, {
-        id: notice.id,
-        title: notice.title || '',
-        publishDate: notice.publishDate || '',
-        content: notice.content || '',
-        navigationTitle: i18n.t('info.announcement')
-      })
-      wx.navigateTo({
-        url:
-          '/pages/newsDetail/newsDetail?mode=announcement&id=' +
-          encodeURIComponent(String(notice.id))
-      })
-      return
-    }
+  openAnnouncement: function (event) {
+    var notice = this.data.notices[event.currentTarget.dataset.index]
+    if (!notice) return
+    wx.setStorageSync(storageKeys.newsDetailItem, {
+      id: notice.id,
+      title: notice.title || '',
+      publishDate: notice.publishDate || '',
+      content: notice.content || '',
+      navigationTitle: i18n.t('info.announcement')
+    })
     wx.navigateTo({
-      url: '/pages/inbox/inbox'
+      url:
+        '/pages/newsDetail/newsDetail?mode=announcement&id=' + encodeURIComponent(String(notice.id))
     })
   },
 
@@ -474,31 +321,9 @@ Page({
     this.refreshEntries()
   },
 
-  resetEntryFilter: function () {
-    this.setData({
-      searchQuery: '',
-      activeCategory: 'all'
-    })
-    this.refreshEntries()
-  },
-
-  selectCategory: function (event) {
-    var category =
-      event && event.currentTarget && event.currentTarget.dataset
-        ? event.currentTarget.dataset.category
-        : ''
-    this.setData({ activeCategory: category || 'all' })
-    this.refreshEntries()
-  },
-
   refreshEntries: function () {
     var t = this.data.t || {}
-    var activeCategory = this.data.activeCategory || 'all'
-    var list = homeChecklist.filterEntries(
-      this.data.homeEntries,
-      activeCategory,
-      this.data.searchQuery
-    )
+    var list = homeChecklist.filterEntries(this.data.homeEntries, this.data.searchQuery)
     var sectionTitles = {
       study: t.categoryStudy || '',
       life: t.categoryLifeService || '',
@@ -531,19 +356,9 @@ Page({
         return section.items.length > 0
       })
 
-    var extraList =
-      activeCategory === 'all'
-        ? homeChecklist.filterEntries(this.data.homeExtraEntries || [], 'all', this.data.searchQuery)
-        : []
-
-    var totalVisible = list.length + extraList.length
-    var entriesCountKey = totalVisible === 1 ? 'home.entriesCountOne' : 'home.entriesCount'
     this.setData({
-      entries: list,
       entrySections: sections,
-      extraEntries: extraList,
-      entriesCountText: i18n.tReplace(entriesCountKey, { count: totalVisible }),
-      entriesEmpty: totalVisible === 0
+      entriesEmpty: sections.length === 0
     })
   },
 
@@ -564,12 +379,7 @@ Page({
     items.forEach(function (item) {
       item.to = CHECKLIST_TARGETS[item.key] || item.to || '/pages/inbox/inbox'
     })
-    var todoCountKey = items.length === 1 ? 'home.todoCountOne' : 'home.todoCount'
-    this.setData({
-      checklist: items,
-      showChecklist: Boolean(this.data.todoLoading) || items.length > 0,
-      todoCountText: items.length ? i18n.tReplace(todoCountKey, { count: items.length }) : ''
-    })
+    this.setData({ checklist: items })
   },
 
   loadChecklist: function () {
@@ -582,12 +392,7 @@ Page({
     }
     var errors = {}
 
-    this.setData({
-      todoLoading: true,
-      checklist: [],
-      showChecklist: true,
-      todoCountText: ''
-    })
+    this.setData({ todoLoading: true })
 
     var interactionTask = invoke(messagesApi.getUnreadCount, messagesApi).then(function (result) {
       counts.interaction = successCount(result)
@@ -676,72 +481,14 @@ Page({
       })
     })
 
-    const sourceExtras =
-      featureConfig && typeof featureConfig.getExtraFeatures === 'function'
-        ? featureConfig.getExtraFeatures()
-        : []
-    const extraEntries = sourceExtras
-      .filter(function (feature) {
-        return hiddenFeatureIds.indexOf(feature.id) === -1
-      })
-      .map(function (feature) {
-        return {
-          id: feature.id,
-          title: feature.title,
-          description: feature.description || '',
-          icon: feature.icon,
-          page: feature.page,
-          section: feature.section || 'information',
-          category: feature.category || feature.section || 'information'
-        }
-      })
-
     this.setData({
       homeSections: homeSections,
-      homeEntries: entries,
-      homeExtraEntries: extraEntries
+      homeEntries: entries
     })
     this.refreshEntries()
   },
 
-  loadProfile: function () {
-    const page = this
-    var defaultNickname = i18n.t('index.defaultNickname')
-
-    userApi
-      .getAvatar()
-      .then(function (result) {
-        page.setData({
-          avatar: result.success && result.data ? result.data : '../../image/default.png'
-        })
-      })
-      .catch(function () {
-        page.setData({
-          avatar: '../../image/default.png'
-        })
-      })
-
-    userApi
-      .getProfile()
-      .then(function (result) {
-        page.setData({
-          nickname:
-            result.success && result.data && result.data.nickname
-              ? result.data.nickname
-              : defaultNickname
-        })
-        page.refreshGreeting()
-      })
-      .catch(function () {
-        page.setData({
-          nickname: defaultNickname
-        })
-        page.refreshGreeting()
-      })
-  },
-
   applyScheduleFailure: function () {
-    var failedText = i18n.t('common.loadFailed')
     this.clearNextClassTimer()
     this._scheduleDateKey = ''
     this._scheduleWeekKey = ''
@@ -753,18 +500,12 @@ Page({
       scheduleList: [],
       firstClass: null,
       otherClasses: [],
-      otherCountText: '',
       allClassesEnded: false,
       weekKnown: false,
       weekRuler: [],
       weekRulerLabel: '',
-      todayWeekText: '',
-      todayWeekSideText: '',
-      todayClassCount: 0,
-      weekBadgeText: failedText,
-      todayClassCountText: failedText
+      todayClassCount: 0
     })
-    this.refreshGreeting()
   },
 
   applyScheduleUnavailable: function () {
@@ -779,18 +520,12 @@ Page({
       scheduleList: [],
       firstClass: null,
       otherClasses: [],
-      otherCountText: '',
       allClassesEnded: false,
       weekKnown: false,
       weekRuler: [],
       weekRulerLabel: '',
-      todayWeekText: '',
-      todayWeekSideText: '',
-      todayClassCount: 0,
-      weekBadgeText: '',
-      todayClassCountText: ''
+      todayClassCount: 0
     })
-    this.refreshGreeting()
   },
 
   applyScheduleSuccess: function (data) {
@@ -806,8 +541,6 @@ Page({
       scheduleList: list,
       now: this._now,
       locale: locale,
-      week: week,
-      nickname: this.data.nickname,
       sectionTimes: this._sectionTimes
     })
 
@@ -821,8 +554,6 @@ Page({
           weekKnown: weekKnown,
           weekRuler: ruler,
           weekRulerLabel: rulerLabel,
-          todayWeekText: rulerLabel,
-          weekBadgeText: weekKnown ? i18n.tReplace('index.weekBadge', { week: week }) : '',
           scheduleList: list,
           scheduleLoaded: true,
           scheduleLoading: false,
@@ -861,15 +592,12 @@ Page({
             scheduleList: [],
             weekKnown: false,
             weekRuler: [],
-            weekRulerLabel: '',
-            todayWeekText: '',
-            weekBadgeText: ''
+            weekRulerLabel: ''
           },
           homeSchedule.buildTodayView({
             scheduleLoaded: false,
             now: this._now,
-            locale: locale,
-            nickname: this.data.nickname
+            locale: locale
           })
         )
       )
@@ -883,8 +611,6 @@ Page({
           scheduleList: this.data.scheduleList,
           now: this._now,
           locale: locale,
-          week: this.data.weekKnown ? this.data.currentWeek : 0,
-          nickname: this.data.nickname,
           sectionTimes: this._sectionTimes
         })
       )
@@ -893,20 +619,11 @@ Page({
     }
 
     if (this.data.todayDateKey && this.data.todayDateKey !== dateState.dateKey) {
-      var refreshedHeader = computeHeaderParts(
-        this._now,
-        this.data.weekKnown ? this.data.currentWeek : 0,
-        locale
-      )
       this.setData({
         todayDateText: homeSchedule.formatHomeDate(locale, this._now),
-        todayDayText: refreshedHeader.dayText,
-        todayDateKey: refreshedHeader.dateKey,
-        todayMonthText: refreshedHeader.monthText,
-        todayWeekdayText: refreshedHeader.weekdayText,
-        todayWeekSideText: refreshedHeader.weekSideText
+        todayDateKey: dateState.dateKey,
+        todayWeekdayText: homeSchedule.formatWeekday(locale, this._now)
       })
-      this.refreshGreeting()
       return { dateChanged: true, weekChanged: false }
     }
 
@@ -940,20 +657,11 @@ Page({
         .getCardInfo()
         .then(function (res) {
           if (res && res.success && res.data) {
-            var lostState = String(res.data.cardLostState || '').toLowerCase()
-            var isAbnormal =
-              lostState.indexOf('lost') !== -1 ||
-              lostState.indexOf('挂失') !== -1 ||
-              lostState.indexOf('掛失') !== -1 ||
-              lostState.indexOf('紛失') !== -1 ||
-              lostState.indexOf('분실') !== -1
             page.setData({
               cardBalance:
                 res.data.cardBalance !== undefined && res.data.cardBalance !== null
                   ? String(res.data.cardBalance)
-                  : '--',
-              cardStatusText: res.data.cardLostState || i18n.t('index.cardStatusNormal'),
-              cardStatusNormal: !isAbnormal
+                  : ''
             })
           }
         })
@@ -996,12 +704,10 @@ Page({
 
     if (typeof messagesApi.getAnnouncementList === 'function') {
       messagesApi
-        .getAnnouncementList(0, 1)
+        .getAnnouncementList(0, 2)
         .then(function (res) {
           if (res && res.success && Array.isArray(res.data) && res.data.length > 0) {
-            page.setData({
-              latestNotice: res.data[0]
-            })
+            page.setData({ notices: res.data.slice(0, 2) })
           }
         })
         .catch(function () {})
@@ -1038,31 +744,39 @@ Page({
             ? Number((results[1].data && results[1].data.total) || 0)
             : 0
         const unreadCount = interactionUnread + directUnread
-        this.setData({
-          inboxUnreadCount: unreadCount,
-          inboxBadgeText: formatInboxBadge(unreadCount)
-        })
         if (typeof tabBarUtil.setMessagesUnread === 'function') {
           tabBarUtil.setMessagesUnread(unreadCount, this)
         }
       })
-      .catch(() => {
-        this.setData({
-          inboxUnreadCount: 0,
-          inboxBadgeText: ''
-        })
-      })
+      .catch(function () {})
   },
 
   onLoad: function () {
     var page = this
-    this.setData({ hiddenFeatureIds: [] })
+    var metrics = navBar.getNavMetrics()
+    this.setData({
+      hiddenFeatureIds: [],
+      navHeight: metrics.navHeight,
+      statusBarHeight: metrics.statusBarHeight
+    })
     if (typeof wx.onAppShow === 'function') {
       this._handleAppShow = function () {
         page.handleDateResume()
       }
       wx.onAppShow(this._handleAppShow)
     }
+  },
+
+  onReady: function () {
+    if (typeof wx.createIntersectionObserver !== 'function') return
+    var page = this
+    this._scrollObserver = wx.createIntersectionObserver(this, { thresholds: [1] })
+    this._scrollObserver
+      .relativeToViewport({ top: -this.data.navHeight })
+      .observe('.home_weekday', function (entry) {
+        var scrolled = entry.boundingClientRect.top < page.data.navHeight
+        if (scrolled !== page.data.scrolled) page.setData({ scrolled: scrolled })
+      })
   },
 
   onHide: function () {
@@ -1073,6 +787,7 @@ Page({
   onUnload: function () {
     this._isVisible = false
     this.clearNextClassTimer()
+    if (this._scrollObserver) this._scrollObserver.disconnect()
     if (this._handleAppShow && typeof wx.offAppShow === 'function') {
       wx.offAppShow(this._handleAppShow)
       this._handleAppShow = null
@@ -1082,12 +797,15 @@ Page({
   onShow: function () {
     this._isVisible = true
     themeUtil.applyTheme(this)
+    // Pulling the page down continues the sky instead of showing a pale band above it.
+    if (typeof wx.setBackgroundColor === 'function') {
+      wx.setBackgroundColor({ backgroundColorTop: this.data.isDarkTheme ? '#0b1a28' : '#bfdcdd' })
+    }
     tabBarUtil.syncTabBar(this, 0)
     this.syncScheduleForDate()
     this.refreshI18n()
     this.scheduleNextClassEvaluation()
     this.loadSectionTimes()
-    this.loadProfile()
     this.loadInboxStatus()
     this.loadHomeSections()
     this.loadEditorialSummary()

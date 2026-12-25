@@ -137,7 +137,6 @@ Page({
     this.setData({
       t: {
         navTitle: i18n.t('sparePage.navTitle'),
-        queryConditions: i18n.t('sparePage.queryConditions'),
         campus: i18n.t('sparePage.campus'),
         roomType: i18n.t('sparePage.roomType'),
         weekDay: i18n.t('sparePage.weekDay'),
@@ -150,9 +149,6 @@ Page({
         queryResult: i18n.t('sparePage.queryResult'),
         noResult: i18n.t('sparePage.noResult'),
         roomNumber: i18n.t('sparePage.roomNumber'),
-        roomTypeLabel: i18n.t('sparePage.roomTypeLabel'),
-        campusLabel: i18n.t('sparePage.campusLabel'),
-        sectionLabel: i18n.t('sparePage.sectionLabel'),
         classCapacity: i18n.t('sparePage.classCapacity'),
         examCapacity: i18n.t('sparePage.examCapacity'),
         statusFree: i18n.t('sparePage.statusFree'),

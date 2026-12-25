@@ -18,8 +18,6 @@ module.exports = {
       "delete": "删除",
       "back": "返回",
       "more": "更多",
-      "noData": "暂无数据",
-      "networkError": "网络异常，请稍后再试",
       "networkTimeout": "网络连接超时，请重试",
       "loadFailed": "加载失败",
       "serviceUnavailable": "服务暂不可用，请稍后再试",
@@ -35,7 +33,7 @@ module.exports = {
       "button": "登录",
       "loading": "登录中……",
       "appName": "广东二师助手",
-      "subtitle": "校园服务 · 课表 · 成绩 · 生活",
+      "subtitle": "课表、成绩、校园卡，都在这里。",
       "accountLabel": "账号",
       "showPassword": "显示密码",
       "hidePassword": "隐藏密码",
@@ -46,7 +44,6 @@ module.exports = {
       "passwordEmpty": "密码不能为空",
       "loginFailed": "登录失败",
       "defaultError": "账号或密码错误",
-      "debugSettings": "数据源设置",
       "useMockData": "使用演示数据",
       "moreSettings": "更多功能设置",
       "campusCredentialConsentText": "我已阅读并单独同意平台在必要范围内处理我的校园账号凭证，用于校园身份认证、快速认证、校园数据查询及与学校系统的必要会话同步。我知悉可在设置中撤回授权、删除已保存凭证或关闭快速认证；关闭或删除后，部分校园查询功能可能需要重新登录或重新授权。",
@@ -78,50 +75,31 @@ module.exports = {
       "weekRange": "第{{min}}周至第{{max}}周",
       "sectionUnit": "节",
       "room": "教室",
-      "weekRulerLabel": "第 {{week}} 周，共 {{total}} 周",
-      "firstClassToday": "今天第一节",
       "noClassesToday": "今天没有课",
       "allWeeks": "全部周次",
       "weekUnknown": "当前教学周未知",
       "noClassesAllWeeks": "这一天没有课程安排",
       "retry": "重试",
-      "unavailable": "课表暂时无法获取",
-      "today": "今天"
+      "unavailable": "课表暂时无法获取"
     },
     "index": {
       "navTitle": "广东二师助手",
       "appName": "广东二师助手",
-      "viewProfile": "查看个人资料",
-      "defaultNickname": "广东二师助手用户",
-      "settingsSection": "功能设置",
       "logoutTitle": "退出账号",
       "logoutContent": "你确定要退出当前账号吗？",
-      "unreadFailed": "获取未读消息失败",
-      "campusTagline": "广东第二师范学院 · 校园服务通",
-      "campusCardTitle": "校园一卡通 · Campus Pass",
-      "cardBalanceLabel": "当前余额 (元)",
-      "cardStatusNormal": "卡状态正常",
-      "cardStatusAbnormal": "卡状态异常",
-      "cardDetailBtn": "校园卡详情",
+      "cardBalanceLabel": "校园卡余额",
       "weekBadge": "第 {{week}} 周",
-      "todayAgendaTitle": "今日课表",
       "todayClassCount": "{{count}} 节课程",
-      "noAgendaToday": "今日暂无排课，可前往自习或查看周课表",
-      "viewFullSchedule": "整周课表",
-      "noticeLabel": "公告",
-      "inboxLabel": "消息",
-      "footerNote": "广东第二师范学院 · 岭南书院校园助手",
+      "noAgendaToday": "今天没有课",
+      "footerNote": "广东第二师范学院 · 校园助手",
       "headlineWithRoom": "今天 {{count}} 节课，第一节在{{room}}",
       "headlineOneWithRoom": "今天 {{count}} 节课，第一节在{{room}}",
       "headlineNoRoom": "今天 {{count}} 节课",
       "headlineOneNoRoom": "今天 {{count}} 节课",
       "headlineNoClasses": "今天没有课",
-      "firstClassToday": "今天第一节",
       "weekRulerLabel": "第 {{week}} 周，共 {{total}} 周",
-      "todayDateFormat": "{{month}} 月 {{day}} 日 · {{weekday}}",
-      "scheduleUnavailable": "课表暂时无法获取",
-      "retry": "重试",
-      "sectionUnit": "节"
+      "todayDateFormat": "{{month}}月{{day}}日",
+      "retry": "重试"
     },
     "grade": {
       "navTitle": "成绩查询",
@@ -149,7 +127,7 @@ module.exports = {
       "feedback": "帮助与反馈"
     },
     "info": {
-      "navTitle": "新闻",
+      "navTitle": "校园新闻",
       "news": "新闻",
       "announcement": "系统公告",
       "interaction": "互动消息",
@@ -177,8 +155,7 @@ module.exports = {
           "type": 4,
           "label": "学术动态"
         }
-      ],
-      "eyebrow": "要闻 · 通知 · 动态"
+      ]
     },
     "profilePage": {
       "navTitle": "个人中心",
@@ -234,27 +211,20 @@ module.exports = {
     "cardPage": {
       "navTitle": "校园卡",
       "transactionHistory": "消费记录",
-      "transactionHistoryDesc": "查看校园卡消费流水",
       "reportLost": "校园卡挂失",
-      "reportLostDesc": "卡片异常时可在这里立即挂失",
       "basicInfo": "基本信息",
       "name": "姓名",
       "studentId": "学号",
       "cardNumber": "卡号",
-      "balanceInfo": "余额信息",
       "balance": "余额",
       "interimBalance": "过渡余额",
-      "statusInfo": "状态信息",
       "freezeStatus": "冻结状态",
       "lostStatus": "挂失状态",
       "queryFailed": "查询失败",
-      "shareTitle": "校园卡",
-      "eyebrow": "余额 · 消费 · 挂失",
-      "actionsTitle": "常用操作"
+      "shareTitle": "校园卡"
     },
     "cetPage": {
       "navTitle": "四六级查询",
-      "queryInfo": "查询信息",
       "ticketNumber": "考号",
       "ticketPlaceholder": "请输入 15 位准考证号",
       "name": "姓名",
@@ -317,12 +287,10 @@ module.exports = {
       "featureDisplayTitle": "首页模块展示设置",
       "switchSuccess": "切换成功",
       "switchSuccessContent": "数据源已切换，请重新登录后继续使用。",
-      "eyebrow": "偏好 · 账号 · 隐私",
       "preferencesSection": "偏好"
     },
     "sparePage": {
       "navTitle": "空教室查询",
-      "queryConditions": "查询条件",
       "campus": "校区",
       "roomType": "课室类型",
       "weekDay": "星期",
@@ -335,8 +303,6 @@ module.exports = {
       "queryResult": "查询结果",
       "noResult": "没有符合条件的空课室",
       "roomNumber": "课室编号",
-      "roomTypeLabel": "课室类型",
-      "campusLabel": "校区",
       "sectionLabel": "节次",
       "classCapacity": "上课容量",
       "examCapacity": "考试容量",
@@ -383,8 +349,7 @@ module.exports = {
       "actionSent": "我发出的",
       "actionReceived": "我收到的",
       "actionPosts": "我的发布",
-      "actionNew": "新动态",
-      "eyebrow": "通知 · 互动 · 私信"
+      "actionNew": "新动态"
     },
     "appearance": {
       "title": "界面和外观",
@@ -404,8 +369,7 @@ module.exports = {
       },
       "language": {
         "label": "语言"
-      },
-      "eyebrow": "主题 · 字号 · 语言"
+      }
     },
     "mock": {
       "credentialsHint": "Mock 账号：{{username}} / {{password}}"
@@ -468,8 +432,8 @@ module.exports = {
         "desc": "查询校内办公电话与地点"
       },
       "news": {
-        "title": "信息中心",
-        "desc": "查看校园新闻、系统公告与互动消息"
+        "title": "校园新闻",
+        "desc": "查看学校要闻、通知公告和学术动态"
       },
       "marketplace": {
         "title": "二手交易",
@@ -504,26 +468,9 @@ module.exports = {
         "desc": "查看与分享校园摄影"
       },
       "sections": {
-        "campus": "校园服务",
-        "information": "信息中心",
-        "community": "校园社区",
         "study": "学业",
         "life": "生活服务",
         "social": "校园社交"
-      },
-      "actions": {
-        "appearance": {
-          "title": "界面和外观",
-          "desc": "主题、字体大小、语言"
-        },
-        "settings": {
-          "title": "功能设置",
-          "desc": "管理首页模块"
-        },
-        "logout": {
-          "title": "退出账号",
-          "desc": "退出当前账号"
-        }
       },
       "pe": {
         "title": "体测成绩",
@@ -573,7 +520,6 @@ module.exports = {
     },
     "graduateExamPage": {
       "navTitle": "考研查询",
-      "queryInfo": "查询信息",
       "nameLabel": "姓名",
       "namePlaceholder": "请输入姓名",
       "examNumberLabel": "考号",
@@ -596,7 +542,6 @@ module.exports = {
     },
     "dataPage": {
       "navTitle": "数据查询",
-      "selectProject": "选择查询项目",
       "electricityQuery": "电费查询",
       "yellowPageQuery": "黄页查询",
       "shareTitle": "数据查询",
@@ -612,12 +557,10 @@ module.exports = {
       "warning": "注意：挂失后需要到办卡处进行补办校园卡",
       "successTitle": "挂失成功",
       "successContent": "请尽快前往办卡处进行校园卡补办",
-      "shareTitle": "校园卡挂失",
-      "eyebrow": "校园卡"
+      "shareTitle": "校园卡挂失"
     },
     "electricityPage": {
       "navTitle": "电费查询",
-      "queryInfo": "查询信息",
       "yearLabel": "年份",
       "nameLabel": "姓名",
       "namePlaceholder": "请输入姓名",
@@ -637,13 +580,11 @@ module.exports = {
       "totalBill": "总电费",
       "averageBill": "平均电费",
       "reQuery": "重新查询",
-      "shareTitle": "电费查询",
-      "eyebrow": "宿舍用电"
+      "shareTitle": "电费查询"
     },
     "collectionPage": {
       "navTitle": "图书馆",
       "myLoans": "我的借阅",
-      "myLoansDesc": "查询借阅记录并完成续借",
       "bookNameLabel": "书名",
       "bookNamePlaceholder": "请输入图书信息",
       "bookNameValidation": "请填写要查询的书名",
@@ -659,7 +600,6 @@ module.exports = {
     "yellowPagePage": {
       "navTitle": "黄页查询",
       "shareTitle": "黄页查询",
-      "eyebrow": "电话 · 办公地点",
       "searchPlaceholder": "搜索部门、电话或地点",
       "categoryAll": "全部",
       "call": "拨打",
@@ -684,7 +624,6 @@ module.exports = {
     },
     "collectionDetailPage": {
       "basicInfo": "基本信息",
-      "bookName": "书名",
       "author": "作者",
       "heading": "题名",
       "responsible": "负责者",
@@ -708,15 +647,12 @@ module.exports = {
     },
     "evaluatePage": {
       "navTitle": "一键评教",
-      "autoSubmitTitle": "自动提交",
       "autoSubmitLabel": "直接提交评教信息",
       "submitButton": "提交",
       "successTitle": "一键评教成功",
       "successWithSubmit": "一键评教成功，评教信息已提交",
       "successWithoutSubmit": "一键评教成功，请登录教务系统进行最终确认",
       "shareTitle": "教学评价",
-      "modeDirect": "直接提交",
-      "modeDraft": "保存待确认",
       "modeDirectHint": "开启后将在教务系统自动提交全部待评课程。",
       "modeDraftHint": "关闭时仅保存评教结果，可登录教务系统做最终确认。"
     },
@@ -926,40 +862,40 @@ module.exports = {
       },
       "pageTitle": {
         "marketplace": {
-          "center": "个人中心",
+          "center": "我的二手",
           "detail": "商品详情",
           "publish": "发布商品",
           "edit": "编辑商品"
         },
         "lostandfound": {
-          "center": "个人中心",
-          "detail": "详情",
+          "center": "我的启事",
+          "detail": "启事详情",
           "publish": "发布信息",
           "edit": "编辑信息"
         },
         "secret": {
           "center": "我的树洞",
-          "detail": "匿名详情",
+          "detail": "树洞详情",
           "publish": "发布树洞"
         },
         "express": {
-          "center": "我的",
-          "detail": "详情",
+          "center": "我的表白",
+          "detail": "表白详情",
           "publish": "发布表白"
         },
         "topic": {
-          "center": "我的",
+          "center": "我的话题",
           "detail": "话题详情",
           "publish": "发布话题"
         },
         "delivery": {
-          "center": "我的快递",
+          "center": "我的代取",
           "detail": "任务详情",
           "publish": "发布快递代取"
         },
         "dating": {
           "center": "互动中心",
-          "detail": "卖室友",
+          "detail": "室友资料",
           "publish": "发布资料"
         },
         "photograph": {
@@ -1047,7 +983,6 @@ module.exports = {
         "detail": "详情",
         "productDetail": "商品详情",
         "lostDetail": "失物详情",
-        "workDetail": "作品详情",
         "lostLocation": "丢失地点",
         "foundLocation": "拾取地点",
         "notFilled": "未填写",
@@ -1056,7 +991,6 @@ module.exports = {
         "contactInfo": "联系信息",
         "copy": "复制",
         "call": "拨打",
-        "publisher": "发布者：",
         "secretInteraction": "树洞互动",
         "playVoice": "播放语音",
         "stopVoice": "停止播放语音",
@@ -1066,15 +1000,15 @@ module.exports = {
         "guessPlaceholder": "输入你猜的名字",
         "guessHint": "已猜 {{guessCount}} 次，猜中 {{correctCount}} 次",
         "taskInfo": "任务信息",
-        "myRole": "我的角色：",
-        "pickupPoint": "取件点：",
-        "deliveryAddr": "送达地址：",
-        "pickupCode": "取件码：",
-        "contactPhone": "联系电话：",
-        "errandFee": "跑腿费：",
+        "myRole": "我的角色",
+        "pickupPoint": "取件点",
+        "deliveryAddr": "送达地址",
+        "pickupCode": "取件码",
+        "contactPhone": "联系电话",
+        "errandFee": "跑腿费",
         "acceptOrder": "立即接单",
         "confirmComplete": "确认完成",
-        "hometown": "家乡：",
+        "hometown": "家乡",
         "contactNotVisible": "对方同意后才会显示联系方式",
         "pickPlaceholder": "说点什么吧，不超过 50 字",
         "sendPick": "发送撩一下",
@@ -1116,7 +1050,9 @@ module.exports = {
         "copiedToast": "已复制联系方式",
         "loadFailedTitle": "详情加载失败",
         "noComments": "暂无评论，来说第一句吧",
-        "commentsLoadFailed": "评论加载失败，请重试"
+        "commentsLoadFailed": "评论加载失败，请重试",
+        "contactQQ": "QQ",
+        "contactWechat": "微信"
       },
       "publish": {
         "basicInfo": "基础信息",
@@ -1129,21 +1065,21 @@ module.exports = {
         "editHeroSummary": "修改当前已发布内容",
         "productName": "商品名称",
         "productPrice": "商品价格",
-        "productCategory": "商品分类：",
+        "productCategory": "商品分类",
         "tradeLocation": "交易地点",
         "qqNumber": "QQ 号",
         "phoneOptional": "手机号（可选）",
         "productDesc": "商品描述",
-        "infoType": "信息类型：",
-        "itemCategory": "物品分类：",
+        "infoType": "信息类型",
+        "itemCategory": "物品分类",
         "itemName": "物品名称",
         "location": "地点",
         "qqOptional": "QQ（可选）",
         "wechatOptional": "微信（可选）",
         "phoneOptional2": "电话（可选）",
         "itemDesc": "物品描述",
-        "theme": "主题：",
-        "contentType": "内容类型：",
+        "theme": "主题",
+        "contentType": "内容类型",
         "secretPlaceholder": "说点心里话吧",
         "startRecording": "开始录音",
         "stopRecording": "结束录音",
@@ -1152,9 +1088,9 @@ module.exports = {
         "stopPreview": "停止试听",
         "yourNickname": "你的昵称",
         "yourRealname": "你的真名（可选）",
-        "yourGender": "你的性别：",
+        "yourGender": "你的性别",
         "targetName": "TA 的名字",
-        "targetGender": "TA 的性别：",
+        "targetGender": "TA 的性别",
         "confessionContent": "表白内容",
         "topicKeyword": "话题关键词",
         "topicContent": "聊聊你的想法",
@@ -1165,13 +1101,13 @@ module.exports = {
         "errandFee": "跑腿费",
         "remarksOptional": "备注说明（可选）",
         "nickname": "昵称",
-        "grade": "年级：",
-        "displayArea": "展示区：",
+        "grade": "年级",
+        "displayArea": "展示区",
         "major": "专业",
         "hometown": "家乡",
         "roommateIntro": "介绍一下你想推荐的室友",
         "workTitle": "作品标题",
-        "workType": "作品类型：",
+        "workType": "作品类型",
         "shootingDesc": "拍摄说明（可选）",
         "imageLimit": "最多只能上传 {{max}} 张图片",
         "recordingFailed": "录音失败",
@@ -1275,11 +1211,9 @@ module.exports = {
       },
       "conversations": {
         "searchUsers": "搜索用户",
-        "navTitle": "私信",
         "empty": "暂无私信会话",
         "noMessage": "暂无消息",
         "imageMessage": "[图片]",
-        "eyebrow": "通知 · 互动 · 私信",
         "openInbox": "收件箱",
         "inboxDesc": "系统公告与互动消息"
       },
@@ -1348,15 +1282,8 @@ module.exports = {
       "searchLabel": "搜索校园入口",
       "searchPlaceholder": "搜索校园入口",
       "searchClear": "清除搜索",
-      "categoryLabel": "入口分类",
-      "categoryAll": "全部",
-      "categoryService": "校园服务",
-      "categoryLife": "校园生活",
       "nextClassTitle": "今日第一节",
       "sectionPrefix": "第 {{range}} 节",
-      "otherClasses": "其余课程",
-      "moreClassesOne": "其余 {{count}} 节课",
-      "moreClassesOther": "其余 {{count}} 节课",
       "months": [
         "一月",
         "二月",
@@ -1380,50 +1307,24 @@ module.exports = {
         "星期六",
         "星期日"
       ],
-      "weekSideLabel": "第 {{week}} 周 · 共 {{total}} 周",
-      "greetingMorning": "早上好",
-      "greetingNoon": "中午好",
-      "greetingAfternoon": "下午好",
-      "greetingEvening": "晚上好",
-      "greetingWithName": "{{greeting}}，{{name}}。",
-      "greetingNoName": "{{greeting}}。",
-      "greetingClassesZero": "今日暂无课程。",
-      "greetingClassesOne": "今日有 {{count}} 节课。",
-      "greetingClassesOther": "今日有 {{count}} 节课。",
       "openWeek": "整周课表",
       "todayUnavailable": "课表暂时无法获取",
-      "todoTitle": "待办事项",
-      "todoCountOne": "{{count}} 项",
-      "todoCount": "{{count}} 项",
       "todoDelivery": "待完成的快递代取",
-      "todoDeliveryMeta": "{{count}} 单进行中",
-      "todoTagDelivery": "快递代取",
       "todoInteraction": "未读互动消息",
-      "todoUnread": "{{count}} 条未读",
-      "todoTagMessage": "消息",
       "todoService": "未读服务通知",
       "todoAnnouncements": "未读公告",
-      "todoTagNotice": "公告",
-      "todoOpen": "去处理",
-      "entriesTitle": "常用服务",
-      "entriesCountOne": "{{count}} 项",
-      "entriesCount": "{{count}} 项",
+      "entriesTitle": "校园功能",
       "entriesEmpty": "没有匹配的入口",
-      "sectionService": "校园服务",
-      "sectionLife": "校园生活",
       "nextClassUpcoming": "下一节课",
       "nextClassWithTime": "下一节课 · {{start}}",
       "allClassesEnded": "今日课程已结束",
       "categoryStudy": "学业",
       "categoryLifeService": "生活服务",
       "categorySocial": "校园社交",
-      "entriesEmptyHint": "换个关键词，或清除搜索条件查看全部功能。",
-      "clearSearchBtn": "清除搜索条件",
-      "moreSection": "更多入口"
+      "noticesMore": "查看更多"
     },
     "pePage": {
       "navTitle": "体测成绩",
-      "eyebrow": "学校体测系统",
       "title": "体测成绩",
       "lead": "体测成绩由学校体测系统提供，需要在微信中打开。",
       "hint": "复制链接后，在微信任意聊天中粘贴并点开。",
@@ -1451,8 +1352,6 @@ module.exports = {
       "delete": "刪除",
       "back": "返回",
       "more": "更多",
-      "noData": "暫無數據",
-      "networkError": "網絡異常，請稍後再試",
       "networkTimeout": "網絡連接超時，請重試",
       "loadFailed": "載入失敗",
       "serviceUnavailable": "服務暫不可用，請稍後再試",
@@ -1468,7 +1367,7 @@ module.exports = {
       "button": "登入",
       "loading": "登入中……",
       "appName": "廣東二師助手",
-      "subtitle": "校園服務 · 課表 · 成績 · 生活",
+      "subtitle": "課表、成績、校園卡都喺度。",
       "accountLabel": "賬號",
       "showPassword": "顯示密碼",
       "hidePassword": "隱藏密碼",
@@ -1479,7 +1378,6 @@ module.exports = {
       "passwordEmpty": "密碼不能為空",
       "loginFailed": "登入失敗",
       "defaultError": "賬號或密碼錯誤",
-      "debugSettings": "數據源設定",
       "useMockData": "使用示範數據",
       "moreSettings": "更多功能設定",
       "campusCredentialConsentText": "我已閱讀並單獨同意平台在必要範圍內處理我的校園賬號憑證，用於校園身份認證、快速認證、校園數據查詢及與學校系統的必要會話同步。我知悉可在設定中撤回授權、刪除已保存憑證或關閉快速認證；關閉或刪除後，部分校園查詢功能可能需要重新登入或重新授權。",
@@ -1511,50 +1409,31 @@ module.exports = {
       "weekRange": "第{{min}}週至第{{max}}週",
       "sectionUnit": "節",
       "room": "教室",
-      "weekRulerLabel": "第 {{week}} 週，共 {{total}} 週",
-      "firstClassToday": "今日第一堂",
       "noClassesToday": "今天沒有課",
       "allWeeks": "全部週次",
       "weekUnknown": "當前教學週未知",
       "noClassesAllWeeks": "這一天沒有課程安排",
       "retry": "重試",
-      "unavailable": "課表暫時無法獲取",
-      "today": "今天"
+      "unavailable": "課表暫時無法獲取"
     },
     "index": {
       "navTitle": "廣東二師助手",
       "appName": "廣東二師助手",
-      "viewProfile": "查看個人資料",
-      "defaultNickname": "廣東二師助手用戶",
-      "settingsSection": "功能設定",
       "logoutTitle": "登出賬號",
       "logoutContent": "你確定要登出而家呢個賬號嗎？",
-      "unreadFailed": "獲取未讀消息失敗",
-      "campusTagline": "廣東第二師範學院 · 校園服務通",
-      "campusCardTitle": "校園一卡通 · Campus Pass",
-      "cardBalanceLabel": "現時餘額 (元)",
-      "cardStatusNormal": "卡狀態正常",
-      "cardStatusAbnormal": "卡狀態異常",
-      "cardDetailBtn": "校園卡詳情",
+      "cardBalanceLabel": "校園卡餘額",
       "weekBadge": "第 {{week}} 週",
-      "todayAgendaTitle": "今日課表",
       "todayClassCount": "{{count}} 堂課",
-      "noAgendaToday": "今日暫無排課，可去自修或查看整週課表",
-      "viewFullSchedule": "整週課表",
-      "noticeLabel": "公告",
-      "inboxLabel": "消息",
-      "footerNote": "廣東第二師範學院 · 嶺南書院校園助手",
+      "noAgendaToday": "今日冇堂",
+      "footerNote": "廣東第二師範學院 · 校園助手",
       "headlineWithRoom": "今天 {{count}} 節課，第一節在{{room}}",
       "headlineOneWithRoom": "今天 {{count}} 節課，第一節在{{room}}",
       "headlineNoRoom": "今天 {{count}} 節課",
       "headlineOneNoRoom": "今天 {{count}} 節課",
       "headlineNoClasses": "今天沒有課",
-      "firstClassToday": "今日第一堂",
       "weekRulerLabel": "第 {{week}} 週，共 {{total}} 週",
-      "todayDateFormat": "{{month}} 月 {{day}} 日 · {{weekday}}",
-      "scheduleUnavailable": "課表暫時無法獲取",
-      "retry": "重試",
-      "sectionUnit": "節"
+      "todayDateFormat": "{{month}}月{{day}}日",
+      "retry": "重試"
     },
     "grade": {
       "navTitle": "成績查詢",
@@ -1582,7 +1461,7 @@ module.exports = {
       "feedback": "幫助與反饋"
     },
     "info": {
-      "navTitle": "新聞",
+      "navTitle": "校園新聞",
       "news": "新聞",
       "announcement": "系統公告",
       "interaction": "互動消息",
@@ -1610,8 +1489,7 @@ module.exports = {
           "type": 4,
           "label": "學術動態"
         }
-      ],
-      "eyebrow": "要聞 · 通知 · 動態"
+      ]
     },
     "profilePage": {
       "navTitle": "個人中心",
@@ -1667,27 +1545,20 @@ module.exports = {
     "cardPage": {
       "navTitle": "校園卡",
       "transactionHistory": "消費記錄",
-      "transactionHistoryDesc": "查看校園卡消費流水",
       "reportLost": "校園卡掛失",
-      "reportLostDesc": "卡片異常時可在這裏立即掛失",
       "basicInfo": "基本資訊",
       "name": "姓名",
       "studentId": "學號",
       "cardNumber": "卡號",
-      "balanceInfo": "餘額資訊",
       "balance": "餘額",
       "interimBalance": "過渡餘額",
-      "statusInfo": "狀態資訊",
       "freezeStatus": "凍結狀態",
       "lostStatus": "掛失狀態",
       "queryFailed": "查詢失敗",
-      "shareTitle": "校園卡",
-      "eyebrow": "餘額 · 消費 · 掛失",
-      "actionsTitle": "常用操作"
+      "shareTitle": "校園卡"
     },
     "cetPage": {
       "navTitle": "四六級查詢",
-      "queryInfo": "查詢資訊",
       "ticketNumber": "考號",
       "ticketPlaceholder": "請輸入 15 位准考證號",
       "name": "姓名",
@@ -1750,12 +1621,10 @@ module.exports = {
       "featureDisplayTitle": "首頁模塊展示設定",
       "switchSuccess": "切換成功",
       "switchSuccessContent": "數據源已經切換，請重新登入之後再繼續用。",
-      "eyebrow": "偏好 · 賬號 · 私隱",
       "preferencesSection": "偏好"
     },
     "sparePage": {
       "navTitle": "空課室查詢",
-      "queryConditions": "查詢條件",
       "campus": "校區",
       "roomType": "課室類型",
       "weekDay": "星期",
@@ -1768,8 +1637,6 @@ module.exports = {
       "queryResult": "查詢結果",
       "noResult": "沒有符合條件的空課室",
       "roomNumber": "課室編號",
-      "roomTypeLabel": "課室類型",
-      "campusLabel": "校區",
       "sectionLabel": "節次",
       "classCapacity": "上課容量",
       "examCapacity": "考試容量",
@@ -1816,8 +1683,7 @@ module.exports = {
       "actionSent": "我發出的",
       "actionReceived": "我收到的",
       "actionPosts": "我的發佈",
-      "actionNew": "新動態",
-      "eyebrow": "通知 · 互動 · 私信"
+      "actionNew": "新動態"
     },
     "appearance": {
       "title": "介面和外觀",
@@ -1837,8 +1703,7 @@ module.exports = {
       },
       "language": {
         "label": "語言"
-      },
-      "eyebrow": "主題 · 字體 · 語言"
+      }
     },
     "mock": {
       "credentialsHint": "Mock 賬號：{{username}} / {{password}}"
@@ -1901,8 +1766,8 @@ module.exports = {
         "desc": "搵校內各部門嘅電話同邊度辦公"
       },
       "news": {
-        "title": "資訊中心",
-        "desc": "查看校園新聞、系統公告與互動消息"
+        "title": "校園新聞",
+        "desc": "睇學校要聞、通知公告同學術動態"
       },
       "marketplace": {
         "title": "二手交易",
@@ -1937,26 +1802,9 @@ module.exports = {
         "desc": "查看與分享校園攝影"
       },
       "sections": {
-        "campus": "校園服務",
-        "information": "資訊中心",
-        "community": "校園社區",
         "study": "學業",
         "life": "生活服務",
         "social": "校園社交"
-      },
-      "actions": {
-        "appearance": {
-          "title": "介面和外觀",
-          "desc": "主題、字體大小、語言"
-        },
-        "settings": {
-          "title": "功能設定",
-          "desc": "管理首頁模塊"
-        },
-        "logout": {
-          "title": "登出賬號",
-          "desc": "登出當前賬號"
-        }
       },
       "pe": {
         "title": "體測成績",
@@ -2006,7 +1854,6 @@ module.exports = {
     },
     "graduateExamPage": {
       "navTitle": "考研查詢",
-      "queryInfo": "查詢資訊",
       "nameLabel": "姓名",
       "namePlaceholder": "請輸入姓名",
       "examNumberLabel": "考號",
@@ -2029,7 +1876,6 @@ module.exports = {
     },
     "dataPage": {
       "navTitle": "數據查詢",
-      "selectProject": "選擇查詢項目",
       "electricityQuery": "電費查詢",
       "yellowPageQuery": "黃頁查詢",
       "shareTitle": "數據查詢",
@@ -2045,12 +1891,10 @@ module.exports = {
       "warning": "注意：掛失後需要到辦卡處進行補辦校園卡",
       "successTitle": "掛失成功",
       "successContent": "請儘快前往辦卡處進行校園卡補辦",
-      "shareTitle": "校園卡掛失",
-      "eyebrow": "校園卡"
+      "shareTitle": "校園卡掛失"
     },
     "electricityPage": {
       "navTitle": "電費查詢",
-      "queryInfo": "查詢資訊",
       "yearLabel": "年份",
       "nameLabel": "姓名",
       "namePlaceholder": "請輸入姓名",
@@ -2070,13 +1914,11 @@ module.exports = {
       "totalBill": "總電費",
       "averageBill": "平均電費",
       "reQuery": "重新查詢",
-      "shareTitle": "電費查詢",
-      "eyebrow": "宿舍用電"
+      "shareTitle": "電費查詢"
     },
     "collectionPage": {
       "navTitle": "圖書館",
       "myLoans": "我的借閱",
-      "myLoansDesc": "查詢借閱記錄並完成續借",
       "bookNameLabel": "書名",
       "bookNamePlaceholder": "請輸入圖書資訊",
       "bookNameValidation": "請填寫要查詢的書名",
@@ -2092,7 +1934,6 @@ module.exports = {
     "yellowPagePage": {
       "navTitle": "黃頁查詢",
       "shareTitle": "黃頁查詢",
-      "eyebrow": "電話 · 辦公地點",
       "searchPlaceholder": "搵部門、電話或者地點",
       "categoryAll": "全部",
       "call": "打電話",
@@ -2117,7 +1958,6 @@ module.exports = {
     },
     "collectionDetailPage": {
       "basicInfo": "基本資訊",
-      "bookName": "書名",
       "author": "作者",
       "heading": "題名",
       "responsible": "負責者",
@@ -2141,15 +1981,12 @@ module.exports = {
     },
     "evaluatePage": {
       "navTitle": "一鍵評教",
-      "autoSubmitTitle": "自動提交",
       "autoSubmitLabel": "直接提交評教資訊",
       "submitButton": "提交",
       "successTitle": "一鍵評教成功",
       "successWithSubmit": "一鍵評教成功，評教資訊已提交",
       "successWithoutSubmit": "一鍵評教成功，請登入教務系統進行最終確認",
       "shareTitle": "教學評價",
-      "modeDirect": "直接遞交",
-      "modeDraft": "先儲存再確認",
       "modeDirectHint": "開咗之後會直接喺教務系統遞交晒全部待評課程。",
       "modeDraftHint": "熄咗就只會幫你儲存結果，之後可以自己登入教務系統最後確認。"
     },
@@ -2359,40 +2196,40 @@ module.exports = {
       },
       "pageTitle": {
         "marketplace": {
-          "center": "個人中心",
+          "center": "我嘅二手",
           "detail": "商品詳情",
           "publish": "發佈商品",
           "edit": "編輯商品"
         },
         "lostandfound": {
-          "center": "個人中心",
-          "detail": "詳情",
+          "center": "我嘅啟事",
+          "detail": "啟事詳情",
           "publish": "發佈資訊",
           "edit": "編輯資訊"
         },
         "secret": {
           "center": "我的樹洞",
-          "detail": "匿名詳情",
+          "detail": "樹洞詳情",
           "publish": "發佈樹洞"
         },
         "express": {
-          "center": "我的",
-          "detail": "詳情",
+          "center": "我嘅表白",
+          "detail": "表白詳情",
           "publish": "發佈表白"
         },
         "topic": {
-          "center": "我的",
+          "center": "我嘅話題",
           "detail": "話題詳情",
           "publish": "發佈話題"
         },
         "delivery": {
-          "center": "我的快遞",
+          "center": "我嘅代取",
           "detail": "任務詳情",
           "publish": "發佈快遞代取"
         },
         "dating": {
           "center": "互動中心",
-          "detail": "賣室友",
+          "detail": "室友資料",
           "publish": "發佈資料"
         },
         "photograph": {
@@ -2480,7 +2317,6 @@ module.exports = {
         "detail": "詳情",
         "productDetail": "商品詳情",
         "lostDetail": "失物詳情",
-        "workDetail": "作品詳情",
         "lostLocation": "丟失地點",
         "foundLocation": "拾取地點",
         "notFilled": "未填寫",
@@ -2489,7 +2325,6 @@ module.exports = {
         "contactInfo": "聯繫資訊",
         "copy": "複製",
         "call": "撥打",
-        "publisher": "發佈者：",
         "secretInteraction": "樹洞互動",
         "playVoice": "播放語音",
         "stopVoice": "停止播放語音",
@@ -2499,15 +2334,15 @@ module.exports = {
         "guessPlaceholder": "輸入你猜的名字",
         "guessHint": "已猜 {{guessCount}} 次，猜中 {{correctCount}} 次",
         "taskInfo": "任務資訊",
-        "myRole": "我的角色：",
-        "pickupPoint": "取件點：",
-        "deliveryAddr": "送達地址：",
-        "pickupCode": "取件碼：",
-        "contactPhone": "聯繫電話：",
-        "errandFee": "跑腿費：",
+        "myRole": "我的角色",
+        "pickupPoint": "取件點",
+        "deliveryAddr": "送達地址",
+        "pickupCode": "取件碼",
+        "contactPhone": "聯繫電話",
+        "errandFee": "跑腿費",
         "acceptOrder": "立即接單",
         "confirmComplete": "確認完成",
-        "hometown": "家鄉：",
+        "hometown": "家鄉",
         "contactNotVisible": "對方同意之後先會顯示聯絡方式",
         "pickPlaceholder": "說點什麼吧，不超過 50 字",
         "sendPick": "發送撩一下",
@@ -2549,7 +2384,9 @@ module.exports = {
         "copiedToast": "已經複製咗聯絡方法",
         "loadFailedTitle": "載入唔到詳情",
         "noComments": "仲未有評論，嚟講第一句啦",
-        "commentsLoadFailed": "載入唔到評論，再試吓啦"
+        "commentsLoadFailed": "載入唔到評論，再試吓啦",
+        "contactQQ": "QQ",
+        "contactWechat": "微信"
       },
       "publish": {
         "basicInfo": "基礎資訊",
@@ -2562,21 +2399,21 @@ module.exports = {
         "editHeroSummary": "修改當前已發佈內容",
         "productName": "商品名稱",
         "productPrice": "商品價格",
-        "productCategory": "商品分類：",
+        "productCategory": "商品分類",
         "tradeLocation": "交易地點",
         "qqNumber": "QQ 號",
         "phoneOptional": "手機號（可選）",
         "productDesc": "商品描述",
-        "infoType": "資訊類型：",
-        "itemCategory": "物品分類：",
+        "infoType": "資訊類型",
+        "itemCategory": "物品分類",
         "itemName": "物品名稱",
         "location": "地點",
         "qqOptional": "QQ（可選）",
         "wechatOptional": "微信（可選）",
         "phoneOptional2": "電話（可選）",
         "itemDesc": "物品描述",
-        "theme": "主題：",
-        "contentType": "內容類型：",
+        "theme": "主題",
+        "contentType": "內容類型",
         "secretPlaceholder": "說點心裏話吧",
         "startRecording": "開始錄音",
         "stopRecording": "結束錄音",
@@ -2585,9 +2422,9 @@ module.exports = {
         "stopPreview": "停止試聽",
         "yourNickname": "你的暱稱",
         "yourRealname": "你的真名（可選）",
-        "yourGender": "你的性別：",
+        "yourGender": "你的性別",
         "targetName": "TA 的名字",
-        "targetGender": "TA 的性別：",
+        "targetGender": "TA 的性別",
         "confessionContent": "表白內容",
         "topicKeyword": "話題關鍵詞",
         "topicContent": "聊聊你的想法",
@@ -2598,13 +2435,13 @@ module.exports = {
         "errandFee": "跑腿費",
         "remarksOptional": "備註說明（可選）",
         "nickname": "暱稱",
-        "grade": "年級：",
-        "displayArea": "展示區：",
+        "grade": "年級",
+        "displayArea": "展示區",
         "major": "專業",
         "hometown": "家鄉",
         "roommateIntro": "介紹一下你想推薦的室友",
         "workTitle": "作品標題",
-        "workType": "作品類型：",
+        "workType": "作品類型",
         "shootingDesc": "拍攝說明（可選）",
         "imageLimit": "最多只能上傳 {{max}} 張圖片",
         "recordingFailed": "錄音失敗",
@@ -2708,11 +2545,9 @@ module.exports = {
       },
       "conversations": {
         "searchUsers": "搜尋用戶",
-        "navTitle": "私信",
         "empty": "暫無私信會話",
         "noMessage": "暫無消息",
         "imageMessage": "[圖片]",
-        "eyebrow": "通知 · 互動 · 私信",
         "openInbox": "收件箱",
         "inboxDesc": "系統公告同互動消息"
       },
@@ -2781,15 +2616,8 @@ module.exports = {
       "searchLabel": "搜尋校園入口",
       "searchPlaceholder": "搜尋校園入口",
       "searchClear": "清除搜尋",
-      "categoryLabel": "入口分類",
-      "categoryAll": "全部",
-      "categoryService": "校園服務",
-      "categoryLife": "校園生活",
       "nextClassTitle": "今日第一堂",
       "sectionPrefix": "第 {{range}} 節",
-      "otherClasses": "其餘啲堂",
-      "moreClassesOne": "仲有 {{count}} 堂",
-      "moreClassesOther": "仲有 {{count}} 堂",
       "months": [
         "一月",
         "二月",
@@ -2813,50 +2641,24 @@ module.exports = {
         "星期六",
         "星期日"
       ],
-      "weekSideLabel": "第 {{week}} 週 · 共 {{total}} 週",
-      "greetingMorning": "早晨",
-      "greetingNoon": "午安",
-      "greetingAfternoon": "晏晝好",
-      "greetingEvening": "夜晚好",
-      "greetingWithName": "{{greeting}}，{{name}}。",
-      "greetingNoName": "{{greeting}}。",
-      "greetingClassesZero": "今日冇堂上喇。",
-      "greetingClassesOne": "今日有 {{count}} 堂課。",
-      "greetingClassesOther": "今日有 {{count}} 堂課。",
       "openWeek": "整週課表",
       "todayUnavailable": "課表暫時無法取得",
-      "todoTitle": "仲要做",
-      "todoCountOne": "{{count}} 件",
-      "todoCount": "{{count}} 件",
       "todoDelivery": "待完成的快遞代取",
-      "todoDeliveryMeta": "{{count}} 單進行中",
-      "todoTagDelivery": "快遞代取",
       "todoInteraction": "未讀互動訊息",
-      "todoUnread": "{{count}} 條未讀",
-      "todoTagMessage": "訊息",
       "todoService": "未讀服務通知",
       "todoAnnouncements": "未讀公告",
-      "todoTagNotice": "公告",
-      "todoOpen": "去處理",
-      "entriesTitle": "常用服務",
-      "entriesCountOne": "{{count}} 個",
-      "entriesCount": "{{count}} 個",
+      "entriesTitle": "校園功能",
       "entriesEmpty": "搵唔到相關嘅入口",
-      "sectionService": "校園服務",
-      "sectionLife": "校園生活",
       "nextClassUpcoming": "下一堂",
       "nextClassWithTime": "下一堂 · {{start}}",
       "allClassesEnded": "今日啲堂上晒喇",
       "categoryStudy": "學業",
       "categoryLifeService": "生活服務",
       "categorySocial": "校園社交",
-      "entriesEmptyHint": "換個關鍵字，或者清咗個搜尋條件睇返全部功能。",
-      "clearSearchBtn": "清咗搜尋條件",
-      "moreSection": "更多入口"
+      "noticesMore": "睇更多"
     },
     "pePage": {
       "navTitle": "體測成績",
-      "eyebrow": "學校體測系統",
       "title": "體測成績",
       "lead": "體測成績由學校體測系統提供，要喺微信入面打開先睇到。",
       "hint": "複製條連結之後，貼去微信任何一個傾偈位撳開就得。",
@@ -2884,8 +2686,6 @@ module.exports = {
       "delete": "刪除",
       "back": "返回",
       "more": "更多",
-      "noData": "暫無資料",
-      "networkError": "網路異常，請稍後再試",
       "networkTimeout": "網路連線逾時，請重試",
       "loadFailed": "載入失敗",
       "serviceUnavailable": "服務暫不可用，請稍後再試",
@@ -2901,7 +2701,7 @@ module.exports = {
       "button": "登入",
       "loading": "登入中……",
       "appName": "廣東二師助手",
-      "subtitle": "校園服務 · 課表 · 成績 · 生活",
+      "subtitle": "課表、成績、校園卡，都在這裡。",
       "accountLabel": "帳號",
       "showPassword": "顯示密碼",
       "hidePassword": "隱藏密碼",
@@ -2912,7 +2712,6 @@ module.exports = {
       "passwordEmpty": "密碼不能為空",
       "loginFailed": "登入失敗",
       "defaultError": "帳號或密碼錯誤",
-      "debugSettings": "資料來源設定",
       "useMockData": "使用示範資料",
       "moreSettings": "更多功能設定",
       "campusCredentialConsentText": "我已閱讀並單獨同意平台在必要範圍內處理我的校園帳號憑證，用於校園身分認證、快速認證、校園資料查詢及與學校系統的必要會話同步。我知悉可在設定中撤回授權、刪除已保存憑證或關閉快速認證；關閉或刪除後，部分校園查詢功能可能需要重新登入或重新授權。",
@@ -2944,50 +2743,31 @@ module.exports = {
       "weekRange": "第{{min}}週至第{{max}}週",
       "sectionUnit": "節",
       "room": "教室",
-      "weekRulerLabel": "第 {{week}} 週，共 {{total}} 週",
-      "firstClassToday": "今天第一節",
       "noClassesToday": "今天沒有課",
       "allWeeks": "全部週次",
       "weekUnknown": "目前教學週未知",
       "noClassesAllWeeks": "這一天沒有課程安排",
       "retry": "重試",
-      "unavailable": "課表暫時無法取得",
-      "today": "今天"
+      "unavailable": "課表暫時無法取得"
     },
     "index": {
       "navTitle": "廣東二師助手",
       "appName": "廣東二師助手",
-      "viewProfile": "查看個人資料",
-      "defaultNickname": "廣東二師助手使用者",
-      "settingsSection": "功能設定",
       "logoutTitle": "登出帳號",
       "logoutContent": "你確定要登出目前帳號嗎？",
-      "unreadFailed": "取得未讀訊息失敗",
-      "campusTagline": "廣東第二師範學院 · 校園服務通",
-      "campusCardTitle": "校園一卡通 · Campus Pass",
-      "cardBalanceLabel": "目前餘額 (元)",
-      "cardStatusNormal": "卡狀態正常",
-      "cardStatusAbnormal": "卡狀態異常",
-      "cardDetailBtn": "校園卡詳情",
+      "cardBalanceLabel": "校園卡餘額",
       "weekBadge": "第 {{week}} 週",
-      "todayAgendaTitle": "今日課表",
       "todayClassCount": "{{count}} 堂課程",
-      "noAgendaToday": "今日暫無排課，可前往自習或查看整週課表",
-      "viewFullSchedule": "整週課表",
-      "noticeLabel": "公告",
-      "inboxLabel": "訊息",
-      "footerNote": "廣東第二師範學院 · 嶺南書院校園助手",
+      "noAgendaToday": "今天沒有課",
+      "footerNote": "廣東第二師範學院 · 校園助手",
       "headlineWithRoom": "今天 {{count}} 節課，第一節在{{room}}",
       "headlineOneWithRoom": "今天 {{count}} 節課，第一節在{{room}}",
       "headlineNoRoom": "今天 {{count}} 節課",
       "headlineOneNoRoom": "今天 {{count}} 節課",
       "headlineNoClasses": "今天沒有課",
-      "firstClassToday": "今天第一節",
       "weekRulerLabel": "第 {{week}} 週，共 {{total}} 週",
-      "todayDateFormat": "{{month}} 月 {{day}} 日 · {{weekday}}",
-      "scheduleUnavailable": "課表暫時無法取得",
-      "retry": "重試",
-      "sectionUnit": "節"
+      "todayDateFormat": "{{month}}月{{day}}日",
+      "retry": "重試"
     },
     "grade": {
       "navTitle": "成績查詢",
@@ -3015,7 +2795,7 @@ module.exports = {
       "feedback": "協助與回饋"
     },
     "info": {
-      "navTitle": "新聞",
+      "navTitle": "校園新聞",
       "news": "新聞",
       "announcement": "系統公告",
       "interaction": "互動訊息",
@@ -3043,8 +2823,7 @@ module.exports = {
           "type": 4,
           "label": "學術動態"
         }
-      ],
-      "eyebrow": "要聞 · 通知 · 動態"
+      ]
     },
     "profilePage": {
       "navTitle": "個人中心",
@@ -3100,27 +2879,20 @@ module.exports = {
     "cardPage": {
       "navTitle": "校園卡",
       "transactionHistory": "消費紀錄",
-      "transactionHistoryDesc": "查看校園卡消費明細",
       "reportLost": "校園卡掛失",
-      "reportLostDesc": "卡片異常時可在這裡立即掛失",
       "basicInfo": "基本資訊",
       "name": "姓名",
       "studentId": "學號",
       "cardNumber": "卡號",
-      "balanceInfo": "餘額資訊",
       "balance": "餘額",
       "interimBalance": "過渡餘額",
-      "statusInfo": "狀態資訊",
       "freezeStatus": "凍結狀態",
       "lostStatus": "掛失狀態",
       "queryFailed": "查詢失敗",
-      "shareTitle": "校園卡",
-      "eyebrow": "餘額 · 消費 · 掛失",
-      "actionsTitle": "常用操作"
+      "shareTitle": "校園卡"
     },
     "cetPage": {
       "navTitle": "四六級查詢",
-      "queryInfo": "查詢資訊",
       "ticketNumber": "考號",
       "ticketPlaceholder": "請輸入 15 位准考證號",
       "name": "姓名",
@@ -3183,12 +2955,10 @@ module.exports = {
       "featureDisplayTitle": "首頁模組顯示設定",
       "switchSuccess": "切換成功",
       "switchSuccessContent": "資料源已切換，請重新登入後繼續使用。",
-      "eyebrow": "偏好 · 帳號 · 隱私",
       "preferencesSection": "偏好"
     },
     "sparePage": {
       "navTitle": "空教室查詢",
-      "queryConditions": "查詢條件",
       "campus": "校區",
       "roomType": "教室類型",
       "weekDay": "星期",
@@ -3201,8 +2971,6 @@ module.exports = {
       "queryResult": "查詢結果",
       "noResult": "沒有符合條件的空教室",
       "roomNumber": "教室編號",
-      "roomTypeLabel": "教室類型",
-      "campusLabel": "校區",
       "sectionLabel": "節次",
       "classCapacity": "上課容量",
       "examCapacity": "考試容量",
@@ -3249,8 +3017,7 @@ module.exports = {
       "actionSent": "我發出的",
       "actionReceived": "我收到的",
       "actionPosts": "我的發佈",
-      "actionNew": "新動態",
-      "eyebrow": "通知 · 互動 · 私訊"
+      "actionNew": "新動態"
     },
     "appearance": {
       "title": "介面和外觀",
@@ -3270,8 +3037,7 @@ module.exports = {
       },
       "language": {
         "label": "語言"
-      },
-      "eyebrow": "主題 · 字級 · 語言"
+      }
     },
     "mock": {
       "credentialsHint": "Mock 帳號：{{username}} / {{password}}"
@@ -3334,8 +3100,8 @@ module.exports = {
         "desc": "查詢校內辦公電話與地點"
       },
       "news": {
-        "title": "資訊中心",
-        "desc": "查看校園新聞、系統公告與互動訊息"
+        "title": "校園新聞",
+        "desc": "查看學校要聞、通知公告和學術動態"
       },
       "marketplace": {
         "title": "二手交易",
@@ -3370,26 +3136,9 @@ module.exports = {
         "desc": "查看與分享校園攝影"
       },
       "sections": {
-        "campus": "校園服務",
-        "information": "資訊中心",
-        "community": "校園社區",
         "study": "學業",
         "life": "生活服務",
         "social": "校園社交"
-      },
-      "actions": {
-        "appearance": {
-          "title": "介面和外觀",
-          "desc": "主題、字體大小、語言"
-        },
-        "settings": {
-          "title": "功能設定",
-          "desc": "管理首頁模組"
-        },
-        "logout": {
-          "title": "登出帳號",
-          "desc": "登出目前帳號"
-        }
       },
       "pe": {
         "title": "體測成績",
@@ -3439,7 +3188,6 @@ module.exports = {
     },
     "graduateExamPage": {
       "navTitle": "考研查詢",
-      "queryInfo": "查詢資訊",
       "nameLabel": "姓名",
       "namePlaceholder": "請輸入姓名",
       "examNumberLabel": "考號",
@@ -3462,7 +3210,6 @@ module.exports = {
     },
     "dataPage": {
       "navTitle": "資料查詢",
-      "selectProject": "選擇查詢項目",
       "electricityQuery": "電費查詢",
       "yellowPageQuery": "黃頁查詢",
       "shareTitle": "資料查詢",
@@ -3478,12 +3225,10 @@ module.exports = {
       "warning": "注意：掛失後需要到辦卡處進行補辦校園卡",
       "successTitle": "掛失成功",
       "successContent": "請儘快前往辦卡處進行校園卡補辦",
-      "shareTitle": "校園卡掛失",
-      "eyebrow": "校園卡"
+      "shareTitle": "校園卡掛失"
     },
     "electricityPage": {
       "navTitle": "電費查詢",
-      "queryInfo": "查詢資訊",
       "yearLabel": "年份",
       "nameLabel": "姓名",
       "namePlaceholder": "請輸入姓名",
@@ -3503,13 +3248,11 @@ module.exports = {
       "totalBill": "總電費",
       "averageBill": "平均電費",
       "reQuery": "重新查詢",
-      "shareTitle": "電費查詢",
-      "eyebrow": "宿舍用電"
+      "shareTitle": "電費查詢"
     },
     "collectionPage": {
       "navTitle": "圖書館",
       "myLoans": "我的借閱",
-      "myLoansDesc": "查詢借閱紀錄並完成續借",
       "bookNameLabel": "書名",
       "bookNamePlaceholder": "請輸入圖書資訊",
       "bookNameValidation": "請填寫要查詢的書名",
@@ -3525,7 +3268,6 @@ module.exports = {
     "yellowPagePage": {
       "navTitle": "黃頁查詢",
       "shareTitle": "黃頁查詢",
-      "eyebrow": "電話 · 辦公地點",
       "searchPlaceholder": "搜尋部門、電話或地點",
       "categoryAll": "全部",
       "call": "撥打",
@@ -3550,7 +3292,6 @@ module.exports = {
     },
     "collectionDetailPage": {
       "basicInfo": "基本資訊",
-      "bookName": "書名",
       "author": "作者",
       "heading": "題名",
       "responsible": "負責者",
@@ -3574,15 +3315,12 @@ module.exports = {
     },
     "evaluatePage": {
       "navTitle": "一鍵評量",
-      "autoSubmitTitle": "自動送出",
       "autoSubmitLabel": "直接送出評量資訊",
       "submitButton": "送出",
       "successTitle": "一鍵評量成功",
       "successWithSubmit": "一鍵評量成功，評量資訊已送出",
       "successWithoutSubmit": "一鍵評量成功，請登入教務系統進行最終確認",
       "shareTitle": "教學評量",
-      "modeDirect": "直接提交",
-      "modeDraft": "儲存待確認",
       "modeDirectHint": "開啟後將在教務系統自動提交全部待評課程。",
       "modeDraftHint": "關閉時僅儲存評教結果，可登入教務系統做最終確認。"
     },
@@ -3792,40 +3530,40 @@ module.exports = {
       },
       "pageTitle": {
         "marketplace": {
-          "center": "個人中心",
+          "center": "我的二手",
           "detail": "商品詳情",
           "publish": "發佈商品",
           "edit": "編輯商品"
         },
         "lostandfound": {
-          "center": "個人中心",
-          "detail": "詳情",
+          "center": "我的啟事",
+          "detail": "啟事詳情",
           "publish": "發佈資訊",
           "edit": "編輯資訊"
         },
         "secret": {
           "center": "我的樹洞",
-          "detail": "匿名詳情",
+          "detail": "樹洞詳情",
           "publish": "發佈樹洞"
         },
         "express": {
-          "center": "我的",
-          "detail": "詳情",
+          "center": "我的表白",
+          "detail": "表白詳情",
           "publish": "發佈表白"
         },
         "topic": {
-          "center": "我的",
+          "center": "我的話題",
           "detail": "話題詳情",
           "publish": "發佈話題"
         },
         "delivery": {
-          "center": "我的快遞",
+          "center": "我的代取",
           "detail": "任務詳情",
           "publish": "發佈快遞代取"
         },
         "dating": {
           "center": "互動中心",
-          "detail": "賣室友",
+          "detail": "室友資料",
           "publish": "發佈資料"
         },
         "photograph": {
@@ -3913,7 +3651,6 @@ module.exports = {
         "detail": "詳情",
         "productDetail": "商品詳情",
         "lostDetail": "失物詳情",
-        "workDetail": "作品詳情",
         "lostLocation": "遺失地點",
         "foundLocation": "拾取地點",
         "notFilled": "未填寫",
@@ -3922,7 +3659,6 @@ module.exports = {
         "contactInfo": "聯絡資訊",
         "copy": "複製",
         "call": "撥打",
-        "publisher": "發佈者：",
         "secretInteraction": "樹洞互動",
         "playVoice": "播放語音",
         "stopVoice": "停止播放語音",
@@ -3932,15 +3668,15 @@ module.exports = {
         "guessPlaceholder": "輸入你猜的名字",
         "guessHint": "已猜 {{guessCount}} 次，猜中 {{correctCount}} 次",
         "taskInfo": "任務資訊",
-        "myRole": "我的角色：",
-        "pickupPoint": "取件點：",
-        "deliveryAddr": "送達地址：",
-        "pickupCode": "取件碼：",
-        "contactPhone": "聯絡電話：",
-        "errandFee": "跑腿費：",
+        "myRole": "我的角色",
+        "pickupPoint": "取件點",
+        "deliveryAddr": "送達地址",
+        "pickupCode": "取件碼",
+        "contactPhone": "聯絡電話",
+        "errandFee": "跑腿費",
         "acceptOrder": "立即接單",
         "confirmComplete": "確認完成",
-        "hometown": "家鄉：",
+        "hometown": "家鄉",
         "contactNotVisible": "對方同意後才會顯示聯絡方式",
         "pickPlaceholder": "說點什麼吧，不超過 50 字",
         "sendPick": "傳送撩一下",
@@ -3982,7 +3718,9 @@ module.exports = {
         "copiedToast": "已複製聯絡方式",
         "loadFailedTitle": "詳情載入失敗",
         "noComments": "暫無評論，來說第一句吧",
-        "commentsLoadFailed": "評論載入失敗，請重試"
+        "commentsLoadFailed": "評論載入失敗，請重試",
+        "contactQQ": "QQ",
+        "contactWechat": "微信"
       },
       "publish": {
         "basicInfo": "基礎資訊",
@@ -3995,21 +3733,21 @@ module.exports = {
         "editHeroSummary": "修改目前已發佈內容",
         "productName": "商品名稱",
         "productPrice": "商品價格",
-        "productCategory": "商品分類：",
+        "productCategory": "商品分類",
         "tradeLocation": "交易地點",
         "qqNumber": "QQ 號",
         "phoneOptional": "手機號（選填）",
         "productDesc": "商品描述",
-        "infoType": "資訊類型：",
-        "itemCategory": "物品分類：",
+        "infoType": "資訊類型",
+        "itemCategory": "物品分類",
         "itemName": "物品名稱",
         "location": "地點",
         "qqOptional": "QQ（選填）",
         "wechatOptional": "微信（選填）",
         "phoneOptional2": "電話（選填）",
         "itemDesc": "物品描述",
-        "theme": "主題：",
-        "contentType": "內容類型：",
+        "theme": "主題",
+        "contentType": "內容類型",
         "secretPlaceholder": "說點心裡話吧",
         "startRecording": "開始錄音",
         "stopRecording": "結束錄音",
@@ -4018,9 +3756,9 @@ module.exports = {
         "stopPreview": "停止試聽",
         "yourNickname": "你的暱稱",
         "yourRealname": "你的真名（選填）",
-        "yourGender": "你的性別：",
+        "yourGender": "你的性別",
         "targetName": "TA 的名字",
-        "targetGender": "TA 的性別：",
+        "targetGender": "TA 的性別",
         "confessionContent": "表白內容",
         "topicKeyword": "話題關鍵字",
         "topicContent": "聊聊你的想法",
@@ -4031,13 +3769,13 @@ module.exports = {
         "errandFee": "跑腿費",
         "remarksOptional": "備註說明（選填）",
         "nickname": "暱稱",
-        "grade": "年級：",
-        "displayArea": "展示區：",
+        "grade": "年級",
+        "displayArea": "展示區",
         "major": "專業",
         "hometown": "家鄉",
         "roommateIntro": "介紹一下你想推薦的室友",
         "workTitle": "作品標題",
-        "workType": "作品類型：",
+        "workType": "作品類型",
         "shootingDesc": "拍攝說明（選填）",
         "imageLimit": "最多只能上傳 {{max}} 張圖片",
         "recordingFailed": "錄音失敗",
@@ -4141,11 +3879,9 @@ module.exports = {
       },
       "conversations": {
         "searchUsers": "搜尋使用者",
-        "navTitle": "私訊",
         "empty": "暫無私訊會話",
         "noMessage": "暫無訊息",
         "imageMessage": "[圖片]",
-        "eyebrow": "通知 · 互動 · 私訊",
         "openInbox": "收件匣",
         "inboxDesc": "系統公告與互動訊息"
       },
@@ -4214,15 +3950,8 @@ module.exports = {
       "searchLabel": "搜尋校園入口",
       "searchPlaceholder": "搜尋校園入口",
       "searchClear": "清除搜尋",
-      "categoryLabel": "入口分類",
-      "categoryAll": "全部",
-      "categoryService": "校園服務",
-      "categoryLife": "校園生活",
       "nextClassTitle": "今日第一節",
       "sectionPrefix": "第 {{range}} 節",
-      "otherClasses": "其餘課程",
-      "moreClassesOne": "其餘 {{count}} 節課",
-      "moreClassesOther": "其餘 {{count}} 節課",
       "months": [
         "一月",
         "二月",
@@ -4246,50 +3975,24 @@ module.exports = {
         "星期六",
         "星期日"
       ],
-      "weekSideLabel": "第 {{week}} 週 · 共 {{total}} 週",
-      "greetingMorning": "早安",
-      "greetingNoon": "午安",
-      "greetingAfternoon": "午安",
-      "greetingEvening": "晚安",
-      "greetingWithName": "{{greeting}}，{{name}}。",
-      "greetingNoName": "{{greeting}}。",
-      "greetingClassesZero": "今日暫無課程。",
-      "greetingClassesOne": "今日有 {{count}} 節課。",
-      "greetingClassesOther": "今日有 {{count}} 節課。",
       "openWeek": "整週課表",
       "todayUnavailable": "課表暫時無法取得",
-      "todoTitle": "待辦事項",
-      "todoCountOne": "{{count}} 項",
-      "todoCount": "{{count}} 項",
       "todoDelivery": "待完成的快遞代取",
-      "todoDeliveryMeta": "{{count}} 單進行中",
-      "todoTagDelivery": "快遞代取",
       "todoInteraction": "未讀互動訊息",
-      "todoUnread": "{{count}} 條未讀",
-      "todoTagMessage": "訊息",
       "todoService": "未讀服務通知",
       "todoAnnouncements": "未讀公告",
-      "todoTagNotice": "公告",
-      "todoOpen": "去處理",
-      "entriesTitle": "常用服務",
-      "entriesCountOne": "{{count}} 項",
-      "entriesCount": "{{count}} 項",
+      "entriesTitle": "校園功能",
       "entriesEmpty": "沒有符合的入口",
-      "sectionService": "校園服務",
-      "sectionLife": "校園生活",
       "nextClassUpcoming": "下一節課",
       "nextClassWithTime": "下一節課 · {{start}}",
       "allClassesEnded": "今日課程已結束",
       "categoryStudy": "學業",
       "categoryLifeService": "生活服務",
       "categorySocial": "校園社交",
-      "entriesEmptyHint": "換個關鍵詞，或清除搜尋條件查看全部功能。",
-      "clearSearchBtn": "清除搜尋條件",
-      "moreSection": "更多入口"
+      "noticesMore": "查看更多"
     },
     "pePage": {
       "navTitle": "體測成績",
-      "eyebrow": "學校體測系統",
       "title": "體測成績",
       "lead": "體測成績由學校體測系統提供，需要在微信中開啟。",
       "hint": "複製連結後，在微信任意聊天中貼上並點開。",
@@ -4317,8 +4020,6 @@ module.exports = {
       "delete": "Delete",
       "back": "Back",
       "more": "More",
-      "noData": "No data available",
-      "networkError": "Network error, please try again",
       "networkTimeout": "Network timed out. Please try again",
       "loadFailed": "Failed to load",
       "serviceUnavailable": "Service temporarily unavailable. Please try again later",
@@ -4334,7 +4035,7 @@ module.exports = {
       "button": "Login",
       "loading": "Logging in...",
       "appName": "GdeiAssistant",
-      "subtitle": "Campus services · Schedule · Grades · Life",
+      "subtitle": "Timetable, grades and campus card in one place.",
       "accountLabel": "Account",
       "showPassword": "Show password",
       "hidePassword": "Hide password",
@@ -4345,7 +4046,6 @@ module.exports = {
       "passwordEmpty": "Password cannot be empty",
       "loginFailed": "Login failed",
       "defaultError": "Invalid username or password",
-      "debugSettings": "Data Source Settings",
       "useMockData": "Use demo data",
       "moreSettings": "More settings",
       "campusCredentialConsentText": "I have read and separately agree that the platform may process my campus credential within the necessary scope for campus identity verification, quick authentication, campus data queries, and required session synchronization with school systems. I understand that I can revoke consent, delete saved credentials, or disable quick authentication in Settings, and some campus queries may require re-login or re-authorization afterward.",
@@ -4377,50 +4077,31 @@ module.exports = {
       "weekRange": "Week {{min}} to Week {{max}}",
       "sectionUnit": "sec.",
       "room": "Room",
-      "weekRulerLabel": "Week {{week}} of {{total}}",
-      "firstClassToday": "First class today",
       "noClassesToday": "No classes today",
       "allWeeks": "All weeks",
       "weekUnknown": "Current week unknown",
       "noClassesAllWeeks": "No classes on this day",
       "retry": "Retry",
-      "unavailable": "Timetable is temporarily unavailable",
-      "today": "Today"
+      "unavailable": "Timetable is temporarily unavailable"
     },
     "index": {
       "navTitle": "GdeiAssistant",
       "appName": "GdeiAssistant",
-      "viewProfile": "View profile",
-      "defaultNickname": "GdeiAssistant User",
-      "settingsSection": "Settings",
       "logoutTitle": "Logout",
       "logoutContent": "Are you sure you want to logout?",
-      "unreadFailed": "Failed to fetch unread messages",
-      "campusTagline": "GDEI · Lingnan Campus Pass",
-      "campusCardTitle": "Campus Card · Campus Pass",
-      "cardBalanceLabel": "Current Balance (CNY)",
-      "cardStatusNormal": "Active",
-      "cardStatusAbnormal": "Frozen / Alert",
-      "cardDetailBtn": "Card Details",
+      "cardBalanceLabel": "Campus card balance",
       "weekBadge": "Week {{week}}",
-      "todayAgendaTitle": "Today's Classes",
       "todayClassCount": "{{count}} classes",
-      "noAgendaToday": "No classes scheduled today. Open full schedule for the week.",
-      "viewFullSchedule": "Full Schedule",
-      "noticeLabel": "Notice",
-      "inboxLabel": "Inbox",
+      "noAgendaToday": "No classes today",
       "footerNote": "Guangdong University of Education · Campus Helper",
       "headlineWithRoom": "{{count}} classes today, the first in {{room}}",
       "headlineOneWithRoom": "{{count}} class today, the first in {{room}}",
       "headlineNoRoom": "{{count}} classes today",
       "headlineOneNoRoom": "{{count}} class today",
       "headlineNoClasses": "No classes today",
-      "firstClassToday": "First class today",
       "weekRulerLabel": "Week {{week}} of {{total}}",
-      "todayDateFormat": "{{weekday}}, {{month}}/{{day}}",
-      "scheduleUnavailable": "Timetable is temporarily unavailable",
-      "retry": "Retry",
-      "sectionUnit": "sec."
+      "todayDateFormat": "{{day}} {{month}}",
+      "retry": "Retry"
     },
     "grade": {
       "navTitle": "Grades",
@@ -4448,7 +4129,7 @@ module.exports = {
       "feedback": "Help & Feedback"
     },
     "info": {
-      "navTitle": "News",
+      "navTitle": "Campus News",
       "news": "News",
       "announcement": "Announcements",
       "interaction": "Messages",
@@ -4476,8 +4157,7 @@ module.exports = {
           "type": 4,
           "label": "Academic News"
         }
-      ],
-      "eyebrow": "News · Notices · Updates"
+      ]
     },
     "profilePage": {
       "navTitle": "Profile",
@@ -4533,27 +4213,20 @@ module.exports = {
     "cardPage": {
       "navTitle": "Campus Card",
       "transactionHistory": "Transaction History",
-      "transactionHistoryDesc": "View campus card transactions",
       "reportLost": "Report Lost Card",
-      "reportLostDesc": "Report your card lost here if needed",
       "basicInfo": "Basic Info",
       "name": "Name",
       "studentId": "Student ID",
       "cardNumber": "Card Number",
-      "balanceInfo": "Balance Info",
       "balance": "Balance",
       "interimBalance": "Interim Balance",
-      "statusInfo": "Status Info",
       "freezeStatus": "Freeze Status",
       "lostStatus": "Lost Status",
       "queryFailed": "Query failed",
-      "shareTitle": "Campus Card",
-      "eyebrow": "Balance · Records · Loss report",
-      "actionsTitle": "Quick actions"
+      "shareTitle": "Campus Card"
     },
     "cetPage": {
       "navTitle": "CET Score",
-      "queryInfo": "Query Info",
       "ticketNumber": "Ticket No.",
       "ticketPlaceholder": "Enter 15-digit admission ticket number",
       "name": "Name",
@@ -4616,12 +4289,10 @@ module.exports = {
       "featureDisplayTitle": "Home Module Display Settings",
       "switchSuccess": "Switched",
       "switchSuccessContent": "Data source has been switched. Please log in again to continue.",
-      "eyebrow": "Preferences · Account · Privacy",
       "preferencesSection": "Preferences"
     },
     "sparePage": {
       "navTitle": "Spare Rooms",
-      "queryConditions": "Search Criteria",
       "campus": "Campus",
       "roomType": "Room Type",
       "weekDay": "Day of Week",
@@ -4634,8 +4305,6 @@ module.exports = {
       "queryResult": "Results",
       "noResult": "No spare rooms found matching the criteria",
       "roomNumber": "Room No.",
-      "roomTypeLabel": "Room Type",
-      "campusLabel": "Campus",
       "sectionLabel": "Period",
       "classCapacity": "Class Capacity",
       "examCapacity": "Exam Capacity",
@@ -4682,8 +4351,7 @@ module.exports = {
       "actionSent": "Sent",
       "actionReceived": "Received",
       "actionPosts": "My Posts",
-      "actionNew": "New Activity",
-      "eyebrow": "Notices · Activity · Direct"
+      "actionNew": "New Activity"
     },
     "appearance": {
       "title": "Interface & Appearance",
@@ -4703,8 +4371,7 @@ module.exports = {
       },
       "language": {
         "label": "Language"
-      },
-      "eyebrow": "Theme · Font Size · Language"
+      }
     },
     "mock": {
       "credentialsHint": "Mock account: {{username}} / {{password}}"
@@ -4767,8 +4434,8 @@ module.exports = {
         "desc": "Look up campus office numbers and locations"
       },
       "news": {
-        "title": "Info Center",
-        "desc": "View campus news, announcements and messages"
+        "title": "Campus News",
+        "desc": "Read campus news, announcements and academic updates"
       },
       "marketplace": {
         "title": "Marketplace",
@@ -4803,26 +4470,9 @@ module.exports = {
         "desc": "View and share campus photos"
       },
       "sections": {
-        "campus": "Campus Services",
-        "information": "Info Center",
-        "community": "Campus Community",
         "study": "Study",
         "life": "Life services",
         "social": "Campus social"
-      },
-      "actions": {
-        "appearance": {
-          "title": "Interface & Appearance",
-          "desc": "Theme, font size, language"
-        },
-        "settings": {
-          "title": "Settings",
-          "desc": "Manage home modules"
-        },
-        "logout": {
-          "title": "Logout",
-          "desc": "Log out of current account"
-        }
       },
       "pe": {
         "title": "PE Results",
@@ -4872,7 +4522,6 @@ module.exports = {
     },
     "graduateExamPage": {
       "navTitle": "Postgrad Exam",
-      "queryInfo": "Query Info",
       "nameLabel": "Name",
       "namePlaceholder": "Enter your name",
       "examNumberLabel": "Ticket No.",
@@ -4895,7 +4544,6 @@ module.exports = {
     },
     "dataPage": {
       "navTitle": "Data Query",
-      "selectProject": "Select Query",
       "electricityQuery": "Electricity Bill",
       "yellowPageQuery": "Yellow Pages",
       "shareTitle": "Data Query",
@@ -4911,12 +4559,10 @@ module.exports = {
       "warning": "Note: After reporting lost, please visit the card office to get a replacement",
       "successTitle": "Reported Successfully",
       "successContent": "Please visit the card office to get a replacement card as soon as possible",
-      "shareTitle": "Report Lost Card",
-      "eyebrow": "Campus card"
+      "shareTitle": "Report Lost Card"
     },
     "electricityPage": {
       "navTitle": "Electricity Bill",
-      "queryInfo": "Query Info",
       "yearLabel": "Year",
       "nameLabel": "Name",
       "namePlaceholder": "Enter name",
@@ -4936,13 +4582,11 @@ module.exports = {
       "totalBill": "Total Bill",
       "averageBill": "Average Bill",
       "reQuery": "Query Again",
-      "shareTitle": "Electricity Bill",
-      "eyebrow": "Dorm electricity"
+      "shareTitle": "Electricity Bill"
     },
     "collectionPage": {
       "navTitle": "Library",
       "myLoans": "My Loans",
-      "myLoansDesc": "View loan records and renew books",
       "bookNameLabel": "Book",
       "bookNamePlaceholder": "Enter book information",
       "bookNameValidation": "Please enter a book name to search",
@@ -4958,7 +4602,6 @@ module.exports = {
     "yellowPagePage": {
       "navTitle": "Yellow Pages",
       "shareTitle": "Yellow Pages",
-      "eyebrow": "Directory · Offices",
       "searchPlaceholder": "Search department, phone or location",
       "categoryAll": "All",
       "call": "Call",
@@ -4983,7 +4626,6 @@ module.exports = {
     },
     "collectionDetailPage": {
       "basicInfo": "Basic Info",
-      "bookName": "Title",
       "author": "Author",
       "heading": "Heading",
       "responsible": "Responsible",
@@ -5007,15 +4649,12 @@ module.exports = {
     },
     "evaluatePage": {
       "navTitle": "Evaluation",
-      "autoSubmitTitle": "Auto Submit",
       "autoSubmitLabel": "Submit evaluation directly",
       "submitButton": "Submit",
       "successTitle": "Evaluation Successful",
       "successWithSubmit": "Evaluation completed and submitted successfully",
       "successWithoutSubmit": "Evaluation completed. Please log in to the academic system to confirm",
       "shareTitle": "Teaching Evaluation",
-      "modeDirect": "Direct submit",
-      "modeDraft": "Save for review",
       "modeDirectHint": "When enabled, all pending course evaluations will be submitted directly.",
       "modeDraftHint": "When off, evaluations are saved so you can review and confirm them in the academic portal."
     },
@@ -5225,29 +4864,29 @@ module.exports = {
       },
       "pageTitle": {
         "marketplace": {
-          "center": "My Center",
+          "center": "My Listings",
           "detail": "Product Details",
           "publish": "Post Product",
           "edit": "Edit Product"
         },
         "lostandfound": {
-          "center": "My Center",
-          "detail": "Details",
+          "center": "My Notices",
+          "detail": "Notice Details",
           "publish": "Post Info",
           "edit": "Edit Info"
         },
         "secret": {
           "center": "My Secrets",
-          "detail": "Anonymous Detail",
+          "detail": "Secret",
           "publish": "Post Secret"
         },
         "express": {
-          "center": "My Posts",
-          "detail": "Details",
+          "center": "My Confessions",
+          "detail": "Confession",
           "publish": "Post Confession"
         },
         "topic": {
-          "center": "My Posts",
+          "center": "My Topics",
           "detail": "Topic Details",
           "publish": "Post Topic"
         },
@@ -5346,7 +4985,6 @@ module.exports = {
         "detail": "Details",
         "productDetail": "Product Details",
         "lostDetail": "Lost Item Details",
-        "workDetail": "Work Details",
         "lostLocation": "Lost Location",
         "foundLocation": "Found Location",
         "notFilled": "Not filled",
@@ -5355,7 +4993,6 @@ module.exports = {
         "contactInfo": "Contact Info",
         "copy": "Copy",
         "call": "Call",
-        "publisher": "Posted by: ",
         "secretInteraction": "Secret Interaction",
         "playVoice": "Play Voice",
         "stopVoice": "Stop Voice",
@@ -5365,15 +5002,15 @@ module.exports = {
         "guessPlaceholder": "Guess the name",
         "guessHint": "Guessed {{guessCount}} times, correct {{correctCount}} times",
         "taskInfo": "Task Info",
-        "myRole": "My Role: ",
-        "pickupPoint": "Pickup: ",
-        "deliveryAddr": "Delivery: ",
-        "pickupCode": "Pickup Code: ",
-        "contactPhone": "Phone: ",
-        "errandFee": "Fee: ",
+        "myRole": "My Role",
+        "pickupPoint": "Pickup",
+        "deliveryAddr": "Delivery",
+        "pickupCode": "Pickup Code",
+        "contactPhone": "Phone",
+        "errandFee": "Fee",
         "acceptOrder": "Accept Order",
         "confirmComplete": "Confirm Complete",
-        "hometown": "Hometown: ",
+        "hometown": "Hometown",
         "contactNotVisible": "Contact info shown after approval",
         "pickPlaceholder": "Say something, max 50 chars",
         "sendPick": "Send",
@@ -5415,7 +5052,9 @@ module.exports = {
         "copiedToast": "Contact copied",
         "loadFailedTitle": "Failed to load details",
         "noComments": "No comments yet. Be the first to reply.",
-        "commentsLoadFailed": "Failed to load comments. Please try again."
+        "commentsLoadFailed": "Failed to load comments. Please try again.",
+        "contactQQ": "QQ",
+        "contactWechat": "WeChat"
       },
       "publish": {
         "basicInfo": "Basic Info",
@@ -5428,21 +5067,21 @@ module.exports = {
         "editHeroSummary": "Edit published content",
         "productName": "Product Name",
         "productPrice": "Product Price",
-        "productCategory": "Category: ",
+        "productCategory": "Category",
         "tradeLocation": "Trade Location",
         "qqNumber": "QQ Number",
         "phoneOptional": "Phone (optional)",
         "productDesc": "Product Description",
-        "infoType": "Info Type: ",
-        "itemCategory": "Item Category: ",
+        "infoType": "Info Type",
+        "itemCategory": "Item Category",
         "itemName": "Item Name",
         "location": "Location",
         "qqOptional": "QQ (optional)",
         "wechatOptional": "WeChat (optional)",
         "phoneOptional2": "Phone (optional)",
         "itemDesc": "Item Description",
-        "theme": "Theme: ",
-        "contentType": "Content Type: ",
+        "theme": "Theme",
+        "contentType": "Content Type",
         "secretPlaceholder": "Share your thoughts",
         "startRecording": "Start Recording",
         "stopRecording": "Stop Recording",
@@ -5451,9 +5090,9 @@ module.exports = {
         "stopPreview": "Stop Preview",
         "yourNickname": "Your Nickname",
         "yourRealname": "Your Real Name (optional)",
-        "yourGender": "Your Gender: ",
+        "yourGender": "Your Gender",
         "targetName": "Their Name",
-        "targetGender": "Their Gender: ",
+        "targetGender": "Their Gender",
         "confessionContent": "Confession Content",
         "topicKeyword": "Topic Keyword",
         "topicContent": "Share your thoughts",
@@ -5464,13 +5103,13 @@ module.exports = {
         "errandFee": "Errand Fee",
         "remarksOptional": "Remarks (optional)",
         "nickname": "Nickname",
-        "grade": "Grade: ",
-        "displayArea": "Display Area: ",
+        "grade": "Grade",
+        "displayArea": "Display Area",
         "major": "Major",
         "hometown": "Hometown",
         "roommateIntro": "Introduce the roommate you recommend",
         "workTitle": "Work Title",
-        "workType": "Work Type: ",
+        "workType": "Work Type",
         "shootingDesc": "Description (optional)",
         "imageLimit": "Maximum {{max}} images allowed",
         "recordingFailed": "Recording failed",
@@ -5574,11 +5213,9 @@ module.exports = {
       },
       "conversations": {
         "searchUsers": "Search users",
-        "navTitle": "Messages",
         "empty": "No conversations yet",
         "noMessage": "No messages",
         "imageMessage": "[Image]",
-        "eyebrow": "Notices · Activity · Direct",
         "openInbox": "Inbox",
         "inboxDesc": "Announcements and activity notices"
       },
@@ -5647,15 +5284,8 @@ module.exports = {
       "searchLabel": "Search campus entries",
       "searchPlaceholder": "Search campus entries",
       "searchClear": "Clear search",
-      "categoryLabel": "Entry categories",
-      "categoryAll": "All",
-      "categoryService": "Campus services",
-      "categoryLife": "Campus life",
       "nextClassTitle": "First class today",
       "sectionPrefix": "Period {{range}}",
-      "otherClasses": "More classes",
-      "moreClassesOne": "{{count}} more class",
-      "moreClassesOther": "{{count}} more classes",
       "months": [
         "January",
         "February",
@@ -5679,50 +5309,24 @@ module.exports = {
         "Saturday",
         "Sunday"
       ],
-      "weekSideLabel": "Week {{week}} of {{total}}",
-      "greetingMorning": "Good morning",
-      "greetingNoon": "Good afternoon",
-      "greetingAfternoon": "Good afternoon",
-      "greetingEvening": "Good evening",
-      "greetingWithName": "{{greeting}}, {{name}}.",
-      "greetingNoName": "{{greeting}}.",
-      "greetingClassesZero": "No classes today.",
-      "greetingClassesOne": "You have {{count}} class today.",
-      "greetingClassesOther": "You have {{count}} classes today.",
       "openWeek": "Full week",
       "todayUnavailable": "Timetable unavailable",
-      "todoTitle": "To-do",
-      "todoCountOne": "{{count}} item",
-      "todoCount": "{{count}} items",
       "todoDelivery": "Open parcel errands",
-      "todoDeliveryMeta": "{{count}} in progress",
-      "todoTagDelivery": "Errands",
       "todoInteraction": "Unread interaction messages",
-      "todoUnread": "{{count}} unread",
-      "todoTagMessage": "Messages",
       "todoService": "Unread service notices",
       "todoAnnouncements": "Unread announcements",
-      "todoTagNotice": "Notices",
-      "todoOpen": "Open",
-      "entriesTitle": "Common services",
-      "entriesCountOne": "{{count}} service",
-      "entriesCount": "{{count}} services",
+      "entriesTitle": "Campus features",
       "entriesEmpty": "No matching entries",
-      "sectionService": "Campus services",
-      "sectionLife": "Campus life",
       "nextClassUpcoming": "Next class",
       "nextClassWithTime": "Next class · {{start}}",
       "allClassesEnded": "All classes done for today",
       "categoryStudy": "Study",
       "categoryLifeService": "Life services",
       "categorySocial": "Campus social",
-      "entriesEmptyHint": "Try another keyword or clear the search to see all features.",
-      "clearSearchBtn": "Clear search",
-      "moreSection": "More"
+      "noticesMore": "View all"
     },
     "pePage": {
       "navTitle": "PE Results",
-      "eyebrow": "School PE System",
       "title": "PE Results",
       "lead": "PE results are provided by the school PE system and must be opened in WeChat.",
       "hint": "Copy the link, paste it into any WeChat chat, and open it there.",
@@ -5750,8 +5354,6 @@ module.exports = {
       "delete": "削除",
       "back": "戻る",
       "more": "もっと見る",
-      "noData": "データがありません",
-      "networkError": "ネットワークエラー、後でお試しください",
       "networkTimeout": "ネットワークがタイムアウトしました。再試行してください",
       "loadFailed": "読み込み失敗",
       "serviceUnavailable": "サービスを一時的に利用できません。しばらくしてから再度お試しください",
@@ -5767,7 +5369,7 @@ module.exports = {
       "button": "ログイン",
       "loading": "ログイン中……",
       "appName": "GdeiAssistant",
-      "subtitle": "キャンパスサービス · 時間割 · 成績 · 生活",
+      "subtitle": "時間割も成績も学生証も、ここに。",
       "accountLabel": "アカウント",
       "showPassword": "パスワードを表示",
       "hidePassword": "パスワードを隠す",
@@ -5778,7 +5380,6 @@ module.exports = {
       "passwordEmpty": "パスワードを入力してください",
       "loginFailed": "ログイン失敗",
       "defaultError": "アカウントまたはパスワードが正しくありません",
-      "debugSettings": "データソース設定",
       "useMockData": "デモデータを使用",
       "moreSettings": "その他の設定",
       "campusCredentialConsentText": "私は、学内認証、クイック認証、学内データ照会、および学校システムとの必要なセッション同期のために、必要な範囲で学内アカウント資格情報が処理されることに個別に同意します。設定から同意を撤回したり、保存済み資格情報を削除したり、クイック認証を無効化できることを理解しています。",
@@ -5810,50 +5411,31 @@ module.exports = {
       "weekRange": "第{{min}}週〜第{{max}}週",
       "sectionUnit": "限",
       "room": "教室",
-      "weekRulerLabel": "第{{week}}週（全{{total}}週）",
-      "firstClassToday": "今日の最初の授業",
       "noClassesToday": "今日の授業はありません",
       "allWeeks": "全週",
       "weekUnknown": "現在の週は不明",
       "noClassesAllWeeks": "この日の授業はありません",
       "retry": "再試行",
-      "unavailable": "時間割を取得できません",
-      "today": "今日"
+      "unavailable": "時間割を取得できません"
     },
     "index": {
       "navTitle": "GdeiAssistant",
       "appName": "GdeiAssistant",
-      "viewProfile": "プロフィールを見る",
-      "defaultNickname": "GdeiAssistantユーザー",
-      "settingsSection": "設定",
       "logoutTitle": "ログアウト",
       "logoutContent": "ログアウトしてもよろしいですか？",
-      "unreadFailed": "未読メッセージの取得に失敗しました",
-      "campusTagline": "広東第二師範学院 · キャンパスパス",
-      "campusCardTitle": "キャンパスカード · Campus Pass",
-      "cardBalanceLabel": "残高 (元)",
-      "cardStatusNormal": "利用可能",
-      "cardStatusAbnormal": "状態異常",
-      "cardDetailBtn": "カード詳細",
+      "cardBalanceLabel": "学生証の残高",
       "weekBadge": "第 {{week}} 週",
-      "todayAgendaTitle": "今日の時間割",
       "todayClassCount": "{{count}} コマ",
-      "noAgendaToday": "本日の予定はありません。週間時間割を確認できます。",
-      "viewFullSchedule": "週間時間割",
-      "noticeLabel": "お知らせ",
-      "inboxLabel": "通知",
+      "noAgendaToday": "今日の授業はありません",
       "footerNote": "広東第二師範学院 · キャンパスアシスタント",
       "headlineWithRoom": "今日は{{count}}限、最初は{{room}}",
       "headlineOneWithRoom": "今日は{{count}}限、最初は{{room}}",
       "headlineNoRoom": "今日は{{count}}限",
       "headlineOneNoRoom": "今日は{{count}}限",
       "headlineNoClasses": "今日の授業はありません",
-      "firstClassToday": "今日の最初の授業",
       "weekRulerLabel": "第{{week}}週（全{{total}}週）",
-      "todayDateFormat": "{{month}}月{{day}}日（{{weekday}}）",
-      "scheduleUnavailable": "時間割を取得できません",
-      "retry": "再試行",
-      "sectionUnit": "限"
+      "todayDateFormat": "{{month}}月{{day}}日",
+      "retry": "再試行"
     },
     "grade": {
       "navTitle": "成績照会",
@@ -5881,7 +5463,7 @@ module.exports = {
       "feedback": "ヘルプ"
     },
     "info": {
-      "navTitle": "ニュース",
+      "navTitle": "キャンパスニュース",
       "news": "ニュース",
       "announcement": "お知らせ",
       "interaction": "メッセージ",
@@ -5909,8 +5491,7 @@ module.exports = {
           "type": 4,
           "label": "学術動向"
         }
-      ],
-      "eyebrow": "ニュース · お知らせ · 最新情報"
+      ]
     },
     "profilePage": {
       "navTitle": "マイページ",
@@ -5966,27 +5547,20 @@ module.exports = {
     "cardPage": {
       "navTitle": "学生証",
       "transactionHistory": "利用履歴",
-      "transactionHistoryDesc": "学生証の利用明細を確認",
       "reportLost": "紛失届",
-      "reportLostDesc": "カードに異常がある場合はこちらで届出",
       "basicInfo": "基本情報",
       "name": "氏名",
       "studentId": "学籍番号",
       "cardNumber": "カード番号",
-      "balanceInfo": "残高情報",
       "balance": "残高",
       "interimBalance": "仮残高",
-      "statusInfo": "ステータス",
       "freezeStatus": "凍結状態",
       "lostStatus": "紛失状態",
       "queryFailed": "検索に失敗しました",
-      "shareTitle": "学生証",
-      "eyebrow": "残高 · 利用履歴 · 紛失届",
-      "actionsTitle": "主な操作"
+      "shareTitle": "学生証"
     },
     "cetPage": {
       "navTitle": "CET成績照会",
-      "queryInfo": "検索情報",
       "ticketNumber": "受験番号",
       "ticketPlaceholder": "15桁の受験番号を入力",
       "name": "氏名",
@@ -6049,12 +5623,10 @@ module.exports = {
       "featureDisplayTitle": "ホームモジュール表示設定",
       "switchSuccess": "切替完了",
       "switchSuccessContent": "データソースが切り替わりました。再度ログインしてください。",
-      "eyebrow": "設定 · アカウント · プライバシー",
       "preferencesSection": "環境設定"
     },
     "sparePage": {
       "navTitle": "空き教室検索",
-      "queryConditions": "検索条件",
       "campus": "キャンパス",
       "roomType": "教室タイプ",
       "weekDay": "曜日",
@@ -6067,8 +5639,6 @@ module.exports = {
       "queryResult": "検索結果",
       "noResult": "条件に合う空き教室がありません",
       "roomNumber": "教室番号",
-      "roomTypeLabel": "教室タイプ",
-      "campusLabel": "キャンパス",
       "sectionLabel": "時限",
       "classCapacity": "授業定員",
       "examCapacity": "試験定員",
@@ -6115,8 +5685,7 @@ module.exports = {
       "actionSent": "送信済み",
       "actionReceived": "受信済み",
       "actionPosts": "マイ投稿",
-      "actionNew": "新着",
-      "eyebrow": "お知らせ · 交流 · メッセージ"
+      "actionNew": "新着"
     },
     "appearance": {
       "title": "インターフェースと外観",
@@ -6136,8 +5705,7 @@ module.exports = {
       },
       "language": {
         "label": "言語"
-      },
-      "eyebrow": "テーマ · 文字サイズ · 言語"
+      }
     },
     "mock": {
       "credentialsHint": "Mockアカウント：{{username}} / {{password}}"
@@ -6200,8 +5768,8 @@ module.exports = {
         "desc": "学内の連絡先と場所を照会"
       },
       "news": {
-        "title": "インフォメーション",
-        "desc": "キャンパスニュース・お知らせ・メッセージを確認"
+        "title": "キャンパスニュース",
+        "desc": "大学のニュース、お知らせ、学術情報を見る"
       },
       "marketplace": {
         "title": "フリマ",
@@ -6236,26 +5804,9 @@ module.exports = {
         "desc": "キャンパス写真の閲覧と共有"
       },
       "sections": {
-        "campus": "キャンパスサービス",
-        "information": "インフォメーション",
-        "community": "キャンパスコミュニティ",
         "study": "学業",
         "life": "生活サービス",
         "social": "キャンパス交流"
-      },
-      "actions": {
-        "appearance": {
-          "title": "インターフェースと外観",
-          "desc": "テーマ、フォントサイズ、言語"
-        },
-        "settings": {
-          "title": "機能設定",
-          "desc": "ホームモジュールを管理"
-        },
-        "logout": {
-          "title": "ログアウト",
-          "desc": "現在のアカウントからログアウト"
-        }
       },
       "pe": {
         "title": "体力測定",
@@ -6305,7 +5856,6 @@ module.exports = {
     },
     "graduateExamPage": {
       "navTitle": "大学院入試照会",
-      "queryInfo": "検索情報",
       "nameLabel": "氏名",
       "namePlaceholder": "氏名を入力",
       "examNumberLabel": "受験番号",
@@ -6328,7 +5878,6 @@ module.exports = {
     },
     "dataPage": {
       "navTitle": "データ照会",
-      "selectProject": "照会項目を選択",
       "electricityQuery": "電気料金照会",
       "yellowPageQuery": "電話帳検索",
       "shareTitle": "データ照会",
@@ -6344,12 +5893,10 @@ module.exports = {
       "warning": "注意：届出後、カード発行窓口で再発行手続きが必要です",
       "successTitle": "届出完了",
       "successContent": "できるだけ早くカード発行窓口で再発行手続きをしてください",
-      "shareTitle": "紛失届",
-      "eyebrow": "学生証"
+      "shareTitle": "紛失届"
     },
     "electricityPage": {
       "navTitle": "電気料金照会",
-      "queryInfo": "検索情報",
       "yearLabel": "年度",
       "nameLabel": "氏名",
       "namePlaceholder": "氏名を入力",
@@ -6369,13 +5916,11 @@ module.exports = {
       "totalBill": "合計料金",
       "averageBill": "平均料金",
       "reQuery": "再検索",
-      "shareTitle": "電気料金照会",
-      "eyebrow": "寮の電気料金"
+      "shareTitle": "電気料金照会"
     },
     "collectionPage": {
       "navTitle": "図書館",
       "myLoans": "マイ貸出",
-      "myLoansDesc": "貸出記録の確認と更新",
       "bookNameLabel": "書名",
       "bookNamePlaceholder": "図書情報を入力",
       "bookNameValidation": "検索する書名を入力してください",
@@ -6391,7 +5936,6 @@ module.exports = {
     "yellowPagePage": {
       "navTitle": "電話帳検索",
       "shareTitle": "電話帳検索",
-      "eyebrow": "連絡先 · 窓口案内",
       "searchPlaceholder": "部署・電話番号・場所を検索",
       "categoryAll": "すべて",
       "call": "発信",
@@ -6416,7 +5960,6 @@ module.exports = {
     },
     "collectionDetailPage": {
       "basicInfo": "基本情報",
-      "bookName": "書名",
       "author": "著者",
       "heading": "題名",
       "responsible": "責任者",
@@ -6440,15 +5983,12 @@ module.exports = {
     },
     "evaluatePage": {
       "navTitle": "授業評価",
-      "autoSubmitTitle": "自動送信",
       "autoSubmitLabel": "評価情報を直接送信",
       "submitButton": "送信",
       "successTitle": "評価完了",
       "successWithSubmit": "評価が完了し、情報が送信されました",
       "successWithoutSubmit": "評価が完了しました。教務システムにログインして最終確認してください",
       "shareTitle": "授業評価",
-      "modeDirect": "直接提出",
-      "modeDraft": "下書き保存",
       "modeDirectHint": "オンにすると、未評価のすべての授業評価が教務システムへ直接提出されます。",
       "modeDraftHint": "オフの場合は結果のみ保存され、教務システムで最終確認できます。"
     },
@@ -6658,29 +6198,29 @@ module.exports = {
       },
       "pageTitle": {
         "marketplace": {
-          "center": "マイページ",
+          "center": "マイ出品",
           "detail": "商品詳細",
           "publish": "商品を投稿",
           "edit": "商品を編集"
         },
         "lostandfound": {
-          "center": "マイページ",
-          "detail": "詳細",
+          "center": "マイ投稿",
+          "detail": "投稿の詳細",
           "publish": "情報を投稿",
           "edit": "情報を編集"
         },
         "secret": {
           "center": "マイひみつ",
-          "detail": "匿名詳細",
+          "detail": "ひみつの詳細",
           "publish": "ひみつを投稿"
         },
         "express": {
-          "center": "マイページ",
-          "detail": "詳細",
+          "center": "マイ告白",
+          "detail": "告白の詳細",
           "publish": "告白を投稿"
         },
         "topic": {
-          "center": "マイページ",
+          "center": "マイトピック",
           "detail": "トピック詳細",
           "publish": "トピックを投稿"
         },
@@ -6779,7 +6319,6 @@ module.exports = {
         "detail": "詳細",
         "productDetail": "商品詳細",
         "lostDetail": "紛失物詳細",
-        "workDetail": "作品詳細",
         "lostLocation": "紛失場所",
         "foundLocation": "拾得場所",
         "notFilled": "未入力",
@@ -6788,7 +6327,6 @@ module.exports = {
         "contactInfo": "連絡先",
         "copy": "コピー",
         "call": "電話",
-        "publisher": "投稿者：",
         "secretInteraction": "ひみつの交流",
         "playVoice": "音声再生",
         "stopVoice": "音声停止",
@@ -6798,15 +6336,15 @@ module.exports = {
         "guessPlaceholder": "名前を推測",
         "guessHint": "{{guessCount}}回推測、{{correctCount}}回正解",
         "taskInfo": "タスク情報",
-        "myRole": "役割：",
-        "pickupPoint": "受取場所：",
-        "deliveryAddr": "届け先：",
-        "pickupCode": "受取コード：",
-        "contactPhone": "電話：",
-        "errandFee": "報酬：",
+        "myRole": "役割",
+        "pickupPoint": "受取場所",
+        "deliveryAddr": "届け先",
+        "pickupCode": "受取コード",
+        "contactPhone": "電話",
+        "errandFee": "報酬",
         "acceptOrder": "依頼を受ける",
         "confirmComplete": "完了確認",
-        "hometown": "出身地：",
+        "hometown": "出身地",
         "contactNotVisible": "承認後に連絡先が表示されます",
         "pickPlaceholder": "メッセージを入力（50字以内）",
         "sendPick": "送信",
@@ -6848,7 +6386,9 @@ module.exports = {
         "copiedToast": "連絡先をコピーしました",
         "loadFailedTitle": "詳細の読み込みに失敗しました",
         "noComments": "まだコメントはありません。最初にコメントしてみましょう。",
-        "commentsLoadFailed": "コメントの読み込みに失敗しました。もう一度お試しください。"
+        "commentsLoadFailed": "コメントの読み込みに失敗しました。もう一度お試しください。",
+        "contactQQ": "QQ",
+        "contactWechat": "WeChat"
       },
       "publish": {
         "basicInfo": "基本情報",
@@ -6861,21 +6401,21 @@ module.exports = {
         "editHeroSummary": "投稿済みのコンテンツを編集",
         "productName": "商品名",
         "productPrice": "価格",
-        "productCategory": "カテゴリ：",
+        "productCategory": "カテゴリ",
         "tradeLocation": "取引場所",
         "qqNumber": "QQ番号",
         "phoneOptional": "電話番号（任意）",
         "productDesc": "商品説明",
-        "infoType": "情報タイプ：",
-        "itemCategory": "カテゴリ：",
+        "infoType": "情報タイプ",
+        "itemCategory": "カテゴリ",
         "itemName": "物品名",
         "location": "場所",
         "qqOptional": "QQ（任意）",
         "wechatOptional": "WeChat（任意）",
         "phoneOptional2": "電話（任意）",
         "itemDesc": "物品説明",
-        "theme": "テーマ：",
-        "contentType": "タイプ：",
+        "theme": "テーマ",
+        "contentType": "タイプ",
         "secretPlaceholder": "心の声を書いてください",
         "startRecording": "録音開始",
         "stopRecording": "録音停止",
@@ -6884,9 +6424,9 @@ module.exports = {
         "stopPreview": "試聴停止",
         "yourNickname": "あなたのニックネーム",
         "yourRealname": "本名（任意）",
-        "yourGender": "あなたの性別：",
+        "yourGender": "あなたの性別",
         "targetName": "相手の名前",
-        "targetGender": "相手の性別：",
+        "targetGender": "相手の性別",
         "confessionContent": "告白内容",
         "topicKeyword": "トピックキーワード",
         "topicContent": "あなたの考えを書いてください",
@@ -6897,13 +6437,13 @@ module.exports = {
         "errandFee": "報酬",
         "remarksOptional": "備考（任意）",
         "nickname": "ニックネーム",
-        "grade": "学年：",
-        "displayArea": "表示エリア：",
+        "grade": "学年",
+        "displayArea": "表示エリア",
         "major": "専攻",
         "hometown": "出身地",
         "roommateIntro": "おすすめのルームメイトを紹介",
         "workTitle": "作品タイトル",
-        "workType": "作品タイプ：",
+        "workType": "作品タイプ",
         "shootingDesc": "撮影説明（任意）",
         "imageLimit": "画像は最大{{max}}枚までです",
         "recordingFailed": "録音に失敗しました",
@@ -7007,11 +6547,9 @@ module.exports = {
       },
       "conversations": {
         "searchUsers": "ユーザーを検索",
-        "navTitle": "メッセージ",
         "empty": "会話はまだありません",
         "noMessage": "メッセージなし",
         "imageMessage": "[画像]",
-        "eyebrow": "お知らせ · 交流 · メッセージ",
         "openInbox": "受信箱",
         "inboxDesc": "お知らせと交流通知"
       },
@@ -7080,15 +6618,8 @@ module.exports = {
       "searchLabel": "キャンパス入口を検索",
       "searchPlaceholder": "キャンパス入口を検索",
       "searchClear": "検索をクリア",
-      "categoryLabel": "入口の分類",
-      "categoryAll": "すべて",
-      "categoryService": "キャンパスサービス",
-      "categoryLife": "キャンパスライフ",
       "nextClassTitle": "今日の最初の授業",
       "sectionPrefix": "第 {{range}} 限",
-      "otherClasses": "その他の授業",
-      "moreClassesOne": "ほか {{count}} コマ",
-      "moreClassesOther": "ほか {{count}} コマ",
       "months": [
         "1月",
         "2月",
@@ -7112,50 +6643,24 @@ module.exports = {
         "土曜日",
         "日曜日"
       ],
-      "weekSideLabel": "第 {{week}} 週 · 全 {{total}} 週",
-      "greetingMorning": "おはようございます",
-      "greetingNoon": "こんにちは",
-      "greetingAfternoon": "こんにちは",
-      "greetingEvening": "こんばんは",
-      "greetingWithName": "{{greeting}}、{{name}}さん。",
-      "greetingNoName": "{{greeting}}。",
-      "greetingClassesZero": "本日の授業はありません。",
-      "greetingClassesOne": "本日は {{count}} コマの授業があります。",
-      "greetingClassesOther": "本日は {{count}} コマの授業があります。",
       "openWeek": "週間時間割",
       "todayUnavailable": "時間割を取得できません",
-      "todoTitle": "未対応事項",
-      "todoCountOne": "{{count}} 件",
-      "todoCount": "{{count}} 件",
       "todoDelivery": "未完了の宅配代行",
-      "todoDeliveryMeta": "{{count}} 件進行中",
-      "todoTagDelivery": "宅配代行",
       "todoInteraction": "未読のインタラクション通知",
-      "todoUnread": "{{count}} 件未読",
-      "todoTagMessage": "メッセージ",
       "todoService": "未読のサービス通知",
       "todoAnnouncements": "未読のお知らせ",
-      "todoTagNotice": "お知らせ",
-      "todoOpen": "対応する",
-      "entriesTitle": "よく使うサービス",
-      "entriesCountOne": "{{count}} 件",
-      "entriesCount": "{{count}} 件",
+      "entriesTitle": "キャンパス機能",
       "entriesEmpty": "一致する入口はありません",
-      "sectionService": "キャンパスサービス",
-      "sectionLife": "キャンパスライフ",
       "nextClassUpcoming": "次の授業",
       "nextClassWithTime": "次の授業 · {{start}}",
       "allClassesEnded": "本日の授業はすべて終了しました",
       "categoryStudy": "学業",
       "categoryLifeService": "生活サービス",
       "categorySocial": "キャンパス交流",
-      "entriesEmptyHint": "別のキーワードで探すか、検索条件をクリアしてください。",
-      "clearSearchBtn": "検索条件をクリア",
-      "moreSection": "その他"
+      "noticesMore": "すべて見る"
     },
     "pePage": {
       "navTitle": "体力測定",
-      "eyebrow": "学校体力測定システム",
       "title": "体力測定結果",
       "lead": "体力測定の結果は学校の体力測定システムから提供されており、WeChat で開く必要があります。",
       "hint": "リンクをコピーして、WeChat の任意のチャットに貼り付けて開いてください。",
@@ -7183,8 +6688,6 @@ module.exports = {
       "delete": "삭제",
       "back": "뒤로",
       "more": "더보기",
-      "noData": "데이터가 없습니다",
-      "networkError": "네트워크 오류, 나중에 다시 시도하세요",
       "networkTimeout": "네트워크 연결 시간이 초과되었습니다. 다시 시도해 주세요",
       "loadFailed": "로딩 실패",
       "serviceUnavailable": "서비스를 일시적으로 이용할 수 없습니다. 잠시 후 다시 시도해 주세요",
@@ -7200,7 +6703,7 @@ module.exports = {
       "button": "로그인",
       "loading": "로그인 중……",
       "appName": "GdeiAssistant",
-      "subtitle": "캠퍼스 서비스 · 시간표 · 성적 · 생활",
+      "subtitle": "시간표, 성적, 학생증을 한곳에.",
       "accountLabel": "계정",
       "showPassword": "비밀번호 표시",
       "hidePassword": "비밀번호 숨기기",
@@ -7211,7 +6714,6 @@ module.exports = {
       "passwordEmpty": "비밀번호를 입력하세요",
       "loginFailed": "로그인 실패",
       "defaultError": "아이디 또는 비밀번호가 올바르지 않습니다",
-      "debugSettings": "데이터 소스 설정",
       "useMockData": "데모 데이터 사용",
       "moreSettings": "추가 설정",
       "campusCredentialConsentText": "저는 캠퍼스 인증, 빠른 인증, 캠퍼스 데이터 조회 및 학교 시스템과의 필요한 세션 동기화를 위해 필요한 범위 내에서 학교 계정 자격정보가 처리되는 것에 별도로 동의합니다. 설정에서 동의를 철회하거나 저장된 자격정보를 삭제하거나 빠른 인증을 끌 수 있음을 이해합니다.",
@@ -7243,50 +6745,31 @@ module.exports = {
       "weekRange": "{{min}}주~{{max}}주",
       "sectionUnit": "교시",
       "room": "강의실",
-      "weekRulerLabel": "{{week}}주차 / 총 {{total}}주",
-      "firstClassToday": "오늘 첫 수업",
       "noClassesToday": "오늘은 수업이 없습니다",
       "allWeeks": "전체 주차",
       "weekUnknown": "현재 주차를 알 수 없음",
       "noClassesAllWeeks": "이 날은 수업이 없습니다",
       "retry": "다시 시도",
-      "unavailable": "시간표를 불러올 수 없습니다",
-      "today": "오늘"
+      "unavailable": "시간표를 불러올 수 없습니다"
     },
     "index": {
       "navTitle": "GdeiAssistant",
       "appName": "GdeiAssistant",
-      "viewProfile": "프로필 보기",
-      "defaultNickname": "GdeiAssistant 사용자",
-      "settingsSection": "설정",
       "logoutTitle": "로그아웃",
       "logoutContent": "정말 로그아웃하시겠습니까?",
-      "unreadFailed": "읽지 않은 메시지를 가져오지 못했습니다",
-      "campusTagline": "광둥제2사범학원 · 캠퍼스 패스",
-      "campusCardTitle": "캠퍼스 카드 · Campus Pass",
-      "cardBalanceLabel": "현재 잔액 (위안)",
-      "cardStatusNormal": "정상",
-      "cardStatusAbnormal": "상태 이상",
-      "cardDetailBtn": "카드 상세",
+      "cardBalanceLabel": "학생증 잔액",
       "weekBadge": "{{week}}주차",
-      "todayAgendaTitle": "오늘의 시간표",
       "todayClassCount": "{{count}}개 강의",
-      "noAgendaToday": "오늘 예정된 강의가 없습니다. 전체 시간표를 확인해 보세요.",
-      "viewFullSchedule": "전체 시간표",
-      "noticeLabel": "공지",
-      "inboxLabel": "알림",
+      "noAgendaToday": "오늘은 수업이 없습니다",
       "footerNote": "광둥제2사범학원 · 캠퍼스 도우미",
       "headlineWithRoom": "오늘 {{count}}개 수업, 첫 수업은 {{room}}",
       "headlineOneWithRoom": "오늘 {{count}}개 수업, 첫 수업은 {{room}}",
       "headlineNoRoom": "오늘 {{count}}개 수업",
       "headlineOneNoRoom": "오늘 {{count}}개 수업",
       "headlineNoClasses": "오늘은 수업이 없습니다",
-      "firstClassToday": "오늘 첫 수업",
       "weekRulerLabel": "{{week}}주차 / 총 {{total}}주",
-      "todayDateFormat": "{{month}}월 {{day}}일 {{weekday}}",
-      "scheduleUnavailable": "시간표를 불러올 수 없습니다",
-      "retry": "다시 시도",
-      "sectionUnit": "교시"
+      "todayDateFormat": "{{month}}월 {{day}}일",
+      "retry": "다시 시도"
     },
     "grade": {
       "navTitle": "성적 조회",
@@ -7314,7 +6797,7 @@ module.exports = {
       "feedback": "도움말"
     },
     "info": {
-      "navTitle": "뉴스",
+      "navTitle": "캠퍼스 뉴스",
       "news": "뉴스",
       "announcement": "공지사항",
       "interaction": "메시지",
@@ -7342,8 +6825,7 @@ module.exports = {
           "type": 4,
           "label": "학술 동향"
         }
-      ],
-      "eyebrow": "뉴스 · 공지 · 소식"
+      ]
     },
     "profilePage": {
       "navTitle": "마이페이지",
@@ -7399,27 +6881,20 @@ module.exports = {
     "cardPage": {
       "navTitle": "학생증",
       "transactionHistory": "거래 내역",
-      "transactionHistoryDesc": "학생증 거래 내역 보기",
       "reportLost": "분실 신고",
-      "reportLostDesc": "카드 이상 시 여기서 즉시 신고",
       "basicInfo": "기본 정보",
       "name": "이름",
       "studentId": "학번",
       "cardNumber": "카드 번호",
-      "balanceInfo": "잔액 정보",
       "balance": "잔액",
       "interimBalance": "임시 잔액",
-      "statusInfo": "상태 정보",
       "freezeStatus": "동결 상태",
       "lostStatus": "분실 상태",
       "queryFailed": "조회 실패",
-      "shareTitle": "학생증",
-      "eyebrow": "잔액 · 거래 내역 · 분실 신고",
-      "actionsTitle": "자주 쓰는 기능"
+      "shareTitle": "학생증"
     },
     "cetPage": {
       "navTitle": "CET 성적 조회",
-      "queryInfo": "조회 정보",
       "ticketNumber": "수험번호",
       "ticketPlaceholder": "15자리 수험번호 입력",
       "name": "이름",
@@ -7482,12 +6957,10 @@ module.exports = {
       "featureDisplayTitle": "홈 모듈 표시 설정",
       "switchSuccess": "전환 완료",
       "switchSuccessContent": "데이터 소스가 전환되었습니다. 다시 로그인해 주세요.",
-      "eyebrow": "설정 · 계정 · 개인정보",
       "preferencesSection": "환경설정"
     },
     "sparePage": {
       "navTitle": "빈 강의실 검색",
-      "queryConditions": "검색 조건",
       "campus": "캠퍼스",
       "roomType": "강의실 유형",
       "weekDay": "요일",
@@ -7500,8 +6973,6 @@ module.exports = {
       "queryResult": "검색 결과",
       "noResult": "조건에 맞는 빈 강의실이 없습니다",
       "roomNumber": "강의실 번호",
-      "roomTypeLabel": "강의실 유형",
-      "campusLabel": "캠퍼스",
       "sectionLabel": "교시",
       "classCapacity": "수업 정원",
       "examCapacity": "시험 정원",
@@ -7548,8 +7019,7 @@ module.exports = {
       "actionSent": "보냄",
       "actionReceived": "받음",
       "actionPosts": "내 게시물",
-      "actionNew": "새 소식",
-      "eyebrow": "알림 · 소통 · 쪽지"
+      "actionNew": "새 소식"
     },
     "appearance": {
       "title": "인터페이스 및 외관",
@@ -7569,8 +7039,7 @@ module.exports = {
       },
       "language": {
         "label": "언어"
-      },
-      "eyebrow": "테마 · 글꼴 크기 · 언어"
+      }
     },
     "mock": {
       "credentialsHint": "Mock 계정: {{username}} / {{password}}"
@@ -7633,8 +7102,8 @@ module.exports = {
         "desc": "교내 부서 연락처 및 위치 조회"
       },
       "news": {
-        "title": "정보 센터",
-        "desc": "캠퍼스 뉴스, 공지사항 및 메시지 확인"
+        "title": "캠퍼스 뉴스",
+        "desc": "학교 소식, 공지사항, 학술 동향 보기"
       },
       "marketplace": {
         "title": "중고거래",
@@ -7669,26 +7138,9 @@ module.exports = {
         "desc": "캠퍼스 사진 보기 및 공유"
       },
       "sections": {
-        "campus": "캠퍼스 서비스",
-        "information": "정보 센터",
-        "community": "캠퍼스 커뮤니티",
         "study": "학업",
         "life": "생활 서비스",
         "social": "캠퍼스 소셜"
-      },
-      "actions": {
-        "appearance": {
-          "title": "인터페이스 및 외관",
-          "desc": "테마, 글꼴 크기, 언어"
-        },
-        "settings": {
-          "title": "기능 설정",
-          "desc": "홈 모듈 관리"
-        },
-        "logout": {
-          "title": "로그아웃",
-          "desc": "현재 계정에서 로그아웃"
-        }
       },
       "pe": {
         "title": "체력 측정",
@@ -7738,7 +7190,6 @@ module.exports = {
     },
     "graduateExamPage": {
       "navTitle": "대학원 시험 조회",
-      "queryInfo": "조회 정보",
       "nameLabel": "이름",
       "namePlaceholder": "이름을 입력하세요",
       "examNumberLabel": "수험번호",
@@ -7761,7 +7212,6 @@ module.exports = {
     },
     "dataPage": {
       "navTitle": "데이터 조회",
-      "selectProject": "조회 항목 선택",
       "electricityQuery": "전기요금 조회",
       "yellowPageQuery": "전화번호부 검색",
       "shareTitle": "데이터 조회",
@@ -7777,12 +7227,10 @@ module.exports = {
       "warning": "주의: 분실 신고 후 카드 발급처에서 재발급 받아야 합니다",
       "successTitle": "신고 완료",
       "successContent": "가능한 빨리 카드 발급처에서 재발급 받으세요",
-      "shareTitle": "분실 신고",
-      "eyebrow": "학생증"
+      "shareTitle": "분실 신고"
     },
     "electricityPage": {
       "navTitle": "전기요금 조회",
-      "queryInfo": "조회 정보",
       "yearLabel": "연도",
       "nameLabel": "이름",
       "namePlaceholder": "이름을 입력하세요",
@@ -7802,13 +7250,11 @@ module.exports = {
       "totalBill": "총 요금",
       "averageBill": "평균 요금",
       "reQuery": "다시 조회",
-      "shareTitle": "전기요금 조회",
-      "eyebrow": "기숙사 전기요금"
+      "shareTitle": "전기요금 조회"
     },
     "collectionPage": {
       "navTitle": "도서관",
       "myLoans": "내 대출",
-      "myLoansDesc": "대출 기록 확인 및 연장",
       "bookNameLabel": "도서명",
       "bookNamePlaceholder": "도서 정보를 입력하세요",
       "bookNameValidation": "검색할 도서명을 입력하세요",
@@ -7824,7 +7270,6 @@ module.exports = {
     "yellowPagePage": {
       "navTitle": "전화번호부 검색",
       "shareTitle": "전화번호부 검색",
-      "eyebrow": "연락처 · 사무실 안내",
       "searchPlaceholder": "부서, 전화번호 또는 위치 검색",
       "categoryAll": "전체",
       "call": "전화",
@@ -7849,7 +7294,6 @@ module.exports = {
     },
     "collectionDetailPage": {
       "basicInfo": "기본 정보",
-      "bookName": "도서명",
       "author": "저자",
       "heading": "표제",
       "responsible": "책임자",
@@ -7873,15 +7317,12 @@ module.exports = {
     },
     "evaluatePage": {
       "navTitle": "수업 평가",
-      "autoSubmitTitle": "자동 제출",
       "autoSubmitLabel": "평가 정보 바로 제출",
       "submitButton": "제출",
       "successTitle": "평가 완료",
       "successWithSubmit": "평가가 완료되어 정보가 제출되었습니다",
       "successWithoutSubmit": "평가가 완료되었습니다. 교무 시스템에 로그인하여 최종 확인하세요",
       "shareTitle": "수업 평가",
-      "modeDirect": "바로 제출",
-      "modeDraft": "임시 저장",
       "modeDirectHint": "활성화하면 미완료 강의 평가가 교무 시스템에 바로 제출됩니다.",
       "modeDraftHint": "비활성화하면 결과만 저장되며 교무 시스템에서 최종 확인할 수 있습니다."
     },
@@ -8091,29 +7532,29 @@ module.exports = {
       },
       "pageTitle": {
         "marketplace": {
-          "center": "마이페이지",
+          "center": "내 중고 거래",
           "detail": "상품 상세",
           "publish": "상품 게시",
           "edit": "상품 편집"
         },
         "lostandfound": {
-          "center": "마이페이지",
-          "detail": "상세",
+          "center": "내 분실물 글",
+          "detail": "분실물 상세",
           "publish": "정보 게시",
           "edit": "정보 편집"
         },
         "secret": {
           "center": "내 비밀",
-          "detail": "익명 상세",
+          "detail": "비밀 상세",
           "publish": "비밀 게시"
         },
         "express": {
-          "center": "내 게시물",
-          "detail": "상세",
+          "center": "내 고백",
+          "detail": "고백 상세",
           "publish": "고백 게시"
         },
         "topic": {
-          "center": "내 게시물",
+          "center": "내 토픽",
           "detail": "토픽 상세",
           "publish": "토픽 게시"
         },
@@ -8212,7 +7653,6 @@ module.exports = {
         "detail": "상세",
         "productDetail": "상품 상세",
         "lostDetail": "분실물 상세",
-        "workDetail": "작품 상세",
         "lostLocation": "분실 장소",
         "foundLocation": "습득 장소",
         "notFilled": "미입력",
@@ -8221,7 +7661,6 @@ module.exports = {
         "contactInfo": "연락처",
         "copy": "복사",
         "call": "전화",
-        "publisher": "게시자: ",
         "secretInteraction": "비밀 상호작용",
         "playVoice": "음성 재생",
         "stopVoice": "음성 정지",
@@ -8231,15 +7670,15 @@ module.exports = {
         "guessPlaceholder": "이름을 추측하세요",
         "guessHint": "{{guessCount}}번 추측, {{correctCount}}번 정답",
         "taskInfo": "작업 정보",
-        "myRole": "내 역할: ",
-        "pickupPoint": "수거 장소: ",
-        "deliveryAddr": "배달 주소: ",
-        "pickupCode": "수거 코드: ",
-        "contactPhone": "전화: ",
-        "errandFee": "수수료: ",
+        "myRole": "내 역할",
+        "pickupPoint": "수거 장소",
+        "deliveryAddr": "배달 주소",
+        "pickupCode": "수거 코드",
+        "contactPhone": "전화",
+        "errandFee": "수수료",
         "acceptOrder": "의뢰 수락",
         "confirmComplete": "완료 확인",
-        "hometown": "고향: ",
+        "hometown": "고향",
         "contactNotVisible": "승인 후 연락처가 표시됩니다",
         "pickPlaceholder": "메시지를 입력하세요 (50자 이내)",
         "sendPick": "보내기",
@@ -8281,7 +7720,9 @@ module.exports = {
         "copiedToast": "연락처를 복사했습니다",
         "loadFailedTitle": "상세 정보를 불러오지 못했습니다",
         "noComments": "아직 댓글이 없습니다. 첫 댓글을 남겨 보세요.",
-        "commentsLoadFailed": "댓글을 불러오지 못했습니다. 다시 시도해 주세요."
+        "commentsLoadFailed": "댓글을 불러오지 못했습니다. 다시 시도해 주세요.",
+        "contactQQ": "QQ",
+        "contactWechat": "WeChat"
       },
       "publish": {
         "basicInfo": "기본 정보",
@@ -8294,21 +7735,21 @@ module.exports = {
         "editHeroSummary": "게시된 콘텐츠 편집",
         "productName": "상품명",
         "productPrice": "가격",
-        "productCategory": "카테고리: ",
+        "productCategory": "카테고리",
         "tradeLocation": "거래 장소",
         "qqNumber": "QQ 번호",
         "phoneOptional": "전화번호 (선택)",
         "productDesc": "상품 설명",
-        "infoType": "정보 유형: ",
-        "itemCategory": "물품 카테고리: ",
+        "infoType": "정보 유형",
+        "itemCategory": "물품 카테고리",
         "itemName": "물품명",
         "location": "장소",
         "qqOptional": "QQ (선택)",
         "wechatOptional": "WeChat (선택)",
         "phoneOptional2": "전화 (선택)",
         "itemDesc": "물품 설명",
-        "theme": "테마: ",
-        "contentType": "유형: ",
+        "theme": "테마",
+        "contentType": "유형",
         "secretPlaceholder": "마음속 이야기를 적어보세요",
         "startRecording": "녹음 시작",
         "stopRecording": "녹음 정지",
@@ -8317,9 +7758,9 @@ module.exports = {
         "stopPreview": "미리 듣기 정지",
         "yourNickname": "닉네임",
         "yourRealname": "실명 (선택)",
-        "yourGender": "성별: ",
+        "yourGender": "성별",
         "targetName": "상대방 이름",
-        "targetGender": "상대방 성별: ",
+        "targetGender": "상대방 성별",
         "confessionContent": "고백 내용",
         "topicKeyword": "토픽 키워드",
         "topicContent": "생각을 공유하세요",
@@ -8330,13 +7771,13 @@ module.exports = {
         "errandFee": "수수료",
         "remarksOptional": "비고 (선택)",
         "nickname": "닉네임",
-        "grade": "학년: ",
-        "displayArea": "표시 영역: ",
+        "grade": "학년",
+        "displayArea": "표시 영역",
         "major": "전공",
         "hometown": "고향",
         "roommateIntro": "추천할 룸메이트를 소개하세요",
         "workTitle": "작품 제목",
-        "workType": "작품 유형: ",
+        "workType": "작품 유형",
         "shootingDesc": "촬영 설명 (선택)",
         "imageLimit": "이미지는 최대 {{max}}장입니다",
         "recordingFailed": "녹음 실패",
@@ -8440,11 +7881,9 @@ module.exports = {
       },
       "conversations": {
         "searchUsers": "사용자 검색",
-        "navTitle": "쪽지",
         "empty": "쪽지 대화가 없습니다",
         "noMessage": "메시지 없음",
         "imageMessage": "[이미지]",
-        "eyebrow": "알림 · 소통 · 쪽지",
         "openInbox": "받은 편지함",
         "inboxDesc": "공지사항 및 소통 알림"
       },
@@ -8513,15 +7952,8 @@ module.exports = {
       "searchLabel": "캠퍼스 메뉴 검색",
       "searchPlaceholder": "캠퍼스 메뉴 검색",
       "searchClear": "검색 지우기",
-      "categoryLabel": "메뉴 분류",
-      "categoryAll": "전체",
-      "categoryService": "캠퍼스 서비스",
-      "categoryLife": "캠퍼스 생활",
       "nextClassTitle": "오늘 첫 수업",
       "sectionPrefix": "{{range}}교시",
-      "otherClasses": "나머지 수업",
-      "moreClassesOne": "외 {{count}}개 수업",
-      "moreClassesOther": "외 {{count}}개 수업",
       "months": [
         "1월",
         "2월",
@@ -8545,50 +7977,24 @@ module.exports = {
         "토요일",
         "일요일"
       ],
-      "weekSideLabel": "{{week}}주차 · 총 {{total}}주",
-      "greetingMorning": "좋은 아침입니다",
-      "greetingNoon": "안녕하세요",
-      "greetingAfternoon": "안녕하세요",
-      "greetingEvening": "안녕하세요",
-      "greetingWithName": "{{greeting}}, {{name}}님.",
-      "greetingNoName": "{{greeting}}.",
-      "greetingClassesZero": "오늘 수업이 없습니다.",
-      "greetingClassesOne": "오늘 수업이 {{count}}개 있습니다.",
-      "greetingClassesOther": "오늘 수업이 {{count}}개 있습니다.",
       "openWeek": "주간 시간표",
       "todayUnavailable": "시간표를 불러올 수 없음",
-      "todoTitle": "할 일",
-      "todoCountOne": "{{count}}개",
-      "todoCount": "{{count}}개",
       "todoDelivery": "완료하지 못한 택배 대행",
-      "todoDeliveryMeta": "{{count}}건 진행 중",
-      "todoTagDelivery": "택배 대행",
       "todoInteraction": "읽지 않은 상호작용 메시지",
-      "todoUnread": "{{count}}건 읽지 않음",
-      "todoTagMessage": "메시지",
       "todoService": "읽지 않은 서비스 알림",
       "todoAnnouncements": "읽지 않은 공지",
-      "todoTagNotice": "공지",
-      "todoOpen": "처리하기",
-      "entriesTitle": "자주 쓰는 서비스",
-      "entriesCountOne": "{{count}}개",
-      "entriesCount": "{{count}}개",
+      "entriesTitle": "캠퍼스 기능",
       "entriesEmpty": "일치하는 메뉴가 없습니다",
-      "sectionService": "캠퍼스 서비스",
-      "sectionLife": "캠퍼스 생활",
       "nextClassUpcoming": "다음 수업",
       "nextClassWithTime": "다음 수업 · {{start}}",
       "allClassesEnded": "오늘 수업이 모두 끝났습니다",
       "categoryStudy": "학업",
       "categoryLifeService": "생활 서비스",
       "categorySocial": "캠퍼스 소셜",
-      "entriesEmptyHint": "다른 키워드로 검색하거나 검색 조건을 지워 보세요.",
-      "clearSearchBtn": "검색 조건 지우기",
-      "moreSection": "더 보기"
+      "noticesMore": "전체 보기"
     },
     "pePage": {
       "navTitle": "체력 측정",
-      "eyebrow": "학교 체력 측정 시스템",
       "title": "체력 측정 결과",
       "lead": "체력 측정 결과는 학교 체력 측정 시스템에서 제공되며 위챗에서 열어야 합니다.",
       "hint": "링크를 복사한 뒤 아무 위챗 채팅방에 붙여넣어 열어 주세요.",

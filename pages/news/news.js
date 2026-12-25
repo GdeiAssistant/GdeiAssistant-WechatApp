@@ -39,7 +39,6 @@ Page({
       tabs: tabs,
       t: {
         navTitle: i18n.t('info.navTitle'),
-        eyebrow: i18n.t('info.eyebrow'),
         loadingNews: i18n.t('info.loadingNews'),
         noMoreNews: i18n.t('info.noMoreNews'),
         noNews: i18n.t('info.noNews'),

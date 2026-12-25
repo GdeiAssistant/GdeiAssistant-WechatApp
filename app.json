@@ -64,9 +64,9 @@
   "usingComponents": {
     "privacy-popup": "/components/privacy-popup/privacy-popup",
     "empty-state": "/components/empty-state/empty-state",
-    "motif-art": "/components/motif-art/motif-art",
-    "knockout-date": "/components/knockout-date/knockout-date",
-    "room-seal": "/components/room-seal/room-seal",
+    "page-bar": "/components/page-bar/page-bar",
+    "lingnan-scene": "/components/lingnan-scene/lingnan-scene",
+    "week-ruler": "/components/week-ruler/week-ruler",
     "section-title": "/components/section-title/section-title",
     "surface-card": "/components/surface-card/surface-card"
   },
@@ -74,15 +74,16 @@
   "themeLocation": "theme.json",
   "window": {
     "backgroundTextStyle": "dark",
-    "navigationBarBackgroundColor": "#FBF4EC",
+    "navigationBarBackgroundColor": "#F3F6F5",
     "navigationBarTitleText": "广东二师助手",
-    "navigationBarTextStyle": "black"
+    "navigationBarTextStyle": "black",
+    "navigationStyle": "custom"
   },
   "tabBar": {
     "custom": true,
-    "color": "#6F675D",
-    "selectedColor": "#2F6B4F",
-    "backgroundColor": "#FBF4EC",
+    "color": "#506469",
+    "selectedColor": "#1F6B5C",
+    "backgroundColor": "#F3F6F5",
     "borderStyle": "black",
     "list": [
       {

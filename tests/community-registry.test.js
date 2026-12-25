@@ -299,7 +299,7 @@ test('photograph normalizeItem uses default cover when no images', function () {
     title: 'No Images'
   })
 
-  assert.equal(result.cover, '/image/photograph.png')
+  assert.equal(result.cover, '/image/cover-empty.svg')
 })
 
 test('delivery handler has expected shape', function () {
@@ -384,7 +384,7 @@ test('dating normalizeItem uses default cover when pictureURL is missing', funct
     nickname: 'Bob'
   })
 
-  assert.equal(result.cover, '/image/dating.png')
+  assert.equal(result.cover, '/image/cover-empty.svg')
 })
 
 test('delivery buildFeedOptions returns base options without modification', function () {

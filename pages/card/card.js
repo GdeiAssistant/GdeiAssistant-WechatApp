@@ -2,6 +2,7 @@ const utils = require('../../utils/util.js')
 const campusApi = require('../../services/apis/campus.js')
 var themeUtil = require('../../utils/theme')
 var i18n = require('../../utils/i18n')
+const navLoading = require('../../utils/nav-loading.js')
 
 Page({
   onShow: function () {
@@ -12,20 +13,11 @@ Page({
     this.setData({
       t: {
         navTitle: i18n.t('cardPage.navTitle'),
-        eyebrow: i18n.t('cardPage.eyebrow'),
-        actionsTitle: i18n.t('cardPage.actionsTitle'),
         transactionHistory: i18n.t('cardPage.transactionHistory'),
-        transactionHistoryDesc: i18n.t('cardPage.transactionHistoryDesc'),
         reportLost: i18n.t('cardPage.reportLost'),
-        reportLostDesc: i18n.t('cardPage.reportLostDesc'),
-        basicInfo: i18n.t('cardPage.basicInfo'),
-        name: i18n.t('cardPage.name'),
         studentId: i18n.t('cardPage.studentId'),
-        cardNumber: i18n.t('cardPage.cardNumber'),
-        balanceInfo: i18n.t('cardPage.balanceInfo'),
         balance: i18n.t('cardPage.balance'),
         interimBalance: i18n.t('cardPage.interimBalance'),
-        statusInfo: i18n.t('cardPage.statusInfo'),
         freezeStatus: i18n.t('cardPage.freezeStatus'),
         lostStatus: i18n.t('cardPage.lostStatus')
       }
@@ -40,9 +32,9 @@ Page({
 
   getCardInfo: function() {
     const page = this
-    wx.showNavigationBarLoading()
+    navLoading.show()
     campusApi.getCardInfo().then((result) => {
-      wx.hideNavigationBarLoading()
+      navLoading.hide()
       if (result.success) {
         page.setData({
           card: {
@@ -59,7 +51,7 @@ Page({
         utils.showModal(i18n.t('cardPage.queryFailed'), result.message)
       }
     }).catch((error) => {
-      wx.hideNavigationBarLoading()
+      navLoading.hide()
       utils.showModal(i18n.t('cardPage.queryFailed'), error.message)
     })
   },

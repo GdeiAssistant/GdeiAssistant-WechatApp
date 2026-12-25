@@ -1,7 +1,7 @@
 const { getDeliveryDefaultOrderName } = require('../constants/community.js')
 const i18n = require('../utils/i18n.js')
 
-const DEFAULT_AVATAR = '/image/default.png'
+const DEFAULT_AVATAR = '/image/avatar-default.svg'
 
 const COMMUNITY_DEFAULT_STATE = {
   secondhandItems: [
@@ -16,7 +16,7 @@ const COMMUNITY_DEFAULT_STATE = {
       qq: 'mock_contact_id_1',
       phone: '13000000000',
       publishTime: '2026-03-13 20:10',
-      pictureURL: ['/image/ershou.png'],
+      pictureURL: [],
       owner: 'gdeiassistant'
     },
     {
@@ -30,7 +30,7 @@ const COMMUNITY_DEFAULT_STATE = {
       qq: 'mock_contact_id_2',
       phone: '13000000001',
       publishTime: '2026-03-14 16:20',
-      pictureURL: ['/image/book.png'],
+      pictureURL: [],
       owner: 'campus_seller'
     },
     {
@@ -44,7 +44,7 @@ const COMMUNITY_DEFAULT_STATE = {
       qq: 'mock_contact_id_1',
       phone: '13000000000',
       publishTime: '2026-03-10 12:00',
-      pictureURL: ['/image/data.png'],
+      pictureURL: [],
       owner: 'gdeiassistant'
     },
     {
@@ -58,7 +58,7 @@ const COMMUNITY_DEFAULT_STATE = {
       qq: 'mock_contact_id_1',
       phone: '13000000000',
       publishTime: '2026-03-09 18:00',
-      pictureURL: ['/image/spare.png'],
+      pictureURL: [],
       owner: 'gdeiassistant'
     }
   ],
@@ -75,7 +75,7 @@ const COMMUNITY_DEFAULT_STATE = {
       wechat: 'mock_wechat_id_1',
       phone: '13000000000',
       publishTime: '2026-03-15 08:20',
-      pictureURL: ['/image/lostandfound.png'],
+      pictureURL: [],
       owner: 'gdeiassistant'
     },
     {
@@ -90,7 +90,7 @@ const COMMUNITY_DEFAULT_STATE = {
       wechat: 'mock_wechat_id_2',
       phone: '13000000002',
       publishTime: '2026-03-14 19:40',
-      pictureURL: ['/image/card.png'],
+      pictureURL: [],
       owner: 'library_helper'
     },
     {
@@ -105,7 +105,7 @@ const COMMUNITY_DEFAULT_STATE = {
       wechat: 'mock_wechat_id_1',
       phone: '',
       publishTime: '2026-03-11 09:10',
-      pictureURL: ['/image/book.png'],
+      pictureURL: [],
       owner: 'gdeiassistant'
     }
   ],
@@ -188,7 +188,7 @@ const COMMUNITY_DEFAULT_STATE = {
       topic: '春招实习',
       content: '大家最近投递前端和客户端岗位的反馈怎么样？',
       count: 1,
-      imageUrls: ['/image/news.png'],
+      imageUrls: ['/image/scenery/street-day.svg'],
       publishTime: '2026-03-15 10:10',
       owner: 'gdeiassistant',
       likedUsers: ['campus_buddy']
@@ -247,7 +247,7 @@ const COMMUNITY_DEFAULT_STATE = {
       qq: 'mock_contact_id_1',
       wechat: 'mock_wechat_id_1',
       area: 0,
-      pictureURL: '/image/dating.png',
+      pictureURL: '',
       state: 1,
       createTime: '2026-03-12 14:10',
       owner: 'gdeiassistant'
@@ -262,7 +262,7 @@ const COMMUNITY_DEFAULT_STATE = {
       qq: 'mock_contact_id_4',
       wechat: 'mock_wechat_id_3',
       area: 1,
-      pictureURL: '/image/photograph.png',
+      pictureURL: '',
       state: 1,
       createTime: '2026-03-11 18:30',
       owner: 'runner_senior'
@@ -294,7 +294,7 @@ const COMMUNITY_DEFAULT_STATE = {
       type: 1,
       feedType: 1,
       count: 2,
-      imageUrls: ['/image/photograph.png', '/image/news.png'],
+      imageUrls: ['/image/scenery/qilou-day.svg', '/image/scenery/kapok-day.svg'],
       createTime: '2026-03-15 17:20',
       owner: 'gdeiassistant',
       likedUsers: ['campus_buddy']
@@ -306,7 +306,7 @@ const COMMUNITY_DEFAULT_STATE = {
       type: 2,
       feedType: 0,
       count: 1,
-      imageUrls: ['/image/news.png'],
+      imageUrls: ['/image/scenery/tower-day.svg'],
       createTime: '2026-03-14 15:45',
       owner: 'photo_club',
       likedUsers: []
@@ -2361,7 +2361,7 @@ function handleDating(path, method, data, token, utils) {
       qq: String(data.qq || '').trim(),
       wechat: String(data.wechat || '').trim(),
       area: Number(data.area || 0),
-      pictureURL: String(data.imageKey || '/image/dating.png'),
+      pictureURL: String(data.imageKey || ''),
       state: 1,
       createTime: nowText(),
       owner: username

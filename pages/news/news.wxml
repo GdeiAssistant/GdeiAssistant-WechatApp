@@ -1,10 +1,5 @@
 <view class="v4-page news_v4_page {{themeClass}}" style="{{fontStyle}}">
-  <view class="v4-plaque">
-    <view class="v4-plaque-main">
-      <text class="v4-plaque-eyebrow">{{t.eyebrow}}</text>
-      <text class="v4-plaque-title">{{t.navTitle}}</text>
-    </view>
-  </view>
+  <page-bar landmark="tower" title="{{t.navTitle}}" />
 
   <scroll-view scroll-x class="news_v4_tabs_scroll" enable-flex wx:if="{{tabs.length}}">
     <view class="v4-underline-tabs news_v4_tabs" role="tablist">
@@ -50,7 +45,7 @@
   </view>
 
   <view class="v4-loading-state" wx:if="{{loading}}">
-    <i class="weui-loading"></i>
+    <view class="loading-ring" aria-hidden="true"></view>
     <text>{{t.loadingNews}}</text>
   </view>
   <view class="v4-loading-state" wx:if="{{!loading && !loadFailed && finished && newsList.length}}">

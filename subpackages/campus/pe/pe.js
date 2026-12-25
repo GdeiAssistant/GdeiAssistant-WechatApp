@@ -19,7 +19,6 @@ Page({
     this.setData({
       t: {
         navTitle: i18n.t('pePage.navTitle'),
-        eyebrow: i18n.t('pePage.eyebrow'),
         title: i18n.t('pePage.title'),
         lead: i18n.t('pePage.lead'),
         hint: i18n.t('pePage.hint'),

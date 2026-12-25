@@ -1,4 +1,4 @@
-// Section heading (serif 17px / 34rpx) with optional muted meta count (v4 design component).
+// Section heading with an optional muted count or note on the right.
 Component({
   properties: {
     title: {

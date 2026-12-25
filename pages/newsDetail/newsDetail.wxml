@@ -1,4 +1,6 @@
 <view class="v4-page notice_v4_page {{themeClass}}" style="{{fontStyle}}">
+  <page-bar landmark="tower" title="{{mode === 'announcement' ? t.announcement : t.news}}" />
+
   <view class="v4-retry-banner" wx:if="{{loadFailed && newsItem}}">
     <text class="v4-retry-banner-text">{{loadError || t.loadFailed}}</text>
     <view
@@ -10,7 +12,7 @@
   </view>
 
   <view class="v4-loading-state" wx:if="{{loading && !newsItem}}">
-    <i class="weui-loading"></i>
+    <view class="loading-ring" aria-hidden="true"></view>
     <text>{{t.loadingDetail}}</text>
   </view>
 
@@ -27,8 +29,8 @@
   </view>
 
   <view class="notice_v4_article" wx:if="{{newsItem}}">
-    <text class="notice_v4_meta tabular-num">{{newsItem.navigationTitle || (mode === 'announcement' ? t.announcement : t.news)}}{{newsItem.publishDate || newsItem.publishTime ? ' · ' + (newsItem.publishDate || newsItem.publishTime) : ''}}</text>
     <text class="notice_v4_title ds-serif">{{newsItem.title}}</text>
-    <text class="notice_v4_content ds-serif">{{newsItem.content || t.noContent}}</text>
+    <text class="notice_v4_meta tabular-num" wx:if="{{newsItem.publishDate || newsItem.publishTime}}">{{newsItem.publishDate || newsItem.publishTime}}</text>
+    <text class="notice_v4_content">{{newsItem.content || t.noContent}}</text>
   </view>
 </view>

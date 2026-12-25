@@ -13,7 +13,6 @@ Page({
     this.setData({
       t: {
         navTitle: i18n.t('billPage.navTitle'),
-        selectDateHint: i18n.t('billPage.selectDateHint'),
         dateLabel: i18n.t('billPage.dateLabel'),
         notSelected: i18n.t('billPage.notSelected'),
         queryButton: i18n.t('billPage.queryButton'),
@@ -21,8 +20,6 @@ Page({
         recordsTitle: i18n.t('billPage.recordsTitle'),
         yuan: i18n.t('billPage.yuan'),
         reQuery: i18n.t('billPage.reQuery'),
-        queryFailed: i18n.t('common.queryFailed'),
-        shareTitle: i18n.t('billPage.shareTitle')
       }
     })
     wx.setNavigationBarTitle({ title: this.data.t.navTitle })

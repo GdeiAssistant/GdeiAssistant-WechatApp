@@ -21,8 +21,6 @@ Page({
     this.setData({
       t: {
         navTitle: i18n.t('electricityPage.navTitle'),
-        eyebrow: i18n.t('electricityPage.eyebrow'),
-        queryInfo: i18n.t('electricityPage.queryInfo'),
         yearLabel: i18n.t('electricityPage.yearLabel'),
         nameLabel: i18n.t('electricityPage.nameLabel'),
         namePlaceholder: i18n.t('electricityPage.namePlaceholder'),

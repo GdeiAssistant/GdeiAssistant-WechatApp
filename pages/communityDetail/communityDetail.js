@@ -11,6 +11,8 @@ const pageUtils = require('../../utils/page.js')
 const { createSubmitGuard } = require('../../utils/debounce.js')
 const i18n = require('../../utils/i18n.js')
 var themeUtil = require('../../utils/theme')
+const navBar = require('../../utils/nav-bar.js')
+const navLoading = require('../../utils/nav-loading.js')
 
 const commentGuard = createSubmitGuard()
 const guessGuard = createSubmitGuard()
@@ -50,6 +52,7 @@ Page({
     this.refreshI18n()
   },
   data: {
+    bar: { module: '', title: '' },
     themeClass: '',
     moduleId: '',
     moduleConfig: null,
@@ -83,7 +86,6 @@ Page({
       contactInfo: i18n.t('community.detail.contactInfo'),
       copy: i18n.t('community.detail.copy'),
       call: i18n.t('community.detail.call'),
-      publisher: i18n.t('community.detail.publisher'),
       secretInteraction: i18n.t('community.detail.secretInteraction'),
       playVoice: i18n.t('community.detail.playVoice'),
       stopVoice: i18n.t('community.detail.stopVoice'),
@@ -113,8 +115,8 @@ Page({
       postComment: i18n.t('community.detail.postComment'),
       commentPlaceholder: i18n.t('community.detail.commentPlaceholder'),
       submitComment: i18n.t('community.detail.submitComment'),
-      contactQQ: i18n.t('community.center.contactQQ'),
-      contactWechat: i18n.t('community.center.contactWechat'),
+      contactQQ: i18n.t('community.detail.contactQQ'),
+      contactWechat: i18n.t('community.detail.contactWechat'),
       contactMaskedHint: i18n.t('community.detail.contactMaskedHint'),
       share: i18n.t('community.detail.share'),
       copyContact: i18n.t('community.detail.copyContact'),
@@ -175,9 +177,11 @@ Page({
     }
 
     if (moduleConfig && this.data.moduleId) {
-      wx.setNavigationBarTitle({
-        title: getCommunityPageTitle(this.data.moduleId, 'detail', moduleConfig.title)
-      })
+      navBar.applyPageTitle(
+        this,
+        this.data.moduleId,
+        getCommunityPageTitle(this.data.moduleId, 'detail', moduleConfig.title)
+      )
     }
   },
 
@@ -268,9 +272,7 @@ Page({
       commentsErrorText: '',
       errorMessage: null
     })
-    if (typeof wx.showNavigationBarLoading === 'function') {
-      wx.showNavigationBarLoading()
-    }
+    navLoading.show()
 
     let detailRendered = false
     let detailPromise
@@ -288,9 +290,7 @@ Page({
           return
         }
         if (!result || !result.success) {
-          if (typeof wx.hideNavigationBarLoading === 'function') {
-            wx.hideNavigationBarLoading()
-          }
+          navLoading.hide()
           const message = (result && result.message) || i18n.t('common.loadFailed')
           this.setData({
             loading: false,
@@ -309,9 +309,7 @@ Page({
         if (requestId !== this._detailRequestSeq) {
           return
         }
-        if (typeof wx.hideNavigationBarLoading === 'function') {
-          wx.hideNavigationBarLoading()
-        }
+        navLoading.hide()
         this._detailPayload = payload
         detailRendered = true
         var commentsHandler = getModuleHandler(this.data.moduleId)
@@ -363,9 +361,7 @@ Page({
         if (requestId !== this._detailRequestSeq) {
           return
         }
-        if (typeof wx.hideNavigationBarLoading === 'function') {
-          wx.hideNavigationBarLoading()
-        }
+        navLoading.hide()
         const message = (error && error.message) || i18n.t('common.loadFailed')
         this.setData({
           loading: false,
@@ -743,9 +739,11 @@ Page({
       return
     }
 
-    wx.setNavigationBarTitle({
-      title: getCommunityPageTitle(moduleId, 'detail', moduleConfig.title)
-    })
+    navBar.applyPageTitle(
+      this,
+      moduleId,
+      getCommunityPageTitle(moduleId, 'detail', moduleConfig.title)
+    )
 
     this.setData({
       moduleId: moduleId,

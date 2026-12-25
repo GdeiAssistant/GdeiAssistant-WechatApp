@@ -100,13 +100,11 @@ Page({
     this.setData({
       t: {
         navTitle: i18n.t('yellowPagePage.navTitle'),
-        eyebrow: i18n.t('yellowPagePage.eyebrow'),
         searchPlaceholder: i18n.t('yellowPagePage.searchPlaceholder'),
         categoryAll: i18n.t('yellowPagePage.categoryAll'),
         call: i18n.t('yellowPagePage.call'),
         copy: i18n.t('yellowPagePage.copy'),
         copiedToast: i18n.t('yellowPagePage.copiedToast'),
-        emptyTitle: i18n.t('yellowPagePage.emptyTitle'),
         emptyHint: i18n.t('yellowPagePage.emptyHint'),
         clearFilter: i18n.t('yellowPagePage.clearFilter'),
         loadFailedTitle: i18n.t('yellowPagePage.loadFailedTitle'),

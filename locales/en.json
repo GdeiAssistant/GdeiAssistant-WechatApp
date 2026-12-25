@@ -16,8 +16,6 @@
     "delete": "Delete",
     "back": "Back",
     "more": "More",
-    "noData": "No data available",
-    "networkError": "Network error, please try again",
     "networkTimeout": "Network timed out. Please try again",
     "loadFailed": "Failed to load",
     "serviceUnavailable": "Service temporarily unavailable. Please try again later",
@@ -33,7 +31,7 @@
     "button": "Login",
     "loading": "Logging in...",
     "appName": "GdeiAssistant",
-    "subtitle": "Campus services · Schedule · Grades · Life",
+    "subtitle": "Timetable, grades and campus card in one place.",
     "accountLabel": "Account",
     "showPassword": "Show password",
     "hidePassword": "Hide password",
@@ -44,7 +42,6 @@
     "passwordEmpty": "Password cannot be empty",
     "loginFailed": "Login failed",
     "defaultError": "Invalid username or password",
-    "debugSettings": "Data Source Settings",
     "useMockData": "Use demo data",
     "moreSettings": "More settings",
     "campusCredentialConsentText": "I have read and separately agree that the platform may process my campus credential within the necessary scope for campus identity verification, quick authentication, campus data queries, and required session synchronization with school systems. I understand that I can revoke consent, delete saved credentials, or disable quick authentication in Settings, and some campus queries may require re-login or re-authorization afterward.",
@@ -76,50 +73,31 @@
     "weekRange": "Week {{min}} to Week {{max}}",
     "sectionUnit": "sec.",
     "room": "Room",
-    "weekRulerLabel": "Week {{week}} of {{total}}",
-    "firstClassToday": "First class today",
     "noClassesToday": "No classes today",
     "allWeeks": "All weeks",
     "weekUnknown": "Current week unknown",
     "noClassesAllWeeks": "No classes on this day",
     "retry": "Retry",
-    "unavailable": "Timetable is temporarily unavailable",
-    "today": "Today"
+    "unavailable": "Timetable is temporarily unavailable"
   },
   "index": {
     "navTitle": "GdeiAssistant",
     "appName": "GdeiAssistant",
-    "viewProfile": "View profile",
-    "defaultNickname": "GdeiAssistant User",
-    "settingsSection": "Settings",
     "logoutTitle": "Logout",
     "logoutContent": "Are you sure you want to logout?",
-    "unreadFailed": "Failed to fetch unread messages",
-    "campusTagline": "GDEI · Lingnan Campus Pass",
-    "campusCardTitle": "Campus Card · Campus Pass",
-    "cardBalanceLabel": "Current Balance (CNY)",
-    "cardStatusNormal": "Active",
-    "cardStatusAbnormal": "Frozen / Alert",
-    "cardDetailBtn": "Card Details",
+    "cardBalanceLabel": "Campus card balance",
     "weekBadge": "Week {{week}}",
-    "todayAgendaTitle": "Today's Classes",
     "todayClassCount": "{{count}} classes",
-    "noAgendaToday": "No classes scheduled today. Open full schedule for the week.",
-    "viewFullSchedule": "Full Schedule",
-    "noticeLabel": "Notice",
-    "inboxLabel": "Inbox",
+    "noAgendaToday": "No classes today",
     "footerNote": "Guangdong University of Education · Campus Helper",
     "headlineWithRoom": "{{count}} classes today, the first in {{room}}",
     "headlineOneWithRoom": "{{count}} class today, the first in {{room}}",
     "headlineNoRoom": "{{count}} classes today",
     "headlineOneNoRoom": "{{count}} class today",
     "headlineNoClasses": "No classes today",
-    "firstClassToday": "First class today",
     "weekRulerLabel": "Week {{week}} of {{total}}",
-    "todayDateFormat": "{{weekday}}, {{month}}/{{day}}",
-    "scheduleUnavailable": "Timetable is temporarily unavailable",
-    "retry": "Retry",
-    "sectionUnit": "sec."
+    "todayDateFormat": "{{day}} {{month}}",
+    "retry": "Retry"
   },
   "grade": {
     "navTitle": "Grades",
@@ -147,7 +125,7 @@
     "feedback": "Help & Feedback"
   },
   "info": {
-    "navTitle": "News",
+    "navTitle": "Campus News",
     "news": "News",
     "announcement": "Announcements",
     "interaction": "Messages",
@@ -175,8 +153,7 @@
         "type": 4,
         "label": "Academic News"
       }
-    ],
-    "eyebrow": "News · Notices · Updates"
+    ]
   },
   "profilePage": {
     "navTitle": "Profile",
@@ -232,27 +209,20 @@
   "cardPage": {
     "navTitle": "Campus Card",
     "transactionHistory": "Transaction History",
-    "transactionHistoryDesc": "View campus card transactions",
     "reportLost": "Report Lost Card",
-    "reportLostDesc": "Report your card lost here if needed",
     "basicInfo": "Basic Info",
     "name": "Name",
     "studentId": "Student ID",
     "cardNumber": "Card Number",
-    "balanceInfo": "Balance Info",
     "balance": "Balance",
     "interimBalance": "Interim Balance",
-    "statusInfo": "Status Info",
     "freezeStatus": "Freeze Status",
     "lostStatus": "Lost Status",
     "queryFailed": "Query failed",
-    "shareTitle": "Campus Card",
-    "eyebrow": "Balance · Records · Loss report",
-    "actionsTitle": "Quick actions"
+    "shareTitle": "Campus Card"
   },
   "cetPage": {
     "navTitle": "CET Score",
-    "queryInfo": "Query Info",
     "ticketNumber": "Ticket No.",
     "ticketPlaceholder": "Enter 15-digit admission ticket number",
     "name": "Name",
@@ -315,12 +285,10 @@
     "featureDisplayTitle": "Home Module Display Settings",
     "switchSuccess": "Switched",
     "switchSuccessContent": "Data source has been switched. Please log in again to continue.",
-    "eyebrow": "Preferences · Account · Privacy",
     "preferencesSection": "Preferences"
   },
   "sparePage": {
     "navTitle": "Spare Rooms",
-    "queryConditions": "Search Criteria",
     "campus": "Campus",
     "roomType": "Room Type",
     "weekDay": "Day of Week",
@@ -333,8 +301,6 @@
     "queryResult": "Results",
     "noResult": "No spare rooms found matching the criteria",
     "roomNumber": "Room No.",
-    "roomTypeLabel": "Room Type",
-    "campusLabel": "Campus",
     "sectionLabel": "Period",
     "classCapacity": "Class Capacity",
     "examCapacity": "Exam Capacity",
@@ -381,8 +347,7 @@
     "actionSent": "Sent",
     "actionReceived": "Received",
     "actionPosts": "My Posts",
-    "actionNew": "New Activity",
-    "eyebrow": "Notices · Activity · Direct"
+    "actionNew": "New Activity"
   },
   "appearance": {
     "title": "Interface & Appearance",
@@ -402,8 +367,7 @@
     },
     "language": {
       "label": "Language"
-    },
-    "eyebrow": "Theme · Font Size · Language"
+    }
   },
   "mock": {
     "credentialsHint": "Mock account: {{username}} / {{password}}"
@@ -466,8 +430,8 @@
       "desc": "Look up campus office numbers and locations"
     },
     "news": {
-      "title": "Info Center",
-      "desc": "View campus news, announcements and messages"
+      "title": "Campus News",
+      "desc": "Read campus news, announcements and academic updates"
     },
     "marketplace": {
       "title": "Marketplace",
@@ -502,26 +466,9 @@
       "desc": "View and share campus photos"
     },
     "sections": {
-      "campus": "Campus Services",
-      "information": "Info Center",
-      "community": "Campus Community",
       "study": "Study",
       "life": "Life services",
       "social": "Campus social"
-    },
-    "actions": {
-      "appearance": {
-        "title": "Interface & Appearance",
-        "desc": "Theme, font size, language"
-      },
-      "settings": {
-        "title": "Settings",
-        "desc": "Manage home modules"
-      },
-      "logout": {
-        "title": "Logout",
-        "desc": "Log out of current account"
-      }
     },
     "pe": {
       "title": "PE Results",
@@ -571,7 +518,6 @@
   },
   "graduateExamPage": {
     "navTitle": "Postgrad Exam",
-    "queryInfo": "Query Info",
     "nameLabel": "Name",
     "namePlaceholder": "Enter your name",
     "examNumberLabel": "Ticket No.",
@@ -594,7 +540,6 @@
   },
   "dataPage": {
     "navTitle": "Data Query",
-    "selectProject": "Select Query",
     "electricityQuery": "Electricity Bill",
     "yellowPageQuery": "Yellow Pages",
     "shareTitle": "Data Query",
@@ -610,12 +555,10 @@
     "warning": "Note: After reporting lost, please visit the card office to get a replacement",
     "successTitle": "Reported Successfully",
     "successContent": "Please visit the card office to get a replacement card as soon as possible",
-    "shareTitle": "Report Lost Card",
-    "eyebrow": "Campus card"
+    "shareTitle": "Report Lost Card"
   },
   "electricityPage": {
     "navTitle": "Electricity Bill",
-    "queryInfo": "Query Info",
     "yearLabel": "Year",
     "nameLabel": "Name",
     "namePlaceholder": "Enter name",
@@ -635,13 +578,11 @@
     "totalBill": "Total Bill",
     "averageBill": "Average Bill",
     "reQuery": "Query Again",
-    "shareTitle": "Electricity Bill",
-    "eyebrow": "Dorm electricity"
+    "shareTitle": "Electricity Bill"
   },
   "collectionPage": {
     "navTitle": "Library",
     "myLoans": "My Loans",
-    "myLoansDesc": "View loan records and renew books",
     "bookNameLabel": "Book",
     "bookNamePlaceholder": "Enter book information",
     "bookNameValidation": "Please enter a book name to search",
@@ -657,7 +598,6 @@
   "yellowPagePage": {
     "navTitle": "Yellow Pages",
     "shareTitle": "Yellow Pages",
-    "eyebrow": "Directory · Offices",
     "searchPlaceholder": "Search department, phone or location",
     "categoryAll": "All",
     "call": "Call",
@@ -682,7 +622,6 @@
   },
   "collectionDetailPage": {
     "basicInfo": "Basic Info",
-    "bookName": "Title",
     "author": "Author",
     "heading": "Heading",
     "responsible": "Responsible",
@@ -706,15 +645,12 @@
   },
   "evaluatePage": {
     "navTitle": "Evaluation",
-    "autoSubmitTitle": "Auto Submit",
     "autoSubmitLabel": "Submit evaluation directly",
     "submitButton": "Submit",
     "successTitle": "Evaluation Successful",
     "successWithSubmit": "Evaluation completed and submitted successfully",
     "successWithoutSubmit": "Evaluation completed. Please log in to the academic system to confirm",
     "shareTitle": "Teaching Evaluation",
-    "modeDirect": "Direct submit",
-    "modeDraft": "Save for review",
     "modeDirectHint": "When enabled, all pending course evaluations will be submitted directly.",
     "modeDraftHint": "When off, evaluations are saved so you can review and confirm them in the academic portal."
   },
@@ -924,29 +860,29 @@
     },
     "pageTitle": {
       "marketplace": {
-        "center": "My Center",
+        "center": "My Listings",
         "detail": "Product Details",
         "publish": "Post Product",
         "edit": "Edit Product"
       },
       "lostandfound": {
-        "center": "My Center",
-        "detail": "Details",
+        "center": "My Notices",
+        "detail": "Notice Details",
         "publish": "Post Info",
         "edit": "Edit Info"
       },
       "secret": {
         "center": "My Secrets",
-        "detail": "Anonymous Detail",
+        "detail": "Secret",
         "publish": "Post Secret"
       },
       "express": {
-        "center": "My Posts",
-        "detail": "Details",
+        "center": "My Confessions",
+        "detail": "Confession",
         "publish": "Post Confession"
       },
       "topic": {
-        "center": "My Posts",
+        "center": "My Topics",
         "detail": "Topic Details",
         "publish": "Post Topic"
       },
@@ -1045,7 +981,6 @@
       "detail": "Details",
       "productDetail": "Product Details",
       "lostDetail": "Lost Item Details",
-      "workDetail": "Work Details",
       "lostLocation": "Lost Location",
       "foundLocation": "Found Location",
       "notFilled": "Not filled",
@@ -1054,7 +989,6 @@
       "contactInfo": "Contact Info",
       "copy": "Copy",
       "call": "Call",
-      "publisher": "Posted by: ",
       "secretInteraction": "Secret Interaction",
       "playVoice": "Play Voice",
       "stopVoice": "Stop Voice",
@@ -1064,15 +998,15 @@
       "guessPlaceholder": "Guess the name",
       "guessHint": "Guessed {{guessCount}} times, correct {{correctCount}} times",
       "taskInfo": "Task Info",
-      "myRole": "My Role: ",
-      "pickupPoint": "Pickup: ",
-      "deliveryAddr": "Delivery: ",
-      "pickupCode": "Pickup Code: ",
-      "contactPhone": "Phone: ",
-      "errandFee": "Fee: ",
+      "myRole": "My Role",
+      "pickupPoint": "Pickup",
+      "deliveryAddr": "Delivery",
+      "pickupCode": "Pickup Code",
+      "contactPhone": "Phone",
+      "errandFee": "Fee",
       "acceptOrder": "Accept Order",
       "confirmComplete": "Confirm Complete",
-      "hometown": "Hometown: ",
+      "hometown": "Hometown",
       "contactNotVisible": "Contact info shown after approval",
       "pickPlaceholder": "Say something, max 50 chars",
       "sendPick": "Send",
@@ -1114,7 +1048,9 @@
       "copiedToast": "Contact copied",
       "loadFailedTitle": "Failed to load details",
       "noComments": "No comments yet. Be the first to reply.",
-      "commentsLoadFailed": "Failed to load comments. Please try again."
+      "commentsLoadFailed": "Failed to load comments. Please try again.",
+      "contactQQ": "QQ",
+      "contactWechat": "WeChat"
     },
     "publish": {
       "basicInfo": "Basic Info",
@@ -1127,21 +1063,21 @@
       "editHeroSummary": "Edit published content",
       "productName": "Product Name",
       "productPrice": "Product Price",
-      "productCategory": "Category: ",
+      "productCategory": "Category",
       "tradeLocation": "Trade Location",
       "qqNumber": "QQ Number",
       "phoneOptional": "Phone (optional)",
       "productDesc": "Product Description",
-      "infoType": "Info Type: ",
-      "itemCategory": "Item Category: ",
+      "infoType": "Info Type",
+      "itemCategory": "Item Category",
       "itemName": "Item Name",
       "location": "Location",
       "qqOptional": "QQ (optional)",
       "wechatOptional": "WeChat (optional)",
       "phoneOptional2": "Phone (optional)",
       "itemDesc": "Item Description",
-      "theme": "Theme: ",
-      "contentType": "Content Type: ",
+      "theme": "Theme",
+      "contentType": "Content Type",
       "secretPlaceholder": "Share your thoughts",
       "startRecording": "Start Recording",
       "stopRecording": "Stop Recording",
@@ -1150,9 +1086,9 @@
       "stopPreview": "Stop Preview",
       "yourNickname": "Your Nickname",
       "yourRealname": "Your Real Name (optional)",
-      "yourGender": "Your Gender: ",
+      "yourGender": "Your Gender",
       "targetName": "Their Name",
-      "targetGender": "Their Gender: ",
+      "targetGender": "Their Gender",
       "confessionContent": "Confession Content",
       "topicKeyword": "Topic Keyword",
       "topicContent": "Share your thoughts",
@@ -1163,13 +1099,13 @@
       "errandFee": "Errand Fee",
       "remarksOptional": "Remarks (optional)",
       "nickname": "Nickname",
-      "grade": "Grade: ",
-      "displayArea": "Display Area: ",
+      "grade": "Grade",
+      "displayArea": "Display Area",
       "major": "Major",
       "hometown": "Hometown",
       "roommateIntro": "Introduce the roommate you recommend",
       "workTitle": "Work Title",
-      "workType": "Work Type: ",
+      "workType": "Work Type",
       "shootingDesc": "Description (optional)",
       "imageLimit": "Maximum {{max}} images allowed",
       "recordingFailed": "Recording failed",
@@ -1273,11 +1209,9 @@
     },
     "conversations": {
       "searchUsers": "Search users",
-      "navTitle": "Messages",
       "empty": "No conversations yet",
       "noMessage": "No messages",
       "imageMessage": "[Image]",
-      "eyebrow": "Notices · Activity · Direct",
       "openInbox": "Inbox",
       "inboxDesc": "Announcements and activity notices"
     },
@@ -1346,15 +1280,8 @@
     "searchLabel": "Search campus entries",
     "searchPlaceholder": "Search campus entries",
     "searchClear": "Clear search",
-    "categoryLabel": "Entry categories",
-    "categoryAll": "All",
-    "categoryService": "Campus services",
-    "categoryLife": "Campus life",
     "nextClassTitle": "First class today",
     "sectionPrefix": "Period {{range}}",
-    "otherClasses": "More classes",
-    "moreClassesOne": "{{count}} more class",
-    "moreClassesOther": "{{count}} more classes",
     "months": [
       "January",
       "February",
@@ -1378,50 +1305,24 @@
       "Saturday",
       "Sunday"
     ],
-    "weekSideLabel": "Week {{week}} of {{total}}",
-    "greetingMorning": "Good morning",
-    "greetingNoon": "Good afternoon",
-    "greetingAfternoon": "Good afternoon",
-    "greetingEvening": "Good evening",
-    "greetingWithName": "{{greeting}}, {{name}}.",
-    "greetingNoName": "{{greeting}}.",
-    "greetingClassesZero": "No classes today.",
-    "greetingClassesOne": "You have {{count}} class today.",
-    "greetingClassesOther": "You have {{count}} classes today.",
     "openWeek": "Full week",
     "todayUnavailable": "Timetable unavailable",
-    "todoTitle": "To-do",
-    "todoCountOne": "{{count}} item",
-    "todoCount": "{{count}} items",
     "todoDelivery": "Open parcel errands",
-    "todoDeliveryMeta": "{{count}} in progress",
-    "todoTagDelivery": "Errands",
     "todoInteraction": "Unread interaction messages",
-    "todoUnread": "{{count}} unread",
-    "todoTagMessage": "Messages",
     "todoService": "Unread service notices",
     "todoAnnouncements": "Unread announcements",
-    "todoTagNotice": "Notices",
-    "todoOpen": "Open",
-    "entriesTitle": "Common services",
-    "entriesCountOne": "{{count}} service",
-    "entriesCount": "{{count}} services",
+    "entriesTitle": "Campus features",
     "entriesEmpty": "No matching entries",
-    "sectionService": "Campus services",
-    "sectionLife": "Campus life",
     "nextClassUpcoming": "Next class",
     "nextClassWithTime": "Next class · {{start}}",
     "allClassesEnded": "All classes done for today",
     "categoryStudy": "Study",
     "categoryLifeService": "Life services",
     "categorySocial": "Campus social",
-    "entriesEmptyHint": "Try another keyword or clear the search to see all features.",
-    "clearSearchBtn": "Clear search",
-    "moreSection": "More"
+    "noticesMore": "View all"
   },
   "pePage": {
     "navTitle": "PE Results",
-    "eyebrow": "School PE System",
     "title": "PE Results",
     "lead": "PE results are provided by the school PE system and must be opened in WeChat.",
     "hint": "Copy the link, paste it into any WeChat chat, and open it there.",

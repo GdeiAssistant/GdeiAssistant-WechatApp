@@ -3,28 +3,24 @@ const campusApi = require('../../services/apis/campus.js')
 var themeUtil = require('../../utils/theme')
 var i18n = require('../../utils/i18n')
 var scheduleLogic = require('../../utils/schedule.js')
+const navLoading = require('../../utils/nav-loading.js')
 
 var WEEK_TABS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 
-function courseToneIndex(item, fallbackIndex) {
-  var name = String((item && item.scheduleName) || '').trim()
-  if (!name) {
-    return (fallbackIndex % 8) + 1
-  }
-  var hash = 0
-  for (var i = 0; i < name.length; i += 1) {
-    hash = (hash * 31 + name.charCodeAt(i)) % 997
-  }
-  return (hash % 8) + 1
-}
-
-function buildCourseMetaLine(item) {
-  var parts = []
-  var location = String((item && (item.scheduleLocation || item.location)) || '').trim()
-  var teacher = String((item && item.scheduleTeacher) || '').trim()
-  if (location) parts.push(location)
-  if (teacher) parts.push(teacher)
-  return parts.join(' · ')
+// Every course of the week keeps one colour, and different courses get different ones.
+function courseTones(scheduleList) {
+  var tones = {}
+  var count = 0
+  ;(scheduleList || []).forEach(function (day) {
+    ;(day || []).forEach(function (item) {
+      var name = String((item && item.scheduleName) || '').trim()
+      if (tones[name] === undefined) {
+        tones[name] = (count % 8) + 1
+        count += 1
+      }
+    })
+  })
+  return tones
 }
 
 Page({
@@ -49,12 +45,9 @@ Page({
     allWeeks: false,
     weekRuler: [],
     weekRulerLabel: '',
-    langClass: '',
     skeletonRows: [1, 2],
     days: [],
     dayItems: [],
-    selectedDayTitle: '',
-    selectedDayMeta: '',
     loading: true,
     loadFailed: false,
     unavailable: false,
@@ -91,22 +84,6 @@ Page({
     }
   },
 
-  computeSelectedDayHeader: function (days, activeIndex, dayItems, tabs) {
-    var activeDay = Array.isArray(days) && days[activeIndex] ? days[activeIndex] : null
-    var weekday = activeDay
-      ? activeDay.weekday
-      : Array.isArray(tabs) && tabs[activeIndex]
-        ? tabs[activeIndex]
-        : ''
-    var title = activeDay && activeDay.date ? weekday + ' · ' + activeDay.date : weekday
-    var count = Array.isArray(dayItems) ? dayItems.length : 0
-    var meta = count > 0 ? i18n.tReplace('index.todayClassCount', { count: count }) : ''
-    return {
-      selectedDayTitle: title,
-      selectedDayMeta: meta
-    }
-  },
-
   refreshI18n: function () {
     var tabs = i18n.t('schedule.tabs')
     if (!Array.isArray(tabs) || tabs.length !== 7) {
@@ -127,14 +104,10 @@ Page({
           locale,
           this.data.allWeeks
         )
-    var dayHeader = this.computeSelectedDayHeader(days, this.data.activeIndex, dayItems, tabs)
     this.setData({
       tabs: tabs,
-      langClass: locale === 'en' ? 'schedule--en' : '',
       days: days,
       dayItems: dayItems,
-      selectedDayTitle: dayHeader.selectedDayTitle,
-      selectedDayMeta: dayHeader.selectedDayMeta,
       array: scheduleLogic.buildWeekPickerOptions(
         this.data.weekUnknown,
         i18n.t('schedule.allWeeks')
@@ -142,13 +115,12 @@ Page({
       t: {
         navTitle: i18n.t('schedule.navTitle'),
         title: i18n.t('schedule.title'),
-        weekLabel: i18n.t('schedule.currentWeek'),
+        weekLabel: i18n.t('index.weekBadge'),
         weekRange: i18n.t('schedule.weekRange'),
         noClassesToday: i18n.t('schedule.noClassesToday'),
         allWeeks: i18n.t('schedule.allWeeks'),
         weekUnknown: i18n.t('schedule.weekUnknown'),
         noClassesAllWeeks: i18n.t('schedule.noClassesAllWeeks'),
-        firstClassToday: i18n.t('schedule.firstClassToday'),
         retry: i18n.t('schedule.retry'),
         unavailable: i18n.t('schedule.unavailable'),
         loadFailed: i18n.t('common.loadFailed')
@@ -170,6 +142,7 @@ Page({
       return []
     }
     var sectionTimes = this._sectionTimes
+    var tones = courseTones(scheduleList)
     var courses = allWeeks
       ? scheduleLogic.orderAllWeeksDay(scheduleList[index])
       : scheduleList[index]
@@ -178,10 +151,8 @@ Page({
       if (locale === 'en') {
         enriched.sectionUnit = ''
       }
-      // No "first class today" in the all-weeks view: it does not describe one day.
-      enriched.isFirst = !allWeeks && itemIndex === 0
-      enriched.toneIndex = courseToneIndex(item, itemIndex)
-      enriched.metaLine = buildCourseMetaLine(item)
+      enriched.toneIndex = tones[String(item.scheduleName || '').trim()]
+      enriched.metaLine = String(item.scheduleTeacher || '').trim()
       return enriched
     })
   },
@@ -194,16 +165,8 @@ Page({
       locale,
       this.data.allWeeks
     )
-    var dayHeader = this.computeSelectedDayHeader(
-      this.data.days,
-      this.data.activeIndex,
-      dayItems,
-      this.data.tabs
-    )
     this.setData({
-      dayItems: dayItems,
-      selectedDayTitle: dayHeader.selectedDayTitle,
-      selectedDayMeta: dayHeader.selectedDayMeta
+      dayItems: dayItems
     })
   },
 
@@ -232,12 +195,12 @@ Page({
     // a request made with a week parameter must never become the week baseline.
     const requestedWeek = this.data.week
     const unscopedRequest = !requestedWeek
-    wx.showNavigationBarLoading()
+    navLoading.show()
     campusApi
       .getSchedule(requestedWeek)
       .then((result) => {
         if (page.unloaded || generation !== page.requestGeneration) return
-        wx.hideNavigationBarLoading()
+        navLoading.hide()
         if (!result.success) {
           page.setData({
             loading: false,
@@ -246,9 +209,7 @@ Page({
             weekRuler: [],
             weekRulerLabel: '',
             scheduleList: null,
-            dayItems: [],
-            selectedDayTitle: '',
-            selectedDayMeta: ''
+            dayItems: []
           })
           utils.showModal(i18n.t('common.queryFailed'), result.message)
           return
@@ -261,9 +222,7 @@ Page({
             weekRuler: [],
             weekRulerLabel: '',
             scheduleList: null,
-            dayItems: [],
-            selectedDayTitle: '',
-            selectedDayMeta: ''
+            dayItems: []
           })
           return
         }
@@ -282,12 +241,6 @@ Page({
         const highlightedWeek = weekValue !== null && rulerWeek === weekValue ? weekValue : null
         const days = scheduleLogic.buildScheduleDays(list, highlightedWeek, locale)
         const dayItems = page.buildDayItems(list, page.data.activeIndex, locale, allWeeks)
-        const dayHeader = page.computeSelectedDayHeader(
-          days,
-          page.data.activeIndex,
-          dayItems,
-          page.data.tabs
-        )
         const ruler = rulerWeek ? scheduleLogic.buildWeekRuler(rulerWeek, 20) : []
         const rulerLabel = rulerWeek ? scheduleLogic.getWeekRulerLabel(rulerWeek, 20, locale) : ''
 
@@ -307,8 +260,6 @@ Page({
           weekRulerLabel: rulerLabel,
           days: days,
           dayItems: dayItems,
-          selectedDayTitle: dayHeader.selectedDayTitle,
-          selectedDayMeta: dayHeader.selectedDayMeta,
           loading: false,
           loadFailed: false,
           unavailable: false
@@ -316,7 +267,7 @@ Page({
       })
       .catch((error) => {
         if (page.unloaded || generation !== page.requestGeneration) return
-        wx.hideNavigationBarLoading()
+        navLoading.hide()
         page.setData({
           loading: false,
           loadFailed: true,
@@ -324,9 +275,7 @@ Page({
           weekRuler: [],
           weekRulerLabel: '',
           scheduleList: null,
-          dayItems: [],
-          selectedDayTitle: '',
-          selectedDayMeta: ''
+          dayItems: []
         })
         utils.showModal(i18n.t('common.queryFailed'), error.message)
       })
@@ -347,7 +296,7 @@ Page({
   onUnload: function () {
     this.unloaded = true
     this.requestGeneration = (this.requestGeneration || 0) + 1
-    wx.hideNavigationBarLoading()
+    navLoading.hide()
   },
 
   onLoad: function () {

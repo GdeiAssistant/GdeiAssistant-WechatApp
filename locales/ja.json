@@ -16,8 +16,6 @@
     "delete": "削除",
     "back": "戻る",
     "more": "もっと見る",
-    "noData": "データがありません",
-    "networkError": "ネットワークエラー、後でお試しください",
     "networkTimeout": "ネットワークがタイムアウトしました。再試行してください",
     "loadFailed": "読み込み失敗",
     "serviceUnavailable": "サービスを一時的に利用できません。しばらくしてから再度お試しください",
@@ -33,7 +31,7 @@
     "button": "ログイン",
     "loading": "ログイン中……",
     "appName": "GdeiAssistant",
-    "subtitle": "キャンパスサービス · 時間割 · 成績 · 生活",
+    "subtitle": "時間割も成績も学生証も、ここに。",
     "accountLabel": "アカウント",
     "showPassword": "パスワードを表示",
     "hidePassword": "パスワードを隠す",
@@ -44,7 +42,6 @@
     "passwordEmpty": "パスワードを入力してください",
     "loginFailed": "ログイン失敗",
     "defaultError": "アカウントまたはパスワードが正しくありません",
-    "debugSettings": "データソース設定",
     "useMockData": "デモデータを使用",
     "moreSettings": "その他の設定",
     "campusCredentialConsentText": "私は、学内認証、クイック認証、学内データ照会、および学校システムとの必要なセッション同期のために、必要な範囲で学内アカウント資格情報が処理されることに個別に同意します。設定から同意を撤回したり、保存済み資格情報を削除したり、クイック認証を無効化できることを理解しています。",
@@ -76,50 +73,31 @@
     "weekRange": "第{{min}}週〜第{{max}}週",
     "sectionUnit": "限",
     "room": "教室",
-    "weekRulerLabel": "第{{week}}週（全{{total}}週）",
-    "firstClassToday": "今日の最初の授業",
     "noClassesToday": "今日の授業はありません",
     "allWeeks": "全週",
     "weekUnknown": "現在の週は不明",
     "noClassesAllWeeks": "この日の授業はありません",
     "retry": "再試行",
-    "unavailable": "時間割を取得できません",
-    "today": "今日"
+    "unavailable": "時間割を取得できません"
   },
   "index": {
     "navTitle": "GdeiAssistant",
     "appName": "GdeiAssistant",
-    "viewProfile": "プロフィールを見る",
-    "defaultNickname": "GdeiAssistantユーザー",
-    "settingsSection": "設定",
     "logoutTitle": "ログアウト",
     "logoutContent": "ログアウトしてもよろしいですか？",
-    "unreadFailed": "未読メッセージの取得に失敗しました",
-    "campusTagline": "広東第二師範学院 · キャンパスパス",
-    "campusCardTitle": "キャンパスカード · Campus Pass",
-    "cardBalanceLabel": "残高 (元)",
-    "cardStatusNormal": "利用可能",
-    "cardStatusAbnormal": "状態異常",
-    "cardDetailBtn": "カード詳細",
+    "cardBalanceLabel": "学生証の残高",
     "weekBadge": "第 {{week}} 週",
-    "todayAgendaTitle": "今日の時間割",
     "todayClassCount": "{{count}} コマ",
-    "noAgendaToday": "本日の予定はありません。週間時間割を確認できます。",
-    "viewFullSchedule": "週間時間割",
-    "noticeLabel": "お知らせ",
-    "inboxLabel": "通知",
+    "noAgendaToday": "今日の授業はありません",
     "footerNote": "広東第二師範学院 · キャンパスアシスタント",
     "headlineWithRoom": "今日は{{count}}限、最初は{{room}}",
     "headlineOneWithRoom": "今日は{{count}}限、最初は{{room}}",
     "headlineNoRoom": "今日は{{count}}限",
     "headlineOneNoRoom": "今日は{{count}}限",
     "headlineNoClasses": "今日の授業はありません",
-    "firstClassToday": "今日の最初の授業",
     "weekRulerLabel": "第{{week}}週（全{{total}}週）",
-    "todayDateFormat": "{{month}}月{{day}}日（{{weekday}}）",
-    "scheduleUnavailable": "時間割を取得できません",
-    "retry": "再試行",
-    "sectionUnit": "限"
+    "todayDateFormat": "{{month}}月{{day}}日",
+    "retry": "再試行"
   },
   "grade": {
     "navTitle": "成績照会",
@@ -147,7 +125,7 @@
     "feedback": "ヘルプ"
   },
   "info": {
-    "navTitle": "ニュース",
+    "navTitle": "キャンパスニュース",
     "news": "ニュース",
     "announcement": "お知らせ",
     "interaction": "メッセージ",
@@ -175,8 +153,7 @@
         "type": 4,
         "label": "学術動向"
       }
-    ],
-    "eyebrow": "ニュース · お知らせ · 最新情報"
+    ]
   },
   "profilePage": {
     "navTitle": "マイページ",
@@ -232,27 +209,20 @@
   "cardPage": {
     "navTitle": "学生証",
     "transactionHistory": "利用履歴",
-    "transactionHistoryDesc": "学生証の利用明細を確認",
     "reportLost": "紛失届",
-    "reportLostDesc": "カードに異常がある場合はこちらで届出",
     "basicInfo": "基本情報",
     "name": "氏名",
     "studentId": "学籍番号",
     "cardNumber": "カード番号",
-    "balanceInfo": "残高情報",
     "balance": "残高",
     "interimBalance": "仮残高",
-    "statusInfo": "ステータス",
     "freezeStatus": "凍結状態",
     "lostStatus": "紛失状態",
     "queryFailed": "検索に失敗しました",
-    "shareTitle": "学生証",
-    "eyebrow": "残高 · 利用履歴 · 紛失届",
-    "actionsTitle": "主な操作"
+    "shareTitle": "学生証"
   },
   "cetPage": {
     "navTitle": "CET成績照会",
-    "queryInfo": "検索情報",
     "ticketNumber": "受験番号",
     "ticketPlaceholder": "15桁の受験番号を入力",
     "name": "氏名",
@@ -315,12 +285,10 @@
     "featureDisplayTitle": "ホームモジュール表示設定",
     "switchSuccess": "切替完了",
     "switchSuccessContent": "データソースが切り替わりました。再度ログインしてください。",
-    "eyebrow": "設定 · アカウント · プライバシー",
     "preferencesSection": "環境設定"
   },
   "sparePage": {
     "navTitle": "空き教室検索",
-    "queryConditions": "検索条件",
     "campus": "キャンパス",
     "roomType": "教室タイプ",
     "weekDay": "曜日",
@@ -333,8 +301,6 @@
     "queryResult": "検索結果",
     "noResult": "条件に合う空き教室がありません",
     "roomNumber": "教室番号",
-    "roomTypeLabel": "教室タイプ",
-    "campusLabel": "キャンパス",
     "sectionLabel": "時限",
     "classCapacity": "授業定員",
     "examCapacity": "試験定員",
@@ -381,8 +347,7 @@
     "actionSent": "送信済み",
     "actionReceived": "受信済み",
     "actionPosts": "マイ投稿",
-    "actionNew": "新着",
-    "eyebrow": "お知らせ · 交流 · メッセージ"
+    "actionNew": "新着"
   },
   "appearance": {
     "title": "インターフェースと外観",
@@ -402,8 +367,7 @@
     },
     "language": {
       "label": "言語"
-    },
-    "eyebrow": "テーマ · 文字サイズ · 言語"
+    }
   },
   "mock": {
     "credentialsHint": "Mockアカウント：{{username}} / {{password}}"
@@ -466,8 +430,8 @@
       "desc": "学内の連絡先と場所を照会"
     },
     "news": {
-      "title": "インフォメーション",
-      "desc": "キャンパスニュース・お知らせ・メッセージを確認"
+      "title": "キャンパスニュース",
+      "desc": "大学のニュース、お知らせ、学術情報を見る"
     },
     "marketplace": {
       "title": "フリマ",
@@ -502,26 +466,9 @@
       "desc": "キャンパス写真の閲覧と共有"
     },
     "sections": {
-      "campus": "キャンパスサービス",
-      "information": "インフォメーション",
-      "community": "キャンパスコミュニティ",
       "study": "学業",
       "life": "生活サービス",
       "social": "キャンパス交流"
-    },
-    "actions": {
-      "appearance": {
-        "title": "インターフェースと外観",
-        "desc": "テーマ、フォントサイズ、言語"
-      },
-      "settings": {
-        "title": "機能設定",
-        "desc": "ホームモジュールを管理"
-      },
-      "logout": {
-        "title": "ログアウト",
-        "desc": "現在のアカウントからログアウト"
-      }
     },
     "pe": {
       "title": "体力測定",
@@ -571,7 +518,6 @@
   },
   "graduateExamPage": {
     "navTitle": "大学院入試照会",
-    "queryInfo": "検索情報",
     "nameLabel": "氏名",
     "namePlaceholder": "氏名を入力",
     "examNumberLabel": "受験番号",
@@ -594,7 +540,6 @@
   },
   "dataPage": {
     "navTitle": "データ照会",
-    "selectProject": "照会項目を選択",
     "electricityQuery": "電気料金照会",
     "yellowPageQuery": "電話帳検索",
     "shareTitle": "データ照会",
@@ -610,12 +555,10 @@
     "warning": "注意：届出後、カード発行窓口で再発行手続きが必要です",
     "successTitle": "届出完了",
     "successContent": "できるだけ早くカード発行窓口で再発行手続きをしてください",
-    "shareTitle": "紛失届",
-    "eyebrow": "学生証"
+    "shareTitle": "紛失届"
   },
   "electricityPage": {
     "navTitle": "電気料金照会",
-    "queryInfo": "検索情報",
     "yearLabel": "年度",
     "nameLabel": "氏名",
     "namePlaceholder": "氏名を入力",
@@ -635,13 +578,11 @@
     "totalBill": "合計料金",
     "averageBill": "平均料金",
     "reQuery": "再検索",
-    "shareTitle": "電気料金照会",
-    "eyebrow": "寮の電気料金"
+    "shareTitle": "電気料金照会"
   },
   "collectionPage": {
     "navTitle": "図書館",
     "myLoans": "マイ貸出",
-    "myLoansDesc": "貸出記録の確認と更新",
     "bookNameLabel": "書名",
     "bookNamePlaceholder": "図書情報を入力",
     "bookNameValidation": "検索する書名を入力してください",
@@ -657,7 +598,6 @@
   "yellowPagePage": {
     "navTitle": "電話帳検索",
     "shareTitle": "電話帳検索",
-    "eyebrow": "連絡先 · 窓口案内",
     "searchPlaceholder": "部署・電話番号・場所を検索",
     "categoryAll": "すべて",
     "call": "発信",
@@ -682,7 +622,6 @@
   },
   "collectionDetailPage": {
     "basicInfo": "基本情報",
-    "bookName": "書名",
     "author": "著者",
     "heading": "題名",
     "responsible": "責任者",
@@ -706,15 +645,12 @@
   },
   "evaluatePage": {
     "navTitle": "授業評価",
-    "autoSubmitTitle": "自動送信",
     "autoSubmitLabel": "評価情報を直接送信",
     "submitButton": "送信",
     "successTitle": "評価完了",
     "successWithSubmit": "評価が完了し、情報が送信されました",
     "successWithoutSubmit": "評価が完了しました。教務システムにログインして最終確認してください",
     "shareTitle": "授業評価",
-    "modeDirect": "直接提出",
-    "modeDraft": "下書き保存",
     "modeDirectHint": "オンにすると、未評価のすべての授業評価が教務システムへ直接提出されます。",
     "modeDraftHint": "オフの場合は結果のみ保存され、教務システムで最終確認できます。"
   },
@@ -924,29 +860,29 @@
     },
     "pageTitle": {
       "marketplace": {
-        "center": "マイページ",
+        "center": "マイ出品",
         "detail": "商品詳細",
         "publish": "商品を投稿",
         "edit": "商品を編集"
       },
       "lostandfound": {
-        "center": "マイページ",
-        "detail": "詳細",
+        "center": "マイ投稿",
+        "detail": "投稿の詳細",
         "publish": "情報を投稿",
         "edit": "情報を編集"
       },
       "secret": {
         "center": "マイひみつ",
-        "detail": "匿名詳細",
+        "detail": "ひみつの詳細",
         "publish": "ひみつを投稿"
       },
       "express": {
-        "center": "マイページ",
-        "detail": "詳細",
+        "center": "マイ告白",
+        "detail": "告白の詳細",
         "publish": "告白を投稿"
       },
       "topic": {
-        "center": "マイページ",
+        "center": "マイトピック",
         "detail": "トピック詳細",
         "publish": "トピックを投稿"
       },
@@ -1045,7 +981,6 @@
       "detail": "詳細",
       "productDetail": "商品詳細",
       "lostDetail": "紛失物詳細",
-      "workDetail": "作品詳細",
       "lostLocation": "紛失場所",
       "foundLocation": "拾得場所",
       "notFilled": "未入力",
@@ -1054,7 +989,6 @@
       "contactInfo": "連絡先",
       "copy": "コピー",
       "call": "電話",
-      "publisher": "投稿者：",
       "secretInteraction": "ひみつの交流",
       "playVoice": "音声再生",
       "stopVoice": "音声停止",
@@ -1064,15 +998,15 @@
       "guessPlaceholder": "名前を推測",
       "guessHint": "{{guessCount}}回推測、{{correctCount}}回正解",
       "taskInfo": "タスク情報",
-      "myRole": "役割：",
-      "pickupPoint": "受取場所：",
-      "deliveryAddr": "届け先：",
-      "pickupCode": "受取コード：",
-      "contactPhone": "電話：",
-      "errandFee": "報酬：",
+      "myRole": "役割",
+      "pickupPoint": "受取場所",
+      "deliveryAddr": "届け先",
+      "pickupCode": "受取コード",
+      "contactPhone": "電話",
+      "errandFee": "報酬",
       "acceptOrder": "依頼を受ける",
       "confirmComplete": "完了確認",
-      "hometown": "出身地：",
+      "hometown": "出身地",
       "contactNotVisible": "承認後に連絡先が表示されます",
       "pickPlaceholder": "メッセージを入力（50字以内）",
       "sendPick": "送信",
@@ -1114,7 +1048,9 @@
       "copiedToast": "連絡先をコピーしました",
       "loadFailedTitle": "詳細の読み込みに失敗しました",
       "noComments": "まだコメントはありません。最初にコメントしてみましょう。",
-      "commentsLoadFailed": "コメントの読み込みに失敗しました。もう一度お試しください。"
+      "commentsLoadFailed": "コメントの読み込みに失敗しました。もう一度お試しください。",
+      "contactQQ": "QQ",
+      "contactWechat": "WeChat"
     },
     "publish": {
       "basicInfo": "基本情報",
@@ -1127,21 +1063,21 @@
       "editHeroSummary": "投稿済みのコンテンツを編集",
       "productName": "商品名",
       "productPrice": "価格",
-      "productCategory": "カテゴリ：",
+      "productCategory": "カテゴリ",
       "tradeLocation": "取引場所",
       "qqNumber": "QQ番号",
       "phoneOptional": "電話番号（任意）",
       "productDesc": "商品説明",
-      "infoType": "情報タイプ：",
-      "itemCategory": "カテゴリ：",
+      "infoType": "情報タイプ",
+      "itemCategory": "カテゴリ",
       "itemName": "物品名",
       "location": "場所",
       "qqOptional": "QQ（任意）",
       "wechatOptional": "WeChat（任意）",
       "phoneOptional2": "電話（任意）",
       "itemDesc": "物品説明",
-      "theme": "テーマ：",
-      "contentType": "タイプ：",
+      "theme": "テーマ",
+      "contentType": "タイプ",
       "secretPlaceholder": "心の声を書いてください",
       "startRecording": "録音開始",
       "stopRecording": "録音停止",
@@ -1150,9 +1086,9 @@
       "stopPreview": "試聴停止",
       "yourNickname": "あなたのニックネーム",
       "yourRealname": "本名（任意）",
-      "yourGender": "あなたの性別：",
+      "yourGender": "あなたの性別",
       "targetName": "相手の名前",
-      "targetGender": "相手の性別：",
+      "targetGender": "相手の性別",
       "confessionContent": "告白内容",
       "topicKeyword": "トピックキーワード",
       "topicContent": "あなたの考えを書いてください",
@@ -1163,13 +1099,13 @@
       "errandFee": "報酬",
       "remarksOptional": "備考（任意）",
       "nickname": "ニックネーム",
-      "grade": "学年：",
-      "displayArea": "表示エリア：",
+      "grade": "学年",
+      "displayArea": "表示エリア",
       "major": "専攻",
       "hometown": "出身地",
       "roommateIntro": "おすすめのルームメイトを紹介",
       "workTitle": "作品タイトル",
-      "workType": "作品タイプ：",
+      "workType": "作品タイプ",
       "shootingDesc": "撮影説明（任意）",
       "imageLimit": "画像は最大{{max}}枚までです",
       "recordingFailed": "録音に失敗しました",
@@ -1273,11 +1209,9 @@
     },
     "conversations": {
       "searchUsers": "ユーザーを検索",
-      "navTitle": "メッセージ",
       "empty": "会話はまだありません",
       "noMessage": "メッセージなし",
       "imageMessage": "[画像]",
-      "eyebrow": "お知らせ · 交流 · メッセージ",
       "openInbox": "受信箱",
       "inboxDesc": "お知らせと交流通知"
     },
@@ -1346,15 +1280,8 @@
     "searchLabel": "キャンパス入口を検索",
     "searchPlaceholder": "キャンパス入口を検索",
     "searchClear": "検索をクリア",
-    "categoryLabel": "入口の分類",
-    "categoryAll": "すべて",
-    "categoryService": "キャンパスサービス",
-    "categoryLife": "キャンパスライフ",
     "nextClassTitle": "今日の最初の授業",
     "sectionPrefix": "第 {{range}} 限",
-    "otherClasses": "その他の授業",
-    "moreClassesOne": "ほか {{count}} コマ",
-    "moreClassesOther": "ほか {{count}} コマ",
     "months": [
       "1月",
       "2月",
@@ -1378,50 +1305,24 @@
       "土曜日",
       "日曜日"
     ],
-    "weekSideLabel": "第 {{week}} 週 · 全 {{total}} 週",
-    "greetingMorning": "おはようございます",
-    "greetingNoon": "こんにちは",
-    "greetingAfternoon": "こんにちは",
-    "greetingEvening": "こんばんは",
-    "greetingWithName": "{{greeting}}、{{name}}さん。",
-    "greetingNoName": "{{greeting}}。",
-    "greetingClassesZero": "本日の授業はありません。",
-    "greetingClassesOne": "本日は {{count}} コマの授業があります。",
-    "greetingClassesOther": "本日は {{count}} コマの授業があります。",
     "openWeek": "週間時間割",
     "todayUnavailable": "時間割を取得できません",
-    "todoTitle": "未対応事項",
-    "todoCountOne": "{{count}} 件",
-    "todoCount": "{{count}} 件",
     "todoDelivery": "未完了の宅配代行",
-    "todoDeliveryMeta": "{{count}} 件進行中",
-    "todoTagDelivery": "宅配代行",
     "todoInteraction": "未読のインタラクション通知",
-    "todoUnread": "{{count}} 件未読",
-    "todoTagMessage": "メッセージ",
     "todoService": "未読のサービス通知",
     "todoAnnouncements": "未読のお知らせ",
-    "todoTagNotice": "お知らせ",
-    "todoOpen": "対応する",
-    "entriesTitle": "よく使うサービス",
-    "entriesCountOne": "{{count}} 件",
-    "entriesCount": "{{count}} 件",
+    "entriesTitle": "キャンパス機能",
     "entriesEmpty": "一致する入口はありません",
-    "sectionService": "キャンパスサービス",
-    "sectionLife": "キャンパスライフ",
     "nextClassUpcoming": "次の授業",
     "nextClassWithTime": "次の授業 · {{start}}",
     "allClassesEnded": "本日の授業はすべて終了しました",
     "categoryStudy": "学業",
     "categoryLifeService": "生活サービス",
     "categorySocial": "キャンパス交流",
-    "entriesEmptyHint": "別のキーワードで探すか、検索条件をクリアしてください。",
-    "clearSearchBtn": "検索条件をクリア",
-    "moreSection": "その他"
+    "noticesMore": "すべて見る"
   },
   "pePage": {
     "navTitle": "体力測定",
-    "eyebrow": "学校体力測定システム",
     "title": "体力測定結果",
     "lead": "体力測定の結果は学校の体力測定システムから提供されており、WeChat で開く必要があります。",
     "hint": "リンクをコピーして、WeChat の任意のチャットに貼り付けて開いてください。",

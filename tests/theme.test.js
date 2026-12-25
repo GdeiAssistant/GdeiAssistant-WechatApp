@@ -106,7 +106,7 @@ test('theme defaults to light mode with the single Lingnan palette and paper chr
   t.after(env.restore)
 
   assert.equal(env.themeUtil.getThemeClass(), 'theme-light')
-  assert.equal(env.themeUtil.getThemeColor(), '#2F6B4F')
+  assert.equal(env.themeUtil.getThemeColor(), '#1F6B5C')
   assert.equal(typeof env.themeUtil.getThemeAccent, 'undefined')
   assert.equal(typeof env.themeUtil.setThemeAccent, 'undefined')
 
@@ -120,11 +120,11 @@ test('theme defaults to light mode with the single Lingnan palette and paper chr
 
   assert.equal(pageData.themeClass, 'theme-light')
   assert.equal('themeAccent' in pageData, false)
-  assert.equal(pageData.themeColor, '#2F6B4F')
+  assert.equal(pageData.themeColor, '#1F6B5C')
   assert.equal(pageData.isDarkTheme, false)
-  assert.equal(env.navCalls[0].backgroundColor, '#FBF4EC')
+  assert.equal(env.navCalls[0].backgroundColor, '#F3F6F5')
   assert.equal(env.navCalls[0].frontColor, '#000000')
-  assert.equal(env.bgCalls[0].backgroundColor, '#FBF4EC')
+  assert.equal(env.bgCalls[0].backgroundColor, '#F3F6F5')
 })
 
 test('light, dark and system modes resolve to the Lingnan primary and background', function (t) {
@@ -139,7 +139,7 @@ test('light, dark and system modes resolve to the Lingnan primary and background
     }
   })
   assert.equal(lightData.themeClass, 'theme-light')
-  assert.equal(lightData.themeColor, '#2F6B4F')
+  assert.equal(lightData.themeColor, '#1F6B5C')
   assert.equal(lightData.isDarkTheme, false)
 
   env.themeUtil.setThemeMode('dark')
@@ -150,11 +150,11 @@ test('light, dark and system modes resolve to the Lingnan primary and background
     }
   })
   assert.equal(darkData.themeClass, 'theme-dark')
-  assert.equal(darkData.themeColor, '#7DBF9E')
+  assert.equal(darkData.themeColor, '#86CDB8')
   assert.equal(darkData.isDarkTheme, true)
-  assert.equal(env.navCalls[env.navCalls.length - 1].backgroundColor, '#15130F')
+  assert.equal(env.navCalls[env.navCalls.length - 1].backgroundColor, '#0E1D28')
   assert.equal(env.navCalls[env.navCalls.length - 1].frontColor, '#ffffff')
-  assert.equal(env.bgCalls[env.bgCalls.length - 1].backgroundColor, '#15130F')
+  assert.equal(env.bgCalls[env.bgCalls.length - 1].backgroundColor, '#0E1D28')
 })
 
 test('a stored legacy accent is cleared and never affects the theme', function (t) {
@@ -172,7 +172,7 @@ test('a stored legacy accent is cleared and never affects the theme', function (
   t.after(env.restore)
 
   assert.equal(env.themeUtil.getThemeClass(), 'theme-light')
-  assert.equal(env.themeUtil.getThemeColor(), '#2F6B4F')
+  assert.equal(env.themeUtil.getThemeColor(), '#1F6B5C')
 
   env.themeUtil.clearLegacyAccent()
   assert.equal('themeAccent' in env.storage, false)
@@ -184,5 +184,5 @@ test('a stored legacy accent is cleared and never affects the theme', function (
 
   assert.equal(env.appInstance.globalData.theme, 'dark')
   assert.equal(pageData.themeClass, 'theme-dark')
-  assert.equal(pageData.themeColor, '#7DBF9E')
+  assert.equal(pageData.themeColor, '#86CDB8')
 })

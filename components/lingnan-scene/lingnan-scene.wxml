@@ -1,0 +1,18 @@
+<view class="scene scene--{{palette}}" aria-hidden="true">
+  <view class="scene_sun"></view>
+  <view class="scene_hills"></view>
+  <image class="scene_rams" src="{{art.rams}}" mode="aspectFit" />
+  <image class="scene_tower" src="{{art.tower}}" mode="aspectFit" />
+  <view class="scene_town">
+    <image class="scene_street" src="{{art.street}}" mode="aspectFit" />
+    <image class="scene_temple" src="{{art.temple}}" mode="aspectFit" />
+  </view>
+  <view class="scene_water">
+    <view class="scene_town scene_town--reflection">
+      <image class="scene_street" src="{{art.street}}" mode="aspectFit" />
+      <image class="scene_temple" src="{{art.temple}}" mode="aspectFit" />
+    </view>
+    <view class="scene_ripples"></view>
+    <view class="scene_fade"></view>
+  </view>
+</view>

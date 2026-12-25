@@ -1,9 +1,39 @@
-.grade_year_seg {
-  margin-bottom: 16rpx;
+.grade_terms {
+  display: flex;
+  gap: 36rpx;
+  margin: 20rpx 0 28rpx;
 }
 
-.grade_term_seg {
-  margin-bottom: 28rpx;
+.grade_term {
+  padding: 10rpx 0;
+  color: var(--color-text-secondary);
+  font-size: calc(28rpx * var(--font-scale, 1));
+  line-height: 1.5;
+}
+
+.grade_term--active {
+  color: var(--color-primary-ink);
+  font-weight: 700;
+}
+
+.grade_gpa {
+  display: flex;
+  align-items: baseline;
+  gap: 24rpx;
+}
+
+.grade_gpa_value {
+  color: var(--color-text-primary);
+  font-family: var(--font-serif);
+  font-size: calc(112rpx * var(--font-scale, 1));
+  font-weight: 900;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.grade_gpa_label {
+  color: var(--color-text-secondary);
+  font-size: calc(28rpx * var(--font-scale, 1));
 }
 
 .grade_row {
@@ -35,15 +65,5 @@
   text-align: right;
   color: var(--color-text-primary);
   font-size: calc(34rpx * var(--font-scale, 1));
-  font-weight: 600;
   line-height: 1.3;
-}
-
-.grade_empty {
-  padding: 40rpx 0;
-}
-
-.grade_empty_text {
-  color: var(--color-text-secondary);
-  font-size: calc(26rpx * var(--font-scale, 1));
 }

@@ -33,8 +33,7 @@ Page({
   refreshI18n: function () {
     this.setData({
       t: {
-        navTitle: i18n.t('social.conversations.navTitle'),
-        eyebrow: i18n.t('social.conversations.eyebrow'),
+        navTitle: i18n.t('tabBar.messages'),
         openInbox: i18n.t('social.conversations.openInbox'),
         inboxDesc: i18n.t('social.conversations.inboxDesc'),
         empty: i18n.t('social.conversations.empty'),
@@ -102,7 +101,7 @@ Page({
   normalizeConversation: function (item) {
     return Object.assign({}, item, {
       previewText: socialUtils.messagePreviewText(item.lastMessage),
-      updatedAtText: item.updatedAt || '',
+      updatedAtText: socialUtils.formatListTime(item.updatedAt),
       peer: Object.assign({}, item.peer || {}, {
         displayAvatar: (item.peer && item.peer.displayAvatar) || socialUtils.PLACEHOLDER_AVATAR
       })

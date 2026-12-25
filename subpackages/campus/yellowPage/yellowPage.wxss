@@ -71,7 +71,7 @@
 
 .yp_action {
   padding: 8rpx 22rpx;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-control);
   background-color: var(--color-surface);
   color: var(--color-text-primary);
   font-size: calc(24rpx * var(--font-scale, 1));

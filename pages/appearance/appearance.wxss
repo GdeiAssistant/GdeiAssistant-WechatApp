@@ -17,7 +17,7 @@
   align-items: center;
   gap: 12rpx;
   padding: 20rpx 12rpx;
-  border-radius: 24rpx;
+  border-radius: var(--radius-control);
   border: 2rpx solid var(--color-border);
   background-color: transparent;
   color: var(--color-text-primary);
@@ -38,15 +38,15 @@
 }
 
 .appearance_v4_swatch--system {
-  background: linear-gradient(135deg, #FBF4EC 50%, #15130F 50%);
+  background: linear-gradient(135deg, #F3F6F5 50%, #0E1D28 50%);
 }
 
 .appearance_v4_swatch--light {
-  background-color: #FBF4EC;
+  background-color: #F3F6F5;
 }
 
 .appearance_v4_swatch--dark {
-  background-color: #15130F;
+  background-color: #0E1D28;
 }
 
 .appearance_v4_theme_label {
@@ -71,7 +71,7 @@
   display: block;
   margin-top: 20rpx;
   padding: 22rpx 26rpx;
-  border-radius: 20rpx;
+  border-radius: var(--radius-control);
   background-color: var(--color-surface);
   color: var(--color-text-primary);
   line-height: 1.5;

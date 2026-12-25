@@ -27,8 +27,6 @@ function setup(wxRequestImpl) {
     removeStorageSync: function (key) {
       delete storage[key]
     },
-    showNavigationBarLoading: function () {},
-    hideNavigationBarLoading: function () {},
     showLoading: function () {},
     hideLoading: function () {},
     showModal: function () {},

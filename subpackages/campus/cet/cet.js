@@ -13,7 +13,6 @@ Page({
     this.setData({
       t: {
         navTitle: i18n.t('cetPage.navTitle'),
-        queryInfo: i18n.t('cetPage.queryInfo'),
         ticketNumber: i18n.t('cetPage.ticketNumber'),
         ticketPlaceholder: i18n.t('cetPage.ticketPlaceholder'),
         name: i18n.t('cetPage.name'),
