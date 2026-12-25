@@ -16,8 +16,8 @@ var navBar = require('../../utils/nav-bar.js')
 
 var CHECKLIST_TARGETS = {
   delivery: '/pages/communityCenter/communityCenter?module=delivery',
-  interaction: '/pages/inbox/inbox',
-  service: '/pages/inbox/inbox',
+  interaction: '/pages/inbox/inbox?tab=interaction',
+  service: '/pages/inbox/inbox?tab=interaction',
   announcement: '/pages/inbox/inbox'
 }
 

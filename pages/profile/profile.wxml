@@ -65,6 +65,18 @@
       </view>
     </surface-card>
 
+    <view class="ds-list profile_v4_settings">
+      <view
+        class="ds-list-row profile_v4_entry_row"
+        hover-class="ds-list-row--active"
+        bindtap="openSettings"
+        role="button"
+      >
+        <text class="profile_v4_entry_title">{{t.settingsTitle}}</text>
+        <text class="v4-chevron" aria-hidden="true">›</text>
+      </view>
+    </view>
+
     <section-title title="{{t.accountInfo}}" />
     <view class="ds-list">
       <view class="ds-list-row profile_v4_info_row" hover-class="ds-list-row--active" bindtap="openNicknameEditor">
@@ -157,45 +169,6 @@
           disabled="{{savingField === 'introduction'}}"
         >{{savingField === 'introduction' ? t.savingIntroduction : t.saveIntroduction}}</button>
       </view>
-    </view>
-
-    <section-title title="{{t.accountSection}}" />
-    <view class="ds-list">
-      <view
-        wx:if="{{socialMe}}"
-        class="ds-list-row profile_v4_entry_row"
-        hover-class="ds-list-row--active"
-        data-target="messages"
-        bindtap="openSocialEntry"
-      >
-        <text class="profile_v4_entry_title">{{t.directMessages}}</text>
-        <text class="v4-chevron" aria-hidden="true">›</text>
-      </view>
-      <view
-        class="ds-list-row profile_v4_entry_row"
-        hover-class="ds-list-row--active"
-        bindtap="openAppearance"
-      >
-        <text class="profile_v4_entry_title">{{t.appearanceTitle}}</text>
-        <text class="v4-chevron" aria-hidden="true">›</text>
-      </view>
-      <view
-        class="ds-list-row profile_v4_entry_row"
-        hover-class="ds-list-row--active"
-        bindtap="openSettings"
-      >
-        <text class="profile_v4_entry_title">{{t.settingsTitle}}</text>
-        <text class="v4-chevron" aria-hidden="true">›</text>
-      </view>
-    </view>
-
-    <view class="profile_v4_logout_wrap">
-      <view
-        class="v4-btn-ghost v4-btn-ghost--kapok profile_v4_logout_btn"
-        hover-class="v4-btn-ghost--kapok-active"
-        bindtap="handleLogout"
-        role="button"
-      >{{t.logoutTitle}}</view>
     </view>
   </block>
   <privacy-popup />

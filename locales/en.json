@@ -197,8 +197,7 @@
     "editNicknameTitle": "Edit Nickname",
     "editNicknamePlaceholder": "Enter new nickname",
     "facultyInvalid": "Invalid faculty option, please refresh and try again",
-    "shareTitle": "Profile",
-    "accountSection": "Account"
+    "shareTitle": "Profile"
   },
   "upload": {
     "readLocalFileFailed": "Failed to read the local file",
@@ -311,9 +310,8 @@
     "statusFree": "Free"
   },
   "inboxPage": {
-    "navTitle": "Inbox",
+    "navTitle": "Notifications",
     "tabAnnouncement": "Announcements",
-    "tabDirect": "DMs",
     "tabInteraction": "Activity",
     "loadingAnnouncement": "Loading announcements",
     "noMoreAnnouncement": "No more announcements",
@@ -323,11 +321,8 @@
     "loadingInteraction": "Loading messages",
     "noMoreInteraction": "No more messages",
     "noInteraction": "No messages",
-    "loadingDirect": "Loading direct messages",
-    "noDirect": "No direct messages",
-    "openAllDirect": "All DMs",
     "navigationUnsupported": "This message does not support navigation",
-    "shareTitle": "Inbox",
+    "shareTitle": "Notifications",
     "read": "Read",
     "unread": "Unread",
     "newInteractionMessage": "You have a new message",
@@ -421,9 +416,9 @@
       "title": "My Loans",
       "desc": "View loan records and renew books"
     },
-    "data": {
-      "title": "Campus Data",
-      "desc": "Electricity and directory info"
+    "electricity": {
+      "title": "Electricity",
+      "desc": "Look up dorm electricity usage and bills by year"
     },
     "yellowPage": {
       "title": "Yellow Pages",
@@ -537,14 +532,6 @@
     "fourthScore": "Subject 4",
     "reQuery": "Query Again",
     "shareTitle": "Postgrad Exam"
-  },
-  "dataPage": {
-    "navTitle": "Data Query",
-    "electricityQuery": "Electricity Bill",
-    "yellowPageQuery": "Yellow Pages",
-    "shareTitle": "Data Query",
-    "electricityDesc": "Look up dorm electricity usage and bills by year",
-    "yellowPageDesc": "Browse and search campus office numbers and locations"
   },
   "cardLostPage": {
     "navTitle": "Report Lost Card",
@@ -1212,7 +1199,7 @@
       "empty": "No conversations yet",
       "noMessage": "No messages",
       "imageMessage": "[Image]",
-      "openInbox": "Inbox",
+      "openInbox": "Notifications",
       "inboxDesc": "Announcements and activity notices"
     },
     "chat": {
@@ -1253,7 +1240,6 @@
     },
     "entry": {
       "searchUsers": "Search users",
-      "directMessages": "Direct messages",
       "privacy": "Message settings",
       "blocks": "Blocked",
       "authorProfile": "View profile"

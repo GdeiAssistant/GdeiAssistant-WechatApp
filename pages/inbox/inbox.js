@@ -14,7 +14,6 @@ const PAGE_SIZE = 10
 function getInboxTabs() {
   return [
     { key: 'announcement', label: i18n.t('inboxPage.tabAnnouncement') },
-    { key: 'direct', label: i18n.t('inboxPage.tabDirect') },
     { key: 'interaction', label: i18n.t('inboxPage.tabInteraction') }
   ]
 }
@@ -170,18 +169,12 @@ Page({
     interactionFinished: false,
     interactionUnreadCount: 0,
     interactionLoaded: false,
-    directList: [],
-    directLoading: false,
-    directFailed: false,
-    directError: '',
-    directLoaded: false,
     directUnreadCount: 0,
     errorMessage: null
   },
 
   _announcementSeq: 0,
   _interactionSeq: 0,
-  _directSeq: 0,
   _interactionMetaSeq: 0,
   _directMetaSeq: 0,
 
@@ -217,65 +210,6 @@ Page({
         }
         pageUtils.showTopTips(this, error.message)
       })
-  },
-
-  loadDirectList: function () {
-    const seq = (this._directSeq || 0) + 1
-    this._directSeq = seq
-    this.setData({ directLoading: true })
-    return socialApi
-      .getConversations({ limit: 20 })
-      .then((result) => {
-        if (seq !== this._directSeq) {
-          return
-        }
-        if (!result || !result.success) {
-          throw new Error((result && result.message) || i18n.t('common.loadFailed'))
-        }
-        const page = socialUtils.normalizePage(result.data)
-        const directList = page.items.map(function (item) {
-          return Object.assign({}, item, {
-            previewText: socialUtils.messagePreviewText(item.lastMessage),
-            updatedAtText: socialUtils.formatListTime(item.updatedAt)
-          })
-        })
-        this.setData({
-          directList: directList,
-          directLoading: false,
-          directFailed: false,
-          directError: '',
-          directLoaded: true
-        })
-      })
-      .catch((error) => {
-        if (seq !== this._directSeq) {
-          return
-        }
-        const message = (error && error.message) || i18n.t('common.loadFailed')
-        this.setData({
-          directLoading: false,
-          directFailed: true,
-          directError: message
-        })
-        pageUtils.showTopTips(this, message)
-        return Promise.reject(error)
-      })
-  },
-
-  retryDirect: function () {
-    return this.loadDirectList().catch(function () {})
-  },
-
-  openDirectConversation: function (event) {
-    socialUtils.openChat(event.currentTarget.dataset.id, event.currentTarget.dataset.peer)
-  },
-
-  openConversationList: function () {
-    wx.switchTab({ url: '/pages/conversationList/conversationList' })
-  },
-
-  openUserSearch: function () {
-    wx.navigateTo({ url: '/subpackages/social/userSearch/userSearch' })
   },
 
   loadAnnouncementList: function (pageNumber, reset) {
@@ -447,10 +381,6 @@ Page({
           // Keep interactionLoaded false so next tab switch retries
         })
     }
-
-    if (nextTab === 'direct' && !this.data.directLoaded) {
-      this.loadDirectList().catch(function () {})
-    }
   },
 
   openAnnouncementDetail: function (event) {
@@ -563,7 +493,11 @@ Page({
     return Promise.all([this.loadInteractionMeta(), this.loadInteractionList(1, true)])
   },
 
-  onLoad: function () {
+  onLoad: function (options) {
+    // Home opens the tab that its count belongs to.
+    if (options && options.tab === 'interaction') {
+      this.switchTab({ currentTarget: { dataset: { key: 'interaction' } } })
+    }
     this.loadAnnouncementList(1, true)
     this.loadInteractionMeta()
     this.loadDirectMeta()
@@ -575,9 +509,6 @@ Page({
     socialRealtime.ensureConnected()
     this.loadDirectMeta()
     this.loadInteractionMeta()
-    if (this.data.activeTab === 'direct') {
-      this.loadDirectList().catch(function () {})
-    }
   },
 
   onPullDownRefresh: function () {
@@ -585,10 +516,6 @@ Page({
     var refreshTask
     if (this.data.activeTab === 'announcement') {
       refreshTask = this.loadAnnouncementList(1, true)
-    } else if (this.data.activeTab === 'direct') {
-      refreshTask = Promise.all([this.loadDirectMeta(), this.loadDirectList()]).catch(
-        function () {}
-      )
     } else {
       refreshTask = this.refreshInteraction()
         .then(function () {
@@ -609,10 +536,6 @@ Page({
       if (!this.data.announcementFinished && !this.data.announcementLoading) {
         this.loadAnnouncementList(this.data.announcementCurrentPage + 1, false)
       }
-      return
-    }
-
-    if (this.data.activeTab === 'direct') {
       return
     }
 
@@ -647,10 +570,6 @@ Page({
         noInteraction: i18n.t('inboxPage.noInteraction'),
         navigationUnsupported: i18n.t('inboxPage.navigationUnsupported'),
         shareTitle: i18n.t('inboxPage.shareTitle'),
-        loadingDirect: i18n.t('inboxPage.loadingDirect'),
-        noDirect: i18n.t('inboxPage.noDirect'),
-        openAllDirect: i18n.t('inboxPage.openAllDirect'),
-        searchUsers: i18n.t('social.entry.searchUsers'),
         retry: i18n.t('common.retry'),
         loadFailed: i18n.t('common.loadFailed')
       },

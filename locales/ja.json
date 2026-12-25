@@ -197,8 +197,7 @@
     "editNicknameTitle": "ニックネームを変更",
     "editNicknamePlaceholder": "新しいニックネームを入力",
     "facultyInvalid": "学部オプションが無効です。更新してからやり直してください",
-    "shareTitle": "マイページ",
-    "accountSection": "アカウント"
+    "shareTitle": "マイページ"
   },
   "upload": {
     "readLocalFileFailed": "ローカルファイルの読み込みに失敗しました",
@@ -311,10 +310,9 @@
     "statusFree": "空き"
   },
   "inboxPage": {
-    "navTitle": "受信箱",
+    "navTitle": "通知",
     "tabAnnouncement": "お知らせ",
-    "tabDirect": "DM",
-    "tabInteraction": "メッセージ",
+    "tabInteraction": "交流",
     "loadingAnnouncement": "お知らせを読み込み中",
     "noMoreAnnouncement": "これ以上お知らせはありません",
     "noAnnouncement": "お知らせはありません",
@@ -323,11 +321,8 @@
     "loadingInteraction": "メッセージを読み込み中",
     "noMoreInteraction": "これ以上メッセージはありません",
     "noInteraction": "メッセージはありません",
-    "loadingDirect": "DM を読み込み中",
-    "noDirect": "DM はありません",
-    "openAllDirect": "すべての DM",
     "navigationUnsupported": "このメッセージはジャンプに対応していません",
-    "shareTitle": "受信通知",
+    "shareTitle": "通知",
     "read": "既読",
     "unread": "未読",
     "newInteractionMessage": "新しいメッセージがあります",
@@ -421,9 +416,9 @@
       "title": "マイ貸出",
       "desc": "貸出記録の確認と更新"
     },
-    "data": {
-      "title": "キャンパスデータ",
-      "desc": "電気料金・電話帳情報の照会"
+    "electricity": {
+      "title": "電気料金",
+      "desc": "年度と学籍番号で寮の電気料金を照会"
     },
     "yellowPage": {
       "title": "電話帳",
@@ -537,14 +532,6 @@
     "fourthScore": "科目4",
     "reQuery": "再検索",
     "shareTitle": "大学院入試照会"
-  },
-  "dataPage": {
-    "navTitle": "データ照会",
-    "electricityQuery": "電気料金照会",
-    "yellowPageQuery": "電話帳検索",
-    "shareTitle": "データ照会",
-    "electricityDesc": "年度と学籍番号で寮の電気料金を照会",
-    "yellowPageDesc": "分類別に学内の連絡先と場所を検索"
   },
   "cardLostPage": {
     "navTitle": "紛失届",
@@ -1212,7 +1199,7 @@
       "empty": "会話はまだありません",
       "noMessage": "メッセージなし",
       "imageMessage": "[画像]",
-      "openInbox": "受信箱",
+      "openInbox": "通知",
       "inboxDesc": "お知らせと交流通知"
     },
     "chat": {
@@ -1253,7 +1240,6 @@
     },
     "entry": {
       "searchUsers": "ユーザー検索",
-      "directMessages": "メッセージ",
       "privacy": "メッセージ設定",
       "blocks": "ブロック",
       "authorProfile": "プロフィールを見る"

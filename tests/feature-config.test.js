@@ -106,3 +106,13 @@ test('setFeatureVisible ignores unknown feature ids', function () {
 
   assert.deepEqual(after, before)
 })
+
+test('hiding the old campus data entry keeps electricity hidden', function () {
+  const read = function (saved) {
+    const { featureConfig } = loadFeatureConfig({ [STORAGE_KEYS.featureVisibility]: saved })
+    return featureConfig.getFeatureVisibility().electricity
+  }
+  assert.equal(read({ data: false }), false)
+  assert.equal(read({ data: false, electricity: true }), true)
+  assert.equal(read({ data: true }), true)
+})
