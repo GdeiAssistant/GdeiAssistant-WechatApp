@@ -1,19 +1,14 @@
 <view class="v4-page settings_v4_page {{themeClass}}" style="{{fontStyle}}">
-  <view class="v4-alert" wx:if="{{errorMessage && !campusCredentialFailed}}">{{errorMessage}}</view>
+  <page-bar landmark="frangipani" title="{{t.navTitle}}" />
 
-  <view class="v4-plaque">
-    <view class="v4-plaque-main">
-      <text class="v4-plaque-eyebrow">{{t.eyebrow}}</text>
-      <text class="v4-plaque-title">{{t.navTitle}}</text>
-    </view>
-  </view>
+  <view class="v4-alert" wx:if="{{errorMessage && !campusCredentialFailed}}">{{errorMessage}}</view>
 
   <block wx:if="{{canUseDemoMode}}">
     <section-title title="{{t.dataSourceTitle}}" />
     <view class="ds-list">
       <view class="ds-list-row settings_v4_row">
         <text class="settings_v4_label">{{t.useMockData}}</text>
-        <switch checked="{{useMockData}}" color="{{themeColor || '#2F6B4F'}}" bindchange="handleDataSourceChange" />
+        <switch checked="{{useMockData}}" color="{{themeColor || '#1F6B5C'}}" bindchange="handleDataSourceChange" />
       </view>
       <view class="v4-kv-row">
         <text class="v4-kv-label">{{t.currentMode}}</text>
@@ -54,21 +49,6 @@
     >{{t.retry}}</view>
   </view>
 
-  <view class="ds-card credential_summary">
-    <view class="credential_summary_item {{campusCredential.hasActiveConsent ? 'is_active' : ''}}">
-      <text class="credential_summary_label">{{t.campusCredentialAuthStatus}}</text>
-      <text class="credential_summary_value">{{campusCredential.hasActiveConsent ? t.campusCredentialAuthorized : t.campusCredentialUnauthorized}}</text>
-    </view>
-    <view class="credential_summary_item {{campusCredential.hasSavedCredential ? 'is_active' : ''}}">
-      <text class="credential_summary_label">{{t.campusCredentialSaved}}</text>
-      <text class="credential_summary_value">{{campusCredential.hasSavedCredential ? t.campusCredentialYes : t.campusCredentialNo}}</text>
-    </view>
-    <view class="credential_summary_item {{campusCredential.quickAuthEnabled ? 'is_active' : ''}}">
-      <text class="credential_summary_label">{{t.campusCredentialQuickAuth}}</text>
-      <text class="credential_summary_value">{{campusCredential.quickAuthEnabled ? t.campusCredentialYes : t.campusCredentialNo}}</text>
-    </view>
-  </view>
-
   <view class="ds-list">
     <view class="ds-list-row settings_v4_row">
       <view class="settings_v4_row_body">
@@ -78,9 +58,17 @@
       <switch
         checked="{{campusCredential.quickAuthEnabled}}"
         disabled="{{!campusCredential.hasSession || campusCredentialLoading || campusCredentialActionLoading || (!campusCredential.quickAuthEnabled && (!campusCredential.hasActiveConsent || !campusCredential.hasSavedCredential))}}"
-        color="{{themeColor || '#2F6B4F'}}"
+        color="{{themeColor || '#1F6B5C'}}"
         bindchange="handleQuickAuthSwitch"
       />
+    </view>
+    <view class="v4-kv-row">
+      <text class="v4-kv-label">{{t.campusCredentialAuthStatus}}</text>
+      <text class="v4-kv-value">{{campusCredential.hasActiveConsent ? t.campusCredentialAuthorized : t.campusCredentialUnauthorized}}</text>
+    </view>
+    <view class="v4-kv-row">
+      <text class="v4-kv-label">{{t.campusCredentialSaved}}</text>
+      <text class="v4-kv-value">{{campusCredential.hasSavedCredential ? t.campusCredentialYes : t.campusCredentialNo}}</text>
     </view>
     <view class="v4-kv-row">
       <text class="v4-kv-label">{{t.campusCredentialConsentedAt}}</text>
@@ -124,7 +112,7 @@
     <view class="ds-list">
       <view wx:for="{{section.features}}" wx:key="id" wx:for-item="feature" class="ds-list-row settings_v4_row">
         <text class="settings_v4_label">{{feature.title}}</text>
-        <switch checked="{{feature.visible}}" color="{{themeColor || '#2F6B4F'}}" data-feature-id="{{feature.id}}" bindchange="handleFeatureSwitch" />
+        <switch checked="{{feature.visible}}" color="{{themeColor || '#1F6B5C'}}" data-feature-id="{{feature.id}}" bindchange="handleFeatureSwitch" />
       </view>
     </view>
   </block>

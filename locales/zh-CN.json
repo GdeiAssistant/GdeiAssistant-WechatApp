@@ -16,8 +16,6 @@
     "delete": "删除",
     "back": "返回",
     "more": "更多",
-    "noData": "暂无数据",
-    "networkError": "网络异常，请稍后再试",
     "networkTimeout": "网络连接超时，请重试",
     "loadFailed": "加载失败",
     "serviceUnavailable": "服务暂不可用，请稍后再试",
@@ -33,7 +31,7 @@
     "button": "登录",
     "loading": "登录中……",
     "appName": "广东二师助手",
-    "subtitle": "校园服务 · 课表 · 成绩 · 生活",
+    "subtitle": "课表、成绩、校园卡，都在这里。",
     "accountLabel": "账号",
     "showPassword": "显示密码",
     "hidePassword": "隐藏密码",
@@ -44,7 +42,6 @@
     "passwordEmpty": "密码不能为空",
     "loginFailed": "登录失败",
     "defaultError": "账号或密码错误",
-    "debugSettings": "数据源设置",
     "useMockData": "使用演示数据",
     "moreSettings": "更多功能设置",
     "campusCredentialConsentText": "我已阅读并单独同意平台在必要范围内处理我的校园账号凭证，用于校园身份认证、快速认证、校园数据查询及与学校系统的必要会话同步。我知悉可在设置中撤回授权、删除已保存凭证或关闭快速认证；关闭或删除后，部分校园查询功能可能需要重新登录或重新授权。",
@@ -76,50 +73,31 @@
     "weekRange": "第{{min}}周至第{{max}}周",
     "sectionUnit": "节",
     "room": "教室",
-    "weekRulerLabel": "第 {{week}} 周，共 {{total}} 周",
-    "firstClassToday": "今天第一节",
     "noClassesToday": "今天没有课",
     "allWeeks": "全部周次",
     "weekUnknown": "当前教学周未知",
     "noClassesAllWeeks": "这一天没有课程安排",
     "retry": "重试",
-    "unavailable": "课表暂时无法获取",
-    "today": "今天"
+    "unavailable": "课表暂时无法获取"
   },
   "index": {
     "navTitle": "广东二师助手",
     "appName": "广东二师助手",
-    "viewProfile": "查看个人资料",
-    "defaultNickname": "广东二师助手用户",
-    "settingsSection": "功能设置",
     "logoutTitle": "退出账号",
     "logoutContent": "你确定要退出当前账号吗？",
-    "unreadFailed": "获取未读消息失败",
-    "campusTagline": "广东第二师范学院 · 校园服务通",
-    "campusCardTitle": "校园一卡通 · Campus Pass",
-    "cardBalanceLabel": "当前余额 (元)",
-    "cardStatusNormal": "卡状态正常",
-    "cardStatusAbnormal": "卡状态异常",
-    "cardDetailBtn": "校园卡详情",
+    "cardBalanceLabel": "校园卡余额",
     "weekBadge": "第 {{week}} 周",
-    "todayAgendaTitle": "今日课表",
     "todayClassCount": "{{count}} 节课程",
-    "noAgendaToday": "今日暂无排课，可前往自习或查看周课表",
-    "viewFullSchedule": "整周课表",
-    "noticeLabel": "公告",
-    "inboxLabel": "消息",
-    "footerNote": "广东第二师范学院 · 岭南书院校园助手",
+    "noAgendaToday": "今天没有课",
+    "footerNote": "广东第二师范学院 · 校园助手",
     "headlineWithRoom": "今天 {{count}} 节课，第一节在{{room}}",
     "headlineOneWithRoom": "今天 {{count}} 节课，第一节在{{room}}",
     "headlineNoRoom": "今天 {{count}} 节课",
     "headlineOneNoRoom": "今天 {{count}} 节课",
     "headlineNoClasses": "今天没有课",
-    "firstClassToday": "今天第一节",
     "weekRulerLabel": "第 {{week}} 周，共 {{total}} 周",
-    "todayDateFormat": "{{month}} 月 {{day}} 日 · {{weekday}}",
-    "scheduleUnavailable": "课表暂时无法获取",
-    "retry": "重试",
-    "sectionUnit": "节"
+    "todayDateFormat": "{{month}}月{{day}}日",
+    "retry": "重试"
   },
   "grade": {
     "navTitle": "成绩查询",
@@ -147,7 +125,7 @@
     "feedback": "帮助与反馈"
   },
   "info": {
-    "navTitle": "新闻",
+    "navTitle": "校园新闻",
     "news": "新闻",
     "announcement": "系统公告",
     "interaction": "互动消息",
@@ -175,8 +153,7 @@
         "type": 4,
         "label": "学术动态"
       }
-    ],
-    "eyebrow": "要闻 · 通知 · 动态"
+    ]
   },
   "profilePage": {
     "navTitle": "个人中心",
@@ -232,27 +209,20 @@
   "cardPage": {
     "navTitle": "校园卡",
     "transactionHistory": "消费记录",
-    "transactionHistoryDesc": "查看校园卡消费流水",
     "reportLost": "校园卡挂失",
-    "reportLostDesc": "卡片异常时可在这里立即挂失",
     "basicInfo": "基本信息",
     "name": "姓名",
     "studentId": "学号",
     "cardNumber": "卡号",
-    "balanceInfo": "余额信息",
     "balance": "余额",
     "interimBalance": "过渡余额",
-    "statusInfo": "状态信息",
     "freezeStatus": "冻结状态",
     "lostStatus": "挂失状态",
     "queryFailed": "查询失败",
-    "shareTitle": "校园卡",
-    "eyebrow": "余额 · 消费 · 挂失",
-    "actionsTitle": "常用操作"
+    "shareTitle": "校园卡"
   },
   "cetPage": {
     "navTitle": "四六级查询",
-    "queryInfo": "查询信息",
     "ticketNumber": "考号",
     "ticketPlaceholder": "请输入 15 位准考证号",
     "name": "姓名",
@@ -315,12 +285,10 @@
     "featureDisplayTitle": "首页模块展示设置",
     "switchSuccess": "切换成功",
     "switchSuccessContent": "数据源已切换，请重新登录后继续使用。",
-    "eyebrow": "偏好 · 账号 · 隐私",
     "preferencesSection": "偏好"
   },
   "sparePage": {
     "navTitle": "空教室查询",
-    "queryConditions": "查询条件",
     "campus": "校区",
     "roomType": "课室类型",
     "weekDay": "星期",
@@ -333,8 +301,6 @@
     "queryResult": "查询结果",
     "noResult": "没有符合条件的空课室",
     "roomNumber": "课室编号",
-    "roomTypeLabel": "课室类型",
-    "campusLabel": "校区",
     "sectionLabel": "节次",
     "classCapacity": "上课容量",
     "examCapacity": "考试容量",
@@ -381,8 +347,7 @@
     "actionSent": "我发出的",
     "actionReceived": "我收到的",
     "actionPosts": "我的发布",
-    "actionNew": "新动态",
-    "eyebrow": "通知 · 互动 · 私信"
+    "actionNew": "新动态"
   },
   "appearance": {
     "title": "界面和外观",
@@ -402,8 +367,7 @@
     },
     "language": {
       "label": "语言"
-    },
-    "eyebrow": "主题 · 字号 · 语言"
+    }
   },
   "mock": {
     "credentialsHint": "Mock 账号：{{username}} / {{password}}"
@@ -466,8 +430,8 @@
       "desc": "查询校内办公电话与地点"
     },
     "news": {
-      "title": "信息中心",
-      "desc": "查看校园新闻、系统公告与互动消息"
+      "title": "校园新闻",
+      "desc": "查看学校要闻、通知公告和学术动态"
     },
     "marketplace": {
       "title": "二手交易",
@@ -502,26 +466,9 @@
       "desc": "查看与分享校园摄影"
     },
     "sections": {
-      "campus": "校园服务",
-      "information": "信息中心",
-      "community": "校园社区",
       "study": "学业",
       "life": "生活服务",
       "social": "校园社交"
-    },
-    "actions": {
-      "appearance": {
-        "title": "界面和外观",
-        "desc": "主题、字体大小、语言"
-      },
-      "settings": {
-        "title": "功能设置",
-        "desc": "管理首页模块"
-      },
-      "logout": {
-        "title": "退出账号",
-        "desc": "退出当前账号"
-      }
     },
     "pe": {
       "title": "体测成绩",
@@ -571,7 +518,6 @@
   },
   "graduateExamPage": {
     "navTitle": "考研查询",
-    "queryInfo": "查询信息",
     "nameLabel": "姓名",
     "namePlaceholder": "请输入姓名",
     "examNumberLabel": "考号",
@@ -594,7 +540,6 @@
   },
   "dataPage": {
     "navTitle": "数据查询",
-    "selectProject": "选择查询项目",
     "electricityQuery": "电费查询",
     "yellowPageQuery": "黄页查询",
     "shareTitle": "数据查询",
@@ -610,12 +555,10 @@
     "warning": "注意：挂失后需要到办卡处进行补办校园卡",
     "successTitle": "挂失成功",
     "successContent": "请尽快前往办卡处进行校园卡补办",
-    "shareTitle": "校园卡挂失",
-    "eyebrow": "校园卡"
+    "shareTitle": "校园卡挂失"
   },
   "electricityPage": {
     "navTitle": "电费查询",
-    "queryInfo": "查询信息",
     "yearLabel": "年份",
     "nameLabel": "姓名",
     "namePlaceholder": "请输入姓名",
@@ -635,13 +578,11 @@
     "totalBill": "总电费",
     "averageBill": "平均电费",
     "reQuery": "重新查询",
-    "shareTitle": "电费查询",
-    "eyebrow": "宿舍用电"
+    "shareTitle": "电费查询"
   },
   "collectionPage": {
     "navTitle": "图书馆",
     "myLoans": "我的借阅",
-    "myLoansDesc": "查询借阅记录并完成续借",
     "bookNameLabel": "书名",
     "bookNamePlaceholder": "请输入图书信息",
     "bookNameValidation": "请填写要查询的书名",
@@ -657,7 +598,6 @@
   "yellowPagePage": {
     "navTitle": "黄页查询",
     "shareTitle": "黄页查询",
-    "eyebrow": "电话 · 办公地点",
     "searchPlaceholder": "搜索部门、电话或地点",
     "categoryAll": "全部",
     "call": "拨打",
@@ -682,7 +622,6 @@
   },
   "collectionDetailPage": {
     "basicInfo": "基本信息",
-    "bookName": "书名",
     "author": "作者",
     "heading": "题名",
     "responsible": "负责者",
@@ -706,15 +645,12 @@
   },
   "evaluatePage": {
     "navTitle": "一键评教",
-    "autoSubmitTitle": "自动提交",
     "autoSubmitLabel": "直接提交评教信息",
     "submitButton": "提交",
     "successTitle": "一键评教成功",
     "successWithSubmit": "一键评教成功，评教信息已提交",
     "successWithoutSubmit": "一键评教成功，请登录教务系统进行最终确认",
     "shareTitle": "教学评价",
-    "modeDirect": "直接提交",
-    "modeDraft": "保存待确认",
     "modeDirectHint": "开启后将在教务系统自动提交全部待评课程。",
     "modeDraftHint": "关闭时仅保存评教结果，可登录教务系统做最终确认。"
   },
@@ -924,40 +860,40 @@
     },
     "pageTitle": {
       "marketplace": {
-        "center": "个人中心",
+        "center": "我的二手",
         "detail": "商品详情",
         "publish": "发布商品",
         "edit": "编辑商品"
       },
       "lostandfound": {
-        "center": "个人中心",
-        "detail": "详情",
+        "center": "我的启事",
+        "detail": "启事详情",
         "publish": "发布信息",
         "edit": "编辑信息"
       },
       "secret": {
         "center": "我的树洞",
-        "detail": "匿名详情",
+        "detail": "树洞详情",
         "publish": "发布树洞"
       },
       "express": {
-        "center": "我的",
-        "detail": "详情",
+        "center": "我的表白",
+        "detail": "表白详情",
         "publish": "发布表白"
       },
       "topic": {
-        "center": "我的",
+        "center": "我的话题",
         "detail": "话题详情",
         "publish": "发布话题"
       },
       "delivery": {
-        "center": "我的快递",
+        "center": "我的代取",
         "detail": "任务详情",
         "publish": "发布快递代取"
       },
       "dating": {
         "center": "互动中心",
-        "detail": "卖室友",
+        "detail": "室友资料",
         "publish": "发布资料"
       },
       "photograph": {
@@ -1045,7 +981,6 @@
       "detail": "详情",
       "productDetail": "商品详情",
       "lostDetail": "失物详情",
-      "workDetail": "作品详情",
       "lostLocation": "丢失地点",
       "foundLocation": "拾取地点",
       "notFilled": "未填写",
@@ -1054,7 +989,6 @@
       "contactInfo": "联系信息",
       "copy": "复制",
       "call": "拨打",
-      "publisher": "发布者：",
       "secretInteraction": "树洞互动",
       "playVoice": "播放语音",
       "stopVoice": "停止播放语音",
@@ -1064,15 +998,15 @@
       "guessPlaceholder": "输入你猜的名字",
       "guessHint": "已猜 {{guessCount}} 次，猜中 {{correctCount}} 次",
       "taskInfo": "任务信息",
-      "myRole": "我的角色：",
-      "pickupPoint": "取件点：",
-      "deliveryAddr": "送达地址：",
-      "pickupCode": "取件码：",
-      "contactPhone": "联系电话：",
-      "errandFee": "跑腿费：",
+      "myRole": "我的角色",
+      "pickupPoint": "取件点",
+      "deliveryAddr": "送达地址",
+      "pickupCode": "取件码",
+      "contactPhone": "联系电话",
+      "errandFee": "跑腿费",
       "acceptOrder": "立即接单",
       "confirmComplete": "确认完成",
-      "hometown": "家乡：",
+      "hometown": "家乡",
       "contactNotVisible": "对方同意后才会显示联系方式",
       "pickPlaceholder": "说点什么吧，不超过 50 字",
       "sendPick": "发送撩一下",
@@ -1114,7 +1048,9 @@
       "copiedToast": "已复制联系方式",
       "loadFailedTitle": "详情加载失败",
       "noComments": "暂无评论，来说第一句吧",
-      "commentsLoadFailed": "评论加载失败，请重试"
+      "commentsLoadFailed": "评论加载失败，请重试",
+      "contactQQ": "QQ",
+      "contactWechat": "微信"
     },
     "publish": {
       "basicInfo": "基础信息",
@@ -1127,21 +1063,21 @@
       "editHeroSummary": "修改当前已发布内容",
       "productName": "商品名称",
       "productPrice": "商品价格",
-      "productCategory": "商品分类：",
+      "productCategory": "商品分类",
       "tradeLocation": "交易地点",
       "qqNumber": "QQ 号",
       "phoneOptional": "手机号（可选）",
       "productDesc": "商品描述",
-      "infoType": "信息类型：",
-      "itemCategory": "物品分类：",
+      "infoType": "信息类型",
+      "itemCategory": "物品分类",
       "itemName": "物品名称",
       "location": "地点",
       "qqOptional": "QQ（可选）",
       "wechatOptional": "微信（可选）",
       "phoneOptional2": "电话（可选）",
       "itemDesc": "物品描述",
-      "theme": "主题：",
-      "contentType": "内容类型：",
+      "theme": "主题",
+      "contentType": "内容类型",
       "secretPlaceholder": "说点心里话吧",
       "startRecording": "开始录音",
       "stopRecording": "结束录音",
@@ -1150,9 +1086,9 @@
       "stopPreview": "停止试听",
       "yourNickname": "你的昵称",
       "yourRealname": "你的真名（可选）",
-      "yourGender": "你的性别：",
+      "yourGender": "你的性别",
       "targetName": "TA 的名字",
-      "targetGender": "TA 的性别：",
+      "targetGender": "TA 的性别",
       "confessionContent": "表白内容",
       "topicKeyword": "话题关键词",
       "topicContent": "聊聊你的想法",
@@ -1163,13 +1099,13 @@
       "errandFee": "跑腿费",
       "remarksOptional": "备注说明（可选）",
       "nickname": "昵称",
-      "grade": "年级：",
-      "displayArea": "展示区：",
+      "grade": "年级",
+      "displayArea": "展示区",
       "major": "专业",
       "hometown": "家乡",
       "roommateIntro": "介绍一下你想推荐的室友",
       "workTitle": "作品标题",
-      "workType": "作品类型：",
+      "workType": "作品类型",
       "shootingDesc": "拍摄说明（可选）",
       "imageLimit": "最多只能上传 {{max}} 张图片",
       "recordingFailed": "录音失败",
@@ -1273,11 +1209,9 @@
     },
     "conversations": {
       "searchUsers": "搜索用户",
-      "navTitle": "私信",
       "empty": "暂无私信会话",
       "noMessage": "暂无消息",
       "imageMessage": "[图片]",
-      "eyebrow": "通知 · 互动 · 私信",
       "openInbox": "收件箱",
       "inboxDesc": "系统公告与互动消息"
     },
@@ -1346,15 +1280,8 @@
     "searchLabel": "搜索校园入口",
     "searchPlaceholder": "搜索校园入口",
     "searchClear": "清除搜索",
-    "categoryLabel": "入口分类",
-    "categoryAll": "全部",
-    "categoryService": "校园服务",
-    "categoryLife": "校园生活",
     "nextClassTitle": "今日第一节",
     "sectionPrefix": "第 {{range}} 节",
-    "otherClasses": "其余课程",
-    "moreClassesOne": "其余 {{count}} 节课",
-    "moreClassesOther": "其余 {{count}} 节课",
     "months": [
       "一月",
       "二月",
@@ -1378,50 +1305,24 @@
       "星期六",
       "星期日"
     ],
-    "weekSideLabel": "第 {{week}} 周 · 共 {{total}} 周",
-    "greetingMorning": "早上好",
-    "greetingNoon": "中午好",
-    "greetingAfternoon": "下午好",
-    "greetingEvening": "晚上好",
-    "greetingWithName": "{{greeting}}，{{name}}。",
-    "greetingNoName": "{{greeting}}。",
-    "greetingClassesZero": "今日暂无课程。",
-    "greetingClassesOne": "今日有 {{count}} 节课。",
-    "greetingClassesOther": "今日有 {{count}} 节课。",
     "openWeek": "整周课表",
     "todayUnavailable": "课表暂时无法获取",
-    "todoTitle": "待办事项",
-    "todoCountOne": "{{count}} 项",
-    "todoCount": "{{count}} 项",
     "todoDelivery": "待完成的快递代取",
-    "todoDeliveryMeta": "{{count}} 单进行中",
-    "todoTagDelivery": "快递代取",
     "todoInteraction": "未读互动消息",
-    "todoUnread": "{{count}} 条未读",
-    "todoTagMessage": "消息",
     "todoService": "未读服务通知",
     "todoAnnouncements": "未读公告",
-    "todoTagNotice": "公告",
-    "todoOpen": "去处理",
-    "entriesTitle": "常用服务",
-    "entriesCountOne": "{{count}} 项",
-    "entriesCount": "{{count}} 项",
+    "entriesTitle": "校园功能",
     "entriesEmpty": "没有匹配的入口",
-    "sectionService": "校园服务",
-    "sectionLife": "校园生活",
     "nextClassUpcoming": "下一节课",
     "nextClassWithTime": "下一节课 · {{start}}",
     "allClassesEnded": "今日课程已结束",
     "categoryStudy": "学业",
     "categoryLifeService": "生活服务",
     "categorySocial": "校园社交",
-    "entriesEmptyHint": "换个关键词，或清除搜索条件查看全部功能。",
-    "clearSearchBtn": "清除搜索条件",
-    "moreSection": "更多入口"
+    "noticesMore": "查看更多"
   },
   "pePage": {
     "navTitle": "体测成绩",
-    "eyebrow": "学校体测系统",
     "title": "体测成绩",
     "lead": "体测成绩由学校体测系统提供，需要在微信中打开。",
     "hint": "复制链接后，在微信任意聊天中粘贴并点开。",

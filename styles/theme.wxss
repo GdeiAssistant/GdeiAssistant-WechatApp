@@ -51,10 +51,10 @@ page,
   --color-segment-track: var(--c-surface-sunken);
   --color-segment-active: var(--c-surface-elevated);
 
-  --radius-card: 20rpx;
-  --radius-control: 20rpx;
-  --radius-compact: 12rpx;
-  --radius-sheet: 36rpx;
+  --radius-card: 16rpx;
+  --radius-control: 12rpx;
+  --radius-compact: 8rpx;
+  --radius-sheet: 24rpx;
   --radius-full: 999rpx;
   --space-1: 8rpx;
   --space-2: 16rpx;
@@ -80,18 +80,21 @@ page,
 page,
 .theme-light {
   --color-band-chip: rgba(255, 255, 255, 0.14);
-  --color-overlay: rgba(30, 28, 25, 0.48);
-  --shadow-segment: 0 2rpx 6rpx rgba(30, 28, 25, 0.06);
-  --shadow-card: 0 2rpx 6rpx rgba(30, 28, 25, 0.04), 0 8rpx 20rpx rgba(30, 28, 25, 0.04);
-  --shadow-raised: 0 12rpx 32rpx rgba(30, 28, 25, 0.12);
+  --color-overlay: rgba(23, 50, 58, 0.48);
+  --shadow-segment: 0 2rpx 6rpx rgba(23, 50, 58, 0.06);
+  --shadow-raised: 0 12rpx 32rpx rgba(23, 50, 58, 0.14);
+  --icon-filter: none;
+  --art-filter: none;
 }
 
 .theme-dark {
-  --color-band-chip: rgba(125, 191, 158, 0.14);
+  --color-band-chip: rgba(134, 205, 184, 0.14);
   --color-overlay: rgba(0, 0, 0, 0.62);
   --shadow-segment: none;
-  --shadow-card: 0 2rpx 6rpx rgba(0, 0, 0, 0.2), 0 8rpx 20rpx rgba(0, 0, 0, 0.18);
   --shadow-raised: 0 12rpx 32rpx rgba(0, 0, 0, 0.45);
+  /* Local icons and landmarks ship once in their day colours; dark mode retints them. */
+  --icon-filter: brightness(1.9) saturate(0.6);
+  --art-filter: brightness(0.74) saturate(0.86);
 
   /* Contain child margins so the light `page` background never shows above the root. */
   display: flow-root;

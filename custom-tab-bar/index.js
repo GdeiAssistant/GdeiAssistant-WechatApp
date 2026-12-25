@@ -17,13 +17,17 @@ Component({
     messagesUnread: 0,
     messagesBadgeText: '',
     list: [
-      { pagePath: '/pages/index/index', icon: 'home', labelKey: 'home' },
+      { pagePath: '/pages/index/index', icon: '/image/icons/house.svg', labelKey: 'home' },
       {
         pagePath: '/pages/conversationList/conversationList',
-        icon: 'messages',
+        icon: '/image/icons/bell.svg',
         labelKey: 'messages'
       },
-      { pagePath: '/pages/profile/profile', icon: 'profile', labelKey: 'profile' }
+      {
+        pagePath: '/pages/profile/profile',
+        icon: '/image/icons/user-round.svg',
+        labelKey: 'profile'
+      }
     ],
     t: {
       home: '',

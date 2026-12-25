@@ -1,13 +1,12 @@
-<view class="page__bd publish_page {{moduleId === 'delivery' ? 'v4-page delivery-v4' : (moduleId === 'marketplace' || moduleId === 'lostandfound' ? 'v4-page trade-v4' : (moduleId === 'topic' || moduleId === 'express' || moduleId === 'secret' || moduleId === 'dating' || moduleId === 'photograph' ? 'v4-page social-v4' : ''))}} {{themeClass}}" style="{{fontStyle}}">
+<view class="v4-page {{moduleId === 'delivery' ? 'delivery-v4' : (moduleId === 'marketplace' || moduleId === 'lostandfound' ? 'trade-v4' : 'social-v4')}} {{themeClass}}" style="{{fontStyle}}">
+  <page-bar
+    module="{{bar.module}}"
+    title="{{bar.title}}"
+    subtitle="{{isEditMode ? t.editHeroSummary : moduleConfig.summary}}"
+  />
+
   <block wx:if="{{moduleId === 'delivery'}}">
     <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
-
-    <view class="v4-plaque" wx:if="{{moduleConfig}}">
-      <view class="v4-plaque-main">
-        <text class="v4-plaque-eyebrow">{{moduleConfig.summary}}</text>
-        <text class="v4-plaque-title">{{moduleConfig.title}}</text>
-      </view>
-    </view>
 
     <section-title title="{{t.basicInfo}}" />
     <view class="v4-form">
@@ -16,8 +15,7 @@
         <view class="v4-field">
           <input
             class="v4-field-input"
-            placeholder="{{t.pickupLocation}}"
-            placeholder-class="input-placeholder"
+            aria-label="{{t.pickupLocation}}"
             maxlength="100"
             value="{{form.pickupAddress}}"
             data-field="pickupAddress"
@@ -31,8 +29,7 @@
         <view class="v4-field">
           <input
             class="v4-field-input tabular-num"
-            placeholder="{{t.pickupCodeOptional}}"
-            placeholder-class="input-placeholder"
+            aria-label="{{t.pickupCodeOptional}}"
             maxlength="64"
             value="{{form.pickupCode}}"
             data-field="pickupCode"
@@ -46,8 +43,7 @@
         <view class="v4-field">
           <input
             class="v4-field-input"
-            placeholder="{{t.deliveryAddress}}"
-            placeholder-class="input-placeholder"
+            aria-label="{{t.deliveryAddress}}"
             maxlength="50"
             value="{{form.deliveryAddress}}"
             data-field="deliveryAddress"
@@ -61,8 +57,7 @@
         <view class="v4-field">
           <input
             class="v4-field-input tabular-num"
-            placeholder="{{t.contactPhone}}"
-            placeholder-class="input-placeholder"
+            aria-label="{{t.contactPhone}}"
             maxlength="11"
             value="{{form.contactPhone}}"
             data-field="contactPhone"
@@ -76,8 +71,7 @@
         <view class="v4-field">
           <input
             class="v4-field-input tabular-num"
-            placeholder="{{t.errandFee}}"
-            placeholder-class="input-placeholder"
+            aria-label="{{t.errandFee}}"
             type="digit"
             value="{{form.reward}}"
             data-field="reward"
@@ -91,8 +85,7 @@
         <view class="v4-field v4-field--textarea">
           <textarea
             class="v4-textarea"
-            placeholder="{{t.remarksOptional}}"
-            placeholder-class="input-placeholder"
+            aria-label="{{t.remarksOptional}}"
             maxlength="100"
             value="{{form.description}}"
             data-field="description"
@@ -115,13 +108,6 @@
 
   <block wx:elif="{{moduleId === 'marketplace'}}">
     <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
-
-    <view class="v4-plaque" wx:if="{{moduleConfig}}">
-      <view class="v4-plaque-main">
-        <text class="v4-plaque-eyebrow">{{isEditMode ? t.editHeroSummary : moduleConfig.title}}</text>
-        <text class="v4-plaque-title">{{t.pageTitle || moduleConfig.title}}</text>
-      </view>
-    </view>
 
     <view class="trade_v4_hint" wx:if="{{pageLoading}}">{{t.loadingExisting}}</view>
 
@@ -160,8 +146,7 @@
           <view class="v4-field">
             <input
               class="v4-field-input"
-              placeholder="{{t.productName}}"
-              placeholder-class="input-placeholder"
+            aria-label="{{t.productName}}"
               maxlength="25"
               value="{{form.name}}"
               data-field="name"
@@ -175,8 +160,7 @@
           <view class="v4-field">
             <input
               class="v4-field-input tabular-num"
-              placeholder="{{t.productPrice}}"
-              placeholder-class="input-placeholder"
+            aria-label="{{t.productPrice}}"
               type="digit"
               value="{{form.price}}"
               data-field="price"
@@ -190,8 +174,7 @@
           <view class="v4-field">
             <input
               class="v4-field-input"
-              placeholder="{{t.tradeLocation}}"
-              placeholder-class="input-placeholder"
+            aria-label="{{t.tradeLocation}}"
               maxlength="30"
               value="{{form.location}}"
               data-field="location"
@@ -205,8 +188,7 @@
           <view class="v4-field">
             <input
               class="v4-field-input tabular-num"
-              placeholder="{{t.qqNumber}}"
-              placeholder-class="input-placeholder"
+            aria-label="{{t.qqNumber}}"
               maxlength="20"
               value="{{form.qq}}"
               data-field="qq"
@@ -220,8 +202,7 @@
           <view class="v4-field">
             <input
               class="v4-field-input tabular-num"
-              placeholder="{{t.phoneOptional}}"
-              placeholder-class="input-placeholder"
+            aria-label="{{t.phoneOptional}}"
               maxlength="11"
               value="{{form.phone}}"
               data-field="phone"
@@ -235,8 +216,7 @@
           <view class="v4-field v4-field--textarea">
             <textarea
               class="v4-textarea"
-              placeholder="{{t.productDesc}}"
-              placeholder-class="input-placeholder"
+            aria-label="{{t.productDesc}}"
               maxlength="100"
               value="{{form.description}}"
               data-field="description"
@@ -291,13 +271,6 @@
   <block wx:elif="{{moduleId === 'lostandfound'}}">
     <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
 
-    <view class="v4-plaque" wx:if="{{moduleConfig}}">
-      <view class="v4-plaque-main">
-        <text class="v4-plaque-eyebrow">{{isEditMode ? t.editHeroSummary : moduleConfig.title}}</text>
-        <text class="v4-plaque-title">{{t.pageTitle || moduleConfig.title}}</text>
-      </view>
-    </view>
-
     <view class="trade_v4_hint" wx:if="{{pageLoading}}">{{t.loadingExisting}}</view>
 
     <view class="v4-empty-wrap" wx:elif="{{loadEditFailed}}">
@@ -351,8 +324,7 @@
           <view class="v4-field">
             <input
               class="v4-field-input"
-              placeholder="{{t.itemName}}"
-              placeholder-class="input-placeholder"
+            aria-label="{{t.itemName}}"
               maxlength="25"
               value="{{form.name}}"
               data-field="name"
@@ -366,8 +338,7 @@
           <view class="v4-field">
             <input
               class="v4-field-input"
-              placeholder="{{t.location}}"
-              placeholder-class="input-placeholder"
+            aria-label="{{t.location}}"
               maxlength="30"
               value="{{form.location}}"
               data-field="location"
@@ -381,8 +352,7 @@
           <view class="v4-field">
             <input
               class="v4-field-input tabular-num"
-              placeholder="{{t.qqOptional}}"
-              placeholder-class="input-placeholder"
+            aria-label="{{t.qqOptional}}"
               maxlength="20"
               value="{{form.qq}}"
               data-field="qq"
@@ -396,8 +366,7 @@
           <view class="v4-field">
             <input
               class="v4-field-input"
-              placeholder="{{t.wechatOptional}}"
-              placeholder-class="input-placeholder"
+            aria-label="{{t.wechatOptional}}"
               maxlength="20"
               value="{{form.wechat}}"
               data-field="wechat"
@@ -411,8 +380,7 @@
           <view class="v4-field">
             <input
               class="v4-field-input tabular-num"
-              placeholder="{{t.phoneOptional2}}"
-              placeholder-class="input-placeholder"
+            aria-label="{{t.phoneOptional2}}"
               maxlength="11"
               value="{{form.phone}}"
               data-field="phone"
@@ -426,8 +394,7 @@
           <view class="v4-field v4-field--textarea">
             <textarea
               class="v4-textarea"
-              placeholder="{{t.itemDesc}}"
-              placeholder-class="input-placeholder"
+            aria-label="{{t.itemDesc}}"
               maxlength="100"
               value="{{form.description}}"
               data-field="description"
@@ -482,14 +449,6 @@
   <block wx:elif="{{moduleId === 'topic' || moduleId === 'express' || moduleId === 'secret' || moduleId === 'dating' || moduleId === 'photograph'}}">
     <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
 
-    <view class="v4-plaque" wx:if="{{moduleConfig}}">
-      <view class="v4-plaque-main">
-        <text class="v4-plaque-eyebrow">{{moduleConfig.title}}</text>
-        <text class="v4-plaque-title">{{t.pageTitle || moduleConfig.title}}</text>
-        <text class="v4-fine social_v4_publish_summary">{{isEditMode ? t.editHeroSummary : moduleConfig.summary}}</text>
-      </view>
-    </view>
-
     <view class="v4-form">
       <block wx:if="{{moduleId === 'topic'}}">
         <view class="v4-field-group">
@@ -497,8 +456,7 @@
           <view class="v4-field">
             <input
               class="v4-field-input"
-              placeholder="{{t.topicKeyword}}"
-              placeholder-class="input-placeholder"
+            aria-label="{{t.topicKeyword}}"
               maxlength="15"
               value="{{form.topic}}"
               data-field="topic"
@@ -512,8 +470,7 @@
           <view class="v4-field v4-field--textarea">
             <textarea
               class="v4-textarea"
-              placeholder="{{t.topicContent}}"
-              placeholder-class="input-placeholder"
+            aria-label="{{t.topicContent}}"
               maxlength="250"
               value="{{form.content}}"
               data-field="content"
@@ -561,7 +518,7 @@
             <text class="social_v4_picker_text">{{t.autoDelete24h}}</text>
             <switch
               checked="{{secretDeleteAfter24Hours}}"
-              color="{{themeColor || '#2F6B4F'}}"
+              color="{{themeColor || '#1F6B5C'}}"
               bindchange="handleSecretTimerChange"
             />
           </view>
@@ -572,8 +529,7 @@
           <view class="v4-field v4-field--textarea">
             <textarea
               class="v4-textarea"
-              placeholder="{{t.secretPlaceholder}}"
-              placeholder-class="input-placeholder"
+            aria-label="{{t.secretPlaceholder}}"
               maxlength="100"
               value="{{form.content}}"
               data-field="content"
@@ -596,8 +552,7 @@
           <view class="v4-field">
             <input
               class="v4-field-input"
-              placeholder="{{t.yourNickname}}"
-              placeholder-class="input-placeholder"
+            aria-label="{{t.yourNickname}}"
               maxlength="10"
               value="{{form.nickname}}"
               data-field="nickname"
@@ -611,8 +566,7 @@
           <view class="v4-field">
             <input
               class="v4-field-input"
-              placeholder="{{t.yourRealname}}"
-              placeholder-class="input-placeholder"
+            aria-label="{{t.yourRealname}}"
               maxlength="10"
               value="{{form.realname}}"
               data-field="realname"
@@ -642,8 +596,7 @@
           <view class="v4-field">
             <input
               class="v4-field-input"
-              placeholder="{{t.targetName}}"
-              placeholder-class="input-placeholder"
+            aria-label="{{t.targetName}}"
               maxlength="10"
               value="{{form.targetName}}"
               data-field="targetName"
@@ -673,8 +626,7 @@
           <view class="v4-field v4-field--textarea">
             <textarea
               class="v4-textarea"
-              placeholder="{{t.confessionContent}}"
-              placeholder-class="input-placeholder"
+            aria-label="{{t.confessionContent}}"
               maxlength="250"
               value="{{form.content}}"
               data-field="content"
@@ -706,8 +658,7 @@
           <view class="v4-field">
             <input
               class="v4-field-input"
-              placeholder="{{t.nickname}}"
-              placeholder-class="input-placeholder"
+            aria-label="{{t.nickname}}"
               maxlength="15"
               value="{{form.nickname}}"
               data-field="nickname"
@@ -737,8 +688,7 @@
           <view class="v4-field">
             <input
               class="v4-field-input"
-              placeholder="{{t.major}}"
-              placeholder-class="input-placeholder"
+            aria-label="{{t.major}}"
               maxlength="12"
               value="{{form.faculty}}"
               data-field="faculty"
@@ -752,8 +702,7 @@
           <view class="v4-field">
             <input
               class="v4-field-input"
-              placeholder="{{t.hometown}}"
-              placeholder-class="input-placeholder"
+            aria-label="{{t.hometown}}"
               maxlength="10"
               value="{{form.hometown}}"
               data-field="hometown"
@@ -767,8 +716,7 @@
           <view class="v4-field">
             <input
               class="v4-field-input tabular-num"
-              placeholder="{{t.qqOptional}}"
-              placeholder-class="input-placeholder"
+            aria-label="{{t.qqOptional}}"
               maxlength="15"
               value="{{form.qq}}"
               data-field="qq"
@@ -782,8 +730,7 @@
           <view class="v4-field">
             <input
               class="v4-field-input"
-              placeholder="{{t.wechatOptional}}"
-              placeholder-class="input-placeholder"
+            aria-label="{{t.wechatOptional}}"
               maxlength="20"
               value="{{form.wechat}}"
               data-field="wechat"
@@ -797,8 +744,7 @@
           <view class="v4-field v4-field--textarea">
             <textarea
               class="v4-textarea"
-              placeholder="{{t.roommateIntro}}"
-              placeholder-class="input-placeholder"
+            aria-label="{{t.roommateIntro}}"
               maxlength="100"
               value="{{form.content}}"
               data-field="content"
@@ -830,8 +776,7 @@
           <view class="v4-field">
             <input
               class="v4-field-input"
-              placeholder="{{t.workTitle}}"
-              placeholder-class="input-placeholder"
+            aria-label="{{t.workTitle}}"
               maxlength="25"
               value="{{form.title}}"
               data-field="title"
@@ -845,8 +790,7 @@
           <view class="v4-field v4-field--textarea">
             <textarea
               class="v4-textarea"
-              placeholder="{{t.shootingDesc}}"
-              placeholder-class="input-placeholder"
+            aria-label="{{t.shootingDesc}}"
               maxlength="50"
               value="{{form.content}}"
               data-field="content"
@@ -898,208 +842,5 @@
     </view>
   </block>
 
-  <block wx:else>
-  <view class="weui-toptips weui-toptips_warn" wx:if="{{errorMessage}}">{{errorMessage}}</view>
-
-  <view class="hero_card" wx:if="{{moduleConfig}}" style="{{moduleConfig.heroStyle}}">
-    <view class="hero_content">
-      <view class="hero_title">{{moduleConfig.title}}</view>
-      <view class="hero_summary">{{isEditMode ? t.editHeroSummary : moduleConfig.summary}}</view>
-    </view>
-    <image class="hero_icon" src="{{moduleConfig.icon}}" mode="aspectFit"></image>
-  </view>
-
-  <view class="publish_card">
-    <view class="section_title">{{t.basicInfo}}</view>
-    <view class="page_hint" wx:if="{{pageLoading}}">{{t.loadingExisting}}</view>
-
-    <view wx:if="{{moduleId === 'marketplace'}}">
-      <view class="weui-cells weui-cells_form">
-        <view class="weui-cell">
-          <view class="weui-cell__bd"><input class="weui-input" placeholder="{{t.productName}}" maxlength="25" value="{{form.name}}" data-field="name" bindinput="setFieldValue" /></view>
-        </view>
-        <view class="weui-cell">
-          <view class="weui-cell__bd"><input class="weui-input" placeholder="{{t.productPrice}}" type="digit" value="{{form.price}}" data-field="price" bindinput="setFieldValue" /></view>
-        </view>
-        <view class="weui-cell">
-          <view class="weui-cell__bd">
-            <picker range="{{secondhandTypeOptions}}" range-key="label" value="{{secondhandTypeIndex}}" data-field="secondhandTypeIndex" bindchange="handlePickerChange">
-              <view class="picker_value">{{t.productCategory}}{{secondhandTypeOptions[secondhandTypeIndex].label}}</view>
-            </picker>
-          </view>
-        </view>
-        <view class="weui-cell">
-          <view class="weui-cell__bd"><input class="weui-input" placeholder="{{t.tradeLocation}}" maxlength="30" value="{{form.location}}" data-field="location" bindinput="setFieldValue" /></view>
-        </view>
-        <view class="weui-cell">
-          <view class="weui-cell__bd"><input class="weui-input" placeholder="{{t.qqNumber}}" maxlength="20" value="{{form.qq}}" data-field="qq" bindinput="setFieldValue" /></view>
-        </view>
-        <view class="weui-cell">
-          <view class="weui-cell__bd"><input class="weui-input" placeholder="{{t.phoneOptional}}" maxlength="11" value="{{form.phone}}" data-field="phone" bindinput="setFieldValue" /></view>
-        </view>
-        <view class="weui-cell">
-          <view class="weui-cell__bd"><textarea class="weui-textarea" placeholder="{{t.productDesc}}" maxlength="100" value="{{form.description}}" data-field="description" bindinput="setFieldValue"></textarea></view>
-        </view>
-      </view>
-    </view>
-
-    <view wx:if="{{moduleId === 'lostandfound'}}">
-      <view class="weui-cells weui-cells_form">
-        <view class="weui-cell">
-          <view class="weui-cell__bd">
-            <picker range="{{lostFoundModeOptions}}" range-key="label" value="{{lostFoundModeIndex}}" data-field="lostFoundModeIndex" bindchange="handlePickerChange">
-              <view class="picker_value">{{t.infoType}}{{lostFoundModeOptions[lostFoundModeIndex].label}}</view>
-            </picker>
-          </view>
-        </view>
-        <view class="weui-cell">
-          <view class="weui-cell__bd">
-            <picker range="{{lostFoundItemOptions}}" range-key="label" value="{{lostFoundItemIndex}}" data-field="lostFoundItemIndex" bindchange="handlePickerChange">
-              <view class="picker_value">{{t.itemCategory}}{{lostFoundItemOptions[lostFoundItemIndex].label}}</view>
-            </picker>
-          </view>
-        </view>
-        <view class="weui-cell"><view class="weui-cell__bd"><input class="weui-input" placeholder="{{t.itemName}}" maxlength="25" value="{{form.name}}" data-field="name" bindinput="setFieldValue" /></view></view>
-        <view class="weui-cell"><view class="weui-cell__bd"><input class="weui-input" placeholder="{{t.location}}" maxlength="30" value="{{form.location}}" data-field="location" bindinput="setFieldValue" /></view></view>
-        <view class="weui-cell"><view class="weui-cell__bd"><input class="weui-input" placeholder="{{t.qqOptional}}" maxlength="20" value="{{form.qq}}" data-field="qq" bindinput="setFieldValue" /></view></view>
-        <view class="weui-cell"><view class="weui-cell__bd"><input class="weui-input" placeholder="{{t.wechatOptional}}" maxlength="20" value="{{form.wechat}}" data-field="wechat" bindinput="setFieldValue" /></view></view>
-        <view class="weui-cell"><view class="weui-cell__bd"><input class="weui-input" placeholder="{{t.phoneOptional2}}" maxlength="11" value="{{form.phone}}" data-field="phone" bindinput="setFieldValue" /></view></view>
-        <view class="weui-cell"><view class="weui-cell__bd"><textarea class="weui-textarea" placeholder="{{t.itemDesc}}" maxlength="100" value="{{form.description}}" data-field="description" bindinput="setFieldValue"></textarea></view></view>
-      </view>
-    </view>
-
-    <view wx:if="{{moduleId === 'secret'}}">
-      <view class="weui-cells weui-cells_form">
-        <view class="weui-cell">
-          <view class="weui-cell__bd">
-            <picker range="{{secretThemeOptions}}" range-key="label" value="{{secretThemeIndex}}" data-field="secretThemeIndex" bindchange="handlePickerChange">
-              <view class="picker_value">{{t.theme}}{{secretThemeOptions[secretThemeIndex].label}}</view>
-            </picker>
-          </view>
-        </view>
-        <view class="weui-cell">
-          <view class="weui-cell__bd">
-            <picker range="{{secretTypeOptions}}" range-key="label" value="{{secretTypeIndex}}" data-field="secretTypeIndex" bindchange="handlePickerChange">
-              <view class="picker_value">{{t.contentType}}{{secretTypeOptions[secretTypeIndex].label}}</view>
-            </picker>
-          </view>
-        </view>
-        <view class="weui-cell weui-cell_switch">
-          <view class="weui-cell__bd">{{t.autoDelete24h}}</view>
-          <view class="weui-cell__ft">
-            <switch checked="{{secretDeleteAfter24Hours}}" color="{{themeColor || '#2F6B4F'}}" bindchange="handleSecretTimerChange" />
-          </view>
-        </view>
-        <view class="weui-cell" wx:if="{{secretTypeIndex === 0}}">
-          <view class="weui-cell__bd"><textarea class="weui-textarea" placeholder="{{t.secretPlaceholder}}" maxlength="100" value="{{form.content}}" data-field="content" bindinput="setFieldValue"></textarea></view>
-        </view>
-      </view>
-
-      <view class="voice_panel" wx:if="{{secretTypeIndex === 1}}">
-        <button type="primary" wx:if="{{!recording}}" bindtap="startSecretRecord">{{t.startRecording}}</button>
-        <button type="warn" wx:if="{{recording}}" bindtap="stopSecretRecord">{{t.stopRecording}}</button>
-        <view class="voice_hint" wx:if="{{voiceFile}}">{{t.recordedDuration}}</view>
-        <button wx:if="{{voiceFile}}" bindtap="toggleSecretVoicePreview">{{voicePlaying ? t.stopPreview : t.previewVoice}}</button>
-      </view>
-    </view>
-
-    <view wx:if="{{moduleId === 'express'}}">
-      <view class="weui-cells weui-cells_form">
-        <view class="weui-cell"><view class="weui-cell__bd"><input class="weui-input" placeholder="{{t.yourNickname}}" maxlength="10" value="{{form.nickname}}" data-field="nickname" bindinput="setFieldValue" /></view></view>
-        <view class="weui-cell"><view class="weui-cell__bd"><input class="weui-input" placeholder="{{t.yourRealname}}" maxlength="10" value="{{form.realname}}" data-field="realname" bindinput="setFieldValue" /></view></view>
-        <view class="weui-cell">
-          <view class="weui-cell__bd">
-            <picker range="{{expressGenderOptions}}" range-key="label" value="{{expressSelfGenderIndex}}" data-field="expressSelfGenderIndex" bindchange="handlePickerChange">
-              <view class="picker_value">{{t.yourGender}}{{expressGenderOptions[expressSelfGenderIndex].label}}</view>
-            </picker>
-          </view>
-        </view>
-        <view class="weui-cell"><view class="weui-cell__bd"><input class="weui-input" placeholder="{{t.targetName}}" maxlength="10" value="{{form.targetName}}" data-field="targetName" bindinput="setFieldValue" /></view></view>
-        <view class="weui-cell">
-          <view class="weui-cell__bd">
-            <picker range="{{expressGenderOptions}}" range-key="label" value="{{expressTargetGenderIndex}}" data-field="expressTargetGenderIndex" bindchange="handlePickerChange">
-              <view class="picker_value">{{t.targetGender}}{{expressGenderOptions[expressTargetGenderIndex].label}}</view>
-            </picker>
-          </view>
-        </view>
-        <view class="weui-cell"><view class="weui-cell__bd"><textarea class="weui-textarea" placeholder="{{t.confessionContent}}" maxlength="250" value="{{form.content}}" data-field="content" bindinput="setFieldValue"></textarea></view></view>
-      </view>
-    </view>
-
-    <view wx:if="{{moduleId === 'topic'}}">
-      <view class="weui-cells weui-cells_form">
-        <view class="weui-cell"><view class="weui-cell__bd"><input class="weui-input" placeholder="{{t.topicKeyword}}" maxlength="15" value="{{form.topic}}" data-field="topic" bindinput="setFieldValue" /></view></view>
-        <view class="weui-cell"><view class="weui-cell__bd"><textarea class="weui-textarea" placeholder="{{t.topicContent}}" maxlength="250" value="{{form.content}}" data-field="content" bindinput="setFieldValue"></textarea></view></view>
-      </view>
-    </view>
-
-    <view wx:if="{{moduleId === 'delivery'}}">
-      <view class="weui-cells weui-cells_form">
-        <view class="weui-cell"><view class="weui-cell__bd"><input class="weui-input" placeholder="{{t.pickupLocation}}" maxlength="100" value="{{form.pickupAddress}}" data-field="pickupAddress" bindinput="setFieldValue" /></view></view>
-        <view class="weui-cell"><view class="weui-cell__bd"><input class="weui-input" placeholder="{{t.pickupCodeOptional}}" maxlength="64" value="{{form.pickupCode}}" data-field="pickupCode" bindinput="setFieldValue" /></view></view>
-        <view class="weui-cell"><view class="weui-cell__bd"><input class="weui-input" placeholder="{{t.deliveryAddress}}" maxlength="50" value="{{form.deliveryAddress}}" data-field="deliveryAddress" bindinput="setFieldValue" /></view></view>
-        <view class="weui-cell"><view class="weui-cell__bd"><input class="weui-input" placeholder="{{t.contactPhone}}" maxlength="11" value="{{form.contactPhone}}" data-field="contactPhone" bindinput="setFieldValue" /></view></view>
-        <view class="weui-cell"><view class="weui-cell__bd"><input class="weui-input" placeholder="{{t.errandFee}}" type="digit" value="{{form.reward}}" data-field="reward" bindinput="setFieldValue" /></view></view>
-        <view class="weui-cell"><view class="weui-cell__bd"><textarea class="weui-textarea" placeholder="{{t.remarksOptional}}" maxlength="100" value="{{form.description}}" data-field="description" bindinput="setFieldValue"></textarea></view></view>
-      </view>
-    </view>
-
-    <view wx:if="{{moduleId === 'dating'}}">
-      <view class="weui-cells weui-cells_form">
-        <view class="weui-cell"><view class="weui-cell__bd"><input class="weui-input" placeholder="{{t.nickname}}" maxlength="15" value="{{form.nickname}}" data-field="nickname" bindinput="setFieldValue" /></view></view>
-        <view class="weui-cell">
-          <view class="weui-cell__bd">
-            <picker range="{{datingGradeOptions}}" range-key="label" value="{{datingGradeIndex}}" data-field="datingGradeIndex" bindchange="handlePickerChange">
-              <view class="picker_value">{{t.grade}}{{datingGradeOptions[datingGradeIndex].label}}</view>
-            </picker>
-          </view>
-        </view>
-        <view class="weui-cell">
-          <view class="weui-cell__bd">
-            <picker range="{{datingAreaOptions}}" range-key="label" value="{{datingAreaIndex}}" data-field="datingAreaIndex" bindchange="handlePickerChange">
-              <view class="picker_value">{{t.displayArea}}{{datingAreaOptions[datingAreaIndex].label}}</view>
-            </picker>
-          </view>
-        </view>
-        <view class="weui-cell"><view class="weui-cell__bd"><input class="weui-input" placeholder="{{t.major}}" maxlength="12" value="{{form.faculty}}" data-field="faculty" bindinput="setFieldValue" /></view></view>
-        <view class="weui-cell"><view class="weui-cell__bd"><input class="weui-input" placeholder="{{t.hometown}}" maxlength="10" value="{{form.hometown}}" data-field="hometown" bindinput="setFieldValue" /></view></view>
-        <view class="weui-cell"><view class="weui-cell__bd"><input class="weui-input" placeholder="{{t.qqOptional}}" maxlength="15" value="{{form.qq}}" data-field="qq" bindinput="setFieldValue" /></view></view>
-        <view class="weui-cell"><view class="weui-cell__bd"><input class="weui-input" placeholder="{{t.wechatOptional}}" maxlength="20" value="{{form.wechat}}" data-field="wechat" bindinput="setFieldValue" /></view></view>
-        <view class="weui-cell"><view class="weui-cell__bd"><textarea class="weui-textarea" placeholder="{{t.roommateIntro}}" maxlength="100" value="{{form.content}}" data-field="content" bindinput="setFieldValue"></textarea></view></view>
-      </view>
-    </view>
-
-    <view wx:if="{{moduleId === 'photograph'}}">
-      <view class="weui-cells weui-cells_form">
-        <view class="weui-cell"><view class="weui-cell__bd"><input class="weui-input" placeholder="{{t.workTitle}}" maxlength="25" value="{{form.title}}" data-field="title" bindinput="setFieldValue" /></view></view>
-        <view class="weui-cell">
-          <view class="weui-cell__bd">
-            <picker range="{{photographTypeOptions}}" range-key="label" value="{{photographTypeIndex}}" data-field="photographTypeIndex" bindchange="handlePickerChange">
-              <view class="picker_value">{{t.workType}}{{photographTypeOptions[photographTypeIndex].label}}</view>
-            </picker>
-          </view>
-        </view>
-        <view class="weui-cell"><view class="weui-cell__bd"><textarea class="weui-textarea" placeholder="{{t.shootingDesc}}" maxlength="50" value="{{form.content}}" data-field="content" bindinput="setFieldValue"></textarea></view></view>
-      </view>
-    </view>
-  </view>
-
-  <view class="publish_card" wx:if="{{moduleId === 'marketplace' || moduleId === 'lostandfound' || moduleId === 'topic' || moduleId === 'dating' || moduleId === 'photograph'}}">
-    <view class="section_title">{{t.imageUpload}}</view>
-    <view class="image_list">
-      <view wx:for="{{images}}" wx:key="path" wx:for-item="imageItem" class="image_item">
-        <image class="image_preview" src="{{imageItem.path}}" mode="aspectFill"></image>
-        <text class="image_remove" wx:if="{{!isEditMode}}" data-index="{{index}}" bindtap="removeImage">x</text>
-      </view>
-      <view class="image_add" wx:if="{{!isEditMode && images.length < imageLimit}}" bindtap="chooseImages">+</view>
-    </view>
-    <view class="upload_hint" wx:if="{{isEditMode && (moduleId === 'marketplace' || moduleId === 'lostandfound')}}">{{t.editImageNotSupported}}</view>
-    <view class="upload_hint" wx:elif="{{moduleId === 'dating'}}">{{t.datingImageHint}}</view>
-  </view>
-
-  <view class="submit_area">
-    <button type="primary" loading="{{submitting}}" disabled="{{pageLoading}}" bindtap="submitPublish">{{isEditMode ? t.saveChanges : t.submitPublish}}</button>
-  </view>
-  </block>
   <privacy-popup />
 </view>

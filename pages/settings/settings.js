@@ -1,6 +1,5 @@
 const {
   getFeatureSections,
-  getExtraFeatureSections,
   getFeatureMap,
   getMockCredentialsHint
 } = require('../../constants/features.js')
@@ -15,10 +14,7 @@ const i18n = require('../../utils/i18n.js')
 function buildFeatureSections() {
   const featureVisibility = featureConfig.getFeatureVisibility()
   const featureMap = getFeatureMap()
-  const extraSections =
-    typeof getExtraFeatureSections === 'function' ? getExtraFeatureSections() : []
   return getFeatureSections()
-    .concat(extraSections)
     .map(function (section) {
       return {
         id: section.id,
@@ -63,7 +59,7 @@ Page({
   data: {
     t: {},
     themeClass: '',
-    themeColor: '#2F6B4F',
+    themeColor: '#1F6B5C',
     fontStyle: '',
     useMockData: false,
     canUseDemoMode: false,
@@ -400,7 +396,6 @@ Page({
     this.setData({
       t: {
         navTitle: i18n.t('settingsPage.navTitle'),
-        eyebrow: i18n.t('settingsPage.eyebrow'),
         preferencesSection: i18n.t('settingsPage.preferencesSection'),
         appearanceTitle: i18n.t('appearance.title'),
         logoutTitle: i18n.t('index.logoutTitle'),

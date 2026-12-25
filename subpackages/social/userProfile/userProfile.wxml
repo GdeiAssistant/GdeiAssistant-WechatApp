@@ -1,4 +1,6 @@
 <view class="v4-page user_v4_page {{themeClass}}" style="{{fontStyle}}">
+  <page-bar landmark="kapok" title="{{t.navTitle}}" />
+
   <view class="v4-alert" wx:if="{{errorMessage && !(loadFailed && user)}}">{{errorMessage}}</view>
 
   <view class="v4-retry-banner" wx:if="{{loadFailed && user}}">
@@ -12,7 +14,7 @@
   </view>
 
   <view class="v4-loading-state" wx:if="{{loading && !user}}">
-    <i class="weui-loading"></i>
+    <view class="loading-ring" aria-hidden="true"></view>
     <text>{{t.loading}}</text>
   </view>
 
@@ -31,7 +33,7 @@
   <block wx:if="{{user}}">
     <surface-card padding="32rpx">
       <view class="user_v4_header">
-        <image class="user_v4_avatar" src="{{user.displayAvatar || '/image/default.png'}}" mode="aspectFill"></image>
+        <image class="user_v4_avatar" src="{{user.displayAvatar || '/image/avatar-default.svg'}}" mode="aspectFill"></image>
         <view class="user_v4_meta">
           <view class="user_v4_name ds-serif">{{user.nickname}}</view>
           <view class="user_v4_intro">{{user.introduction || t.noIntro}}</view>
@@ -56,7 +58,7 @@
     </surface-card>
 
     <view class="user_v4_actions" wx:if="{{user.relationship !== 'SELF'}}">
-      <button class="v4-btn user_v4_action_btn" type="primary" bindtap="toggleFollow" disabled="{{acting}}">
+      <button class="v4-btn {{isFollowing ? 'v4-btn-secondary' : ''}} user_v4_action_btn" type="{{isFollowing ? 'default' : 'primary'}}" bindtap="toggleFollow" disabled="{{acting}}">
         {{isFollowing ? t.unfollow : t.follow}}
       </button>
       <button class="v4-btn v4-btn-secondary user_v4_action_btn" bindtap="openMessage" disabled="{{acting || !user.canMessage}}">

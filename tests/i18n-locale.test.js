@@ -74,8 +74,6 @@ function setupWx(locale) {
       return { language: locale || 'zh-CN' }
     },
     setNavigationBarTitle() {},
-    showNavigationBarLoading() {},
-    hideNavigationBarLoading() {},
     showLoading() {},
     hideLoading() {},
     showModal() {},

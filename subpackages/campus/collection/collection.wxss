@@ -41,7 +41,3 @@
   color: var(--color-primary-ink);
   font-weight: 600;
 }
-
-.collection_loans_section {
-  margin-top: 12rpx;
-}

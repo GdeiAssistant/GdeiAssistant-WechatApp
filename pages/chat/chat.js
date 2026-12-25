@@ -43,7 +43,7 @@ Page({
     peerId: '',
     selfId: '',
     conversation: null,
-    peerDisplayAvatar: '/image/default.png',
+    peerDisplayAvatar: '/image/avatar-default.svg',
     messages: [],
     draft: '',
     canSend: false,
@@ -81,7 +81,6 @@ Page({
         cancel: i18n.t('common.cancel'),
         imageLoading: i18n.t('social.chat.imageLoading'),
         imageTooLarge: i18n.t('social.chat.imageTooLarge') + ' · ≤ 4096 px · ≤ 16 MP',
-        imageTypeInvalid: i18n.t('social.chat.imageTypeInvalid'),
         imageDisabled: i18n.t('social.chat.imageDisabled'),
         empty: i18n.t('social.chat.empty'),
         loadFailed: i18n.t('social.chat.loadFailed'),
@@ -206,7 +205,7 @@ Page({
         return
       }
       this.setData({
-        peerDisplayAvatar: resolved.displayAvatar || '/image/default.png',
+        peerDisplayAvatar: resolved.displayAvatar || '/image/avatar-default.svg',
         conversation: Object.assign({}, conversation, { peer: resolved })
       })
     })

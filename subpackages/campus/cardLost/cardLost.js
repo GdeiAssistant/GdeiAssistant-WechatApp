@@ -12,15 +12,10 @@ Page({
     this.setData({
       t: {
         navTitle: i18n.t('cardLostPage.navTitle'),
-        eyebrow: i18n.t('cardLostPage.eyebrow'),
         passwordLabel: i18n.t('cardLostPage.passwordLabel'),
         passwordPlaceholder: i18n.t('cardLostPage.passwordPlaceholder'),
-        passwordValidation: i18n.t('cardLostPage.passwordValidation'),
         reportButton: i18n.t('cardLostPage.reportButton'),
         warning: i18n.t('cardLostPage.warning'),
-        successTitle: i18n.t('cardLostPage.successTitle'),
-        successContent: i18n.t('cardLostPage.successContent'),
-        shareTitle: i18n.t('cardLostPage.shareTitle')
       }
     })
     wx.setNavigationBarTitle({ title: this.data.t.navTitle })

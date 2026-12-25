@@ -17,7 +17,7 @@
   max-width: 600rpx;
   background-color: var(--color-surface, #ffffff);
   color: var(--color-text-primary, #1f2937);
-  border-radius: 24rpx;
+  border-radius: var(--radius-control);
   padding: 40rpx 36rpx 32rpx;
   box-sizing: border-box;
 }
@@ -37,7 +37,7 @@
 }
 
 .privacy_link {
-  color: var(--color-primary, #2f6b4f);
+  color: var(--color-primary, #1F6B5C);
   margin-left: 8rpx;
   text-decoration: underline;
 }

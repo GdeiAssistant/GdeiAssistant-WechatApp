@@ -1,12 +1,7 @@
 <view class="v4-page spare-page {{themeClass}}" style="{{fontStyle}}">
-  <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
+  <page-bar landmark="rams" title="{{t.navTitle}}" />
 
-  <view class="v4-plaque">
-    <view class="v4-plaque-main">
-      <text class="v4-plaque-eyebrow">{{t.queryConditions}}</text>
-      <text class="v4-plaque-title">{{t.navTitle}}</text>
-    </view>
-  </view>
+  <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
 
   <!-- All 5 filter pickers presented as v4 pill chips -->
   <view class="v4-filter-chips">

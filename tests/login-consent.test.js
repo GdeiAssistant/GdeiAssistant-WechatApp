@@ -19,9 +19,7 @@ function setupWxRuntime() {
   const calls = {
     noActionModal: [],
     switchTab: [],
-    showModal: [],
-    showNavigationBarLoading: 0,
-    hideNavigationBarLoading: 0
+    showModal: []
   }
 
   global.wx = {
@@ -33,12 +31,6 @@ function setupWxRuntime() {
     },
     removeStorageSync(key) {
       delete storage[key]
-    },
-    showNavigationBarLoading() {
-      calls.showNavigationBarLoading += 1
-    },
-    hideNavigationBarLoading() {
-      calls.hideNavigationBarLoading += 1
     },
     switchTab(options) {
       calls.switchTab.push(options)

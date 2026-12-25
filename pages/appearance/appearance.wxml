@@ -1,10 +1,5 @@
 <view class="v4-page appearance_v4_page {{themeClass}}" style="{{fontStyle}}">
-  <view class="v4-plaque">
-    <view class="v4-plaque-main">
-      <text class="v4-plaque-eyebrow">{{t.eyebrow}}</text>
-      <text class="v4-plaque-title">{{t.title}}</text>
-    </view>
-  </view>
+  <page-bar landmark="frangipani" title="{{t.title}}" />
 
   <section-title title="{{t.themeLabel}}" />
   <view class="appearance_v4_themes" role="radiogroup">
@@ -47,7 +42,7 @@
       max="3"
       step="1"
       value="{{fontScaleStep}}"
-      activeColor="{{themeColor || '#2F6B4F'}}"
+      activeColor="{{themeColor || '#1F6B5C'}}"
       block-size="22"
       bindchange="onFontChange"
     />

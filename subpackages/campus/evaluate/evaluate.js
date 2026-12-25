@@ -13,24 +13,17 @@ Page({
     this.setData({
       t: {
         navTitle: i18n.t('evaluatePage.navTitle'),
-        autoSubmitTitle: i18n.t('evaluatePage.autoSubmitTitle'),
         autoSubmitLabel: i18n.t('evaluatePage.autoSubmitLabel'),
-        modeDirect: i18n.t('evaluatePage.modeDirect'),
-        modeDraft: i18n.t('evaluatePage.modeDraft'),
         modeDirectHint: i18n.t('evaluatePage.modeDirectHint'),
         modeDraftHint: i18n.t('evaluatePage.modeDraftHint'),
         submitButton: i18n.t('evaluatePage.submitButton'),
-        successTitle: i18n.t('evaluatePage.successTitle'),
-        successWithSubmit: i18n.t('evaluatePage.successWithSubmit'),
-        successWithoutSubmit: i18n.t('evaluatePage.successWithoutSubmit'),
-        shareTitle: i18n.t('evaluatePage.shareTitle')
       }
     })
     wx.setNavigationBarTitle({ title: this.data.t.navTitle })
   },
   data: {
     themeClass: '',
-    themeColor: '#2F6B4F',
+    themeColor: '#1F6B5C',
     fontStyle: '',
     t: {},
     checked: false,

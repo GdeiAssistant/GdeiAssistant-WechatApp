@@ -14,7 +14,7 @@
 .checkcode_mock {
   min-width: 140rpx;
   padding: 10rpx 22rpx;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-control);
   background-color: var(--color-primary-soft);
   color: var(--color-primary-ink);
   font-size: calc(25rpx * var(--font-scale, 1));
@@ -37,6 +37,6 @@
 }
 
 .cet_score_val {
-  font-weight: 600;
+  font-weight: 900;
   color: var(--color-primary-ink);
 }

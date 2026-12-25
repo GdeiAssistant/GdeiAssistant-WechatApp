@@ -236,7 +236,7 @@ Page({
         const directList = page.items.map(function (item) {
           return Object.assign({}, item, {
             previewText: socialUtils.messagePreviewText(item.lastMessage),
-            updatedAtText: item.updatedAt || ''
+            updatedAtText: socialUtils.formatListTime(item.updatedAt)
           })
         })
         this.setData({
@@ -636,10 +636,7 @@ Page({
     this.setData({
       t: {
         navTitle: i18n.t('inboxPage.navTitle'),
-        eyebrow: i18n.t('inboxPage.eyebrow'),
         tabAnnouncement: i18n.t('inboxPage.tabAnnouncement'),
-        tabDirect: i18n.t('inboxPage.tabDirect'),
-        tabInteraction: i18n.t('inboxPage.tabInteraction'),
         loadingAnnouncement: i18n.t('inboxPage.loadingAnnouncement'),
         noMoreAnnouncement: i18n.t('inboxPage.noMoreAnnouncement'),
         noAnnouncement: i18n.t('inboxPage.noAnnouncement'),

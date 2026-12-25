@@ -1,14 +1,11 @@
 <view class="container {{themeClass}}" style="{{fontStyle}}" wx:if="{{ready}}">
-
-  <view class="login_skyline" aria-hidden="true"><motif-art name="skyline" /></view>
+  <view class="login_hero" style="padding-top:{{navHeight}}px">
+    <lingnan-scene time="dusk" />
+    <view class="login_title" role="heading">{{t.appName}}</view>
+    <view class="login_subtitle">{{t.subtitle}}</view>
+  </view>
 
   <view class="login_content">
-    <view class="login_header">
-      <image class="login_appicon" src="../../image/logo.png" mode="aspectFit"></image>
-      <text class="login_title ds-serif">{{t.appName}}</text>
-      <text class="login_subtitle">{{t.subtitle}}</text>
-    </view>
-
     <form class="login_form" catchsubmit="formSubmit">
       <view class="login_field_group">
         <text class="login_field_label">{{t.accountLabel}}</text>
@@ -41,9 +38,7 @@
             bindtap="togglePasswordVisibility"
             aria-label="{{showPassword ? t.hidePassword : t.showPassword}}"
           >
-            <view class="login_eye_outline {{showPassword ? 'login_eye_outline--open' : ''}}">
-              <view class="login_eye_pupil"></view>
-            </view>
+            <image class="login_eye_icon" src="/image/icons/{{showPassword ? 'eye' : 'eye-off'}}.svg" mode="aspectFit" />
           </view>
         </view>
       </view>
@@ -51,7 +46,7 @@
       <view class="consent_section">
         <checkbox-group bindchange="handleConsentChange">
           <label class="consent_label">
-            <checkbox value="agree" color="{{themeColor || '#2F6B4F'}}" checked="{{campusCredentialConsent}}" />
+            <checkbox value="agree" color="{{themeColor || '#1F6B5C'}}" checked="{{campusCredentialConsent}}" />
             <view class="consent_text">
               <text>{{t.campusCredentialConsentSummary}}</text>
               <text class="consent_detail_link" catchtap="showCampusCredentialConsentDetail">{{t.campusCredentialConsentDetailAction}}</text>
@@ -61,24 +56,21 @@
       </view>
 
       <view class="login_submit_area">
-        <button class="login_submit_btn" type="primary" formType="submit">{{t.button}}</button>
+        <button class="login_submit_btn" type="primary" formType="submit" loading="{{submitting}}" disabled="{{submitting}}">{{t.button}}</button>
       </view>
     </form>
 
     <view class="login_aux {{canUseDemoMode ? 'login_aux--card' : ''}}">
       <view wx:if="{{canUseDemoMode}}" class="mock_toolbar">
         <text class="mock_label">{{t.useMockData}}</text>
-        <switch class="mock_switch" color="{{themeColor || '#2F6B4F'}}" checked="{{useMockData}}" bindchange="handleDataSourceChange" />
+        <switch class="mock_switch" color="{{themeColor || '#1F6B5C'}}" checked="{{useMockData}}" bindchange="handleDataSourceChange" />
       </view>
       <text wx:if="{{canUseDemoMode && useMockData}}" class="mock_hint">{{mockCredentialsHint}}</text>
-      <navigator url="/pages/settings/settings" class="settings_link" hover-class="none">
-        {{t.moreSettings}}
-      </navigator>
+      <navigator url="/pages/settings/settings" class="settings_link" hover-class="none">{{t.moreSettings}}</navigator>
     </view>
 
     <view class="version_info" wx:if="{{versionCode}}">
       <text>{{versionCode}}</text>
     </view>
   </view>
-
 </view>

@@ -6,6 +6,8 @@ const pageUtils = require('../../utils/page.js')
 const { maskAccount } = require('../../utils/mask.js')
 const i18n = require('../../utils/i18n.js')
 var themeUtil = require('../../utils/theme')
+const navBar = require('../../utils/nav-bar.js')
+const navLoading = require('../../utils/nav-loading.js')
 
 function buildTabs(moduleId) {
   var handler = getModuleHandler(moduleId)
@@ -65,6 +67,7 @@ function mergeTabItems(currentItems, normalized) {
 
 Page({
   data: {
+    bar: { module: '', title: '' },
     themeClass: '',
     moduleId: '',
     moduleConfig: null,
@@ -131,7 +134,7 @@ Page({
       const profile = result.data || {}
       this.setData({
         summaryProfile: {
-          avatar: profile.avatar || '/image/default.png',
+          avatar: profile.avatar || '/image/avatar-default.svg',
           nickname: profile.nickname || maskAccount(profile.username) || i18n.t('community.center.me'),
           introduction: profile.introduction || ''
         }
@@ -159,9 +162,7 @@ Page({
       loadErrorText: '',
       errorMessage: null
     })
-    if (typeof wx.showNavigationBarLoading === 'function') {
-      wx.showNavigationBarLoading()
-    }
+    navLoading.show()
 
     return Promise.all([
       communityApi.getCenter(this.data.moduleId, { start: 0, size: this.data.pageSize }),
@@ -173,9 +174,7 @@ Page({
       if (typeof wx.stopPullDownRefresh === 'function') {
         wx.stopPullDownRefresh()
       }
-      if (typeof wx.hideNavigationBarLoading === 'function') {
-        wx.hideNavigationBarLoading()
-      }
+      navLoading.hide()
       const result = resultList[0]
       if (!result || !result.success) {
         const message = (result && result.message) || i18n.t('common.loadFailed')
@@ -214,9 +213,7 @@ Page({
       if (typeof wx.stopPullDownRefresh === 'function') {
         wx.stopPullDownRefresh()
       }
-      if (typeof wx.hideNavigationBarLoading === 'function') {
-        wx.hideNavigationBarLoading()
-      }
+      navLoading.hide()
       const message = (error && error.message) || i18n.t('common.loadFailed')
       self.setData({
         loading: false,
@@ -462,9 +459,11 @@ Page({
     this.setData(patch)
 
     if (moduleConfig) {
-      wx.setNavigationBarTitle({
-        title: getCommunityPageTitle(this.data.moduleId, 'center', moduleConfig.title)
-      })
+      navBar.applyPageTitle(
+        this,
+        this.data.moduleId,
+        getCommunityPageTitle(this.data.moduleId, 'center', moduleConfig.title)
+      )
     }
   },
 
@@ -487,9 +486,11 @@ Page({
       return tab.key === requestedTabKey
     })[0] ? requestedTabKey : (tabs.length ? tabs[0].key : 'default')
 
-    wx.setNavigationBarTitle({
-      title: getCommunityPageTitle(moduleId, 'center', moduleConfig.title)
-    })
+    navBar.applyPageTitle(
+      this,
+      moduleId,
+      getCommunityPageTitle(moduleId, 'center', moduleConfig.title)
+    )
 
     this.setData({
       moduleId: moduleId,

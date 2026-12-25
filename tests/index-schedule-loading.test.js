@@ -52,9 +52,7 @@ function createIndexPage(options) {
     Promise,
     wx: {
       request: opts.noRequest ? undefined : function () {},
-      setNavigationBarTitle() {},
-      showNavigationBarLoading() {},
-      hideNavigationBarLoading() {}
+      setNavigationBarTitle() {}
     },
     require: (module) => {
       if (module.includes('constants/features')) return { getSystemActions: () => [] }
@@ -202,6 +200,5 @@ test('home today card is unavailable, not empty, when the current week is unknow
   assert.equal(page.data.firstClass, null)
   assert.equal(page.data.todayClassCount, 0)
   assert.equal(page.data.weekKnown, false)
-  assert.equal(page.data.weekBadgeText, '')
-  assert.equal(page.data.todayWeekSideText, '')
+  assert.equal(page.data.weekRulerLabel, '')
 })

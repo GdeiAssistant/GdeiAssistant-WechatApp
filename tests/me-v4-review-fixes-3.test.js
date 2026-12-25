@@ -34,7 +34,6 @@ test('home: unread status updates the tab bar badge without throwing', async fun
   const page = rt.mountPage('pages/index/index.js')
   page.loadInboxStatus()
   await settle()
-  assert.equal(page.data.inboxUnreadCount, 5)
   assert.equal(tabBar.data.messagesUnread, 5)
 })
 

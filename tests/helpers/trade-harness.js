@@ -52,8 +52,7 @@ function createDeferred() {
 function detectArchStyle(source) {
   const patterns = [
     /border-radius\s*:\s*[^;{}'"]*\b(?:50%|999\d*(?:px|rpx))\s+(?:50%|999\d*(?:px|rpx))\s+0(?:px|rpx|%)?(?:\s+0(?:px|rpx|%)?)?/i,
-    /border-top-(?:left|right)-radius\s*:\s*[^;{}'"]*\b(?:50%|999\d*(?:px|rpx))/i,
-    /<motif-art\b[^>]*\bname=["']arch["']/i
+    /border-top-(?:left|right)-radius\s*:\s*[^;{}'"]*\b(?:50%|999\d*(?:px|rpx))/i
   ]
   return patterns.some((re) => re.test(source))
 }
@@ -149,12 +148,6 @@ function setupWx(locale) {
       return { language: locale || 'zh-CN' }
     },
     setNavigationBarTitle() {},
-    showNavigationBarLoading() {
-      calls.showNavLoading += 1
-    },
-    hideNavigationBarLoading() {
-      calls.hideNavLoading += 1
-    },
     stopPullDownRefresh() {
       calls.stopPullDownRefresh += 1
     },

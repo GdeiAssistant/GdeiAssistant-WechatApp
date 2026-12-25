@@ -22,7 +22,7 @@ function unreadCount(value, failed) {
  * @param {number} input.deliveryPending open parcel errands
  * @param {object} [input.errors] per-source request failure flags
  * @param {(key: string, params?: object) => string} t
- * @returns {Array<{ key: string, title: string, meta: string, tag: string }>}
+ * @returns {Array<{ key: string, title: string, count: number, to: string }>}
  */
 function selectChecklistItems(input, t) {
   const source = input && typeof input === 'object' ? input : {}
@@ -40,9 +40,7 @@ function selectChecklistItems(input, t) {
     items.push({
       key: 'delivery',
       title: translate('home.todoDelivery'),
-      meta: translate('home.todoDeliveryMeta', { count: deliveryPending }),
-      tag: translate('home.todoTagDelivery'),
-      dotTone: 'kapok',
+      count: deliveryPending,
       to: '/pages/communityCenter/communityCenter?module=delivery'
     })
   }
@@ -52,9 +50,7 @@ function selectChecklistItems(input, t) {
     items.push({
       key: 'interaction',
       title: translate('home.todoInteraction'),
-      meta: translate('home.todoUnread', { count: interaction }),
-      tag: translate('home.todoTagMessage'),
-      dotTone: 'jade',
+      count: interaction,
       to: '/pages/inbox/inbox'
     })
   }
@@ -64,9 +60,7 @@ function selectChecklistItems(input, t) {
     items.push({
       key: 'service',
       title: translate('home.todoService'),
-      meta: translate('home.todoUnread', { count: service }),
-      tag: translate('home.todoTagMessage'),
-      dotTone: 'amber',
+      count: service,
       to: '/pages/inbox/inbox'
     })
   }
@@ -76,9 +70,7 @@ function selectChecklistItems(input, t) {
     items.push({
       key: 'announcement',
       title: translate('home.todoAnnouncements'),
-      meta: translate('home.todoUnread', { count: announcement }),
-      tag: translate('home.todoTagNotice'),
-      dotTone: 'amber',
+      count: announcement,
       to: '/pages/inbox/inbox'
     })
   }
@@ -103,20 +95,17 @@ function countPendingDelivery(data) {
 }
 
 /**
- * Search and category filtering for the campus entry list.
- * @param {Array<{ title: string, description: string, category: string }>} entries
- * @param {string} category 'all' or a category id
+ * Keyword search over the campus entries.
+ * @param {Array<{ title: string, description: string }>} entries
  * @param {string} query
  */
-function filterEntries(entries, category, query) {
+function filterEntries(entries, query) {
   const list = Array.isArray(entries) ? entries : []
-  const activeCategory = category || 'all'
   const term = String(query === undefined || query === null ? '' : query)
     .trim()
     .toLowerCase()
   return list.filter(function (entry) {
     if (!entry) return false
-    if (activeCategory !== 'all' && entry.category !== activeCategory) return false
     if (!term) return true
     const haystack = String(entry.title || '') + ' ' + String(entry.description || '')
     return haystack.toLowerCase().indexOf(term) !== -1

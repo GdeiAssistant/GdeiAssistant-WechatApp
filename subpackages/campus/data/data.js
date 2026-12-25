@@ -10,7 +10,6 @@ Page({
     this.setData({
       t: {
         navTitle: i18n.t('dataPage.navTitle'),
-        selectProject: i18n.t('dataPage.selectProject'),
         electricityQuery: i18n.t('dataPage.electricityQuery'),
         electricityDesc: i18n.t('dataPage.electricityDesc'),
         yellowPageQuery: i18n.t('dataPage.yellowPageQuery'),

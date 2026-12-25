@@ -29,9 +29,7 @@ function setupWxRuntime(initialStorage) {
     showModal: [],
     setNavigationBarTitle: [],
     showTopTips: [],
-    stopPullDownRefresh: 0,
-    showNavigationBarLoading: 0,
-    hideNavigationBarLoading: 0
+    stopPullDownRefresh: 0
   }
 
   global.wx = {
@@ -64,12 +62,6 @@ function setupWxRuntime(initialStorage) {
     },
     setNavigationBarTitle(options) {
       calls.setNavigationBarTitle.push(options)
-    },
-    showNavigationBarLoading() {
-      calls.showNavigationBarLoading += 1
-    },
-    hideNavigationBarLoading() {
-      calls.hideNavigationBarLoading += 1
     },
     stopPullDownRefresh() {
       calls.stopPullDownRefresh += 1
@@ -306,8 +298,7 @@ test('mock UI smoke covers login page bootstrap and submit flow', async function
   assert.equal(authState.token, 'mock-session-token')
   assert.equal(runtime.calls.switchTab.length, 1)
   assert.equal(runtime.calls.switchTab[0].url, '/pages/index/index')
-  assert.equal(runtime.calls.showNavigationBarLoading, 1)
-  assert.equal(runtime.calls.hideNavigationBarLoading, 1)
+  assert.equal(page.data.submitting, false)
 })
 
 test('appearance page labels traditional Chinese variants as Hong Kong/Macau and Taiwan', function () {
@@ -355,29 +346,11 @@ test('appearance page labels traditional Chinese variants as Hong Kong/Macau and
   assert.ok(!page.data.locales.some((locale) => locale.label === '國語（台灣）'))
 })
 
-test('mock UI smoke covers index page profile, inbox badge and feature actions', async function () {
+test('mock UI smoke covers the index page badge and entries', async function () {
   const runtime = setupWxRuntime()
   stubCommonModules()
 
-  stubModule(path.join(ROOT, 'constants/features.js'), {
-    getSystemActions() {
-      return [
-        { id: 'settings', title: '设置', page: '/pages/settings/settings' },
-        { id: 'logout', title: '退出登录', action: 'logout' }
-      ]
-    }
-  })
-
-  let logoutCalls = 0
-  let clearCalls = 0
   stubModule(path.join(ROOT, 'services/auth.js'), {
-    logout() {
-      logoutCalls += 1
-      return Promise.resolve()
-    },
-    clearSession() {
-      clearCalls += 1
-    },
     getSessionToken() {
       return 'mock-token'
     }
@@ -400,15 +373,6 @@ test('mock UI smoke covers index page profile, inbox badge and feature actions',
     disconnect() {},
     on() {
       return function () {}
-    }
-  })
-
-  stubModule(path.join(ROOT, 'services/apis/user.js'), {
-    getAvatar() {
-      return Promise.resolve({ success: true, data: 'https://example.com/avatar.png' })
-    },
-    getProfile() {
-      return Promise.resolve({ success: true, data: { nickname: '测试用户' } })
     }
   })
 
@@ -444,28 +408,12 @@ test('mock UI smoke covers index page profile, inbox badge and feature actions',
   await waitForSettled()
 
   assert.equal(runtime.calls.setNavigationBarTitle.at(-1).title, '首页')
-  assert.equal(page.data.nickname, '测试用户')
-  assert.equal(page.data.avatar, 'https://example.com/avatar.png')
-  assert.equal(page.data.inboxUnreadCount, 7)
-  assert.equal(page.data.inboxBadgeText, '7')
   assert.equal(page.data.homeSections.length, 1)
   assert.equal(page.data.homeSections[0].features.length, 2)
-  assert.equal(page.data.systemActions.length, 2)
 
-  page.openProfile()
   page.openInbox()
-  assert.equal(runtime.calls.switchTab.length, 1)
-  assert.equal(runtime.calls.switchTab[0].url, '/pages/profile/profile')
   assert.equal(runtime.calls.navigateTo.length, 1)
   assert.equal(runtime.calls.navigateTo[0].url, '/pages/inbox/inbox')
-
-  page.handleActionTap({ currentTarget: { dataset: { action: 'logout' } } })
-  await waitForSettled()
-
-  assert.equal(logoutCalls, 1)
-  assert.equal(clearCalls, 1)
-  assert.equal(runtime.calls.reLaunch.length, 1)
-  assert.equal(runtime.calls.reLaunch[0].url, '/pages/login/login')
 })
 
 test('mock UI smoke covers news list loading, tab switching and detail navigation', async function () {

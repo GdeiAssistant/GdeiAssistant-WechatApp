@@ -6,6 +6,7 @@ const path = require('node:path')
 const { setImmediate } = require('node:timers')
 
 const i18nUtils = require('../utils/i18n.js')
+const navLoading = require('../utils/nav-loading.js')
 const scheduleUtils = require('../utils/schedule.js')
 
 function deferred() {
@@ -38,12 +39,11 @@ function createSchedulePage() {
       definition = page
     },
     wx: {
-      showNavigationBarLoading() {},
-      hideNavigationBarLoading() {},
       setNavigationBarTitle() {}
     },
     require: (module) => {
       if (module.includes('/apis/')) return api
+      if (module.includes('utils/nav-loading')) return navLoading
       if (module.includes('utils/i18n')) return i18nUtils
       if (module.includes('utils/schedule')) return scheduleUtils
       return { showModal() {}, t: () => '' }
@@ -90,12 +90,11 @@ for (const name of ['grade', 'schedule']) {
         definition = page
       },
       wx: {
-        showNavigationBarLoading() {},
-        hideNavigationBarLoading() {},
         setNavigationBarTitle() {}
       },
       require: (module) => {
         if (module.includes('/apis/')) return api
+        if (module.includes('utils/nav-loading')) return navLoading
         if (module.includes('utils/i18n')) return i18nUtils
         if (module.includes('utils/schedule')) return scheduleUtils
         return { showModal() {}, t: () => '' }

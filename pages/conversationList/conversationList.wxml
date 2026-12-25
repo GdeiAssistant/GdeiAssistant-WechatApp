@@ -1,16 +1,7 @@
 <view class="v4-page conv_v4_page {{themeClass}}" style="{{fontStyle}}">
-  <view class="v4-plaque">
-    <view class="v4-plaque-main">
-      <text class="v4-plaque-eyebrow">{{t.eyebrow}}</text>
-      <text class="v4-plaque-title">{{t.navTitle}}</text>
-    </view>
-    <view
-      class="v4-plaque-action"
-      hover-class="v4-plaque-action--active"
-      bindtap="openUserSearch"
-      role="button"
-    >{{t.searchUsers}}</view>
-  </view>
+  <page-bar landmark="tower" title="{{t.navTitle}}" back="{{false}}">
+    <view slot="action" class="page-action" hover-class="page-action--active" bindtap="openUserSearch" role="button">{{t.searchUsers}}</view>
+  </page-bar>
 
   <view class="v4-retry-banner" wx:if="{{loadFailed && conversations.length}}">
     <text class="v4-retry-banner-text">{{loadError || t.loadFailed}}</text>
@@ -30,7 +21,7 @@
     >
       <view class="conv_v4_avatar_wrap">
         <view class="conv_v4_icon_box">
-          <image class="conv_v4_icon_img" src="/image/mono/inbox.png" mode="aspectFit" />
+          <image class="conv_v4_icon_img" src="/image/icons/bell.svg" mode="aspectFit" />
         </view>
         <view class="v4-badge-dot conv_v4_badge" wx:if="{{inboxUnreadCount > 0}}">{{inboxUnreadCount > 99 ? '99+' : inboxUnreadCount}}</view>
       </view>
@@ -53,7 +44,7 @@
       <view class="conv_v4_avatar_wrap">
         <image
           class="conv_v4_avatar"
-          src="{{item.peer.displayAvatar || '/image/default.png'}}"
+          src="{{item.peer.displayAvatar || '/image/avatar-default.svg'}}"
           mode="aspectFill"
         ></image>
         <view class="v4-badge-dot conv_v4_badge" wx:if="{{item.unreadCount > 0}}">{{item.unreadCount > 99 ? '99+' : item.unreadCount}}</view>
@@ -67,7 +58,7 @@
   </view>
 
   <view class="v4-loading-state" wx:if="{{loading}}">
-    <i class="weui-loading"></i>
+    <view class="loading-ring" aria-hidden="true"></view>
     <text>{{t.loading}}</text>
   </view>
 

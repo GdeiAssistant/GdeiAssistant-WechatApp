@@ -1,8 +1,3 @@
-.detail_title {
-  font-size: calc(46rpx * var(--font-scale, 1));
-  line-height: 1.3;
-}
-
 .detail_holdings {
   display: flex;
   flex-direction: column;

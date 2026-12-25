@@ -1,31 +1,16 @@
 <view class="v4-page evaluate-page {{themeClass}}" style="{{fontStyle}}">
+  <page-bar landmark="chenjiaci" title="{{t.navTitle}}" />
+
   <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
 
-  <view class="v4-plaque">
-    <view class="v4-plaque-main">
-      <text class="v4-plaque-eyebrow">{{t.shareTitle}}</text>
-      <text class="v4-plaque-title">{{t.navTitle}}</text>
-    </view>
-  </view>
-
   <form catchsubmit="formSubmit">
-    <surface-card>
-      <view class="eval_summary">
-        <view class="eval_summary_head">
-          <text class="v4-hero-eyebrow">{{t.autoSubmitTitle}}</text>
-          <text class="v4-pill-tag {{checked ? '' : 'v4-pill-tag--kapok'}}">{{checked ? t.modeDirect : t.modeDraft}}</text>
-        </view>
-        <text class="eval_summary_title ds-serif">{{checked ? t.modeDirect : t.modeDraft}}</text>
-        <text class="v4-hero-meta">{{checked ? t.modeDirectHint : t.modeDraftHint}}</text>
-      </view>
-    </surface-card>
-
-    <section-title title="{{t.autoSubmitTitle}}" />
-
     <view class="ds-list">
       <view class="ds-list-row eval_switch_row">
-        <text class="eval_switch_label">{{t.autoSubmitLabel}}</text>
-        <switch checked="{{checked}}" color="{{themeColor || '#2F6B4F'}}" bindchange="changeSwitch" />
+        <view class="eval_switch_text">
+          <text class="eval_switch_label">{{t.autoSubmitLabel}}</text>
+          <text class="eval_switch_hint">{{checked ? t.modeDirectHint : t.modeDraftHint}}</text>
+        </view>
+        <switch checked="{{checked}}" color="{{themeColor || '#1F6B5C'}}" bindchange="changeSwitch" />
       </view>
     </view>
 
