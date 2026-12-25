@@ -17,62 +17,28 @@ function setup() {
   const messages = {
     'index.appName': 'GdeiAssistant',
     'index.navTitle': 'Home',
-    'index.viewProfile': 'Profile',
-    'index.settingsSection': 'Settings',
-    'index.campusTagline': 'Campus',
-    'index.campusCardTitle': 'Card',
     'index.cardBalanceLabel': 'Balance',
-    'index.cardStatusNormal': 'Normal',
-    'index.cardStatusAbnormal': 'Abnormal',
-    'index.cardDetailBtn': 'Details',
-    'index.todayAgendaTitle': 'Today',
     'index.noAgendaToday': 'No classes today',
     'index.retry': 'Retry',
-    'index.firstClassToday': 'First today',
-    'index.viewFullSchedule': 'Full week',
-    'index.noticeLabel': 'Notice',
-    'index.inboxLabel': 'Messages',
     'index.footerNote': 'Footer',
-    'index.todayClassCount': '{{count}} classes',
-    'index.weekBadge': 'Week {{week}}',
-    'index.weekRulerLabel': 'Week {{week}} of {{total}}',
     'common.copyright': 'Copyright',
     'common.rightsReserved': 'All rights reserved',
-    'common.loading': 'Loading',
     'common.loadFailed': 'Failed',
     'home.searchLabel': 'Search campus entries',
     'home.searchPlaceholder': 'Search campus entries',
     'home.searchClear': 'Clear search',
-    'home.categoryLabel': 'Entry categories',
-    'home.categoryAll': 'All',
     'home.categoryStudy': 'Study',
     'home.categoryLifeService': 'Life services',
     'home.categorySocial': 'Campus social',
-    'home.categoryService': 'Campus services',
     'home.categoryLife': 'Campus life',
-    'home.entriesEmptyHint': 'Try another keyword',
-    'home.clearSearchBtn': 'Clear search',
-    'home.moreSection': 'More',
-    'home.nextClassTitle': 'Next class',
     'home.openWeek': 'Full week',
     'home.todayUnavailable': 'Timetable unavailable',
-    'home.todoTitle': 'Still to do',
-    'home.todoCount': '{{count}} items',
     'home.todoDelivery': 'Open parcel errands',
-    'home.todoDeliveryMeta': '{{count}} in progress',
-    'home.todoTagDelivery': 'Errands',
     'home.todoInteraction': 'Unread interaction messages',
-    'home.todoUnread': '{{count}} unread',
-    'home.todoTagMessage': 'Messages',
     'home.todoService': 'Unread service notices',
     'home.todoAnnouncements': 'Unread announcements',
-    'home.todoTagNotice': 'Notices',
-    'home.todoOpen': 'Open',
     'home.entriesTitle': 'Campus entries',
-    'home.entriesCount': '{{count}} entries',
-    'home.entriesEmpty': 'No matching entries',
-    'home.sectionService': 'Campus services',
-    'home.sectionLife': 'Campus life'
+    'home.entriesEmpty': 'No matching entries'
   }
 
   function translate(key, params) {
@@ -113,33 +79,20 @@ function setup() {
     getWeekRulerLabel() {
       return 'Week 5 of 20'
     },
-    buildAgendaRows() {
-      return []
-    },
-    buildHeadline() {
-      return 'No classes today'
-    },
     getBeijingDayIndex() {
       return 0
     },
     buildTodayView() {
       return {
         todayDateText: 'March 16',
-        todayClassCountText: '',
         todayClassCount: 0,
         firstClass: null,
-        otherClasses: [],
-        otherCountText: ''
+        otherClasses: []
       }
     }
   })
   stubModule(path.join(ROOT, 'utils/theme.js'), { applyTheme() {} })
   stubModule(path.join(ROOT, 'utils/tab-bar.js'), { syncTabBar() {} })
-  stubModule(path.join(ROOT, 'constants/features.js'), {
-    getSystemActions() {
-      return []
-    }
-  })
   stubModule(path.join(ROOT, 'constants/storage.js'), {})
   stubModule(path.join(ROOT, 'services/auth.js'), {
     getSessionToken() {
@@ -183,14 +136,6 @@ function setup() {
     }
   })
   stubModule(path.join(ROOT, 'services/social-realtime.js'), { ensureConnected() {} })
-  stubModule(path.join(ROOT, 'services/apis/user.js'), {
-    getAvatar() {
-      return Promise.resolve({ success: false })
-    },
-    getProfile() {
-      return Promise.resolve({ success: false })
-    }
-  })
   stubModule(path.join(ROOT, 'services/apis/community.js'), {
     getCenter() {
       return Promise.resolve({
@@ -213,7 +158,7 @@ function setup() {
               id: 'schedule',
               title: 'Timetable',
               description: 'This week',
-              icon: '/image/mono/schedule.png',
+              icon: '/image/icons/calendar-days.svg',
               page: '/pages/schedule/schedule',
               category: 'study'
             },
@@ -221,7 +166,7 @@ function setup() {
               id: 'grade',
               title: 'Grades',
               description: 'Check term results',
-              icon: '/image/mono/grade.png',
+              icon: '/image/icons/chart-column.svg',
               page: '/pages/grade/grade',
               category: 'study'
             }
@@ -235,7 +180,7 @@ function setup() {
               id: 'marketplace',
               title: 'Marketplace',
               description: 'Second-hand items',
-              icon: '/image/mono/ershou.png',
+              icon: '/image/icons/shopping-bag.svg',
               page: '/pages/communityList/communityList?module=marketplace',
               category: 'life'
             },
@@ -243,7 +188,7 @@ function setup() {
               id: 'lostandfound',
               title: 'Lost and found',
               description: 'Found something',
-              icon: '/image/mono/lostandfound.png',
+              icon: '/image/icons/map-pin.svg',
               page: '/pages/communityList/communityList?module=lostandfound',
               category: 'life'
             }
@@ -257,24 +202,11 @@ function setup() {
               id: 'topic',
               title: 'Topics',
               description: 'Campus discussions',
-              icon: '/image/mono/topic.png',
+              icon: '/image/icons/messages-square.svg',
               page: '/pages/communityList/communityList?module=topic',
               category: 'social'
             }
           ]
-        }
-      ]
-    },
-    getExtraFeatures() {
-      return [
-        {
-          id: 'news',
-          title: 'Information Center',
-          description: 'Campus news and notices',
-          icon: '/image/mono/news.png',
-          page: '/pages/news/news',
-          section: 'information',
-          category: 'information'
         }
       ]
     }
@@ -296,7 +228,7 @@ function setup() {
   return page
 }
 
-test('home filters campus entries by tab and query and keeps real checklist targets', async function () {
+test('home searches campus entries and keeps real checklist targets', async function () {
   const page = setup()
   page.onLoad()
   page.refreshI18n()
@@ -316,29 +248,18 @@ test('home filters campus entries by tab and query and keeps real checklist targ
     }),
     ['study', 'life', 'social']
   )
-  assert.equal(page.data.extraEntries.length, 1)
-  assert.equal(page.data.extraEntries[0].id, 'news')
-
-  page.selectCategory({ currentTarget: { dataset: { category: 'life' } } })
-  assert.equal(page.data.entries.length, 2)
-  assert.deepEqual(
-    page.data.entries.map(function (entry) {
-      return entry.id
-    }),
-    ['marketplace', 'lostandfound']
-  )
-
-  page.selectCategory({ currentTarget: { dataset: { category: 'all' } } })
   page.onSearchInput({ detail: { value: '  second  ' } })
   assert.deepEqual(
-    page.data.entries.map(function (entry) {
-      return entry.id
+    page.data.entrySections.map(function (section) {
+      return section.items.map(function (entry) {
+        return entry.id
+      })
     }),
-    ['marketplace']
+    [['marketplace']]
   )
 
   page.clearSearch()
-  assert.equal(page.data.entries.length, 5)
+  assert.equal(page.data.entrySections.length, 3)
 
   await page.loadChecklist()
   await waitForSettled()
@@ -350,9 +271,11 @@ test('home filters campus entries by tab and query and keeps real checklist targ
     ['delivery', 'interaction', 'announcement']
   )
   assert.equal(page.data.todoLoading, false)
-  assert.equal(page.data.showChecklist, true)
-  assert.equal(page.data.todoCountText, '3 items')
   assert.equal(page.data.checklist[0].to, '/pages/communityCenter/communityCenter?module=delivery')
-  assert.equal(page.data.checklist[1].meta, '3 unread')
-  assert.equal(page.data.checklist[2].tag, 'Notices')
+  assert.deepEqual(
+    page.data.checklist.map(function (item) {
+      return item.count
+    }),
+    [2, 3, 1]
+  )
 })

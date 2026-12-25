@@ -2,7 +2,7 @@ const { generateRequestId } = require('../services/request-id.js')
 const i18n = require('./i18n.js')
 
 const DM_POLICY_OPTIONS = ['ALL', 'FOLLOWING', 'MUTUAL', 'NONE']
-const PLACEHOLDER_AVATAR = '/image/default.png'
+const PLACEHOLDER_AVATAR = '/image/avatar-default.svg'
 
 function createClientMessageId() {
   return generateRequestId()
@@ -198,6 +198,19 @@ function messagePreviewText(message) {
   return content || i18n.t('social.conversations.noMessage')
 }
 
+/** Conversation time in Beijing: today shows the clock, other days the date. */
+function formatListTime(value, now) {
+  const time = new Date(value).getTime()
+  if (!value || Number.isNaN(time)) return ''
+  const toBeijing = function (ms) {
+    return new Date(ms + 8 * 3600 * 1000).toISOString()
+  }
+  const text = toBeijing(time)
+  const today = toBeijing(now === undefined ? Date.now() : now)
+  if (text.slice(0, 10) === today.slice(0, 10)) return text.slice(11, 16)
+  return text.slice(0, 4) === today.slice(0, 4) ? text.slice(5, 10) : text.slice(0, 10)
+}
+
 module.exports = {
   DM_POLICY_OPTIONS: DM_POLICY_OPTIONS,
   PLACEHOLDER_AVATAR: PLACEHOLDER_AVATAR,
@@ -213,5 +226,6 @@ module.exports = {
   openUserProfile: openUserProfile,
   openChat: openChat,
   isImageMessage: isImageMessage,
-  messagePreviewText: messagePreviewText
+  messagePreviewText: messagePreviewText,
+  formatListTime: formatListTime
 }

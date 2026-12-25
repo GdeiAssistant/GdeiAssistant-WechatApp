@@ -1,5 +1,3 @@
-@import "../../common/lib/weui.wxss";
-
 .settings_v4_page {
   background-color: var(--color-bg-primary);
 }
@@ -39,49 +37,6 @@
   margin-top: 16rpx;
 }
 
-/* Credential state: three equal facts in one flat surface card, active ones tinted. */
-.credential_summary {
-  display: flex;
-  gap: 10rpx;
-  margin-bottom: 12rpx;
-  padding: 12rpx;
-}
-
-.credential_summary_item {
-  flex: 1;
-  min-width: 0;
-  padding: 18rpx 16rpx;
-  border-radius: 20rpx;
-}
-
-.credential_summary_item.is_active {
-  background-color: var(--color-primary-soft);
-}
-
-.credential_summary_label,
-.credential_summary_value {
-  display: block;
-}
-
-.credential_summary_label {
-  color: var(--color-text-secondary);
-  font-size: calc(23rpx * var(--font-scale, 1));
-  line-height: 1.3;
-}
-
-.credential_summary_value {
-  margin-top: 8rpx;
-  color: var(--color-text-primary);
-  font-size: calc(26rpx * var(--font-scale, 1));
-  font-weight: 600;
-  line-height: 1.35;
-  word-break: break-word;
-}
-
-.credential_summary_item.is_active .credential_summary_value {
-  color: var(--color-primary-ink);
-}
-
 .credential_cell_note {
   color: var(--color-text-secondary);
   font-size: calc(24rpx * var(--font-scale, 1));
@@ -101,8 +56,13 @@
 }
 
 .action_group button {
+  display: flex;
   flex: 1;
+  align-items: center;
+  justify-content: center;
   margin: 0;
+  padding: 12rpx 20rpx;
+  line-height: 1.35;
 }
 
 .settings_v4_logout_wrap {
@@ -114,7 +74,7 @@
   width: 100%;
   margin-top: 0;
   padding: 22rpx 0;
-  border-radius: 28rpx;
+  border-radius: var(--radius-control);
   box-sizing: border-box;
   font-size: calc(30rpx * var(--font-scale, 1));
   font-weight: 600;

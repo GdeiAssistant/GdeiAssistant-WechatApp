@@ -1,42 +1,42 @@
 <view class="v4-page grade-page {{themeClass}}" style="{{fontStyle}}">
-  <view class="v4-plaque">
-    <view class="v4-plaque-main">
-      <text class="v4-plaque-eyebrow" wx:if="{{activeYearLabel}}">{{activeYearLabel}}</text>
-      <text class="v4-plaque-title">{{t.title}}</text>
-    </view>
-  </view>
+  <page-bar landmark="lion" title="{{t.title}}" />
 
-  <!-- Academic year switch (keeps all 4 years: 大一 - 大四) -->
-  <view class="v4-seg grade_year_seg" wx:if="{{tabs.length}}">
-    <block wx:for="{{tabs}}" wx:key="*this">
+  <scroll-view scroll-x enable-flex wx:if="{{tabs.length}}">
+    <view class="v4-underline-tabs" role="tablist">
       <view
+        wx:for="{{tabs}}"
+        wx:key="*this"
         id="{{index}}"
-        class="v4-seg-pill {{activeIndex == index ? 'v4-seg-pill--active' : ''}}"
+        class="v4-underline-tab {{activeIndex == index ? 'v4-underline-tab--active' : ''}}"
         bindtap="tabClick"
+        role="tab"
+        aria-selected="{{activeIndex == index}}"
       >{{item}}</view>
-    </block>
-  </view>
-
-  <!-- Term switch (第一学期 / 第二学期) -->
-  <view class="v4-seg grade_term_seg" wx:if="{{firstTermGradeList && secondTermGradeList}}">
-    <view
-      class="v4-seg-pill {{activeTerm === 0 ? 'v4-seg-pill--active' : ''}}"
-      data-term="0"
-      bindtap="termClick"
-    >{{t.firstTerm}}</view>
-    <view
-      class="v4-seg-pill {{activeTerm === 1 ? 'v4-seg-pill--active' : ''}}"
-      data-term="1"
-      bindtap="termClick"
-    >{{t.secondTerm}}</view>
-  </view>
+    </view>
+  </scroll-view>
 
   <block wx:if="{{firstTermGradeList && secondTermGradeList}}">
-    <surface-card>
-      <text class="v4-hero-eyebrow">{{summaryLabel}}</text>
-      <text class="v4-hero-number ds-num">{{summaryValue}}</text>
-      <text class="v4-hero-meta">{{summaryMeta}}</text>
-    </surface-card>
+    <view class="grade_terms" role="tablist">
+      <text
+        class="grade_term {{activeTerm === 0 ? 'grade_term--active' : ''}}"
+        data-term="0"
+        bindtap="termClick"
+        role="tab"
+        aria-selected="{{activeTerm === 0}}"
+      >{{t.firstTerm}}</text>
+      <text
+        class="grade_term {{activeTerm === 1 ? 'grade_term--active' : ''}}"
+        data-term="1"
+        bindtap="termClick"
+        role="tab"
+        aria-selected="{{activeTerm === 1}}"
+      >{{t.secondTerm}}</text>
+    </view>
+
+    <view class="grade_gpa" wx:if="{{activeTermGpa}}">
+      <text class="grade_gpa_value">{{activeTermGpa}}</text>
+      <text class="grade_gpa_label">{{t.termGpa}}</text>
+    </view>
 
     <section-title title="{{t.coursesTitle}}" meta="{{activeTermCountText}}" />
 
@@ -48,10 +48,8 @@
       </view>
     </view>
 
-    <view class="grade_empty" wx:else>
-      <empty-state category="study">
-        <text class="grade_empty_text">{{t.emptyTerm}}</text>
-      </empty-state>
-    </view>
+    <empty-state category="study" wx:else>
+      <text class="v4-empty-title">{{t.emptyTerm}}</text>
+    </empty-state>
   </block>
 </view>

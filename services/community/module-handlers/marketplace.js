@@ -103,7 +103,7 @@ module.exports = {
       cover:
         rawItem.pictureURL && rawItem.pictureURL.length
           ? rawItem.pictureURL[0]
-          : '/image/ershou.png',
+          : '/image/cover-empty.svg',
       priceText: formatPrice(rawItem.price),
       badgeText: findLabel(
         getSecondhandCategoryOptions(),
@@ -149,7 +149,9 @@ module.exports = {
           subtitle: item.publishTime,
           summary: maskAddress(item.location),
           cover:
-            item.pictureURL && item.pictureURL.length ? item.pictureURL[0] : '/image/ershou.png',
+            item.pictureURL && item.pictureURL.length
+              ? item.pictureURL[0]
+              : '/image/cover-empty.svg',
           priceText: Number(item.price || 0).toFixed(2),
           badgeText: i18n.t('community.center.tabSelling'),
           statusTone: 'jade',
@@ -167,7 +169,9 @@ module.exports = {
           subtitle: item.publishTime,
           summary: maskAddress(item.location),
           cover:
-            item.pictureURL && item.pictureURL.length ? item.pictureURL[0] : '/image/ershou.png',
+            item.pictureURL && item.pictureURL.length
+              ? item.pictureURL[0]
+              : '/image/cover-empty.svg',
           priceText: Number(item.price || 0).toFixed(2),
           badgeText: i18n.t('community.center.tabSold'),
           statusTone: 'muted',
@@ -182,7 +186,9 @@ module.exports = {
           subtitle: item.publishTime,
           summary: maskAddress(item.location),
           cover:
-            item.pictureURL && item.pictureURL.length ? item.pictureURL[0] : '/image/ershou.png',
+            item.pictureURL && item.pictureURL.length
+              ? item.pictureURL[0]
+              : '/image/cover-empty.svg',
           priceText: Number(item.price || 0).toFixed(2),
           badgeText: i18n.t('community.center.tabOffShelf'),
           statusTone: 'muted',
@@ -333,7 +339,7 @@ module.exports = {
       typeLabel: hasType ? findLabel(getSecondhandCategoryOptions().slice(1), item.type, '') : '',
       publishTime: item.publishTime || '',
       sellerName: profile.displayName || i18n.t('community.list.anonStudent'),
-      sellerAvatar: profile.avatarURL || '/image/default.png',
+      sellerAvatar: profile.avatarURL || '/image/avatar-default.svg',
       authorId: profile.authorId || item.authorId || null,
       qq: item.qq || '',
       qqText: maskContactId(item.qq || ''),

@@ -8,6 +8,8 @@ const { getModuleHandler } = require('../../services/community/registry.js')
 const pageUtils = require('../../utils/page.js')
 const i18n = require('../../utils/i18n.js')
 var themeUtil = require('../../utils/theme')
+const navBar = require('../../utils/nav-bar.js')
+const navLoading = require('../../utils/nav-loading.js')
 
 var MAX_AUTO_FILTER_PAGES = 5
 
@@ -111,6 +113,7 @@ function buildNoResultsText(searchKeyword) {
 
 Page({
   data: {
+    bar: { module: '', title: '' },
     themeClass: '',
     moduleId: '',
     moduleConfig: null,
@@ -229,9 +232,7 @@ Page({
     }
     this.setData(startPatch)
 
-    if (autoDepth === 0 && typeof wx.showNavigationBarLoading === 'function') {
-      wx.showNavigationBarLoading()
-    }
+    if (autoDepth === 0) navLoading.show()
 
     let feedPromise
     try {
@@ -249,9 +250,7 @@ Page({
         if (typeof wx.stopPullDownRefresh === 'function') {
           wx.stopPullDownRefresh()
         }
-        if (typeof wx.hideNavigationBarLoading === 'function') {
-          wx.hideNavigationBarLoading()
-        }
+        navLoading.hide()
         const message = (result && result.message) || i18n.t('common.loadFailed')
         const hasExistingItems = Boolean((this.data.items || []).length)
         if (reset || !hasExistingItems) {
@@ -317,9 +316,7 @@ Page({
       if (typeof wx.stopPullDownRefresh === 'function') {
         wx.stopPullDownRefresh()
       }
-      if (typeof wx.hideNavigationBarLoading === 'function') {
-        wx.hideNavigationBarLoading()
-      }
+      navLoading.hide()
 
       this.setData({
         rawItems: nextRawItems,
@@ -340,9 +337,7 @@ Page({
       if (typeof wx.stopPullDownRefresh === 'function') {
         wx.stopPullDownRefresh()
       }
-      if (typeof wx.hideNavigationBarLoading === 'function') {
-        wx.hideNavigationBarLoading()
-      }
+      navLoading.hide()
       const message = (error && error.message) || i18n.t('common.loadFailed')
       const hasExistingItems = Boolean((this.data.items || []).length)
       if (reset || !hasExistingItems) {
@@ -597,9 +592,7 @@ Page({
     })
 
     if (moduleConfig) {
-      wx.setNavigationBarTitle({
-        title: moduleConfig.title
-      })
+      navBar.applyPageTitle(this, this.data.moduleId, moduleConfig.title)
     }
   },
 
@@ -620,9 +613,7 @@ Page({
       return
     }
 
-    wx.setNavigationBarTitle({
-      title: moduleConfig.title
-    })
+    navBar.applyPageTitle(this, moduleId, moduleConfig.title)
 
     fetchProfileOptions().catch(function() {
       return null

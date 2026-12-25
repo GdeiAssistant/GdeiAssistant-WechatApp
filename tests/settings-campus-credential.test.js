@@ -31,8 +31,6 @@ function setupWxRuntime() {
     showToast(options) {
       calls.showToast.push(options)
     },
-    showNavigationBarLoading() {},
-    hideNavigationBarLoading() {},
     setNavigationBarTitle(options) {
       calls.setNavigationBarTitle.push(options)
     }

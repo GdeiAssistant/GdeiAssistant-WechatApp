@@ -64,8 +64,6 @@ function createMockRuntime(options) {
     setNavigationBarColor() {},
     setNavigationBarTitle() {},
     setBackgroundColor() {},
-    showNavigationBarLoading() {},
-    hideNavigationBarLoading() {},
     stopPullDownRefresh() {},
     showLoading() {},
     hideLoading() {},
@@ -226,16 +224,16 @@ test('appearance has no accent picker and syncs custom-tab-bar across locales', 
   appearance.onLoad()
 
   assert.equal(appearance.data.themeClass, 'theme-light')
-  assert.equal(appearance.data.themeColor, '#2F6B4F')
+  assert.equal(appearance.data.themeColor, '#1F6B5C')
   assert.equal('accents' in appearance.data, false)
   assert.equal('accentLabel' in appearance.data.t, false)
   assert.equal(typeof appearance.onAccentSelect, 'undefined')
 
   const checks = [
-    { mode: 'light', locale: 'zh-TW', color: '#2F6B4F' },
-    { mode: 'dark', locale: 'en', color: '#7DBF9E' },
-    { mode: 'dark', locale: 'ja', color: '#7DBF9E' },
-    { mode: 'light', locale: 'ko', color: '#2F6B4F' }
+    { mode: 'light', locale: 'zh-TW', color: '#1F6B5C' },
+    { mode: 'dark', locale: 'en', color: '#86CDB8' },
+    { mode: 'dark', locale: 'ja', color: '#86CDB8' },
+    { mode: 'light', locale: 'ko', color: '#1F6B5C' }
   ]
 
   checks.forEach(function (item) {
@@ -274,7 +272,7 @@ test('all 12 redesigned pages run end-to-end in Mock Mode with Scheme A tokens',
   loginPage.onShow()
   await settleMockCycle(220)
   assert.equal(loginPage.data.themeClass, 'theme-dark')
-  assert.equal(loginPage.data.themeColor, '#7DBF9E')
+  assert.equal(loginPage.data.themeColor, '#86CDB8')
   loginPage.handleConsentChange({ detail: { value: ['agree'] } })
   loginPage.formSubmit({
     detail: { value: { username: MOCK_ACCOUNT_USERNAME, password: MOCK_ACCOUNT_PASSWORD } }
@@ -291,22 +289,20 @@ test('all 12 redesigned pages run end-to-end in Mock Mode with Scheme A tokens',
     return Boolean(
       indexPage.data.cardBalance === '128.50' &&
       indexPage.data.scheduleLoaded === true &&
-      indexPage.data.latestNotice &&
-      indexPage.data.latestNotice.title
+      indexPage.data.notices.length
     )
   })
 
   assert.equal(indexPage.data.themeClass, 'theme-dark')
-  assert.equal(indexPage.data.themeColor, '#7DBF9E')
+  assert.equal(indexPage.data.themeColor, '#86CDB8')
   assert.equal(tabBar.data.themeClass, 'theme-dark')
   assert.equal(indexPage.data.currentWeek, 5)
   assert.equal(indexPage.data.scheduleFailed, false)
   assert.ok(indexPage.data.homeSections.length > 0)
-  assert.ok(indexPage.data.systemActions.length > 0)
 
   indexPage.openCard()
   indexPage.openSchedule()
-  indexPage.openAnnouncement()
+  indexPage.openAnnouncement({ currentTarget: { dataset: { index: 0 } } })
   assert.ok(
     rt.navigations.some(function (n) {
       return n.url === '/pages/card/card'
@@ -322,7 +318,7 @@ test('all 12 redesigned pages run end-to-end in Mock Mode with Scheme A tokens',
       return n.url.startsWith('/pages/newsDetail/newsDetail?mode=announcement&id=')
     })
   )
-  assert.equal(rt.storage.newsDetailItem.id, indexPage.data.latestNotice.id)
+  assert.equal(rt.storage.newsDetailItem.id, indexPage.data.notices[0].id)
 
   // 3. Card page
   const cardPage = rt.mountPage('pages/card/card.js')
@@ -429,7 +425,6 @@ test('index schedule failure does not masquerade as week 5 empty day', async fun
 
   const dataSource = require(path.join(ROOT, 'services/data-source.js'))
   const campusApi = require(path.join(ROOT, 'services/apis/campus.js'))
-  const i18n = require(path.join(ROOT, 'utils/i18n.js'))
   dataSource.setDataSourceMode('mock')
 
   const origGetSchedule = campusApi.getSchedule
@@ -447,8 +442,8 @@ test('index schedule failure does not masquerade as week 5 empty day', async fun
 
     assert.equal(indexPage.data.scheduleLoaded, false)
     assert.equal(indexPage.data.currentWeek, 0)
-    assert.equal(indexPage.data.weekBadgeText, i18n.t('common.loadFailed'))
-    assert.equal(indexPage.data.todayClassCountText, i18n.t('common.loadFailed'))
+    assert.equal(indexPage.data.weekRulerLabel, '')
+    assert.deepEqual(indexPage.data.weekRuler, [])
     await settleMockCycle(240)
   } finally {
     campusApi.getSchedule = origGetSchedule

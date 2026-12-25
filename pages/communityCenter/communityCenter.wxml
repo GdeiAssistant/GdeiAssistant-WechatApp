@@ -1,13 +1,8 @@
-<view class="page__bd center_page {{moduleId === 'delivery' ? 'v4-page delivery-v4' : (moduleId === 'marketplace' || moduleId === 'lostandfound' ? 'v4-page trade-v4' : (moduleId === 'topic' || moduleId === 'express' || moduleId === 'secret' || moduleId === 'dating' || moduleId === 'photograph' ? 'v4-page social-v4' : ''))}} {{themeClass}}" style="{{fontStyle}}">
+<view class="v4-page center_page {{moduleId === 'delivery' ? 'delivery-v4' : (moduleId === 'marketplace' || moduleId === 'lostandfound' ? 'trade-v4' : 'social-v4')}} {{themeClass}}" style="{{fontStyle}}">
+  <page-bar module="{{bar.module}}" title="{{bar.title}}" />
+
   <block wx:if="{{moduleId === 'delivery'}}">
     <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
-
-    <view class="v4-plaque" wx:if="{{moduleConfig}}">
-      <view class="v4-plaque-main">
-        <text class="v4-plaque-eyebrow">{{moduleConfig.summary}}</text>
-        <text class="v4-plaque-title">{{moduleConfig.title}}</text>
-      </view>
-    </view>
 
     <view class="v4-underline-tabs" wx:if="{{tabs.length}}" role="tablist">
       <view
@@ -23,7 +18,7 @@
     </view>
 
     <view class="delivery_v4_state" wx:if="{{loading}}">
-      <i class="weui-loading"></i>
+      <view class="loading-ring" aria-hidden="true"></view>
       <text>{{t.loading}}</text>
     </view>
 
@@ -64,7 +59,7 @@
       <view class="delivery_v4_state delivery_v4_more" wx:if="{{hasMore}}" bindtap="loadMoreCenter">
         <text wx:if="{{!loadingMore}}">{{t.loadMore}}</text>
         <view wx:else class="delivery_v4_more_loading">
-          <i class="weui-loading"></i>
+          <view class="loading-ring" aria-hidden="true"></view>
           <text>{{t.loadingMore}}</text>
         </view>
       </view>
@@ -85,13 +80,6 @@
 
   <block wx:elif="{{moduleId === 'marketplace' || moduleId === 'lostandfound'}}">
     <view class="v4-alert" wx:if="{{errorMessage && !(loadFailed && activeItems.length)}}">{{errorMessage}}</view>
-
-    <view class="v4-plaque" wx:if="{{moduleConfig}}">
-      <view class="v4-plaque-main">
-        <text class="v4-plaque-eyebrow">{{moduleConfig.summary}}</text>
-        <text class="v4-plaque-title">{{moduleConfig.title}}</text>
-      </view>
-    </view>
 
     <view class="trade_v4_profile_wrap" wx:if="{{summaryProfile}}">
       <surface-card>
@@ -119,7 +107,7 @@
     </view>
 
     <view class="trade_v4_state" wx:if="{{loading}}">
-      <i class="weui-loading"></i>
+      <view class="loading-ring" aria-hidden="true"></view>
       <text>{{t.loading}}</text>
     </view>
 
@@ -206,7 +194,7 @@
       <view class="trade_v4_state trade_v4_more" wx:if="{{hasMore}}" bindtap="loadMoreCenter">
         <text wx:if="{{!loadingMore}}">{{t.loadMore}}</text>
         <view wx:else class="trade_v4_more_loading">
-          <i class="weui-loading"></i>
+          <view class="loading-ring" aria-hidden="true"></view>
           <text>{{t.loadingMore}}</text>
         </view>
       </view>
@@ -228,13 +216,6 @@
   <block wx:elif="{{moduleId === 'topic' || moduleId === 'express' || moduleId === 'secret' || moduleId === 'dating' || moduleId === 'photograph'}}">
     <view class="v4-alert" wx:if="{{errorMessage && !(loadFailed && activeItems.length)}}">{{errorMessage}}</view>
 
-    <view class="v4-plaque" wx:if="{{moduleConfig}}">
-      <view class="v4-plaque-main">
-        <text class="v4-plaque-eyebrow">{{moduleConfig.summary}}</text>
-        <text class="v4-plaque-title">{{moduleConfig.title}}</text>
-      </view>
-    </view>
-
     <view class="v4-underline-tabs" wx:if="{{tabs.length}}" role="tablist">
       <view
         wx:for="{{tabs}}"
@@ -249,7 +230,7 @@
     </view>
 
     <view class="social_v4_state" wx:if="{{loading && !activeItems.length}}">
-      <i class="weui-loading"></i>
+      <view class="loading-ring" aria-hidden="true"></view>
       <text>{{t.loading}}</text>
     </view>
 
@@ -394,7 +375,7 @@
       <view class="social_v4_state social_v4_more" wx:elif="{{hasMore}}" bindtap="loadMoreCenter">
         <text wx:if="{{!loadingMore}}">{{t.loadMore}}</text>
         <view wx:else class="social_v4_more_loading">
-          <i class="weui-loading"></i>
+          <view class="loading-ring" aria-hidden="true"></view>
           <text>{{t.loadingMore}}</text>
         </view>
       </view>
@@ -413,112 +394,4 @@
     >+</view>
   </block>
 
-  <block wx:else>
-  <view class="weui-toptips weui-toptips_warn" wx:if="{{errorMessage}}">{{errorMessage}}</view>
-
-  <view class="hero_card" wx:if="{{moduleConfig}}" style="{{moduleConfig.heroStyle}}">
-    <view class="hero_content">
-      <view class="hero_title">{{moduleConfig.title}}</view>
-      <view class="hero_summary">{{moduleConfig.summary}}</view>
-    </view>
-    <image class="hero_icon" src="{{moduleConfig.icon}}" mode="aspectFit"></image>
-  </view>
-
-  <view class="summary_card" wx:if="{{summaryProfile}}">
-    <image class="summary_avatar" src="{{summaryProfile.avatar}}" mode="aspectFill"></image>
-    <view class="summary_content">
-      <view class="summary_name">{{summaryProfile.nickname}}</view>
-      <view class="summary_intro" wx:if="{{summaryProfile.introduction}}">{{summaryProfile.introduction}}</view>
-    </view>
-  </view>
-
-  <scroll-view wx:if="{{tabs.length}}" scroll-x class="tab_scroll" enable-flex>
-    <view class="tab_row">
-      <view
-        wx:for="{{tabs}}"
-        wx:key="key"
-        wx:for-item="tab"
-        data-key="{{tab.key}}"
-        bindtap="switchTab"
-        class="tab_item {{activeTabKey === tab.key ? 'tab_item_active' : ''}}"
-      >
-        {{tab.label}}
-      </view>
-    </view>
-  </scroll-view>
-
-  <view class="loading_box" wx:if="{{loading}}">
-    <i class="weui-loading"></i>
-    <text>{{t.loading}}</text>
-  </view>
-
-  <view wx:if="{{!loading && activeItems.length === 0}}" class="empty_box">
-    <empty-state category="community">
-      <view class="empty_title">{{t.emptyTitle}}</view>
-      <view class="empty_summary">{{t.emptySummaryCenter}}</view>
-    </empty-state>
-  </view>
-
-  <view class="list_section" wx:if="{{!loading && activeItems.length}}">
-    <block wx:for="{{activeItems}}" wx:key="id" wx:for-item="item">
-      <view wx:if="{{moduleId === 'dating' && activeTabKey === 'received'}}" class="center_card interaction_card">
-        <view class="card_title">{{item.title}}</view>
-        <view class="card_summary">{{item.summary}}</view>
-        <view class="card_time">{{item.subtitle}}</view>
-        <view class="action_row" wx:if="{{item.actions.length}}">
-          <button wx:for="{{item.actions}}" wx:key="id" wx:for-item="actionItem" size="mini" data-id="{{item.id}}" data-action="{{actionItem.id}}" bindtap="handleAction">{{actionItem.label}}</button>
-        </view>
-      </view>
-
-      <view wx:elif="{{moduleId === 'dating' && activeTabKey === 'sent'}}" class="center_card interaction_card">
-        <view class="card_title">{{item.title}}</view>
-        <view class="card_summary">{{item.summary}}</view>
-        <view class="card_time">{{item.subtitle}}</view>
-        <view class="contact_hint" wx:if="{{item.qq}}">{{t.contactQQ}}{{item.qq}}</view>
-        <view class="contact_hint" wx:if="{{item.wechat}}">{{t.contactWechat}}{{item.wechat}}</view>
-        <view class="contact_hint" wx:if="{{!item.qq && !item.wechat}}">{{t.contactPending}}</view>
-      </view>
-
-      <view wx:else class="center_card standard_card" data-id="{{item.id}}" data-index="{{index}}" bindtap="openDetail">
-        <image wx:if="{{item.cover}}" class="center_cover" src="{{item.cover}}" mode="aspectFill"></image>
-        <view class="center_content">
-          <view class="card_header">
-            <view class="card_title">{{item.title}}</view>
-            <view class="price_text" wx:if="{{item.priceText}}">￥{{item.priceText}}</view>
-          </view>
-          <view class="card_summary">{{item.summary}}</view>
-          <view class="card_time">{{item.subtitle}}</view>
-          <view class="action_row" wx:if="{{item.actions.length}}">
-            <button
-              wx:for="{{item.actions}}"
-              wx:key="id"
-              wx:for-item="actionItem"
-              size="mini"
-              data-id="{{item.id}}"
-              data-action="{{actionItem.id}}"
-              catchtap="handleAction"
-            >
-              {{actionItem.label}}
-            </button>
-          </view>
-        </view>
-      </view>
-    </block>
-
-    <view class="load_more_box" wx:if="{{hasMore}}" bindtap="loadMoreCenter">
-      <text wx:if="{{!loadingMore}}">{{t.loadMore}}</text>
-      <view wx:else class="load_more_loading">
-        <i class="weui-loading"></i>
-        <text>{{t.loadingMore}}</text>
-      </view>
-    </view>
-    <view class="load_more_box" wx:if="{{!hasMore && activeItems.length > 0}}">
-      <text class="load_more_end">{{t.noMore}}</text>
-    </view>
-  </view>
-
-  <view class="bottom_bar" wx:if="{{moduleConfig && moduleConfig.publishEnabled !== false}}">
-    <button class="bottom_button" type="primary" bindtap="openPublish">{{t.continuePublish}}</button>
-  </view>
-  </block>
 </view>

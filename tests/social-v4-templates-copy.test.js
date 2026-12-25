@@ -9,7 +9,7 @@ const {
   SOCIAL_BLOCK_OPEN
 } = require('./helpers/social-harness.js')
 
-test('social v4 templates: no arch shapes or extra motifs, all social bindings present with mutation guards, and trade branches untouched', () => {
+test('social v4 templates: no arch shapes, all social bindings present with mutation guards, and trade branches untouched', () => {
   const sharedFiles = [
     'pages/communityList/communityList.wxml',
     'pages/communityList/communityList.wxss',
@@ -24,18 +24,14 @@ test('social v4 templates: no arch shapes or extra motifs, all social bindings p
   sharedFiles.forEach((file) => {
     const content = read(file)
     assert.equal(detectArchStyle(content), false, `arch-shaped style detected in ${file}`)
-    if (file.endsWith('.wxml')) {
-      assert.doesNotMatch(content, /<motif-art\b/, `extra motif-art found in ${file}`)
-    }
   })
 
   // 1. communityList social v4 branch
   const listWxml = read('pages/communityList/communityList.wxml')
+  assert.match(listWxml, /<page-bar[\s\S]*?bindtap="openCenter"[\s\S]*?<\/page-bar>/)
   const socialListBranch = extractBlockBranch(listWxml, SOCIAL_BLOCK_OPEN, 'communityList social')
   function assertSocialListBranch(branch) {
     ;[
-      'v4-plaque',
-      'bindtap="openCenter"',
       'social_v4_stats',
       'bindinput="handleSearchInput"',
       'bindconfirm="submitSearch"',
@@ -226,7 +222,6 @@ test('social v4 templates: no arch shapes or extra motifs, all social bindings p
   )
   function assertSocialCenterBranch(branch) {
     ;[
-      'v4-plaque',
       'v4-underline-tabs',
       'bindtap="switchTab"',
       '<empty-state category="error">',

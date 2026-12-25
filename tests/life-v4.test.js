@@ -92,15 +92,7 @@ function extractDeliveryBranch(wxml, fileName) {
   }
   assert.notEqual(end, -1, `${fileName} has unclosed delivery <block> branch`)
 
-  const deliveryBranch = wxml.slice(start, end)
-  const remainder = wxml.slice(end)
-  const elseStart = remainder.indexOf('<block wx:else>')
-  assert.notEqual(elseStart, -1, `${fileName} missing <block wx:else> branch`)
-
-  return {
-    deliveryBranch,
-    elseBranch: remainder.slice(elseStart)
-  }
+  return { deliveryBranch: wxml.slice(start, end) }
 }
 
 const HK_COLLOQUIAL_RE = /嘅|唔|咗|搵|睇|吓|邊度|打電話|而家|仲未|返|啦/
@@ -131,8 +123,7 @@ function flush() {
 function detectArchStyle(source) {
   const patterns = [
     /border-radius\s*:\s*[^;{}'"]*\b(?:50%|999\d*(?:px|rpx))\s+(?:50%|999\d*(?:px|rpx))\s+0(?:px|rpx|%)?(?:\s+0(?:px|rpx|%)?)?/i,
-    /border-top-(?:left|right)-radius\s*:\s*[^;{}'"]*\b(?:50%|999\d*(?:px|rpx))/i,
-    /<motif-art\b[^>]*\bname=["']arch["']/i
+    /border-top-(?:left|right)-radius\s*:\s*[^;{}'"]*\b(?:50%|999\d*(?:px|rpx))/i
   ]
   return patterns.some((re) => re.test(source))
 }
@@ -156,7 +147,7 @@ function setupLocaleRuntime(locale) {
   return storage
 }
 
-test('all-features defines exactly three ordered groups with exact membership and keeps non-group entries reachable', () => {
+test('all-features defines exactly three ordered groups with exact membership', () => {
   setupLocaleRuntime('zh-CN')
   const features = freshRequire(FEATURES_MODULE)
   const featureConfig = freshRequire(FEATURE_CONFIG_MODULE)
@@ -186,6 +177,7 @@ test('all-features defines exactly three ordered groups with exact membership an
     'card',
     'data',
     'yellowPage',
+    'news',
     'delivery',
     'marketplace',
     'lostandfound'
@@ -217,27 +209,15 @@ test('all-features defines exactly three ordered groups with exact membership an
   assert.equal(featureMap.dating.page, '/pages/communityList/communityList?module=dating')
   assert.equal(featureMap.photograph.page, '/pages/communityList/communityList?module=photograph')
 
-  // Extra entry (news) stays reachable and respects visibility config.
-  const homeSections = featureConfig.getHomeSections()
-  assert.deepEqual(
-    homeSections.map((section) => section.id),
-    ['study', 'life', 'social']
-  )
-  const extraFeatures = featureConfig.getExtraFeatures()
-  assert.deepEqual(
-    extraFeatures.map((item) => item.id),
-    ['news']
-  )
-  assert.equal(extraFeatures[0].page, '/pages/news/news')
+  assert.equal(featureMap.news.page, '/pages/news/news')
 
-  // System actions stay unchanged.
   assert.deepEqual(
-    features.getSystemActions().map((action) => action.id),
-    ['appearance', 'settings', 'logout']
+    featureConfig.getHomeSections().map((section) => section.id),
+    ['study', 'life', 'social']
   )
 })
 
-test('home screen keeps every baseline entry destination reachable after the three groups and searchable', () => {
+test('home screen keeps every baseline entry destination reachable and searchable', () => {
   setupLocaleRuntime('zh-CN')
   global.wx.setNavigationBarTitle = () => {}
   global.wx.navigateTo = () => {}
@@ -295,8 +275,7 @@ test('home screen keeps every baseline entry destination reachable after the thr
   page.refreshI18n()
   page.loadHomeSections()
 
-  const visibleGroupItems = page.data.entrySections.flatMap((section) => section.items)
-  const allVisibleEntries = visibleGroupItems.concat(page.data.extraEntries)
+  const allVisibleEntries = page.data.entrySections.flatMap((section) => section.items)
   const reachableDestinations = new Set(
     tapHomeEntries(page, read('pages/index/index.wxml'), global.wx)
   )
@@ -312,18 +291,11 @@ test('home screen keeps every baseline entry destination reachable after the thr
     'yellowPage destination must be reachable directly on home'
   )
 
-  // Extra section (e.g. 信息中心) must be placed after the three groups in index.wxml.
-  const indexWxml = read('pages/index/index.wxml')
-  const groupsPos = indexWxml.indexOf('wx:for="{{entrySections}}"')
-  const extraPos = indexWxml.indexOf('wx:if="{{extraEntries.length}}"')
-  assert.ok(groupsPos !== -1 && extraPos !== -1 && extraPos > groupsPos)
-
-  // Search must find every single reachable entry (both grouped and extra entries).
+  // Search must find every single reachable entry.
   allVisibleEntries.forEach((entry) => {
     page.onSearchInput({ detail: { value: entry.title } })
     const foundDestinations = page.data.entrySections
       .flatMap((section) => section.items)
-      .concat(page.data.extraEntries)
       .map((item) => item.page)
     assert.equal(page.data.entriesEmpty, false, `search for "${entry.title}" must not be empty`)
     assert.ok(
@@ -342,7 +314,6 @@ test('home screen keeps every baseline entry destination reachable after the thr
     page.onSearchInput({ detail: { value: keyword } })
     const foundDestinations = page.data.entrySections
       .flatMap((section) => section.items)
-      .concat(page.data.extraEntries)
       .map((item) => item.page)
     assert.equal(page.data.entriesEmpty, false)
     assert.ok(
@@ -390,8 +361,6 @@ function mountYellowPage({ locale = 'zh-CN', getYellowPage }) {
     },
     wx: {
       setNavigationBarTitle() {},
-      showNavigationBarLoading() {},
-      hideNavigationBarLoading() {},
       makePhoneCall(opts) {
         phoneCalls.push(opts.phoneNumber)
       },
@@ -746,16 +715,11 @@ test('all restyled phase-2b-1 life-service templates preserve fields/actions, is
   restyledFiles.forEach((file) => {
     const content = read(file)
     assert.equal(detectArchStyle(content), false, `arch-shaped style detected in ${file}`)
-    if (file.endsWith('.wxml')) {
-      assert.doesNotMatch(content, /<motif-art\b/, `extra motif-art found in ${file}`)
-    }
   })
 
   // Campus card fields and actions
   const cardWxml = read('pages/card/card.wxml')
   ;[
-    '<surface-card>',
-    '<section-title',
     '/subpackages/campus/bill/bill',
     '/subpackages/campus/cardLost/cardLost',
     'card.name',
@@ -837,34 +801,18 @@ test('all restyled phase-2b-1 life-service templates preserve fields/actions, is
     'yellowPage.wxml must bind call/copy/display to item.actionPhone / item.displayPhone, never hardcoded item.majorPhone'
   )
 
-  // Delivery v4 screens keep every field/action strictly inside the rendered delivery branch
-  // and isolate non-delivery modules inside wx:else.
+  // Delivery screens keep every field and action inside the delivery branch.
   const listBranches = extractDeliveryBranch(
     read('pages/communityList/communityList.wxml'),
     'communityList.wxml'
   )
-  ;[
-    'v4-underline-tabs',
-    'v4-fab',
-    'bindtap="openCenter"',
-    'bindtap="openPublish"',
-    'bindtap="openDetail"'
-  ].forEach((token) =>
-    assert.ok(
-      listBranches.deliveryBranch.includes(token),
-      `communityList.wxml delivery branch missing ${token}`
-    )
+  ;['v4-underline-tabs', 'v4-fab', 'bindtap="openPublish"', 'bindtap="openDetail"'].forEach(
+    (token) =>
+      assert.ok(
+        listBranches.deliveryBranch.includes(token),
+        `communityList.wxml delivery branch missing ${token}`
+      )
   )
-  ;[
-    'wx:if="{{moduleId === \'marketplace\'}}"',
-    'wx:if="{{moduleId === \'lostandfound\'}}"'
-  ].forEach((token) =>
-    assert.ok(
-      listBranches.elseBranch.includes(token),
-      `communityList.wxml else branch missing ${token}`
-    )
-  )
-
   const detailBranches = extractDeliveryBranch(
     read('pages/communityDetail/communityDetail.wxml'),
     'communityDetail.wxml'
@@ -881,13 +829,7 @@ test('all restyled phase-2b-1 life-service templates preserve fields/actions, is
       `communityDetail.wxml delivery branch missing ${token}`
     )
   )
-  assert.equal(
-    detailBranches.deliveryBranch.includes('detail_card'),
-    false,
-    'delivery branch extraction must not include the legacy else branch'
-  )
-  // Guard: mutating the rendered acceptDelivery binding must fail the branch check even though
-  // the legacy wx:else branch still contains an unrendered acceptDelivery button.
+  // Guard: mutating the rendered acceptDelivery binding must fail the branch check.
   const brokenDetailWxml = read('pages/communityDetail/communityDetail.wxml').replace(
     'bindtap="acceptDelivery"',
     'bindtap="brokenAcceptHandler"'
@@ -917,11 +859,6 @@ test('all restyled phase-2b-1 life-service templates preserve fields/actions, is
       `communityPublish.wxml delivery branch missing ${token}`
     )
   )
-  assert.equal(
-    publishBranches.deliveryBranch.includes('publish_card'),
-    false,
-    'delivery publish branch must exclude the legacy else branch'
-  )
 
   const centerBranches = extractDeliveryBranch(
     read('pages/communityCenter/communityCenter.wxml'),
@@ -938,11 +875,6 @@ test('all restyled phase-2b-1 life-service templates preserve fields/actions, is
       centerBranches.deliveryBranch.includes(token),
       `communityCenter.wxml delivery branch missing ${token}`
     )
-  )
-  assert.equal(
-    centerBranches.deliveryBranch.includes('center_card'),
-    false,
-    'delivery center branch must exclude the legacy else branch'
   )
 
   // Copy tone check: zh-CN / zh-TW formal written Chinese, zh-HK colloquial Cantonese
@@ -1041,18 +973,6 @@ test('all restyled phase-2b-1 life-service templates preserve fields/actions, is
     zhTW.home.entriesEmpty,
     'home.entriesEmpty',
     /搵唔到.*嘅/
-  )
-  assertColloquialCantonese(
-    zhHK.home.entriesEmptyHint,
-    zhTW.home.entriesEmptyHint,
-    'home.entriesEmptyHint',
-    /咗|睇返/
-  )
-  assertColloquialCantonese(
-    zhHK.home.clearSearchBtn,
-    zhTW.home.clearSearchBtn,
-    'home.clearSearchBtn',
-    /咗/
   )
 
   // Guard: verify the tone checker actually fails on formal written Chinese replacements.

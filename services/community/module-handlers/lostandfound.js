@@ -103,7 +103,7 @@ module.exports = {
       cover:
         rawItem.pictureURL && rawItem.pictureURL.length
           ? rawItem.pictureURL[0]
-          : '/image/lostandfound.png',
+          : '/image/cover-empty.svg',
       badgeText: isLost ? i18n.t('community.list.lost') : i18n.t('community.list.found'),
       modeLabel: isLost
         ? i18n.t('community.lostFoundMode.lostNotice')
@@ -160,7 +160,7 @@ module.exports = {
           cover:
             item.pictureURL && item.pictureURL.length
               ? item.pictureURL[0]
-              : '/image/lostandfound.png',
+              : '/image/cover-empty.svg',
           badgeText: i18n.t('community.lostFoundMode.lostNotice'),
           statusTone: 'kapok',
           actions: [
@@ -178,7 +178,7 @@ module.exports = {
           cover:
             item.pictureURL && item.pictureURL.length
               ? item.pictureURL[0]
-              : '/image/lostandfound.png',
+              : '/image/cover-empty.svg',
           badgeText: i18n.t('community.lostFoundMode.foundNotice'),
           statusTone: 'jade',
           actions: [
@@ -196,7 +196,7 @@ module.exports = {
           cover:
             item.pictureURL && item.pictureURL.length
               ? item.pictureURL[0]
-              : '/image/lostandfound.png',
+              : '/image/cover-empty.svg',
           badgeText: i18n.t('community.center.tabRecovered'),
           statusTone: 'muted',
           actions: [],
@@ -332,7 +332,7 @@ module.exports = {
       description: item.description || '',
       publishTime: item.publishTime || '',
       sellerName: profile.nickname || profile.username || i18n.t('community.list.anonStudent'),
-      sellerAvatar: profile.avatarURL || '/image/default.png',
+      sellerAvatar: profile.avatarURL || '/image/avatar-default.svg',
       authorId: profile.authorId || payload.authorId || null,
       qq: item.qq || '',
       qqText: maskContactId(item.qq || ''),

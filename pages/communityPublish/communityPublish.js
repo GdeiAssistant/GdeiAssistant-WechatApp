@@ -19,6 +19,8 @@ const { uploadLocalFileByPresignedUrl, uploadLocalFilesByPresignedUrl } = requir
 const pageUtils = require('../../utils/page.js')
 const i18n = require('../../utils/i18n.js')
 var themeUtil = require('../../utils/theme')
+const navBar = require('../../utils/nav-bar.js')
+const navLoading = require('../../utils/nav-loading.js')
 
 const EDITABLE_MODULE_IDS = ['marketplace', 'lostandfound']
 
@@ -90,6 +92,7 @@ Page({
     this.refreshI18n()
   },
   data: {
+    bar: { module: '', title: '' },
     themeClass: '',
     moduleId: '',
     moduleConfig: null,
@@ -204,9 +207,11 @@ Page({
     })
 
     if (moduleConfig && this.data.moduleId) {
-      wx.setNavigationBarTitle({
-        title: getCommunityPageTitle(this.data.moduleId, this.data.isEditMode ? 'edit' : 'publish', moduleConfig.title)
-      })
+      navBar.applyPageTitle(
+        this,
+        this.data.moduleId,
+        getCommunityPageTitle(this.data.moduleId, this.data.isEditMode ? 'edit' : 'publish', moduleConfig.title)
+      )
     }
   },
 
@@ -589,9 +594,7 @@ Page({
       loadEditFailed: false,
       loadErrorText: ''
     })
-    if (typeof wx.showNavigationBarLoading === 'function') {
-      wx.showNavigationBarLoading()
-    }
+    navLoading.show()
 
     let centerPromise
     try {
@@ -604,9 +607,7 @@ Page({
       if (requestId !== this._editRequestSeq) {
         return
       }
-      if (typeof wx.hideNavigationBarLoading === 'function') {
-        wx.hideNavigationBarLoading()
-      }
+      navLoading.hide()
       if (!result || !result.success) {
         const message = (result && result.message) || i18n.t('common.loadFailed')
         this.setData({
@@ -640,9 +641,7 @@ Page({
       if (requestId !== this._editRequestSeq) {
         return
       }
-      if (typeof wx.hideNavigationBarLoading === 'function') {
-        wx.hideNavigationBarLoading()
-      }
+      navLoading.hide()
       const message = (error && error.message) || i18n.t('common.loadFailed')
       this.setData({
         pageLoading: false,
@@ -684,9 +683,7 @@ Page({
       return
     }
 
-    wx.setNavigationBarTitle({
-      title: getCommunityPageTitle(moduleId, isEditMode ? 'edit' : 'publish', moduleConfig.title)
-    })
+    navBar.applyPageTitle(this, moduleId, getCommunityPageTitle(moduleId, isEditMode ? 'edit' : 'publish', moduleConfig.title))
 
     fetchProfileOptions().catch(function() {
       return null

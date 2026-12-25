@@ -1,0 +1,37 @@
+<view class="page_bar {{compact ? 'page_bar--compact' : ''}} {{bleed && !compact ? 'page_bar--bleed' : ''}} {{view.artUrl ? 'page_bar--art' : ''}}">
+  <view
+    class="page_bar_strip {{collapsed || compact ? 'page_bar_strip--line' : ''}}"
+    style="height:{{metrics.barHeight}}px;padding-top:{{metrics.statusBarHeight}}px;padding-right:{{metrics.capsuleSpace}}px;background-color:{{view.sky}}"
+  >
+    <view
+      wx:if="{{back}}"
+      class="page_bar_back"
+      hover-class="page_bar_back--active"
+      bindtap="goBack"
+      role="button"
+      aria-label="{{backLabel}}"
+    >
+      <image class="page_bar_back_icon" src="/image/icons/chevron-left.svg" mode="aspectFit" />
+    </view>
+    <slot name="lead"></slot>
+    <text class="page_bar_name {{back ? '' : 'page_bar_name--root'}}">{{collapsed || compact ? title : back ? '' : appName}}</text>
+    <view class="page_bar_busy" wx:if="{{busy}}" aria-hidden="true"></view>
+  </view>
+
+  <view wx:if="{{!compact}}" class="page_bar_sky" style="padding-top:{{metrics.navHeight}}px;{{view.skyStyle}}">
+    <view class="page_bar_hills" style="{{view.hillsStyle}}" aria-hidden="true"></view>
+    <image
+      wx:if="{{view.artUrl}}"
+      class="page_bar_art"
+      style="{{view.artStyle}}"
+      src="{{view.artUrl}}"
+      mode="aspectFit"
+      aria-hidden="true"
+    />
+    <view class="page_bar_text" style="{{view.textStyle}}">
+      <view class="page_bar_title" role="heading">{{title}}</view>
+      <view class="page_bar_subtitle" wx:if="{{subtitle}}">{{subtitle}}</view>
+      <slot name="action"></slot>
+    </view>
+  </view>
+</view>

@@ -41,9 +41,7 @@ function setup(locale, options) {
       return { language: storage.locale, theme: 'light' }
     },
     setNavigationBarTitle() {},
-    setNavigationBarColor() {},
-    showNavigationBarLoading() {},
-    hideNavigationBarLoading() {}
+    setNavigationBarColor() {}
   }
   global.getApp = function () {
     return app

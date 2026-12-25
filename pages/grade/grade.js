@@ -2,6 +2,7 @@ const utils = require('../../utils/util.js')
 const campusApi = require('../../services/apis/campus.js')
 var themeUtil = require('../../utils/theme')
 var i18n = require('../../utils/i18n')
+const navLoading = require('../../utils/nav-loading.js')
 
 function formatGradeMeta(item, creditUnit) {
   if (!item || typeof item !== 'object') {
@@ -77,11 +78,8 @@ Page({
     secondTermGPA: null,
     activeIndex: -1,
     activeTerm: 0,
-    activeYearLabel: '',
     activeGradeRows: [],
-    summaryLabel: '',
-    summaryValue: '',
-    summaryMeta: '',
+    activeTermGpa: '',
     activeTermCountText: ''
   },
 
@@ -92,29 +90,16 @@ Page({
     var rawGpa = isSecond ? this.data.secondTermGPA : this.data.firstTermGPA
     var loaded = Array.isArray(this.data.firstTermGradeList) && Array.isArray(this.data.secondTermGradeList)
     var rows = normalizeGradeRows(rawList, t.creditUnit || '')
-    var tabs = Array.isArray(this.data.tabs) ? this.data.tabs : []
-    var yearLabel = this.data.activeIndex >= 0 && tabs[this.data.activeIndex] ? tabs[this.data.activeIndex] : ''
-    var courseCountText = i18n.tReplace('grade.courseCount', { count: rows.length })
     var credits = sumCredits(rawList)
     var hasGpa = rawGpa !== undefined && rawGpa !== null && String(rawGpa).trim() !== ''
-    var summaryLabel = hasGpa
-      ? t.termGpa || ''
-      : isSecond
-        ? t.secondTerm || ''
-        : t.firstTerm || ''
-    var summaryValue = hasGpa ? String(rawGpa) : String(rows.length)
-    var metaParts = []
+    var countParts = [i18n.tReplace('grade.courseCount', { count: rows.length })]
     if (credits !== null) {
-      metaParts.push(i18n.tReplace('grade.creditCount', { credits: credits }))
+      countParts.push(i18n.tReplace('grade.creditCount', { credits: credits }))
     }
-    metaParts.push(courseCountText)
     this.setData({
-      activeYearLabel: yearLabel,
       activeGradeRows: rows,
-      summaryLabel: loaded ? summaryLabel : '',
-      summaryValue: loaded ? summaryValue : '',
-      summaryMeta: loaded ? metaParts.join(' · ') : '',
-      activeTermCountText: loaded ? courseCountText : ''
+      activeTermGpa: loaded && hasGpa ? String(rawGpa) : '',
+      activeTermCountText: loaded ? countParts.join(' · ') : ''
     })
   },
 
@@ -126,7 +111,6 @@ Page({
     this.setData({
       tabs: tabs,
       t: {
-        navTitle: i18n.t('grade.navTitle'),
         title: i18n.t('grade.title'),
         firstTerm: i18n.t('grade.firstTerm'),
         secondTerm: i18n.t('grade.secondTerm'),
@@ -161,12 +145,12 @@ Page({
   getGrade: function () {
     const generation = (this.requestGeneration = (this.requestGeneration || 0) + 1)
     const page = this
-    wx.showNavigationBarLoading()
+    navLoading.show()
     campusApi
       .getGrade(this.data.activeIndex)
       .then((result) => {
         if (page.unloaded || generation !== page.requestGeneration) return
-        wx.hideNavigationBarLoading()
+        navLoading.hide()
         if (result.success) {
           page.setData({
             firstTermGradeList: result.data.firstTermGradeList,
@@ -184,7 +168,7 @@ Page({
       })
       .catch((error) => {
         if (page.unloaded || generation !== page.requestGeneration) return
-        wx.hideNavigationBarLoading()
+        navLoading.hide()
         utils.showModal(i18n.t('common.queryFailed'), error.message)
       })
   },
@@ -192,7 +176,7 @@ Page({
   onUnload: function () {
     this.unloaded = true
     this.requestGeneration = (this.requestGeneration || 0) + 1
-    wx.hideNavigationBarLoading()
+    navLoading.hide()
   },
 
   onLoad: function () {

@@ -23,12 +23,12 @@ test('appearance: exact 6 language labels & order, immediate language/theme/font
   page.onThemeSelect({ currentTarget: { dataset: { mode: 'dark' } } })
   assert.equal(page.data.themeMode, 'dark')
   assert.equal(page.data.themeClass, 'theme-dark')
-  assert.equal(page.data.themeColor, '#7DBF9E')
+  assert.equal(page.data.themeColor, '#86CDB8')
 
   page.onThemeSelect({ currentTarget: { dataset: { mode: 'light' } } })
   assert.equal(page.data.themeMode, 'light')
   assert.equal(page.data.themeClass, 'theme-light')
-  assert.equal(page.data.themeColor, '#2F6B4F')
+  assert.equal(page.data.themeColor, '#1F6B5C')
 
   page.onThemeSelect({ currentTarget: { dataset: { mode: 'system' } } })
   assert.equal(page.data.themeMode, 'system')
@@ -156,7 +156,7 @@ test('profile: error vs loaded refresh retry banner, latest-request-wins, stats 
         }
       },
       'services/apis/user.js': {
-        getAvatar: () => Promise.resolve({ success: true, data: '/image/default.png' }),
+        getAvatar: () => Promise.resolve({ success: true, data: '/image/avatar-default.svg' }),
         getProfile: () => {
           const d = createDeferred()
           profileQueue.push(d)

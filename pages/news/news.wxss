@@ -1,5 +1,3 @@
-@import "../../common/lib/weui.wxss";
-
 .news_v4_page {
   background-color: var(--color-bg-primary);
 }

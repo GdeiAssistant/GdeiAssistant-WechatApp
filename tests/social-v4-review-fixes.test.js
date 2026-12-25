@@ -392,8 +392,7 @@ test('detail: comments show a loading state, not "no comments", until they retur
 
 test('publish: every publishable social module shows its description under the title', async () => {
   const wxml = read('pages/communityPublish/communityPublish.wxml')
-  const branch = extractBlockBranch(wxml, SOCIAL_BLOCK_OPEN, 'communityPublish social')
-  const m = branch.match(/<text class="v4-fine social_v4_publish_summary">\{\{([^}]+)\}\}<\/text>/)
+  const m = wxml.match(/<page-bar[^>]*subtitle="\{\{([^}]+)\}\}"/)
   assert.ok(m, 'publish page must render the module summary')
   for (const moduleId of ['topic', 'dating', 'photograph']) {
     const { page } = mountSocialPage(PUBLISH_PAGE, {

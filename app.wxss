@@ -15,7 +15,6 @@ page {
   line-height: 1.55;
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   font-variant-numeric: tabular-nums;
-  padding-bottom: env(safe-area-inset-bottom);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -28,7 +27,7 @@ form {
   width: 100%;
 }
 
-/* Buttons: one filled primary, one quiet secondary, one destructive. Radius 20rpx (10px). */
+/* Buttons: one filled primary, one quiet secondary, one destructive. One small radius. */
 button {
   min-height: 96rpx;
   border-radius: var(--radius-control);
@@ -86,15 +85,15 @@ button[type="warn"][disabled] {
 }
 
 button[size="mini"] {
-  min-height: 64rpx;
-  border-radius: var(--radius-full);
+  min-height: 72rpx;
+  border-radius: var(--radius-control);
   font-size: 26rpx;
-  line-height: 64rpx;
+  line-height: 72rpx;
   padding: 0 28rpx;
 }
 
 button[size="mini"]::after {
-  border-radius: var(--radius-full);
+  border-radius: calc(var(--radius-control) * 2);
 }
 
 button[plain] {
@@ -112,14 +111,6 @@ textarea {
   color: var(--color-text-tertiary);
 }
 
-.strong {
-  font-weight: 700;
-}
-
-.tc {
-  text-align: center;
-}
-
 .container {
   display: flex;
   flex-direction: column;
@@ -128,117 +119,10 @@ textarea {
   font-size: 30rpx;
 }
 
-.page-body {
-  width: 100%;
-  flex-grow: 1;
-  overflow-x: hidden;
-}
-
-.page-section {
-  width: 100%;
-  margin-bottom: 24rpx;
-}
-
-.page-section:last-child {
-  margin-bottom: 0;
-}
-
-.page-section-title {
-  font-size: 26rpx;
-  font-weight: 600;
-  color: var(--color-text-secondary);
-  margin-bottom: 12rpx;
-  padding-left: var(--gutter);
-  padding-right: var(--gutter);
-}
-
-.btn-area {
-  margin-top: 48rpx;
-  box-sizing: border-box;
-  width: 100%;
-  padding: 0 var(--gutter);
-}
-
-.btn-area button {
-  margin-top: 20rpx;
-  margin-bottom: 0;
-}
-
-.btn-area button:first-child {
-  margin-top: 0;
-}
-
-/*
- * Press feedback shared by navigator/cell/card hovers: 0.12s ease with a
- * subtle 0.98 scale, plus a tint shift for full-width rows where scaling
- * would show page background at the edges.
- */
-.weui-cell,
-.weui-grid,
-.shortcut_card,
-.interaction_card,
-.weui-form-preview__btn {
-  transition: transform var(--duration-press) ease, background-color var(--duration-press) ease, opacity var(--duration-press) ease;
-}
-
-.weui-grid_active,
-.shortcut_card_active,
-.interaction_card_active,
-.weui-form-preview__btn_active {
-  transform: scale(var(--scale-press));
-}
-
 navigator[hover-class="none"] {
   transition: none;
 }
 
 .tabular-num {
   font-variant-numeric: tabular-nums;
-}
-
-.editorial-serif {
-  font-family: var(--font-serif);
-}
-
-.hairline-top {
-  border-top: 1rpx solid var(--color-divider);
-}
-
-.hairline-bottom {
-  border-bottom: 1rpx solid var(--color-divider);
-}
-
-.editorial-section-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 44rpx 0 18rpx;
-  padding: 0 var(--gutter);
-}
-
-.editorial-section-title-wrap {
-  display: flex;
-  align-items: center;
-  gap: 14rpx;
-}
-
-.editorial-section-bar {
-  width: 6rpx;
-  height: 28rpx;
-  border-radius: var(--radius-full);
-  background-color: var(--color-primary);
-  flex-shrink: 0;
-}
-
-.editorial-section-title {
-  color: var(--color-text-primary);
-  font-size: 30rpx;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.editorial-section-action {
-  color: var(--color-link);
-  font-size: var(--font-caption);
-  font-weight: 600;
 }

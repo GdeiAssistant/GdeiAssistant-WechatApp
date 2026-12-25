@@ -38,8 +38,6 @@ function setupRuntime() {
     removeStorageSync(key) {
       delete storage[key]
     },
-    showNavigationBarLoading() {},
-    hideNavigationBarLoading() {},
     showLoading() {},
     hideLoading() {},
     showModal() {},

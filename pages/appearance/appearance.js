@@ -5,7 +5,7 @@ Page({
   data: {
     t: {},
     themeClass: 'theme-light',
-    themeColor: '#2F6B4F',
+    themeColor: '#1F6B5C',
     isDarkTheme: false,
     fontStyle: '',
     themeMode: 'system',
@@ -47,7 +47,6 @@ Page({
     this.setData({
       t: {
         title: i18n.t('appearance.title'),
-        eyebrow: i18n.t('appearance.eyebrow'),
         themeLabel: i18n.t('appearance.theme.label'),
         themeSystem: i18n.t('appearance.theme.system'),
         themeLight: i18n.t('appearance.theme.light'),

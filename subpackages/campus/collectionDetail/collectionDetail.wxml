@@ -1,25 +1,12 @@
 <view class="v4-page detail-page {{themeClass}}" style="{{fontStyle}}">
+  <page-bar landmark="chenjiaci" title="{{result.bookname || t.navTitle}}" subtitle="{{result.author}}" />
+
   <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
 
   <block wx:if="{{result}}">
-    <view class="v4-plaque">
-      <view class="v4-plaque-main">
-        <text class="v4-plaque-eyebrow" wx:if="{{result.author}}">{{result.author}}</text>
-        <text class="v4-plaque-title detail_title">{{result.bookname}}</text>
-      </view>
-    </view>
-
     <section-title title="{{t.basicInfo}}" />
 
     <view class="ds-list">
-      <view wx:if="{{result.bookname && result.bookname.length != 0}}" class="v4-kv-row">
-        <text class="v4-kv-label">{{t.bookName}}</text>
-        <text class="v4-kv-value">{{result.bookname}}</text>
-      </view>
-      <view wx:if="{{result.author && result.author.length != 0}}" class="v4-kv-row">
-        <text class="v4-kv-label">{{t.author}}</text>
-        <text class="v4-kv-value">{{result.author}}</text>
-      </view>
       <block wx:if="{{result.principal && result.principal.length != 0 && result.principal.split(' ').length != 1}}">
         <view class="v4-kv-row">
           <text class="v4-kv-label">{{t.heading}}</text>
@@ -93,13 +80,9 @@
             <text class="v4-kv-label">{{t.callNumber}}</text>
             <text class="v4-kv-value tabular-num">{{i.callNumber}}</text>
           </view>
-          <view class="v4-kv-row detail_holding_row">
+          <view class="v4-kv-row detail_holding_row detail_holding_row--last">
             <text class="v4-kv-label">{{t.barcodeNumber}}</text>
             <text class="v4-kv-value tabular-num">{{i.barcode}}</text>
-          </view>
-          <view class="v4-kv-row detail_holding_row detail_holding_row--last">
-            <text class="v4-kv-label">{{t.status}}</text>
-            <text class="v4-kv-value">{{i.state}}</text>
           </view>
         </view>
       </surface-card>

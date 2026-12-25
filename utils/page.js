@@ -27,14 +27,14 @@ function runWithNavigationLoading(page, task, options) {
   if (manageLoading && page && typeof page.setData === 'function') {
     page.setData({ [loadingKey]: true })
   }
-  wx.showNavigationBarLoading()
+  navLoading.show()
 
   return Promise.resolve()
     .then(function () {
       return typeof task === 'function' ? task() : task
     })
     .finally(function () {
-      wx.hideNavigationBarLoading()
+      navLoading.hide()
       if (manageLoading && page && typeof page.setData === 'function') {
         page.setData({ [loadingKey]: false })
       }
@@ -42,6 +42,7 @@ function runWithNavigationLoading(page, task, options) {
 }
 
 const themeUtil = require('./theme')
+const navLoading = require('./nav-loading.js')
 
 function applyTheme(pageInstance) {
   if (pageInstance && typeof themeUtil.applyTheme === 'function') {

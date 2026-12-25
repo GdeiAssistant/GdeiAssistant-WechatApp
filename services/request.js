@@ -4,6 +4,7 @@ const dataSource = require('./data-source.js')
 const { normalizePayload, pickMessage } = require('./response.js')
 const { generateRequestId } = require('./request-id.js')
 const i18n = require('../utils/i18n.js')
+const navLoading = require('../utils/nav-loading.js')
 
 const loadNodeModule =
   typeof module !== 'undefined' && typeof module.require === 'function'
@@ -64,13 +65,13 @@ function request(options) {
       header['X-Request-ID'] = options.requestId || generateRequestId()
 
       if (showLoading) {
-        wx.showNavigationBarLoading()
+        navLoading.show()
         wx.showLoading({ title: loadingTitle, mask: true })
       }
 
       const finishLoading = function () {
         if (showLoading) {
-          wx.hideNavigationBarLoading()
+          navLoading.hide()
           wx.hideLoading()
         }
       }

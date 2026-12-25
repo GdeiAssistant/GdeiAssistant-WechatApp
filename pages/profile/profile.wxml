@@ -1,4 +1,6 @@
 <view class="v4-page profile_v4_page {{themeClass}}" style="{{fontStyle}}">
+  <page-bar landmark="kapok" title="{{t.navTitle}}" back="{{false}}" />
+
   <view class="v4-alert" wx:if="{{errorMessage && !(loadFailed && profile)}}">{{errorMessage}}</view>
 
   <view class="v4-retry-banner" wx:if="{{loadFailed && profile}}">
@@ -12,7 +14,7 @@
   </view>
 
   <view class="v4-loading-state" wx:if="{{loading && !profile}}">
-    <i class="weui-loading"></i>
+    <view class="loading-ring" aria-hidden="true"></view>
     <text>{{t.loadingProfile}}</text>
   </view>
 

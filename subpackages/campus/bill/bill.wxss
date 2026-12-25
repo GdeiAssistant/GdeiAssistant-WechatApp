@@ -41,7 +41,7 @@
   flex-shrink: 0;
   color: var(--color-text-primary);
   font-size: calc(32rpx * var(--font-scale, 1));
-  font-weight: 600;
+  font-weight: 900;
   line-height: 1.3;
 }
 

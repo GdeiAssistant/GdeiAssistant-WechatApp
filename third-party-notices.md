@@ -5,11 +5,11 @@ This project is licensed under the Apache License, Version 2.0 (see [LICENSE](LI
 ## Mini Program Runtime
 
 No third-party npm packages are bundled into the WeChat Mini Program runtime.
-The runtime bundles the following vendored third-party stylesheet:
+The runtime bundles the following vendored third-party artwork:
 
 | Component | Version | Copyright | License | Source |
 | --- | --- | --- | --- | --- |
-| WeUI (`common/lib/weui.wxss`) | v1.1.1 | Copyright 2017 Tencent, Inc. | MIT | `https://github.com/weui/weui-wxss` |
+| Lucide icons (`image/icons/*.svg`) | v1.0.0 | Copyright (c) Lucide Contributors 2026; portions Copyright (c) 2013-2026 Cole Bemis (Feather, MIT) | ISC | `https://github.com/lucide-icons/lucide` |
 
 ## Development Tooling
 

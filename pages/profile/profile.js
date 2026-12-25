@@ -78,7 +78,6 @@ Page({
         appearanceTitle: i18n.t('appearance.title'),
         settingsTitle: i18n.t('settingsPage.navTitle'),
         logoutTitle: i18n.t('index.logoutTitle'),
-        logoutContent: i18n.t('index.logoutContent'),
         retry: i18n.t('common.retry'),
         loadProfileFailed: i18n.t('profilePage.loadProfileFailed'),
         nickname: i18n.t('profilePage.nickname'),
@@ -95,7 +94,6 @@ Page({
         followers: i18n.t('social.stats.followers'),
         friends: i18n.t('social.stats.friends'),
         directMessages: i18n.t('social.entry.directMessages'),
-        socialSection: i18n.t('social.entry.directMessages'),
         saveIntroduction: i18n.t('profilePage.saveIntroduction'),
         savingIntroduction: i18n.t('profilePage.savingProfile')
       }
@@ -462,7 +460,7 @@ Page({
       }
 
       this.applyProfilePatch({
-        avatar: result.data || '/image/default.png'
+        avatar: result.data || '/image/avatar-default.svg'
       })
       this.setSaveStatus(successText || i18n.t('profilePage.avatarUpdated'))
     })
@@ -472,7 +470,7 @@ Page({
     const hasCustomAvatar = !!(
       this.data.profile &&
       this.data.profile.avatar &&
-      this.data.profile.avatar !== '/image/default.png'
+      this.data.profile.avatar !== '/image/avatar-default.svg'
     )
     const itemList = hasCustomAvatar
       ? [i18n.t('profilePage.changeAvatarAction'), i18n.t('profilePage.resetAvatarAction')]

@@ -1,12 +1,7 @@
 <view class="v4-page cet-page {{themeClass}}" style="{{fontStyle}}">
-  <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
+  <page-bar landmark="diaolou" title="{{t.navTitle}}" />
 
-  <view class="v4-plaque">
-    <view class="v4-plaque-main">
-      <text class="v4-plaque-eyebrow">{{t.queryInfo}}</text>
-      <text class="v4-plaque-title">{{t.navTitle}}</text>
-    </view>
-  </view>
+  <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
 
   <view class="v4-form" wx:if="{{!result}}">
     <view class="v4-field-group">
