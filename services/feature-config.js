@@ -18,6 +18,11 @@ function normalizeFeatureVisibility(rawValue) {
     }
   })
 
+  // Electricity used to sit inside the "campus data" entry; keep that choice.
+  if (rawValue.data === false && typeof rawValue.electricity !== 'boolean') {
+    defaults.electricity = false
+  }
+
   return defaults
 }
 

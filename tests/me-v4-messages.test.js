@@ -1,7 +1,7 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
 
-const { createMeRuntime, createDeferred, flush } = require('./helpers/me-harness.js')
+const { createMeRuntime, createDeferred, flush, read } = require('./helpers/me-harness.js')
 
 test('conversationList: error vs empty, retry banner keeps items, latest-request-wins, and tab-bar unread badge sync', async function (t) {
   let unreadInteraction = 2
@@ -144,7 +144,6 @@ test('conversationList: error vs empty, retry banner keeps items, latest-request
 test('inbox: unread counts after reading/returning, error vs empty, retry banner and latest-request-wins', async function (t) {
   const annQueue = []
   const intQueue = []
-  const dirQueue = []
   let serverInteractionUnread = 2
   let serverDirectUnread = 1
 
@@ -166,12 +165,7 @@ test('inbox: unread counts after reading/returning, error vs empty, retry banner
         markAllMessagesRead: () => Promise.resolve({ success: true })
       },
       'services/apis/social.js': {
-        getUnread: () => Promise.resolve({ success: true, data: { total: serverDirectUnread } }),
-        getConversations: () => {
-          const d = createDeferred()
-          dirQueue.push(d)
-          return d.promise
-        }
+        getUnread: () => Promise.resolve({ success: true, data: { total: serverDirectUnread } })
       },
       'services/social-realtime.js': {
         ensureConnected() {},
@@ -258,32 +252,47 @@ test('inbox: unread counts after reading/returning, error vs empty, retry banner
   assert.equal(page.data.interactionUnreadCount, 0)
   assert.equal(tabBar.data.messagesUnread, 1)
 
-  // Switch to direct tab: failure keeps error state, retry loads
-  page.switchTab({ currentTarget: { dataset: { key: 'direct' } } })
-  dirQueue[0].reject(new Error('dm fail'))
-  await flush()
-  await flush()
-  assert.equal(page.data.directFailed, true)
-  page.retryDirect()
-  dirQueue[1].resolve({
-    success: true,
-    data: { items: [{ id: 'd1', peer: { id: 'p1', nickname: '陈同学' }, unreadCount: 1 }] }
-  })
-  await flush()
-  await flush()
-  assert.equal(page.data.directFailed, false)
-  assert.equal(page.data.directList.length, 1)
-
   // Return to inbox after reading direct message -> badge reflects 0
   serverInteractionUnread = 0
   serverDirectUnread = 0
   page.onShow()
-  dirQueue[2].resolve({ success: true, data: { items: [] } })
   await flush()
   await flush()
   assert.equal(page.data.interactionUnreadCount, 0)
   assert.equal(page.data.directUnreadCount, 0)
   assert.equal(tabBar.data.messagesUnread, 0)
+})
+
+test('messages: conversations live only in the Messages tab, and home opens the tab it counted', async function (t) {
+  const calls = []
+  const rt = createMeRuntime({
+    stubs: {
+      'services/apis/messages.js': {
+        getAnnouncementList: () => new Promise(function () {}),
+        getInteractionList: (page) => {
+          calls.push(page)
+          return new Promise(function () {})
+        },
+        getUnreadCount: () => new Promise(function () {})
+      },
+      'services/apis/social.js': { getUnread: () => new Promise(function () {}) },
+      'services/social-realtime.js': { ensureConnected() {}, on: () => () => {} }
+    }
+  })
+  t.after(rt.restore)
+  const page = rt.mountPage('pages/inbox/inbox.js')
+  page.refreshI18n()
+  assert.deepEqual(
+    page.data.inboxTabs.map((tab) => tab.key),
+    ['announcement', 'interaction']
+  )
+  page.onLoad({ tab: 'interaction' })
+  await flush()
+  assert.equal(page.data.activeTab, 'interaction')
+  assert.equal(calls.length, 1)
+
+  // The profile page must not repeat what the tab bar already opens.
+  assert.doesNotMatch(read('pages/profile/profile.wxml'), /data-target="messages"/)
 })
 
 test('news and newsDetail: latest-request-wins (stale success & failure), error vs empty, and retry banner', async function (t) {

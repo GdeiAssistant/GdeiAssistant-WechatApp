@@ -145,16 +145,9 @@ test('settings: demo-only gate, credential retry & latest-request-wins, privacy/
 
 test('profile: error vs loaded refresh retry banner, latest-request-wins, stats & account entries', async function (t) {
   const profileQueue = []
-  let logoutCount = 0
 
   const rt = createMeRuntime({
     stubs: {
-      'services/auth.js': {
-        logout: () => {
-          logoutCount += 1
-          return Promise.resolve()
-        }
-      },
       'services/apis/user.js': {
         getAvatar: () => Promise.resolve({ success: true, data: '/image/avatar-default.svg' }),
         getProfile: () => {
@@ -217,22 +210,13 @@ test('profile: error vs loaded refresh retry banner, latest-request-wins, stats 
   assert.equal(page.data.loadFailed, true)
   assert.equal(page.data.loadError, 'refresh fail')
 
-  // Entries & logout
+  // Entries: appearance and logout live in settings, which this page links to
   page.openSocialEntry({ currentTarget: { dataset: { target: 'following' } } })
-  page.openSocialEntry({ currentTarget: { dataset: { target: 'messages' } } })
-  page.openAppearance()
   page.openSettings()
   assert.deepEqual(rt.calls.navigateTo, [
     '/subpackages/social/relationshipList/relationshipList?id=u1&kind=following',
-    '/pages/appearance/appearance',
     '/pages/settings/settings'
   ])
-  assert.deepEqual(rt.calls.switchTab, ['/pages/conversationList/conversationList'])
-
-  page.handleLogout()
-  await flush()
-  assert.equal(logoutCount, 1)
-  assert.deepEqual(rt.calls.reLaunch, ['/pages/login/login'])
   page.onUnload()
 })
 

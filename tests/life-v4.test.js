@@ -26,7 +26,7 @@ const BASELINE_HOME_DESTINATIONS = [
   '/subpackages/campus/evaluate/evaluate',
   '/subpackages/campus/pe/pe',
   '/subpackages/campus/collection/collection',
-  '/subpackages/campus/data/data',
+  '/pages/electricity/electricity',
   '/pages/news/news',
   '/pages/communityList/communityList?module=marketplace',
   '/pages/communityList/communityList?module=lostandfound',
@@ -175,7 +175,7 @@ test('all-features defines exactly three ordered groups with exact membership', 
   ])
   assert.deepEqual(sections[1].featureIds, [
     'card',
-    'data',
+    'electricity',
     'yellowPage',
     'news',
     'delivery',
@@ -194,7 +194,7 @@ test('all-features defines exactly three ordered groups with exact membership', 
   assert.equal(featureMap.spare.page, '/pages/spare/spare')
   assert.equal(featureMap.collection.page, '/subpackages/campus/collection/collection')
   assert.equal(featureMap.card.page, '/pages/card/card')
-  assert.equal(featureMap.data.page, '/subpackages/campus/data/data')
+  assert.equal(featureMap.electricity.page, '/pages/electricity/electricity')
   assert.equal(featureMap.yellowPage.page, '/subpackages/campus/yellowPage/yellowPage')
   assert.equal(featureMap.yellowPage.title, '黄页')
   assert.equal(featureMap.delivery.page, '/pages/communityList/communityList?module=delivery')
@@ -308,7 +308,7 @@ test('home screen keeps every baseline entry destination reachable and searchabl
   ;[
     ['新闻', '/pages/news/news'],
     ['公告', '/pages/news/news'],
-    ['电费', '/subpackages/campus/data/data'],
+    ['电费', '/pages/electricity/electricity'],
     ['黄页', '/subpackages/campus/yellowPage/yellowPage']
   ].forEach(([keyword, expectedPage]) => {
     page.onSearchInput({ detail: { value: keyword } })
@@ -695,8 +695,6 @@ test('all restyled phase-2b-1 life-service templates preserve fields/actions, is
     'subpackages/campus/bill/bill.wxss',
     'subpackages/campus/cardLost/cardLost.wxml',
     'subpackages/campus/cardLost/cardLost.wxss',
-    'subpackages/campus/data/data.wxml',
-    'subpackages/campus/data/data.wxss',
     'pages/electricity/electricity.wxml',
     'pages/electricity/electricity.wxss',
     'subpackages/campus/yellowPage/yellowPage.wxml',
@@ -747,12 +745,6 @@ test('all restyled phase-2b-1 life-service templates preserve fields/actions, is
   const cardLostWxml = read('subpackages/campus/cardLost/cardLost.wxml')
   ;['catchsubmit="setCardLost"', 'name="password"', 'formType="submit"', 't.warning'].forEach(
     (token) => assert.ok(cardLostWxml.includes(token), `cardLost.wxml missing ${token}`)
-  )
-
-  // Data hub entries
-  const dataWxml = read('subpackages/campus/data/data.wxml')
-  ;['/pages/electricity/electricity', '/subpackages/campus/yellowPage/yellowPage'].forEach(
-    (token) => assert.ok(dataWxml.includes(token), `data.wxml missing ${token}`)
   )
 
   // Electricity fields and actions
@@ -896,16 +888,10 @@ test('all restyled phase-2b-1 life-service templates preserve fields/actions, is
     /搵.*嘅|邊度/
   )
   assertColloquialCantonese(
-    zhHK.dataPage.electricityDesc,
-    zhTW.dataPage.electricityDesc,
-    'dataPage.electricityDesc',
+    zhHK.features.electricity.desc,
+    zhTW.features.electricity.desc,
+    'features.electricity.desc',
     /睇/
-  )
-  assertColloquialCantonese(
-    zhHK.dataPage.yellowPageDesc,
-    zhTW.dataPage.yellowPageDesc,
-    'dataPage.yellowPageDesc',
-    /搵/
   )
   assertColloquialCantonese(
     zhHK.yellowPagePage.searchPlaceholder,

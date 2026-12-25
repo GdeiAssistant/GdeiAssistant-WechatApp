@@ -33,7 +33,6 @@
         "collection/collection",
         "collectionDetail/collectionDetail",
         "book/book",
-        "data/data",
         "yellowPage/yellowPage"
       ]
     },

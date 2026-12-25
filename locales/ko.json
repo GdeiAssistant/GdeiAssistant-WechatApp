@@ -197,8 +197,7 @@
     "editNicknameTitle": "닉네임 변경",
     "editNicknamePlaceholder": "새 닉네임을 입력하세요",
     "facultyInvalid": "학과 옵션이 유효하지 않습니다. 새로고침 후 다시 시도하세요",
-    "shareTitle": "마이페이지",
-    "accountSection": "계정"
+    "shareTitle": "마이페이지"
   },
   "upload": {
     "readLocalFileFailed": "로컬 파일을 읽지 못했습니다",
@@ -311,10 +310,9 @@
     "statusFree": "비어 있음"
   },
   "inboxPage": {
-    "navTitle": "받은 편지함",
+    "navTitle": "알림",
     "tabAnnouncement": "공지사항",
-    "tabDirect": "쪽지",
-    "tabInteraction": "메시지",
+    "tabInteraction": "활동",
     "loadingAnnouncement": "공지사항 로딩 중",
     "noMoreAnnouncement": "더 이상 공지사항이 없습니다",
     "noAnnouncement": "공지사항이 없습니다",
@@ -323,9 +321,6 @@
     "loadingInteraction": "메시지 로딩 중",
     "noMoreInteraction": "더 이상 메시지가 없습니다",
     "noInteraction": "메시지가 없습니다",
-    "loadingDirect": "쪽지 로딩 중",
-    "noDirect": "쪽지가 없습니다",
-    "openAllDirect": "전체 쪽지",
     "navigationUnsupported": "이 메시지는 이동을 지원하지 않습니다",
     "shareTitle": "알림",
     "read": "읽음",
@@ -421,9 +416,9 @@
       "title": "내 대출",
       "desc": "대출 기록 확인 및 연장"
     },
-    "data": {
-      "title": "캠퍼스 데이터",
-      "desc": "전기요금 및 전화번호부 조회"
+    "electricity": {
+      "title": "전기요금",
+      "desc": "연도와 학번으로 기숙사 전기요금 내역 조회"
     },
     "yellowPage": {
       "title": "전화번호부",
@@ -537,14 +532,6 @@
     "fourthScore": "과목 4",
     "reQuery": "다시 조회",
     "shareTitle": "대학원 시험 조회"
-  },
-  "dataPage": {
-    "navTitle": "데이터 조회",
-    "electricityQuery": "전기요금 조회",
-    "yellowPageQuery": "전화번호부 검색",
-    "shareTitle": "데이터 조회",
-    "electricityDesc": "연도와 학번으로 기숙사 전기요금 내역 조회",
-    "yellowPageDesc": "분류별 교내 연락처 및 위치 검색"
   },
   "cardLostPage": {
     "navTitle": "분실 신고",
@@ -1212,7 +1199,7 @@
       "empty": "쪽지 대화가 없습니다",
       "noMessage": "메시지 없음",
       "imageMessage": "[이미지]",
-      "openInbox": "받은 편지함",
+      "openInbox": "알림",
       "inboxDesc": "공지사항 및 소통 알림"
     },
     "chat": {
@@ -1253,7 +1240,6 @@
     },
     "entry": {
       "searchUsers": "사용자 검색",
-      "directMessages": "쪽지",
       "privacy": "쪽지 설정",
       "blocks": "차단 목록",
       "authorProfile": "프로필 보기"

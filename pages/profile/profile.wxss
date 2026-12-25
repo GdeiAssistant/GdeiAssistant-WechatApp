@@ -177,17 +177,6 @@
   line-height: 1.4;
 }
 
-.profile_v4_logout_wrap {
-  margin-top: 40rpx;
-}
-
-.profile_v4_logout_btn {
-  display: flex;
-  width: 100%;
-  margin-top: 0;
-  padding: 22rpx 0;
-  border-radius: var(--radius-control);
-  box-sizing: border-box;
-  font-size: calc(30rpx * var(--font-scale, 1));
-  font-weight: 600;
+.profile_v4_settings {
+  margin-top: 12rpx;
 }

@@ -197,8 +197,7 @@
     "editNicknameTitle": "修改暱稱",
     "editNicknamePlaceholder": "請輸入新的暱稱",
     "facultyInvalid": "院系選項無效，請重新整理之後再試",
-    "shareTitle": "個人中心",
-    "accountSection": "賬號"
+    "shareTitle": "個人中心"
   },
   "upload": {
     "readLocalFileFailed": "讀取本機檔案失敗",
@@ -311,9 +310,8 @@
     "statusFree": "空置"
   },
   "inboxPage": {
-    "navTitle": "收件箱",
+    "navTitle": "通知",
     "tabAnnouncement": "系統公告",
-    "tabDirect": "私信",
     "tabInteraction": "互動消息",
     "loadingAnnouncement": "正在載入系統公告",
     "noMoreAnnouncement": "沒有更多系統公告了",
@@ -323,11 +321,8 @@
     "loadingInteraction": "正在載入互動消息",
     "noMoreInteraction": "沒有更多互動消息了",
     "noInteraction": "暫無互動消息",
-    "loadingDirect": "正在載入私信",
-    "noDirect": "暫無私信",
-    "openAllDirect": "全部私信",
     "navigationUnsupported": "該互動消息暫不支持跳轉",
-    "shareTitle": "收件通知",
+    "shareTitle": "通知",
     "read": "已讀",
     "unread": "未讀",
     "newInteractionMessage": "你有一條新的互動消息",
@@ -421,9 +416,9 @@
       "title": "我的借閱",
       "desc": "查看個人借閱記錄並續借"
     },
-    "data": {
-      "title": "校園數據",
-      "desc": "電費與黃頁資訊查詢"
+    "electricity": {
+      "title": "電費",
+      "desc": "按學年同學號睇宿舍用電明細"
     },
     "yellowPage": {
       "title": "黃頁",
@@ -537,14 +532,6 @@
     "fourthScore": "科目四",
     "reQuery": "重新查詢",
     "shareTitle": "考研查詢"
-  },
-  "dataPage": {
-    "navTitle": "數據查詢",
-    "electricityQuery": "電費查詢",
-    "yellowPageQuery": "黃頁查詢",
-    "shareTitle": "數據查詢",
-    "electricityDesc": "按學年同學號睇宿舍用電明細",
-    "yellowPageDesc": "按分類搵校內辦公電話同地點"
   },
   "cardLostPage": {
     "navTitle": "校園卡掛失",
@@ -1212,7 +1199,7 @@
       "empty": "暫無私信會話",
       "noMessage": "暫無消息",
       "imageMessage": "[圖片]",
-      "openInbox": "收件箱",
+      "openInbox": "通知",
       "inboxDesc": "系統公告同互動消息"
     },
     "chat": {
@@ -1253,7 +1240,6 @@
     },
     "entry": {
       "searchUsers": "搜索用戶",
-      "directMessages": "私訊",
       "privacy": "私訊設定",
       "blocks": "黑名單",
       "authorProfile": "查看主頁"

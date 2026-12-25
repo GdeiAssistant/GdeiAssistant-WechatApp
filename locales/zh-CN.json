@@ -197,8 +197,7 @@
     "editNicknameTitle": "修改昵称",
     "editNicknamePlaceholder": "请输入新的昵称",
     "facultyInvalid": "院系选项无效，请刷新后重试",
-    "shareTitle": "个人中心",
-    "accountSection": "账号"
+    "shareTitle": "个人中心"
   },
   "upload": {
     "readLocalFileFailed": "读取本地文件失败",
@@ -311,9 +310,8 @@
     "statusFree": "空闲"
   },
   "inboxPage": {
-    "navTitle": "收件箱",
+    "navTitle": "通知",
     "tabAnnouncement": "系统公告",
-    "tabDirect": "私信",
     "tabInteraction": "互动消息",
     "loadingAnnouncement": "正在加载系统公告",
     "noMoreAnnouncement": "没有更多系统公告了",
@@ -323,11 +321,8 @@
     "loadingInteraction": "正在加载互动消息",
     "noMoreInteraction": "没有更多互动消息了",
     "noInteraction": "暂无互动消息",
-    "loadingDirect": "正在加载私信",
-    "noDirect": "暂无私信",
-    "openAllDirect": "全部私信",
     "navigationUnsupported": "该互动消息暂不支持跳转",
-    "shareTitle": "收件通知",
+    "shareTitle": "通知",
     "read": "已读",
     "unread": "未读",
     "newInteractionMessage": "你有一条新的互动消息",
@@ -421,9 +416,9 @@
       "title": "我的借阅",
       "desc": "查看个人借阅记录并续借"
     },
-    "data": {
-      "title": "校园数据",
-      "desc": "电费与黄页信息查询"
+    "electricity": {
+      "title": "电费",
+      "desc": "按学年与学号查询宿舍用电明细"
     },
     "yellowPage": {
       "title": "黄页",
@@ -537,14 +532,6 @@
     "fourthScore": "科目四",
     "reQuery": "重新查询",
     "shareTitle": "考研查询"
-  },
-  "dataPage": {
-    "navTitle": "数据查询",
-    "electricityQuery": "电费查询",
-    "yellowPageQuery": "黄页查询",
-    "shareTitle": "数据查询",
-    "electricityDesc": "按学年与学号查询宿舍用电明细",
-    "yellowPageDesc": "按分类检索校内办公电话与地点"
   },
   "cardLostPage": {
     "navTitle": "校园卡挂失",
@@ -1212,7 +1199,7 @@
       "empty": "暂无私信会话",
       "noMessage": "暂无消息",
       "imageMessage": "[图片]",
-      "openInbox": "收件箱",
+      "openInbox": "通知",
       "inboxDesc": "系统公告与互动消息"
     },
     "chat": {
@@ -1253,7 +1240,6 @@
     },
     "entry": {
       "searchUsers": "搜索用户",
-      "directMessages": "私信",
       "privacy": "私信设置",
       "blocks": "黑名单",
       "authorProfile": "查看主页"

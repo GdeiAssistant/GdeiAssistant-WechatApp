@@ -56,7 +56,7 @@
 ├── styles/theme.wxss              浅色与深色主题变量
 ├── custom-tab-bar/                自定义底部导航栏
 ├── pages/                         19 个主包页面
-├── subpackages/                   16 个校园与社交分包页面（另有 `mock`、`location` 两个入口分包）
+├── subpackages/                   15 个校园与社交分包页面（另有 `mock`、`location` 两个入口分包）
 ├── services/                      业务数据请求与 Mock 适配层
 ├── utils/                         主题切换、页面基类、格式化等工具
 ├── locales/                       6 种语言字典及生成产物

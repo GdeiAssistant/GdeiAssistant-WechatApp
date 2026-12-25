@@ -99,11 +99,11 @@ const FEATURE_DEFS = [
     section: 'study'
   },
   {
-    id: 'data',
-    titleKey: 'features.data.title',
-    descKey: 'features.data.desc',
-    icon: '/image/icons/database.svg',
-    page: '/subpackages/campus/data/data',
+    id: 'electricity',
+    titleKey: 'features.electricity.title',
+    descKey: 'features.electricity.desc',
+    icon: '/image/icons/zap.svg',
+    page: '/pages/electricity/electricity',
     section: 'life'
   },
   {
@@ -206,7 +206,7 @@ const SECTION_DEFS = [
   {
     id: 'life',
     titleKey: 'features.sections.life',
-    featureIds: ['card', 'data', 'yellowPage', 'news', 'delivery', 'marketplace', 'lostandfound']
+    featureIds: ['card', 'electricity', 'yellowPage', 'news', 'delivery', 'marketplace', 'lostandfound']
   },
   {
     id: 'social',

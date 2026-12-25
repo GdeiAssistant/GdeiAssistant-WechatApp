@@ -15,10 +15,6 @@
       <text>{{tab.label}}</text>
       <text
         class="v4-badge-dot inbox_v4_tab_badge"
-        wx:if="{{tab.key === 'direct' && directUnreadCount > 0}}"
-      >{{directUnreadCount > 99 ? '99+' : directUnreadCount}}</text>
-      <text
-        class="v4-badge-dot inbox_v4_tab_badge"
         wx:if="{{tab.key === 'interaction' && interactionUnreadCount > 0}}"
       >{{interactionUnreadCount > 99 ? '99+' : interactionUnreadCount}}</text>
     </view>
@@ -74,73 +70,6 @@
     <view class="v4-empty-wrap" wx:if="{{!announcementLoading && !announcementFailed && announcementFinished && !announcementList.length}}">
       <empty-state category="messages">
         <text class="v4-empty-title">{{t.noAnnouncement}}</text>
-      </empty-state>
-    </view>
-  </block>
-
-  <block wx:elif="{{activeTab === 'direct'}}">
-    <view class="inbox_v4_meta">
-      <text class="inbox_v4_meta_label" wx:if="{{directUnreadCount}}">{{directUnreadCount}} {{t.unreadCount}}</text>
-      <text class="inbox_v4_meta_label" wx:else>{{t.openAllDirect}}</text>
-      <view class="inbox_v4_meta_actions">
-        <text class="inbox_v4_meta_action" bindtap="openUserSearch">{{t.searchUsers}}</text>
-        <text class="inbox_v4_meta_action" bindtap="openConversationList">{{t.openAllDirect}}</text>
-      </view>
-    </view>
-
-    <view class="v4-retry-banner" wx:if="{{directFailed && directList.length}}">
-      <text class="v4-retry-banner-text">{{directError || t.loadFailed}}</text>
-      <view
-        class="v4-retry-btn"
-        hover-class="v4-retry-btn--active"
-        bindtap="retryDirect"
-        role="button"
-      >{{t.retry}}</view>
-    </view>
-
-    <view class="ds-list" wx:if="{{directList.length}}">
-      <view
-        wx:for="{{directList}}"
-        wx:key="id"
-        wx:for-item="conversationItem"
-        data-id="{{conversationItem.id}}"
-        data-peer="{{conversationItem.peer.id}}"
-        bindtap="openDirectConversation"
-        class="ds-list-row inbox_v4_row"
-        hover-class="ds-list-row--active"
-      >
-        <view class="inbox_v4_avatar_wrap">
-          <view class="inbox_v4_icon_box">
-            <text class="inbox_v4_initial ds-serif">{{conversationItem.peer.nickname ? conversationItem.peer.nickname[0] : '·'}}</text>
-          </view>
-          <view class="v4-badge-dot inbox_v4_badge" wx:if="{{conversationItem.unreadCount > 0}}">{{conversationItem.unreadCount > 99 ? '99+' : conversationItem.unreadCount}}</view>
-        </view>
-        <view class="inbox_v4_body">
-          <text class="inbox_v4_title">{{conversationItem.peer.nickname}}</text>
-          <text class="inbox_v4_summary">{{conversationItem.previewText}}</text>
-        </view>
-        <text class="inbox_v4_date tabular-num">{{conversationItem.updatedAtText}}</text>
-      </view>
-    </view>
-
-    <view class="v4-loading-state" wx:if="{{directLoading}}">
-      <view class="loading-ring" aria-hidden="true"></view>
-      <text>{{t.loadingDirect}}</text>
-    </view>
-    <view class="v4-empty-wrap" wx:if="{{!directLoading && directFailed && !directList.length}}">
-      <empty-state category="error">
-        <text class="v4-empty-title">{{directError || t.loadFailed}}</text>
-        <view
-          class="v4-btn-ghost"
-          hover-class="v4-btn-ghost--active"
-          bindtap="retryDirect"
-          role="button"
-        >{{t.retry}}</view>
-      </empty-state>
-    </view>
-    <view class="v4-empty-wrap" wx:if="{{!directLoading && !directFailed && !directList.length}}">
-      <empty-state category="messages">
-        <text class="v4-empty-title">{{t.noDirect}}</text>
       </empty-state>
     </view>
   </block>

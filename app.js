@@ -77,6 +77,10 @@ App({
     this.globalData.fontScaleStep = themeUtil.getFontScaleStep()
     themeUtil.initThemeListener()
   },
+  // Old share cards can point at a page that no longer exists.
+  onPageNotFound: function () {
+    wx.switchTab({ url: '/pages/index/index' })
+  },
   onShow: function () {
     if (auth.getSessionToken()) {
       socialRealtime.ensureConnected()

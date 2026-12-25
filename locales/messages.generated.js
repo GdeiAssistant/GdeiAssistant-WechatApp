@@ -199,8 +199,7 @@ module.exports = {
       "editNicknameTitle": "修改昵称",
       "editNicknamePlaceholder": "请输入新的昵称",
       "facultyInvalid": "院系选项无效，请刷新后重试",
-      "shareTitle": "个人中心",
-      "accountSection": "账号"
+      "shareTitle": "个人中心"
     },
     "upload": {
       "readLocalFileFailed": "读取本地文件失败",
@@ -313,9 +312,8 @@ module.exports = {
       "statusFree": "空闲"
     },
     "inboxPage": {
-      "navTitle": "收件箱",
+      "navTitle": "通知",
       "tabAnnouncement": "系统公告",
-      "tabDirect": "私信",
       "tabInteraction": "互动消息",
       "loadingAnnouncement": "正在加载系统公告",
       "noMoreAnnouncement": "没有更多系统公告了",
@@ -325,11 +323,8 @@ module.exports = {
       "loadingInteraction": "正在加载互动消息",
       "noMoreInteraction": "没有更多互动消息了",
       "noInteraction": "暂无互动消息",
-      "loadingDirect": "正在加载私信",
-      "noDirect": "暂无私信",
-      "openAllDirect": "全部私信",
       "navigationUnsupported": "该互动消息暂不支持跳转",
-      "shareTitle": "收件通知",
+      "shareTitle": "通知",
       "read": "已读",
       "unread": "未读",
       "newInteractionMessage": "你有一条新的互动消息",
@@ -423,9 +418,9 @@ module.exports = {
         "title": "我的借阅",
         "desc": "查看个人借阅记录并续借"
       },
-      "data": {
-        "title": "校园数据",
-        "desc": "电费与黄页信息查询"
+      "electricity": {
+        "title": "电费",
+        "desc": "按学年与学号查询宿舍用电明细"
       },
       "yellowPage": {
         "title": "黄页",
@@ -539,14 +534,6 @@ module.exports = {
       "fourthScore": "科目四",
       "reQuery": "重新查询",
       "shareTitle": "考研查询"
-    },
-    "dataPage": {
-      "navTitle": "数据查询",
-      "electricityQuery": "电费查询",
-      "yellowPageQuery": "黄页查询",
-      "shareTitle": "数据查询",
-      "electricityDesc": "按学年与学号查询宿舍用电明细",
-      "yellowPageDesc": "按分类检索校内办公电话与地点"
     },
     "cardLostPage": {
       "navTitle": "校园卡挂失",
@@ -1214,7 +1201,7 @@ module.exports = {
         "empty": "暂无私信会话",
         "noMessage": "暂无消息",
         "imageMessage": "[图片]",
-        "openInbox": "收件箱",
+        "openInbox": "通知",
         "inboxDesc": "系统公告与互动消息"
       },
       "chat": {
@@ -1255,7 +1242,6 @@ module.exports = {
       },
       "entry": {
         "searchUsers": "搜索用户",
-        "directMessages": "私信",
         "privacy": "私信设置",
         "blocks": "黑名单",
         "authorProfile": "查看主页"
@@ -1533,8 +1519,7 @@ module.exports = {
       "editNicknameTitle": "修改暱稱",
       "editNicknamePlaceholder": "請輸入新的暱稱",
       "facultyInvalid": "院系選項無效，請重新整理之後再試",
-      "shareTitle": "個人中心",
-      "accountSection": "賬號"
+      "shareTitle": "個人中心"
     },
     "upload": {
       "readLocalFileFailed": "讀取本機檔案失敗",
@@ -1647,9 +1632,8 @@ module.exports = {
       "statusFree": "空置"
     },
     "inboxPage": {
-      "navTitle": "收件箱",
+      "navTitle": "通知",
       "tabAnnouncement": "系統公告",
-      "tabDirect": "私信",
       "tabInteraction": "互動消息",
       "loadingAnnouncement": "正在載入系統公告",
       "noMoreAnnouncement": "沒有更多系統公告了",
@@ -1659,11 +1643,8 @@ module.exports = {
       "loadingInteraction": "正在載入互動消息",
       "noMoreInteraction": "沒有更多互動消息了",
       "noInteraction": "暫無互動消息",
-      "loadingDirect": "正在載入私信",
-      "noDirect": "暫無私信",
-      "openAllDirect": "全部私信",
       "navigationUnsupported": "該互動消息暫不支持跳轉",
-      "shareTitle": "收件通知",
+      "shareTitle": "通知",
       "read": "已讀",
       "unread": "未讀",
       "newInteractionMessage": "你有一條新的互動消息",
@@ -1757,9 +1738,9 @@ module.exports = {
         "title": "我的借閱",
         "desc": "查看個人借閱記錄並續借"
       },
-      "data": {
-        "title": "校園數據",
-        "desc": "電費與黃頁資訊查詢"
+      "electricity": {
+        "title": "電費",
+        "desc": "按學年同學號睇宿舍用電明細"
       },
       "yellowPage": {
         "title": "黃頁",
@@ -1873,14 +1854,6 @@ module.exports = {
       "fourthScore": "科目四",
       "reQuery": "重新查詢",
       "shareTitle": "考研查詢"
-    },
-    "dataPage": {
-      "navTitle": "數據查詢",
-      "electricityQuery": "電費查詢",
-      "yellowPageQuery": "黃頁查詢",
-      "shareTitle": "數據查詢",
-      "electricityDesc": "按學年同學號睇宿舍用電明細",
-      "yellowPageDesc": "按分類搵校內辦公電話同地點"
     },
     "cardLostPage": {
       "navTitle": "校園卡掛失",
@@ -2548,7 +2521,7 @@ module.exports = {
         "empty": "暫無私信會話",
         "noMessage": "暫無消息",
         "imageMessage": "[圖片]",
-        "openInbox": "收件箱",
+        "openInbox": "通知",
         "inboxDesc": "系統公告同互動消息"
       },
       "chat": {
@@ -2589,7 +2562,6 @@ module.exports = {
       },
       "entry": {
         "searchUsers": "搜索用戶",
-        "directMessages": "私訊",
         "privacy": "私訊設定",
         "blocks": "黑名單",
         "authorProfile": "查看主頁"
@@ -2867,8 +2839,7 @@ module.exports = {
       "editNicknameTitle": "修改暱稱",
       "editNicknamePlaceholder": "請輸入新的暱稱",
       "facultyInvalid": "院系選項無效，請重新整理後重試",
-      "shareTitle": "個人中心",
-      "accountSection": "帳號"
+      "shareTitle": "個人中心"
     },
     "upload": {
       "readLocalFileFailed": "讀取本機檔案失敗",
@@ -2981,9 +2952,8 @@ module.exports = {
       "statusFree": "空閒"
     },
     "inboxPage": {
-      "navTitle": "收件匣",
+      "navTitle": "通知",
       "tabAnnouncement": "系統公告",
-      "tabDirect": "私訊",
       "tabInteraction": "互動訊息",
       "loadingAnnouncement": "正在載入系統公告",
       "noMoreAnnouncement": "沒有更多系統公告了",
@@ -2993,11 +2963,8 @@ module.exports = {
       "loadingInteraction": "正在載入互動訊息",
       "noMoreInteraction": "沒有更多互動訊息了",
       "noInteraction": "暫無互動訊息",
-      "loadingDirect": "正在載入私訊",
-      "noDirect": "暫無私訊",
-      "openAllDirect": "全部私訊",
       "navigationUnsupported": "該互動訊息暫不支援跳轉",
-      "shareTitle": "收件通知",
+      "shareTitle": "通知",
       "read": "已讀",
       "unread": "未讀",
       "newInteractionMessage": "你有一則新的互動訊息",
@@ -3091,9 +3058,9 @@ module.exports = {
         "title": "我的借閱",
         "desc": "查看個人借閱紀錄並續借"
       },
-      "data": {
-        "title": "校園資料",
-        "desc": "電費與黃頁資訊查詢"
+      "electricity": {
+        "title": "電費",
+        "desc": "依學年與學號查詢宿舍用電明細"
       },
       "yellowPage": {
         "title": "黃頁",
@@ -3207,14 +3174,6 @@ module.exports = {
       "fourthScore": "科目四",
       "reQuery": "重新查詢",
       "shareTitle": "考研查詢"
-    },
-    "dataPage": {
-      "navTitle": "資料查詢",
-      "electricityQuery": "電費查詢",
-      "yellowPageQuery": "黃頁查詢",
-      "shareTitle": "資料查詢",
-      "electricityDesc": "依學年與學號查詢宿舍用電明細",
-      "yellowPageDesc": "依分類檢索校內辦公電話與地點"
     },
     "cardLostPage": {
       "navTitle": "校園卡掛失",
@@ -3882,7 +3841,7 @@ module.exports = {
         "empty": "暫無私訊會話",
         "noMessage": "暫無訊息",
         "imageMessage": "[圖片]",
-        "openInbox": "收件匣",
+        "openInbox": "通知",
         "inboxDesc": "系統公告與互動訊息"
       },
       "chat": {
@@ -3923,7 +3882,6 @@ module.exports = {
       },
       "entry": {
         "searchUsers": "搜尋用戶",
-        "directMessages": "私訊",
         "privacy": "私訊設定",
         "blocks": "黑名單",
         "authorProfile": "查看主頁"
@@ -4201,8 +4159,7 @@ module.exports = {
       "editNicknameTitle": "Edit Nickname",
       "editNicknamePlaceholder": "Enter new nickname",
       "facultyInvalid": "Invalid faculty option, please refresh and try again",
-      "shareTitle": "Profile",
-      "accountSection": "Account"
+      "shareTitle": "Profile"
     },
     "upload": {
       "readLocalFileFailed": "Failed to read the local file",
@@ -4315,9 +4272,8 @@ module.exports = {
       "statusFree": "Free"
     },
     "inboxPage": {
-      "navTitle": "Inbox",
+      "navTitle": "Notifications",
       "tabAnnouncement": "Announcements",
-      "tabDirect": "DMs",
       "tabInteraction": "Activity",
       "loadingAnnouncement": "Loading announcements",
       "noMoreAnnouncement": "No more announcements",
@@ -4327,11 +4283,8 @@ module.exports = {
       "loadingInteraction": "Loading messages",
       "noMoreInteraction": "No more messages",
       "noInteraction": "No messages",
-      "loadingDirect": "Loading direct messages",
-      "noDirect": "No direct messages",
-      "openAllDirect": "All DMs",
       "navigationUnsupported": "This message does not support navigation",
-      "shareTitle": "Inbox",
+      "shareTitle": "Notifications",
       "read": "Read",
       "unread": "Unread",
       "newInteractionMessage": "You have a new message",
@@ -4425,9 +4378,9 @@ module.exports = {
         "title": "My Loans",
         "desc": "View loan records and renew books"
       },
-      "data": {
-        "title": "Campus Data",
-        "desc": "Electricity and directory info"
+      "electricity": {
+        "title": "Electricity",
+        "desc": "Look up dorm electricity usage and bills by year"
       },
       "yellowPage": {
         "title": "Yellow Pages",
@@ -4541,14 +4494,6 @@ module.exports = {
       "fourthScore": "Subject 4",
       "reQuery": "Query Again",
       "shareTitle": "Postgrad Exam"
-    },
-    "dataPage": {
-      "navTitle": "Data Query",
-      "electricityQuery": "Electricity Bill",
-      "yellowPageQuery": "Yellow Pages",
-      "shareTitle": "Data Query",
-      "electricityDesc": "Look up dorm electricity usage and bills by year",
-      "yellowPageDesc": "Browse and search campus office numbers and locations"
     },
     "cardLostPage": {
       "navTitle": "Report Lost Card",
@@ -5216,7 +5161,7 @@ module.exports = {
         "empty": "No conversations yet",
         "noMessage": "No messages",
         "imageMessage": "[Image]",
-        "openInbox": "Inbox",
+        "openInbox": "Notifications",
         "inboxDesc": "Announcements and activity notices"
       },
       "chat": {
@@ -5257,7 +5202,6 @@ module.exports = {
       },
       "entry": {
         "searchUsers": "Search users",
-        "directMessages": "Direct messages",
         "privacy": "Message settings",
         "blocks": "Blocked",
         "authorProfile": "View profile"
@@ -5535,8 +5479,7 @@ module.exports = {
       "editNicknameTitle": "ニックネームを変更",
       "editNicknamePlaceholder": "新しいニックネームを入力",
       "facultyInvalid": "学部オプションが無効です。更新してからやり直してください",
-      "shareTitle": "マイページ",
-      "accountSection": "アカウント"
+      "shareTitle": "マイページ"
     },
     "upload": {
       "readLocalFileFailed": "ローカルファイルの読み込みに失敗しました",
@@ -5649,10 +5592,9 @@ module.exports = {
       "statusFree": "空き"
     },
     "inboxPage": {
-      "navTitle": "受信箱",
+      "navTitle": "通知",
       "tabAnnouncement": "お知らせ",
-      "tabDirect": "DM",
-      "tabInteraction": "メッセージ",
+      "tabInteraction": "交流",
       "loadingAnnouncement": "お知らせを読み込み中",
       "noMoreAnnouncement": "これ以上お知らせはありません",
       "noAnnouncement": "お知らせはありません",
@@ -5661,11 +5603,8 @@ module.exports = {
       "loadingInteraction": "メッセージを読み込み中",
       "noMoreInteraction": "これ以上メッセージはありません",
       "noInteraction": "メッセージはありません",
-      "loadingDirect": "DM を読み込み中",
-      "noDirect": "DM はありません",
-      "openAllDirect": "すべての DM",
       "navigationUnsupported": "このメッセージはジャンプに対応していません",
-      "shareTitle": "受信通知",
+      "shareTitle": "通知",
       "read": "既読",
       "unread": "未読",
       "newInteractionMessage": "新しいメッセージがあります",
@@ -5759,9 +5698,9 @@ module.exports = {
         "title": "マイ貸出",
         "desc": "貸出記録の確認と更新"
       },
-      "data": {
-        "title": "キャンパスデータ",
-        "desc": "電気料金・電話帳情報の照会"
+      "electricity": {
+        "title": "電気料金",
+        "desc": "年度と学籍番号で寮の電気料金を照会"
       },
       "yellowPage": {
         "title": "電話帳",
@@ -5875,14 +5814,6 @@ module.exports = {
       "fourthScore": "科目4",
       "reQuery": "再検索",
       "shareTitle": "大学院入試照会"
-    },
-    "dataPage": {
-      "navTitle": "データ照会",
-      "electricityQuery": "電気料金照会",
-      "yellowPageQuery": "電話帳検索",
-      "shareTitle": "データ照会",
-      "electricityDesc": "年度と学籍番号で寮の電気料金を照会",
-      "yellowPageDesc": "分類別に学内の連絡先と場所を検索"
     },
     "cardLostPage": {
       "navTitle": "紛失届",
@@ -6550,7 +6481,7 @@ module.exports = {
         "empty": "会話はまだありません",
         "noMessage": "メッセージなし",
         "imageMessage": "[画像]",
-        "openInbox": "受信箱",
+        "openInbox": "通知",
         "inboxDesc": "お知らせと交流通知"
       },
       "chat": {
@@ -6591,7 +6522,6 @@ module.exports = {
       },
       "entry": {
         "searchUsers": "ユーザー検索",
-        "directMessages": "メッセージ",
         "privacy": "メッセージ設定",
         "blocks": "ブロック",
         "authorProfile": "プロフィールを見る"
@@ -6869,8 +6799,7 @@ module.exports = {
       "editNicknameTitle": "닉네임 변경",
       "editNicknamePlaceholder": "새 닉네임을 입력하세요",
       "facultyInvalid": "학과 옵션이 유효하지 않습니다. 새로고침 후 다시 시도하세요",
-      "shareTitle": "마이페이지",
-      "accountSection": "계정"
+      "shareTitle": "마이페이지"
     },
     "upload": {
       "readLocalFileFailed": "로컬 파일을 읽지 못했습니다",
@@ -6983,10 +6912,9 @@ module.exports = {
       "statusFree": "비어 있음"
     },
     "inboxPage": {
-      "navTitle": "받은 편지함",
+      "navTitle": "알림",
       "tabAnnouncement": "공지사항",
-      "tabDirect": "쪽지",
-      "tabInteraction": "메시지",
+      "tabInteraction": "활동",
       "loadingAnnouncement": "공지사항 로딩 중",
       "noMoreAnnouncement": "더 이상 공지사항이 없습니다",
       "noAnnouncement": "공지사항이 없습니다",
@@ -6995,9 +6923,6 @@ module.exports = {
       "loadingInteraction": "메시지 로딩 중",
       "noMoreInteraction": "더 이상 메시지가 없습니다",
       "noInteraction": "메시지가 없습니다",
-      "loadingDirect": "쪽지 로딩 중",
-      "noDirect": "쪽지가 없습니다",
-      "openAllDirect": "전체 쪽지",
       "navigationUnsupported": "이 메시지는 이동을 지원하지 않습니다",
       "shareTitle": "알림",
       "read": "읽음",
@@ -7093,9 +7018,9 @@ module.exports = {
         "title": "내 대출",
         "desc": "대출 기록 확인 및 연장"
       },
-      "data": {
-        "title": "캠퍼스 데이터",
-        "desc": "전기요금 및 전화번호부 조회"
+      "electricity": {
+        "title": "전기요금",
+        "desc": "연도와 학번으로 기숙사 전기요금 내역 조회"
       },
       "yellowPage": {
         "title": "전화번호부",
@@ -7209,14 +7134,6 @@ module.exports = {
       "fourthScore": "과목 4",
       "reQuery": "다시 조회",
       "shareTitle": "대학원 시험 조회"
-    },
-    "dataPage": {
-      "navTitle": "데이터 조회",
-      "electricityQuery": "전기요금 조회",
-      "yellowPageQuery": "전화번호부 검색",
-      "shareTitle": "데이터 조회",
-      "electricityDesc": "연도와 학번으로 기숙사 전기요금 내역 조회",
-      "yellowPageDesc": "분류별 교내 연락처 및 위치 검색"
     },
     "cardLostPage": {
       "navTitle": "분실 신고",
@@ -7884,7 +7801,7 @@ module.exports = {
         "empty": "쪽지 대화가 없습니다",
         "noMessage": "메시지 없음",
         "imageMessage": "[이미지]",
-        "openInbox": "받은 편지함",
+        "openInbox": "알림",
         "inboxDesc": "공지사항 및 소통 알림"
       },
       "chat": {
@@ -7925,7 +7842,6 @@ module.exports = {
       },
       "entry": {
         "searchUsers": "사용자 검색",
-        "directMessages": "쪽지",
         "privacy": "쪽지 설정",
         "blocks": "차단 목록",
         "authorProfile": "프로필 보기"

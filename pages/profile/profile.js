@@ -74,10 +74,7 @@ Page({
         updatingAvatar: i18n.t('profilePage.updatingAvatar'),
         savingProfile: i18n.t('profilePage.savingProfile'),
         accountInfo: i18n.t('profilePage.accountInfo'),
-        accountSection: i18n.t('profilePage.accountSection'),
-        appearanceTitle: i18n.t('appearance.title'),
         settingsTitle: i18n.t('settingsPage.navTitle'),
-        logoutTitle: i18n.t('index.logoutTitle'),
         retry: i18n.t('common.retry'),
         loadProfileFailed: i18n.t('profilePage.loadProfileFailed'),
         nickname: i18n.t('profilePage.nickname'),
@@ -93,7 +90,6 @@ Page({
         following: i18n.t('social.stats.following'),
         followers: i18n.t('social.stats.followers'),
         friends: i18n.t('social.stats.friends'),
-        directMessages: i18n.t('social.entry.directMessages'),
         saveIntroduction: i18n.t('profilePage.saveIntroduction'),
         savingIntroduction: i18n.t('profilePage.savingProfile')
       }
@@ -379,37 +375,12 @@ Page({
     return this.loadProfilePage()
   },
 
-  openAppearance: function() {
-    wx.navigateTo({ url: '/pages/appearance/appearance' })
-  },
-
   openSettings: function() {
     wx.navigateTo({ url: '/pages/settings/settings' })
   },
 
-  handleLogout: function() {
-    wx.showModal({
-      title: i18n.t('index.logoutTitle'),
-      content: i18n.t('index.logoutContent'),
-      success: (res) => {
-        if (!res.confirm) {
-          return
-        }
-        auth.logout().finally(() => {
-          wx.reLaunch({
-            url: '/pages/login/login'
-          })
-        })
-      }
-    })
-  },
-
   openSocialEntry: function(event) {
     const target = event.currentTarget.dataset.target
-    if (target === 'messages') {
-      wx.switchTab({ url: '/pages/conversationList/conversationList' })
-      return
-    }
     if (target !== 'following' && target !== 'followers' && target !== 'friends') {
       return
     }
