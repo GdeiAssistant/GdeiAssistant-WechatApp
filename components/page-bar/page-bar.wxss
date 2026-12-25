@@ -1,0 +1,145 @@
+:host {
+  display: block;
+}
+
+.page_bar {
+  position: relative;
+  margin-bottom: 32rpx;
+}
+
+.page_bar--bleed {
+  margin-right: -40rpx;
+  margin-left: -40rpx;
+}
+
+/* Below sheets and dialogs (z-index 20 and up), above the page content. */
+.page_bar_strip {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  border-bottom: 1rpx solid transparent;
+}
+
+.page_bar--compact {
+  margin-bottom: 0;
+}
+
+.page_bar--compact .page_bar_strip {
+  position: relative;
+}
+
+.page_bar_strip--line {
+  border-bottom-color: var(--color-divider);
+}
+
+.page_bar_back {
+  display: flex;
+  align-items: center;
+  width: 88rpx;
+  height: 88rpx;
+  flex: none;
+  padding-left: 24rpx;
+}
+
+.page_bar_back--active {
+  opacity: 0.5;
+}
+
+.page_bar_back_icon {
+  width: 52rpx;
+  height: 52rpx;
+  filter: var(--icon-filter);
+}
+
+.page_bar_name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-text-primary);
+  font-family: var(--font-serif);
+  font-size: 32rpx;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* On the right, next to the capsule, so the title never moves. */
+.page_bar_busy {
+  width: 32rpx;
+  height: 32rpx;
+  flex: none;
+  margin: 0 16rpx;
+  border: 4rpx solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  box-sizing: border-box;
+  animation: page-bar-busy 0.9s linear infinite;
+}
+
+@keyframes page-bar-busy {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.page_bar_name--root {
+  padding-left: 40rpx;
+}
+
+.page_bar_sky {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.page_bar_hills {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 170rpx;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.page_bar_art {
+  position: absolute;
+  bottom: 0;
+  filter: var(--art-filter);
+}
+
+.page_bar_text {
+  position: relative;
+  display: flex;
+  min-height: 140rpx;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 16rpx 40rpx 32rpx;
+}
+
+.page_bar--art .page_bar_text {
+  min-height: 186rpx;
+}
+
+.page_bar_title {
+  color: var(--color-text-primary);
+  font-family: var(--font-serif);
+  font-size: calc(56rpx * var(--font-scale, 1));
+  /* A long English word has to fit beside the landmark at the largest text size. */
+  font-size: calc(56rpx * min(var(--font-scale, 1), 1.15));
+  font-weight: 900;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.page_bar_subtitle {
+  margin-top: 6rpx;
+  color: var(--color-text-secondary);
+  font-size: calc(26rpx * var(--font-scale, 1));
+  line-height: 1.5;
+}

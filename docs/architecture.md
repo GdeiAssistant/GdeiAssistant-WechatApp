@@ -28,7 +28,7 @@ flowchart LR
 ├── utils/                         主题、i18n、页面基类、格式化
 ├── locales/                       6 种语言字典与生成产物
 ├── custom-tab-bar/                自定义底部导航
-├── styles/theme.wxss              明暗主题与 4 套校园主题色
+├── styles/theme.wxss              浅色与深色主题变量
 ├── scripts/                       词条生成、结构冒烟、微信上传
 └── tests/                         Node 原生测试
 ```
@@ -63,7 +63,7 @@ flowchart LR
 
 - 文案存放于 `locales/*.json`，通过脚本生成 `locales/messages.generated.js`；修改后运行 `npm run locales:generate` 和 `npm run locales:check`。
 - 支持 `zh-CN`、`zh-HK`、`zh-TW`、`en`、`ja`、`ko`。
-- 明暗模式和 4 套校园主题色由 `theme.json`、`styles/theme.wxss` 和 `utils/theme.js` 驱动，不要硬编码颜色。
+- 浅色与深色由 `theme.json`、`styles/theme.wxss` 和 `utils/theme.js` 驱动，不要硬编码颜色。
 - 主题变量直接维护在 `theme.json`、`styles/theme.wxss` 和 `utils/theme.js`；主仓设计令牌只作为视觉参考，本端没有生成 `design-tokens.wxss` 的脚本。
 
 ## 7. 契约

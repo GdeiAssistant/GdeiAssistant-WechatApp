@@ -7,23 +7,26 @@ const dataSource = require('../../services/data-source.js')
 const { createSubmitGuard } = require('../../utils/debounce.js')
 var themeUtil = require('../../utils/theme')
 var i18n = require('../../utils/i18n')
+var navBar = require('../../utils/nav-bar.js')
 
 const loginGuard = createSubmitGuard()
 
 Page({
   data: {
     themeClass: '',
-    themeColor: '#2F6B4F',
+    themeColor: '#1F6B5C',
     isDarkTheme: false,
     fontStyle: '',
     t: {},
+    navHeight: 64,
     ready: false,
     versionCode: '',
     useMockData: false,
     canUseDemoMode: false,
     mockCredentialsHint: '',
     campusCredentialConsent: false,
-    showPassword: false
+    showPassword: false,
+    submitting: false
   },
 
   refreshI18n: function () {
@@ -43,8 +46,6 @@ Page({
         campusCredentialConsentSummary: i18n.t('login.campusCredentialConsentSummary'),
         campusCredentialConsentDetailAction: i18n.t('login.campusCredentialConsentDetailAction'),
         campusCredentialConsentDetailTitle: i18n.t('login.campusCredentialConsentDetailTitle'),
-        campusCredentialConsentRequired: i18n.t('login.campusCredentialConsentRequired'),
-        debugSettings: i18n.t('login.debugSettings'),
         useMockData: i18n.t('login.useMockData'),
         moreSettings: i18n.t('login.moreSettings')
       },
@@ -94,7 +95,7 @@ Page({
       return
     }
 
-    wx.showNavigationBarLoading()
+    this.setData({ submitting: true })
     const payload = {
       username,
       password
@@ -109,7 +110,6 @@ Page({
     authApi
       .loginWithCampus(payload)
       .then((result) => {
-        wx.hideNavigationBarLoading()
         if (result.success && result.data && result.data.token) {
           wx.setStorageSync(storageKeys.username, username)
           auth.setSessionToken(result.data.token)
@@ -121,10 +121,10 @@ Page({
         utils.showModal(i18n.t('login.loginFailed'), result.message || i18n.t('login.defaultError'))
       })
       .catch((error) => {
-        wx.hideNavigationBarLoading()
         utils.showModal(i18n.t('login.loginFailed'), error.message)
       })
-      .finally(function () {
+      .finally(() => {
+        this.setData({ submitting: false })
         loginGuard.release()
       })
   },
@@ -162,6 +162,7 @@ Page({
   },
 
   onLoad: function () {
+    this.setData({ navHeight: navBar.getNavMetrics().navHeight })
     let versionCode = ''
     try {
       versionCode = wx.getAccountInfoSync().miniProgram.version || ''
@@ -198,6 +199,13 @@ Page({
 
   onShow: function () {
     themeUtil.applyTheme(this)
+    // The dusk sky is dark in both themes, so the clock and the capsule stay light.
+    if (typeof wx.setNavigationBarColor === 'function') {
+      wx.setNavigationBarColor({ frontColor: '#ffffff', backgroundColor: '#33566f' })
+    }
+    if (typeof wx.setBackgroundColor === 'function') {
+      wx.setBackgroundColor({ backgroundColorTop: '#33566f' })
+    }
     this.refreshRuntimeState()
     this.refreshI18n()
   }

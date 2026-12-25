@@ -1,0 +1,174 @@
+:host {
+  display: block;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.scene {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+}
+
+.scene--day {
+  background: linear-gradient(#BFDCDD, #DCEAE4 55%, #FBE3CD);
+}
+
+.scene--day .scene_sun {
+  background-color: #FFF6E4;
+}
+
+.scene--day .scene_hills {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 750 200' preserveAspectRatio='none'%3E%3Cpath fill='%23BCD6D3' d='M0 120C90 20 172 10 260 90S453 130 542 74S693 40 750 92V200H0Z'/%3E%3Cpath fill='%23A3C6C3' d='M0 160C78 120 188 170 302 146S526 108 750 150V200H0Z'/%3E%3C/svg%3E");
+}
+
+.scene--day .scene_water {
+  background-color: #A9CDCC;
+}
+
+.scene--day .scene_ripples {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='60' viewBox='0 0 340 60'%3E%3Cpath fill='none' stroke='%23D3E7E3' stroke-width='2.6' stroke-linecap='round' opacity='.75' d='M20 8h118M214 8h74M96 21h92M262 21h60M8 35h70M150 35h128M72 50h104M236 50h88'/%3E%3C/svg%3E");
+}
+
+.scene--dusk {
+  background: linear-gradient(#33566F, #B97E7C 55%, #F8C48B);
+}
+
+.scene--dusk .scene_sun {
+  background-color: #FFE3AE;
+}
+
+.scene--dusk .scene_hills {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 750 200' preserveAspectRatio='none'%3E%3Cpath fill='%238D7683' d='M0 120C90 20 172 10 260 90S453 130 542 74S693 40 750 92V200H0Z'/%3E%3Cpath fill='%236E6A80' d='M0 160C78 120 188 170 302 146S526 108 750 150V200H0Z'/%3E%3C/svg%3E");
+}
+
+.scene--dusk .scene_water {
+  background-color: #6E7F92;
+}
+
+.scene--dusk .scene_ripples {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='60' viewBox='0 0 340 60'%3E%3Cpath fill='none' stroke='%23E8B48F' stroke-width='2.6' stroke-linecap='round' opacity='.75' d='M20 8h118M214 8h74M96 21h92M262 21h60M8 35h70M150 35h128M72 50h104M236 50h88'/%3E%3C/svg%3E");
+}
+
+.scene--night {
+  background: linear-gradient(#0B1A28, #15303F 55%, #2B4C5A);
+}
+
+.scene--night .scene_sun {
+  background-color: #F3E8C8;
+}
+
+.scene--night .scene_hills {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 750 200' preserveAspectRatio='none'%3E%3Cpath fill='%231B3A48' d='M0 120C90 20 172 10 260 90S453 130 542 74S693 40 750 92V200H0Z'/%3E%3Cpath fill='%2316303D' d='M0 160C78 120 188 170 302 146S526 108 750 150V200H0Z'/%3E%3C/svg%3E");
+}
+
+.scene--night .scene_water {
+  background-color: #122A39;
+}
+
+.scene--night .scene_ripples {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='60' viewBox='0 0 340 60'%3E%3Cpath fill='none' stroke='%232C5262' stroke-width='2.6' stroke-linecap='round' opacity='.75' d='M20 8h118M214 8h74M96 21h92M262 21h60M8 35h70M150 35h128M72 50h104M236 50h88'/%3E%3C/svg%3E");
+}
+
+.scene_sun {
+  position: absolute;
+  right: 160rpx;
+  bottom: 380rpx;
+  width: 104rpx;
+  height: 104rpx;
+  border-radius: 50%;
+}
+
+.scene_hills {
+  position: absolute;
+  right: 0;
+  bottom: 96rpx;
+  left: 0;
+  height: 234rpx;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.scene_rams {
+  position: absolute;
+  bottom: 256rpx;
+  left: 8rpx;
+  width: 136rpx;
+  height: 138rpx;
+}
+
+.scene_tower {
+  position: absolute;
+  right: 40rpx;
+  bottom: 96rpx;
+  width: 100rpx;
+  height: 396rpx;
+}
+
+.scene_town {
+  position: absolute;
+  right: 0;
+  bottom: 96rpx;
+  left: 0;
+  height: 202rpx;
+  overflow: hidden;
+}
+
+/* The street is drawn wider than any phone, so one picture fills the width. */
+.scene_street {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 778rpx;
+  height: 172rpx;
+}
+
+.scene_temple {
+  position: absolute;
+  bottom: 0;
+  left: 204rpx;
+  width: 271rpx;
+  height: 202rpx;
+}
+
+.scene_water {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 96rpx;
+  overflow: hidden;
+}
+
+.scene_town--reflection {
+  top: 0;
+  bottom: auto;
+  opacity: 0.4;
+  transform: scaleY(-1);
+}
+
+.scene_ripples {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-size: 340rpx 60rpx;
+}
+
+/* The water dissolves into the page instead of ending in a hard edge. */
+.scene_fade {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 78rpx;
+  background: linear-gradient(transparent, var(--color-bg-primary) 92%);
+}

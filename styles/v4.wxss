@@ -1,33 +1,25 @@
 /*
- * Mobile Design v4 shared primitives (reusable across Phase 1 and later phases).
- * Native, clean frame: no arch shapes in components; flat surface cards; hairline lists;
- * CJK serif display role for titles and key numbers; kapok room seal.
+ * Shared primitives: quiet white surfaces on a cool page colour, hairline lists, underlined
+ * tabs and one heavy serif for titles and key numbers. Artwork only lives in the page headers.
  */
 
 page,
 .theme-light,
 .theme-dark {
-  --radius-v4-card: 32rpx;
-  --radius-v4-tile: 28rpx;
-  --radius-v4-field: 24rpx;
-  --radius-v4-seal: 8rpx;
+  --radius-v4-card: 16rpx;
+  --radius-v4-tile: 12rpx;
+  --radius-v4-field: 12rpx;
 }
 
 /* Serif display role for page titles, section titles and key numbers */
 .ds-serif {
   font-family: var(--font-serif);
-}
-
-.ds-display-title {
-  font-family: var(--font-serif);
-  font-size: calc(60rpx * var(--font-scale, 1));
-  font-weight: 600;
-  line-height: 1.25;
-  color: var(--color-text-primary);
+  font-weight: 900;
 }
 
 .ds-num {
   font-family: var(--font-serif);
+  font-weight: 900;
   font-variant-numeric: tabular-nums;
 }
 
@@ -61,117 +53,31 @@ page,
   background-color: var(--color-surface-sunken);
 }
 
-/* Section title: serif 17px (34rpx) with optional muted count/meta */
-.ds-section-title {
-  display: flex;
-  align-items: baseline;
-  gap: 16rpx;
-  margin: 36rpx 0 12rpx;
-  color: var(--color-text-primary);
-  font-family: var(--font-serif);
-  font-size: calc(34rpx * var(--font-scale, 1));
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.ds-section-meta {
-  font-family: var(--font-sans);
-  font-size: calc(24rpx * var(--font-scale, 1));
-  font-weight: 400;
-  color: var(--color-text-secondary);
-}
-
-/* Room seal: kapok outline, serif room number */
-.ds-room-seal {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rpx 12rpx;
-  border: 3rpx solid var(--color-kapok);
-  border-radius: var(--radius-v4-seal);
-  color: var(--color-kapok);
-  font-family: var(--font-serif);
-  font-size: calc(34rpx * var(--font-scale, 1));
-  font-weight: 600;
-  line-height: 1.3;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-/* Status dots for hairline list rows */
-.ds-dot {
-  width: 16rpx;
-  height: 16rpx;
-  border-radius: 50%;
-  background-color: var(--color-primary);
-  flex-shrink: 0;
-}
-
-.ds-dot--kapok {
-  background-color: var(--color-kapok);
-}
-
-.ds-dot--amber {
-  background-color: var(--color-warning);
-}
-
-.ds-dot--jade {
-  background-color: var(--color-primary);
-}
-
-/* Shared v4 subpage frame, plaque header, pill controls, fields and hairline rows */
+/* Page frame; the header component bleeds through the side padding */
 .v4-page {
   min-height: 100vh;
-  padding: 20rpx 40rpx calc(56rpx + env(safe-area-inset-bottom));
+  padding: 0 40rpx calc(56rpx + env(safe-area-inset-bottom));
   background-color: var(--color-bg-primary);
   color: var(--color-text-primary);
   box-sizing: border-box;
 }
 
-.v4-plaque {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20rpx;
-  padding: 12rpx 0 24rpx;
-}
-
-.v4-plaque-main {
-  min-width: 0;
-  flex: 1;
-}
-
-.v4-plaque-eyebrow {
-  display: block;
-  color: var(--color-text-secondary);
-  font-size: calc(26rpx * var(--font-scale, 1));
-  line-height: 1.4;
-}
-
-.v4-plaque-title {
-  display: block;
-  margin-top: 6rpx;
-  font-family: var(--font-serif);
-  font-size: calc(56rpx * var(--font-scale, 1));
-  font-weight: 600;
-  line-height: 1.25;
-  color: var(--color-text-primary);
-}
-
-.v4-plaque-action {
-  flex-shrink: 0;
-  padding: 10rpx 24rpx;
-  border-radius: var(--radius-full);
+/* Text action under a page title */
+.page-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 60rpx;
+  margin-top: 14rpx;
+  padding: 0 24rpx;
+  border: 1rpx solid var(--color-border);
+  border-radius: var(--radius-control);
   background-color: var(--color-surface);
   color: var(--color-primary-ink);
   font-size: calc(26rpx * var(--font-scale, 1));
-  font-weight: 600;
   line-height: 1.4;
-  white-space: nowrap;
 }
 
-.v4-plaque-action--active {
+.page-action--active {
   background-color: var(--color-surface-sunken);
 }
 
@@ -192,21 +98,21 @@ page,
   margin-bottom: 28rpx;
 }
 
+/* One choice out of a few in a form */
 .v4-seg-pill {
-  padding: 12rpx 28rpx;
-  border-radius: var(--radius-full);
+  padding: 14rpx 28rpx;
   border: 1rpx solid var(--color-border);
-  background-color: transparent;
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface);
   color: var(--color-text-secondary);
   font-size: calc(28rpx * var(--font-scale, 1));
   line-height: 1.4;
-  transition: background-color var(--duration-press) ease, color var(--duration-press) ease;
 }
 
 .v4-seg-pill--active {
-  background-color: var(--color-primary);
   border-color: var(--color-primary);
-  color: var(--color-on-primary);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-ink);
   font-weight: 600;
 }
 
@@ -222,7 +128,8 @@ page,
   align-items: center;
   gap: 8rpx;
   padding: 12rpx 24rpx;
-  border-radius: var(--radius-full);
+  border: 1rpx solid var(--color-border);
+  border-radius: var(--radius-control);
   background-color: var(--color-surface);
   color: var(--color-text-primary);
   font-size: calc(27rpx * var(--font-scale, 1));
@@ -293,13 +200,13 @@ page,
   width: 100%;
   min-height: 96rpx;
   line-height: 96rpx;
-  border-radius: 28rpx;
+  border-radius: var(--radius-control);
   font-size: calc(32rpx * var(--font-scale, 1));
   font-weight: 600;
 }
 
 .v4-btn::after {
-  border-radius: 56rpx;
+  border-radius: 24rpx;
 }
 
 .v4-btn-secondary {
@@ -323,7 +230,7 @@ page,
   margin: 8rpx 0;
   font-family: var(--font-serif);
   font-size: calc(88rpx * var(--font-scale, 1));
-  font-weight: 600;
+  font-weight: 900;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
   color: var(--color-text-primary);
@@ -371,27 +278,20 @@ page,
   flex-shrink: 0;
 }
 
+/* Status in words; the colour carries the tone, no filled pill */
 .v4-pill-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 4rpx 18rpx;
-  border-radius: var(--radius-full);
-  background-color: var(--color-primary-soft);
   color: var(--color-primary-ink);
-  font-size: calc(24rpx * var(--font-scale, 1));
-  font-weight: 500;
+  font-size: calc(26rpx * var(--font-scale, 1));
+  font-weight: 600;
   line-height: 1.4;
-  white-space: nowrap;
   flex-shrink: 0;
 }
 
 .v4-pill-tag--kapok {
-  background-color: var(--color-danger-soft);
-  color: var(--color-kapok);
+  color: var(--color-kapok-ink);
 }
 
 .v4-pill-tag--muted {
-  background-color: var(--color-surface);
   color: var(--color-text-secondary);
 }
 
@@ -410,11 +310,11 @@ page,
   line-height: 1.6;
 }
 
-/* Underlined tab strip (v4 errands / segmented list tabs) */
+/* Underlined tab strip */
 .v4-underline-tabs {
   display: flex;
   align-items: center;
-  gap: 32rpx;
+  gap: 44rpx;
   margin-bottom: 12rpx;
   border-bottom: 1rpx solid var(--color-divider);
   overflow-x: auto;
@@ -426,13 +326,13 @@ page,
   flex-shrink: 0;
   padding: 12rpx 0 18rpx;
   color: var(--color-text-secondary);
-  font-size: calc(28rpx * var(--font-scale, 1));
+  font-size: calc(30rpx * var(--font-scale, 1));
   line-height: 1.4;
 }
 
 .v4-underline-tab--active {
   color: var(--color-text-primary);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .v4-underline-tab--active::after {
@@ -441,9 +341,8 @@ page,
   left: 0;
   right: 0;
   bottom: 0;
-  height: 4rpx;
-  border-radius: 2rpx;
-  background-color: var(--color-primary);
+  height: 6rpx;
+  background-color: var(--color-kapok);
 }
 
 /* Multiline textarea field */
@@ -462,7 +361,7 @@ page,
   line-height: 1.5;
 }
 
-/* Circular primary FAB (v4 errands publish action) */
+/* Floating publish button */
 .v4-fab {
   position: fixed;
   right: 44rpx;
@@ -487,19 +386,17 @@ page,
   transform: scale(0.96);
 }
 
-/* v4 empty-state typography and ghost action pill */
+/* Empty, failed and finished notes with one quiet action */
 .v4-empty-wrap {
   padding: 24rpx 0 16rpx;
 }
 
 .v4-empty-title {
   display: block;
-  margin-top: 12rpx;
-  font-family: var(--font-serif);
-  font-size: calc(38rpx * var(--font-scale, 1));
-  font-weight: 600;
-  line-height: 1.35;
   color: var(--color-text-primary);
+  font-size: calc(30rpx * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.5;
 }
 
 .v4-empty-desc {
@@ -515,9 +412,10 @@ page,
   align-items: center;
   justify-content: center;
   margin-top: 28rpx;
-  padding: 14rpx 36rpx;
-  border: 2rpx solid var(--color-primary);
-  border-radius: var(--radius-full);
+  min-height: 72rpx;
+  padding: 0 36rpx;
+  border: 1rpx solid var(--color-primary);
+  border-radius: var(--radius-control);
   background-color: transparent;
   color: var(--color-primary);
   font-size: calc(28rpx * var(--font-scale, 1));
@@ -562,9 +460,9 @@ page,
 
 .v4-retry-btn {
   flex-shrink: 0;
-  padding: 8rpx 24rpx;
-  border-radius: var(--radius-full);
-  border: 2rpx solid var(--color-danger-ink);
+  padding: 10rpx 24rpx;
+  border: 1rpx solid var(--color-danger-ink);
+  border-radius: var(--radius-control);
   color: var(--color-danger-ink);
   font-size: calc(24rpx * var(--font-scale, 1));
   font-weight: 600;
@@ -586,7 +484,7 @@ page,
   padding: 0 10rpx;
   box-sizing: border-box;
   border-radius: var(--radius-full);
-  background-color: var(--color-kapok);
+  background-color: #b83f29;
   color: #ffffff;
   font-size: calc(22rpx * var(--font-scale, 1));
   font-weight: 600;
@@ -594,6 +492,23 @@ page,
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+.loading-ring {
+  width: 32rpx;
+  height: 32rpx;
+  flex: none;
+  border: 4rpx solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  box-sizing: border-box;
+  animation: loading-ring 0.9s linear infinite;
+}
+
+@keyframes loading-ring {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Quiet loading / end-of-list row on canvas */

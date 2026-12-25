@@ -64,8 +64,6 @@ function createMeRuntime(options) {
     setBackgroundColor(o) {
       calls.setBackgroundColor.push(o)
     },
-    showNavigationBarLoading() {},
-    hideNavigationBarLoading() {},
     stopPullDownRefresh() {
       calls.stopPullDownRefresh += 1
     },

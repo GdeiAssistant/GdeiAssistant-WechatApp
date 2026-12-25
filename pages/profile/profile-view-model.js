@@ -202,7 +202,7 @@ function normalizeProfile(profile, avatar, locationTree) {
     username: safeProfile.username || '',
     maskedUsername: maskAccount(safeProfile.username || ''),
     nickname: safeProfile.nickname || '',
-    avatar: avatar || safeProfile.avatar || '/image/default.png',
+    avatar: avatar || safeProfile.avatar || '/image/avatar-default.svg',
     birthday: safeProfile.birthday || '',
     faculty: facultyLabel,
     facultyCode: facultyCode,
@@ -260,7 +260,7 @@ function applyProfilePatchToProfile(profile, patch, locationTree) {
   const locale = typeof i18n.getCurrentLocale === 'function' ? i18n.getCurrentLocale() : 'zh-CN'
 
   if (Object.prototype.hasOwnProperty.call(safePatch, 'avatar')) {
-    nextProfile.avatar = safePatch.avatar || '/image/default.png'
+    nextProfile.avatar = safePatch.avatar || '/image/avatar-default.svg'
   }
   if (Object.prototype.hasOwnProperty.call(safePatch, 'nickname')) {
     nextProfile.nickname = safePatch.nickname || ''

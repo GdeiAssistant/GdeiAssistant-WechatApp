@@ -73,7 +73,7 @@ function buildBaseProfile(locale) {
 
 var GRADE_REPORTS = [
   {
-    year: 0,
+    year: 0, firstTermGPA: '3.9', secondTermGPA: '3.8',
     firstTermGradeList: [
       { gradeName: '高等数学', gradeScore: '92' },
       { gradeName: '程序设计基础', gradeScore: '95' },

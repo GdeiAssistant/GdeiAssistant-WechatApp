@@ -1,9 +1,5 @@
 <view class="v4-page search_v4_page {{themeClass}}" style="{{fontStyle}}">
-  <view class="v4-plaque">
-    <view class="v4-plaque-main">
-      <text class="v4-plaque-title">{{t.navTitle}}</text>
-    </view>
-  </view>
+  <page-bar landmark="kapok" title="{{t.navTitle}}" />
 
   <view class="v4-field search_v4_field" role="search">
     <input
@@ -36,7 +32,7 @@
       data-id="{{item.id}}"
       bindtap="openProfile"
     >
-      <image class="search_v4_avatar" src="{{item.displayAvatar || '/image/default.png'}}" mode="aspectFill"></image>
+      <image class="search_v4_avatar" src="{{item.displayAvatar || '/image/avatar-default.svg'}}" mode="aspectFill"></image>
       <view class="search_v4_meta">
         <text class="search_v4_nickname">{{item.nickname}}</text>
         <text class="search_v4_intro">{{item.introduction || t.noIntro}}</text>
@@ -70,7 +66,7 @@
   </view>
 
   <view class="v4-loading-state" wx:if="{{loading}}">
-    <i class="weui-loading"></i>
+    <view class="loading-ring" aria-hidden="true"></view>
     <text>{{t.loading}}</text>
   </view>
 

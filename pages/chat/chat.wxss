@@ -1,5 +1,3 @@
-@import "../../common/lib/weui.wxss";
-
 .chat_v4_page {
   display: flex;
   flex-direction: column;
@@ -19,45 +17,13 @@
   box-sizing: border-box;
 }
 
-.chat_header {
-  display: flex;
-  align-items: center;
-  gap: 20rpx;
-  padding: 16rpx 40rpx 20rpx;
-  background-color: var(--color-bg-primary);
-  border-bottom: 1rpx solid var(--color-divider);
-}
-
 .chat_header_avatar {
-  width: 64rpx;
-  height: 64rpx;
+  width: 56rpx;
+  height: 56rpx;
+  flex: none;
+  margin-right: 16rpx;
   border-radius: 50%;
   background-color: var(--color-primary-soft);
-  flex-shrink: 0;
-}
-
-.chat_header_meta {
-  flex: 1;
-  min-width: 0;
-}
-
-.chat_header_name {
-  font-size: calc(32rpx * var(--font-scale, 1));
-  font-weight: 600;
-  color: var(--color-text-primary);
-  line-height: 1.35;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.chat_header_sub {
-  margin-top: 4rpx;
-  font-size: calc(24rpx * var(--font-scale, 1));
-  color: var(--color-text-secondary);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .messages {
@@ -92,8 +58,8 @@
 
 .bubble {
   padding: 18rpx 26rpx;
-  border-radius: 32rpx;
-  border-bottom-left-radius: 8rpx;
+  border-radius: 16rpx;
+  border-bottom-left-radius: 4rpx;
   background-color: var(--color-surface);
   color: var(--color-text-primary);
   font-size: calc(30rpx * var(--font-scale, 1));
@@ -104,8 +70,8 @@
 .bubble_row.mine .bubble {
   background-color: var(--color-primary);
   color: var(--color-on-primary);
-  border-bottom-left-radius: 32rpx;
-  border-bottom-right-radius: 8rpx;
+  border-bottom-left-radius: 16rpx;
+  border-bottom-right-radius: 4rpx;
 }
 
 .bubble_image {
@@ -120,7 +86,7 @@
 .chat_image {
   width: 320rpx;
   height: 320rpx;
-  border-radius: 20rpx;
+  border-radius: 12rpx;
   background-color: var(--color-bg-secondary);
   display: block;
 }
@@ -128,7 +94,7 @@
 .chat_image_placeholder {
   width: 320rpx;
   height: 320rpx;
-  border-radius: 20rpx;
+  border-radius: 12rpx;
   background-color: var(--color-bg-secondary);
   color: var(--color-text-secondary);
   font-size: calc(24rpx * var(--font-scale, 1));
@@ -194,7 +160,7 @@
   padding: 0 24rpx;
   margin: 0;
   font-size: calc(26rpx * var(--font-scale, 1));
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-control);
   flex-shrink: 0;
 }
 
@@ -216,8 +182,6 @@
   display: table;
   margin: 0 auto 24rpx;
   padding: 8rpx 26rpx;
-  border-radius: var(--radius-full);
-  background-color: var(--color-surface);
   color: var(--color-primary-ink);
   font-size: calc(25rpx * var(--font-scale, 1));
   text-align: center;

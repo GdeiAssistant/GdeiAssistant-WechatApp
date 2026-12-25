@@ -32,8 +32,7 @@ function flush() {
 function detectArchStyle(source) {
   const patterns = [
     /border-radius\s*:\s*[^;{}'"]*\b(?:50%|999\d*(?:px|rpx))\s+(?:50%|999\d*(?:px|rpx))\s+0(?:px|rpx|%)?(?:\s+0(?:px|rpx|%)?)?/i,
-    /border-top-(?:left|right)-radius\s*:\s*[^;{}'"]*\b(?:50%|999\d*(?:px|rpx))/i,
-    /<motif-art\b[^>]*\bname=["']arch["']/i
+    /border-top-(?:left|right)-radius\s*:\s*[^;{}'"]*\b(?:50%|999\d*(?:px|rpx))/i
   ]
   return patterns.some((re) => re.test(source))
 }
@@ -206,7 +205,7 @@ test('home page caches section-times for the session, schedules one re-evaluatio
         offAppShow() {}
       },
       require: (moduleName) => {
-        if (moduleName.includes('constants/features')) return { getSystemActions: () => [] }
+        if (moduleName.includes('utils/nav-bar')) return require('../utils/nav-bar.js')
         if (moduleName.includes('constants/storage')) return {}
         if (moduleName.includes('services/auth')) {
           return {
@@ -245,12 +244,6 @@ test('home page caches section-times for the session, schedules one re-evaluatio
           return { getUnread: () => Promise.resolve({ success: true, data: { total: 0 } }) }
         }
         if (moduleName.includes('social-realtime')) return { ensureConnected() {} }
-        if (moduleName.includes('services/apis/user')) {
-          return {
-            getAvatar: () => Promise.resolve({ success: false }),
-            getProfile: () => Promise.resolve({ success: true, data: { nickname: '林知远' } })
-          }
-        }
         if (moduleName.includes('feature-config')) return { getHomeSections: () => [] }
         if (moduleName.includes('utils/theme')) return { applyTheme() {} }
         if (moduleName.includes('utils/tab-bar')) return { syncTabBar() {} }
@@ -378,8 +371,6 @@ test('section-times service caches only validated responses', async () => {
 function createSparePage(querySpareRoom) {
   let definition = null
   global.wx = Object.assign({ getStorageSync() {} }, global.wx, {
-    showNavigationBarLoading() {},
-    hideNavigationBarLoading() {},
     setNavigationBarTitle() {}
   })
   global.getApp = () => ({ globalData: { locale: 'zh-CN' } })
@@ -400,6 +391,7 @@ function createSparePage(querySpareRoom) {
       }
       if (moduleName.includes('constants/spare'))
         return require(path.join(ROOT, 'constants/spare.js'))
+      if (moduleName.includes('utils/nav-loading')) return require('../utils/nav-loading.js')
       if (moduleName.includes('utils/i18n')) return require(path.join(ROOT, 'utils/i18n.js'))
       return {}
     }
@@ -543,7 +535,7 @@ test('grade page term and year switches are wired on the labelled elements', () 
     ['0', 'firstTerm'],
     ['1', 'secondTerm']
   ].forEach(([term, label]) => {
-    const el = wxml.match(new RegExp(`<view[^>]*data-term="${term}"[^>]*>[^<]*</view>`))
+    const el = wxml.match(new RegExp(`<text[^>]*data-term="${term}"[^>]*>[^<]*</text>`))
     assert.ok(el, `term ${term} switch missing`)
     assert.match(el[0], /bindtap="termClick"/)
     assert.ok(el[0].includes(`{{t.${label}}}`), `term ${term} switch lost its ${label} label`)
@@ -651,7 +643,7 @@ test('PE entry is registered in the campus study group and PE guide page copies 
   assert.doesNotMatch(peWxml, /qr/i)
 })
 
-test('grade page switches academic years and terms while computing honest summary counts', async () => {
+test('grade page switches academic years and terms and shows a GPA only when there is one', async () => {
   let definition = null
   const requestedYears = []
   const context = {
@@ -659,8 +651,6 @@ test('grade page switches academic years and terms while computing honest summar
       definition = page
     },
     wx: {
-      showNavigationBarLoading() {},
-      hideNavigationBarLoading() {},
       setNavigationBarTitle() {}
     },
     require: (moduleName) => {
@@ -685,6 +675,7 @@ test('grade page switches academic years and terms while computing honest summar
           }
         }
       }
+      if (moduleName.includes('utils/nav-loading')) return require('../utils/nav-loading.js')
       if (moduleName.includes('utils/i18n')) return require(path.join(ROOT, 'utils/i18n.js'))
       if (moduleName.includes('utils/theme')) return { applyTheme() {} }
       return { showModal() {} }
@@ -703,14 +694,14 @@ test('grade page switches academic years and terms while computing honest summar
   await flush()
 
   assert.equal(page.data.activeTerm, 0)
-  assert.equal(page.data.summaryValue, '3.62')
+  assert.equal(page.data.activeTermGpa, '3.62')
   assert.equal(page.data.activeGradeRows.length, 1)
   assert.equal(page.data.activeGradeRows[0].gradeName, '高等数学')
 
-  // Switch to second term (no GPA returned -> falls back to course count '2')
+  // Switch to second term (no GPA returned)
   page.termClick({ currentTarget: { dataset: { term: '1' } } })
   assert.equal(page.data.activeTerm, 1)
-  assert.equal(page.data.summaryValue, '2')
+  assert.equal(page.data.activeTermGpa, '')
   assert.equal(page.data.activeGradeRows.length, 2)
   assert.equal(page.data.activeGradeRows[0].gradeName, '数据结构')
 
@@ -748,9 +739,6 @@ test('all restyled phase-2a study templates use v4 primitives, preserve key acti
   studyFiles.forEach((file) => {
     const content = read(file)
     assert.equal(detectArchStyle(content), false, `arch-shaped style detected in ${file}`)
-    if (file.endsWith('.wxml')) {
-      assert.doesNotMatch(content, /<motif-art\b/, `extra motif-art found in ${file}`)
-    }
   })
 
   // Verify key actions/fields preserved on every restyled screen

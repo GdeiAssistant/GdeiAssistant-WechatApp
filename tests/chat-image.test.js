@@ -94,8 +94,6 @@ function setupRuntime() {
     removeStorageSync(key) {
       delete storage[key]
     },
-    showNavigationBarLoading() {},
-    hideNavigationBarLoading() {},
     showLoading() {},
     hideLoading() {},
     showModal() {},
@@ -972,7 +970,7 @@ test('mock image idempotency compares actual bytes across paths and rejects chan
     'sha1:' + crypto.createHash('sha1').update(env.files.get(DEMO_IMAGE)).digest('hex')
   )
   assert.equal(stored.imageSha256, undefined)
-  env.files.set(renamed, fs.readFileSync(path.join(ROOT, 'image/default.png')))
+  env.files.set(renamed, Buffer.concat([env.files.get(DEMO_IMAGE), Buffer.from([0])]))
   await assert.rejects(env.socialApi.sendImageMessage(id, imageId, renamed), function (error) {
     return error.errorCode === 'CLIENT_MESSAGE_CONFLICT'
   })

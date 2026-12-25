@@ -12,8 +12,6 @@ Page({
     this.setData({
       t: {
         basicInfo: i18n.t('collectionDetailPage.basicInfo'),
-        bookName: i18n.t('collectionDetailPage.bookName'),
-        author: i18n.t('collectionDetailPage.author'),
         heading: i18n.t('collectionDetailPage.heading'),
         responsible: i18n.t('collectionDetailPage.responsible'),
         headingResponsible: i18n.t('collectionDetailPage.headingResponsible'),
@@ -28,10 +26,8 @@ Page({
         subjectTheme: i18n.t('collectionDetailPage.subjectTheme'),
         clcNumber: i18n.t('collectionDetailPage.clcNumber'),
         collectionInfo: i18n.t('collectionDetailPage.collectionInfo'),
-        location: i18n.t('collectionDetailPage.location'),
         callNumber: i18n.t('collectionDetailPage.callNumber'),
         barcodeNumber: i18n.t('collectionDetailPage.barcodeNumber'),
-        status: i18n.t('collectionDetailPage.status'),
         shareTitle: i18n.t('collectionDetailPage.shareTitle')
       }
     })

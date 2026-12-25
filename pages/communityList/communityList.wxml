@@ -1,19 +1,17 @@
-<view class="page__bd community-page {{moduleId === 'delivery' ? 'v4-page delivery-v4' : (moduleId === 'marketplace' || moduleId === 'lostandfound' ? 'v4-page trade-v4' : (moduleId === 'topic' || moduleId === 'express' || moduleId === 'secret' || moduleId === 'dating' || moduleId === 'photograph' ? 'v4-page social-v4' : ''))}} {{themeClass}}" style="{{fontStyle}}">
+<view class="v4-page community-page {{moduleId === 'delivery' ? 'delivery-v4' : (moduleId === 'marketplace' || moduleId === 'lostandfound' ? 'trade-v4' : 'social-v4')}} {{themeClass}}" style="{{fontStyle}}">
+  <page-bar module="{{bar.module}}" title="{{bar.title}}" subtitle="{{moduleConfig.summary}}">
+    <view
+      wx:if="{{moduleConfig.centerEnabled}}"
+      slot="action"
+      class="page-action"
+      hover-class="page-action--active"
+      bindtap="openCenter"
+      role="button"
+    >{{t.myBtn}}</view>
+  </page-bar>
+
   <block wx:if="{{moduleId === 'delivery'}}">
     <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
-
-    <view class="v4-plaque" wx:if="{{moduleConfig}}">
-      <view class="v4-plaque-main">
-        <text class="v4-plaque-eyebrow">{{moduleConfig.summary}}</text>
-        <text class="v4-plaque-title">{{moduleConfig.title}}</text>
-      </view>
-      <view
-        wx:if="{{moduleConfig.centerEnabled}}"
-        class="v4-plaque-action"
-        hover-class="v4-plaque-action--active"
-        bindtap="openCenter"
-      >{{t.myBtn}}</view>
-    </view>
 
     <view class="v4-underline-tabs" wx:if="{{tabs.length}}" role="tablist">
       <view
@@ -51,7 +49,7 @@
     </view>
 
     <view class="delivery_v4_state" wx:if="{{loading}}">
-      <i class="weui-loading"></i>
+      <view class="loading-ring" aria-hidden="true"></view>
       <text>{{t.loading}}</text>
     </view>
     <view class="delivery_v4_state" wx:if="{{!loading && finished && items.length}}">
@@ -76,19 +74,6 @@
 
   <block wx:elif="{{moduleId === 'marketplace'}}">
     <view class="v4-alert" wx:if="{{errorMessage && !(loadFailed && items.length)}}">{{errorMessage}}</view>
-
-    <view class="v4-plaque" wx:if="{{moduleConfig}}">
-      <view class="v4-plaque-main">
-        <text class="v4-plaque-eyebrow">{{moduleConfig.summary}}</text>
-        <text class="v4-plaque-title">{{moduleConfig.title}}</text>
-      </view>
-      <view
-        wx:if="{{moduleConfig.centerEnabled}}"
-        class="v4-plaque-action"
-        hover-class="v4-plaque-action--active"
-        bindtap="openCenter"
-      >{{t.myBtn}}</view>
-    </view>
 
     <view class="v4-field trade_v4_search" wx:if="{{moduleConfig && moduleConfig.supportsSearch}}" role="search">
       <input
@@ -165,7 +150,7 @@
     </view>
 
     <view class="trade_v4_state" wx:if="{{loading}}">
-      <i class="weui-loading"></i>
+      <view class="loading-ring" aria-hidden="true"></view>
       <text>{{t.loading}}</text>
     </view>
     <view
@@ -232,19 +217,6 @@
 
   <block wx:elif="{{moduleId === 'lostandfound'}}">
     <view class="v4-alert" wx:if="{{errorMessage && !(loadFailed && items.length)}}">{{errorMessage}}</view>
-
-    <view class="v4-plaque" wx:if="{{moduleConfig}}">
-      <view class="v4-plaque-main">
-        <text class="v4-plaque-eyebrow">{{moduleConfig.summary}}</text>
-        <text class="v4-plaque-title">{{moduleConfig.title}}</text>
-      </view>
-      <view
-        wx:if="{{moduleConfig.centerEnabled}}"
-        class="v4-plaque-action"
-        hover-class="v4-plaque-action--active"
-        bindtap="openCenter"
-      >{{t.myBtn}}</view>
-    </view>
 
     <view class="v4-field trade_v4_search" wx:if="{{moduleConfig && moduleConfig.supportsSearch}}" role="search">
       <input
@@ -339,7 +311,7 @@
     </view>
 
     <view class="trade_v4_state" wx:if="{{loading}}">
-      <i class="weui-loading"></i>
+      <view class="loading-ring" aria-hidden="true"></view>
       <text>{{t.loading}}</text>
     </view>
     <view
@@ -408,19 +380,6 @@
 
   <block wx:elif="{{moduleId === 'topic' || moduleId === 'express' || moduleId === 'secret' || moduleId === 'dating' || moduleId === 'photograph'}}">
     <view class="v4-alert" wx:if="{{errorMessage && !(loadFailed && items.length)}}">{{errorMessage}}</view>
-
-    <view class="v4-plaque" wx:if="{{moduleConfig}}">
-      <view class="v4-plaque-main">
-        <text class="v4-plaque-eyebrow">{{moduleConfig.summary}}</text>
-        <text class="v4-plaque-title">{{moduleConfig.title}}</text>
-      </view>
-      <view
-        wx:if="{{moduleConfig.centerEnabled}}"
-        class="v4-plaque-action"
-        hover-class="v4-plaque-action--active"
-        bindtap="openCenter"
-      >{{t.myBtn}}</view>
-    </view>
 
     <view class="ds-card social_v4_stats" wx:if="{{moduleId === 'photograph' && stats}}">
       <view class="social_v4_stat">
@@ -583,7 +542,7 @@
     </view>
 
     <view class="social_v4_state" wx:if="{{loading}}">
-      <i class="weui-loading"></i>
+      <view class="loading-ring" aria-hidden="true"></view>
       <text>{{t.loading}}</text>
     </view>
     <view
@@ -635,172 +594,4 @@
     >+</view>
   </block>
 
-  <block wx:else>
-  <view class="weui-toptips weui-toptips_warn" wx:if="{{errorMessage}}">{{errorMessage}}</view>
-
-  <view class="hero_card" wx:if="{{moduleConfig}}" style="{{moduleConfig.heroStyle}}">
-    <view class="hero_content">
-      <view class="hero_title">{{moduleConfig.title}}</view>
-      <view class="hero_summary">{{moduleConfig.summary}}</view>
-    </view>
-    <image class="hero_icon" src="{{moduleConfig.icon}}" mode="aspectFit"></image>
-  </view>
-
-  <view class="stats_panel" wx:if="{{moduleId === 'photograph' && stats}}">
-    <view class="stat_item">
-      <text class="stat_value">{{stats.photos}}</text>
-      <text class="stat_label">{{t.statPhotos}}</text>
-    </view>
-    <view class="stat_item">
-      <text class="stat_value">{{stats.comments}}</text>
-      <text class="stat_label">{{t.statComments}}</text>
-    </view>
-    <view class="stat_item">
-      <text class="stat_value">{{stats.likes}}</text>
-      <text class="stat_label">{{t.statLikes}}</text>
-    </view>
-  </view>
-
-  <view class="search_bar" wx:if="{{moduleConfig && moduleConfig.supportsSearch}}">
-    <input
-      class="search_input"
-      value="{{inputKeyword}}"
-      placeholder="{{moduleConfig.searchPlaceholder}}"
-      confirm-type="search"
-      bindinput="handleSearchInput"
-      bindconfirm="submitSearch"
-    />
-    <button size="mini" type="primary" class="search_button" bindtap="submitSearch">{{t.search}}</button>
-    <button size="mini" class="search_button search_button_secondary" wx:if="{{searchKeyword}}" bindtap="clearSearch">{{t.clear}}</button>
-  </view>
-
-  <scroll-view wx:if="{{tabs.length}}" scroll-x class="tab_scroll" enable-flex>
-    <view class="tab_row">
-      <view
-        wx:for="{{tabs}}"
-        wx:key="label"
-        wx:for-item="tab"
-        data-index="{{index}}"
-        bindtap="switchTab"
-        class="tab_item {{activeTabIndex === index ? 'tab_item_active' : ''}}"
-      >
-        {{tab.label}}
-      </view>
-    </view>
-  </scroll-view>
-
-  <view class="list_section" wx:if="{{moduleId === 'marketplace'}}">
-    <view wx:for="{{items}}" wx:key="id" wx:for-item="item" data-index="{{index}}" bindtap="openDetail" class="market_card">
-      <image class="market_cover" src="{{item.cover}}" mode="aspectFit"></image>
-      <view class="market_content">
-        <view class="card_title">{{item.title}}</view>
-        <view class="card_summary">{{item.summary}}</view>
-        <view class="card_meta_row">
-          <text class="card_badge">{{item.badgeText}}</text>
-          <text class="card_meta">{{item.metaText}}</text>
-        </view>
-        <view class="card_footer">
-          <text class="price_text">￥{{item.priceText}}</text>
-          <text class="time_text">{{item.timeText}}</text>
-        </view>
-      </view>
-    </view>
-  </view>
-
-  <view class="list_section lost_grid" wx:if="{{moduleId === 'lostandfound'}}">
-    <view wx:for="{{items}}" wx:key="id" wx:for-item="item" data-index="{{index}}" bindtap="openDetail" class="lost_card">
-      <image class="lost_cover" src="{{item.cover}}" mode="aspectFit"></image>
-      <view class="lost_badges">
-        <text class="card_badge">{{item.badgeText}}</text>
-        <text class="card_sub_badge">{{item.subBadgeText}}</text>
-      </view>
-      <view class="card_title">{{item.title}}</view>
-      <view class="card_summary">{{item.summary}}</view>
-      <view class="card_meta">{{item.metaText}}</view>
-      <view class="time_text">{{item.timeText}}</view>
-    </view>
-  </view>
-
-  <view class="list_section" wx:if="{{moduleId === 'secret'}}">
-    <view wx:for="{{items}}" wx:key="id" wx:for-item="item" data-index="{{index}}" bindtap="openDetail" class="post_card secret_card">
-      <view class="card_title">{{item.title}}</view>
-      <view class="card_summary">{{item.summary}}</view>
-      <view class="post_footer">
-        <text class="time_text">{{item.timeText}}</text>
-        <text class="metric_text">{{t.like}} {{item.likeCount}}</text>
-        <text class="metric_text">{{t.comment}} {{item.commentCount}}</text>
-      </view>
-    </view>
-  </view>
-
-  <view class="list_section" wx:if="{{moduleId === 'express' || moduleId === 'topic'}}">
-    <view wx:for="{{items}}" wx:key="id" wx:for-item="item" data-index="{{index}}" bindtap="openDetail" class="post_card">
-      <image wx:if="{{item.cover}}" class="topic_cover" src="{{item.cover}}" mode="aspectFit"></image>
-      <view class="card_title">{{item.title}}</view>
-      <view class="card_summary">{{item.summary}}</view>
-      <view class="post_footer">
-        <text class="time_text">{{item.timeText}}</text>
-        <text class="metric_text" wx:if="{{item.likeCount !== undefined}}">{{t.like}} {{item.likeCount}}</text>
-        <text class="metric_text" wx:if="{{item.commentCount !== undefined}}">{{t.comment}} {{item.commentCount}}</text>
-      </view>
-    </view>
-  </view>
-
-  <view class="list_section" wx:if="{{moduleId === 'delivery'}}">
-    <view wx:for="{{items}}" wx:key="id" wx:for-item="item" data-index="{{index}}" bindtap="openDetail" class="delivery_card">
-      <view class="delivery_header">
-        <text class="card_title">{{item.title}}</text>
-        <text class="price_text">￥{{item.priceText}}</text>
-      </view>
-      <view class="card_summary">{{item.summary}}</view>
-      <view class="card_meta_row">
-        <text class="card_badge delivery_badge">{{item.badgeText}}</text>
-        <text class="card_meta">{{item.metaText}}</text>
-      </view>
-      <view class="time_text">{{item.timeText}}</view>
-    </view>
-  </view>
-
-  <view class="list_section dating_grid" wx:if="{{moduleId === 'dating'}}">
-    <view wx:for="{{items}}" wx:key="id" wx:for-item="item" data-index="{{index}}" bindtap="openDetail" class="dating_card">
-      <image class="dating_cover" src="{{item.cover}}" mode="aspectFit"></image>
-      <view class="card_title">{{item.title}}</view>
-      <view class="card_meta">{{item.badgeText}} · {{item.metaText}}</view>
-      <view class="card_summary">{{item.summary}}</view>
-      <view class="time_text">{{item.timeText}}</view>
-    </view>
-  </view>
-
-  <view class="list_section" wx:if="{{moduleId === 'photograph'}}">
-    <view wx:for="{{items}}" wx:key="id" wx:for-item="item" data-index="{{index}}" bindtap="openDetail" class="photo_card">
-      <image class="photo_cover" src="{{item.cover}}" mode="aspectFit"></image>
-      <view class="card_title">{{item.title}}</view>
-      <view class="card_summary">{{item.summary}}</view>
-      <view class="post_footer">
-        <text class="time_text">{{item.timeText}}</text>
-        <text class="metric_text">{{t.like}} {{item.likeCount}}</text>
-        <text class="metric_text">{{t.comment}} {{item.commentCount}}</text>
-      </view>
-    </view>
-  </view>
-
-  <view class="weui-loadmore" wx:if="{{loading}}">
-    <i class="weui-loading"></i>
-    <view class="weui-loadmore__tips">{{t.loading}}</view>
-  </view>
-  <view class="weui-loadmore" wx:if="{{!loading && finished && items.length}}">
-    <view class="weui-loadmore__tips">{{t.noMore}}</view>
-  </view>
-  <view class="empty_panel" wx:if="{{!loading && finished && !items.length}}">
-    <empty-state category="community">
-      <view class="empty_title">{{t.emptyTitle}}</view>
-      <view class="empty_summary">{{t.emptySummary}}</view>
-    </empty-state>
-  </view>
-
-  <view class="bottom_bar" wx:if="{{moduleConfig && (moduleConfig.publishEnabled !== false || moduleConfig.centerEnabled)}}">
-    <button class="bottom_button" type="primary" wx:if="{{moduleConfig.publishEnabled !== false}}" bindtap="openPublish">{{t.publishBtn}}</button>
-    <button class="bottom_button bottom_button_secondary" wx:if="{{moduleConfig.centerEnabled}}" bindtap="openCenter">{{t.myBtn}}</button>
-  </view>
-  </block>
 </view>

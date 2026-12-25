@@ -6,12 +6,14 @@
     data-index="{{index}}"
     bindtap="switchTab"
     hover-class="tabbar_item_hover"
+    role="tab"
+    aria-selected="{{selected === index}}"
   >
     <view class="tabbar_icon_wrap">
-      <view class="tabbar_icon tabbar_icon_{{item.icon}}"></view>
+      <image class="tabbar_icon" src="{{item.icon}}" mode="aspectFit" aria-hidden="true" />
       <view
         class="tabbar_badge tabular-num"
-        wx:if="{{item.icon === 'messages' && messagesBadgeText}}"
+        wx:if="{{item.labelKey === 'messages' && messagesBadgeText}}"
       >{{messagesBadgeText}}</view>
     </view>
     <view class="tabbar_label">{{t[item.labelKey]}}</view>

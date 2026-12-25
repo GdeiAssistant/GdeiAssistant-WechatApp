@@ -8,5 +8,5 @@
 
 .elec_bill_val {
   color: var(--color-kapok);
-  font-weight: 600;
+  font-weight: 900;
 }

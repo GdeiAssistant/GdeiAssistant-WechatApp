@@ -14,17 +14,12 @@ Page({
       t: {
         navTitle: i18n.t('collectionPage.navTitle'),
         myLoans: i18n.t('collectionPage.myLoans'),
-        myLoansDesc: i18n.t('collectionPage.myLoansDesc'),
         bookNameLabel: i18n.t('collectionPage.bookNameLabel'),
         bookNamePlaceholder: i18n.t('collectionPage.bookNamePlaceholder'),
-        bookNameValidation: i18n.t('collectionPage.bookNameValidation'),
         queryButton: i18n.t('collectionPage.queryButton'),
-        noBooks: i18n.t('collectionPage.noBooks'),
         queryResult: i18n.t('collectionPage.queryResult'),
         loadMore: i18n.t('collectionPage.loadMore'),
         noMoreBooks: i18n.t('collectionPage.noMoreBooks'),
-        loadingData: i18n.t('collectionPage.loadingData'),
-        shareTitle: i18n.t('collectionPage.shareTitle')
       },
       resultCountText: count > 0 ? i18n.tReplace('collectionPage.resultCount', { count: count }) : ''
     })

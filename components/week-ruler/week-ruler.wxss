@@ -1,0 +1,26 @@
+:host {
+  display: block;
+}
+
+.week_ruler {
+  display: flex;
+  width: 338rpx;
+  gap: 4rpx;
+}
+
+.week_ruler_tick {
+  flex: 1;
+  height: 10rpx;
+  background-color: var(--color-text-primary);
+  opacity: 0.16;
+}
+
+.week_ruler_tick--past {
+  background-color: var(--color-primary);
+  opacity: 0.62;
+}
+
+.week_ruler_tick--current {
+  background-color: var(--color-kapok);
+  opacity: 1;
+}

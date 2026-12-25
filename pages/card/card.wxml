@@ -1,82 +1,44 @@
-<view class="v4-page card-page {{themeClass}}" style="{{fontStyle}}">
-  <view class="v4-plaque">
-    <view class="v4-plaque-main">
-      <text class="v4-plaque-eyebrow">{{t.eyebrow}}</text>
-      <text class="v4-plaque-title">{{t.navTitle}}</text>
-    </view>
-  </view>
+<view class="v4-page {{themeClass}}" style="{{fontStyle}}">
+  <page-bar title="{{t.navTitle}}" />
 
   <block wx:if="{{card}}">
-    <surface-card>
-      <text class="v4-hero-eyebrow">{{t.balance}}</text>
-      <text class="v4-hero-number ds-num">¥ {{card.cardBalance}}</text>
-      <text class="v4-hero-meta tabular-num">{{card.name}} · {{t.cardNumber}} {{card.cardNumber}} · {{card.cardLostState}}</text>
-    </surface-card>
-
-    <section-title title="{{t.actionsTitle}}" />
-    <view class="ds-list">
-      <navigator
-        url="/subpackages/campus/bill/bill"
-        class="ds-list-row card_action_row"
-        hover-class="ds-list-row--active"
-      >
-        <view class="card_action_body">
-          <text class="card_action_title">{{t.transactionHistory}}</text>
-          <text class="card_action_desc">{{t.transactionHistoryDesc}}</text>
-        </view>
-        <text class="v4-chevron" aria-hidden="true">›</text>
-      </navigator>
-      <navigator
-        url="/subpackages/campus/cardLost/cardLost"
-        class="ds-list-row card_action_row card_action_row--warn"
-        hover-class="ds-list-row--active"
-      >
-        <view class="card_action_body">
-          <text class="card_action_title card_action_title--warn">{{t.reportLost}}</text>
-          <text class="card_action_desc">{{t.reportLostDesc}}</text>
-        </view>
-        <text class="v4-chevron" aria-hidden="true">›</text>
-      </navigator>
+    <view class="card_face">
+      <view class="card_street" aria-hidden="true">
+        <image class="card_street_tile" src="/image/scenery/street-line.svg" mode="aspectFit" />
+        <image class="card_street_tile" src="/image/scenery/street-line.svg" mode="aspectFit" />
+        <image class="card_street_tile" src="/image/scenery/street-line.svg" mode="aspectFit" />
+        <image class="card_street_tile" src="/image/scenery/street-line.svg" mode="aspectFit" />
+      </view>
+      <text class="card_label">{{t.balance}}</text>
+      <text class="card_balance">{{card.cardBalance}}</text>
+      <view class="card_owner">
+        <text>{{card.name}}</text>
+        <text class="tabular-num">{{card.cardNumber}}</text>
+      </view>
     </view>
 
-    <section-title title="{{t.basicInfo}}" />
-    <view class="ds-list">
-      <view class="v4-kv-row">
-        <text class="v4-kv-label">{{t.name}}</text>
-        <text class="v4-kv-value">{{card.name}}</text>
-      </view>
+    <view class="card_facts">
       <view class="v4-kv-row">
         <text class="v4-kv-label">{{t.studentId}}</text>
         <text class="v4-kv-value tabular-num">{{card.number}}</text>
       </view>
       <view class="v4-kv-row">
-        <text class="v4-kv-label">{{t.cardNumber}}</text>
-        <text class="v4-kv-value tabular-num">{{card.cardNumber}}</text>
-      </view>
-    </view>
-
-    <section-title title="{{t.balanceInfo}}" />
-    <view class="ds-list">
-      <view class="v4-kv-row">
-        <text class="v4-kv-label">{{t.balance}}</text>
-        <text class="v4-kv-value ds-num">{{card.cardBalance}}</text>
-      </view>
-      <view class="v4-kv-row">
         <text class="v4-kv-label">{{t.interimBalance}}</text>
-        <text class="v4-kv-value ds-num">{{card.cardInterimBalance}}</text>
-      </view>
-    </view>
-
-    <section-title title="{{t.statusInfo}}" />
-    <view class="ds-list">
-      <view class="v4-kv-row">
-        <text class="v4-kv-label">{{t.freezeStatus}}</text>
-        <text class="v4-kv-value">{{card.cardFreezeState}}</text>
+        <text class="v4-kv-value tabular-num">{{card.cardInterimBalance}}</text>
       </view>
       <view class="v4-kv-row">
         <text class="v4-kv-label">{{t.lostStatus}}</text>
         <text class="v4-kv-value">{{card.cardLostState}}</text>
       </view>
+      <view class="v4-kv-row">
+        <text class="v4-kv-label">{{t.freezeStatus}}</text>
+        <text class="v4-kv-value">{{card.cardFreezeState}}</text>
+      </view>
+    </view>
+
+    <view class="card_actions">
+      <navigator url="/subpackages/campus/bill/bill" class="card_action" hover-class="page-action--active">{{t.transactionHistory}}</navigator>
+      <navigator url="/subpackages/campus/cardLost/cardLost" class="card_action" hover-class="page-action--active">{{t.reportLost}}</navigator>
     </view>
   </block>
 </view>

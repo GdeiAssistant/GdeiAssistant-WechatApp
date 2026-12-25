@@ -1,0 +1,7 @@
+<view class="week_ruler" role="img" aria-label="{{label}}">
+  <view
+    wx:for="{{ticks}}"
+    wx:key="week"
+    class="week_ruler_tick week_ruler_tick--{{item.state}}"
+  ></view>
+</view>

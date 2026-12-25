@@ -1,17 +1,15 @@
 <view class="page chat_v4_page {{themeClass}}" style="{{fontStyle}}">
-  <view class="v4-alert chat_v4_alert" wx:if="{{errorMessage && !(loadFailed && conversation) && !earlierFailed}}">{{errorMessage}}</view>
-
-  <view class="chat_header" wx:if="{{conversation}}">
+  <page-bar compact title="{{conversation ? conversation.peer.nickname : t.navTitle}}">
     <image
+      wx:if="{{conversation}}"
+      slot="lead"
       class="chat_header_avatar"
-      src="{{peerDisplayAvatar || '/image/default.png'}}"
+      src="{{peerDisplayAvatar || '/image/avatar-default.svg'}}"
       mode="aspectFill"
     ></image>
-    <view class="chat_header_meta">
-      <view class="chat_header_name">{{conversation.peer.nickname}}</view>
-      <view class="chat_header_sub" wx:if="{{sendHint}}">{{sendHint}}</view>
-    </view>
-  </view>
+  </page-bar>
+
+  <view class="v4-alert chat_v4_alert" wx:if="{{errorMessage && !(loadFailed && conversation) && !earlierFailed}}">{{errorMessage}}</view>
 
   <view class="v4-retry-banner chat_v4_banner" wx:if="{{loadFailed && conversation}}">
     <text class="v4-retry-banner-text">{{loadError || t.loadFailed}}</text>
@@ -34,7 +32,7 @@
   </view>
 
   <view class="v4-loading-state chat_v4_center_state" wx:if="{{bootstrapLoading && !conversation}}">
-    <i class="weui-loading"></i>
+    <view class="loading-ring" aria-hidden="true"></view>
     <text>{{t.loading}}</text>
   </view>
 

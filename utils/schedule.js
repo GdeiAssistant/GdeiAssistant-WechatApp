@@ -310,36 +310,30 @@ function buildAgendaRows(classes, locale) {
 
 function formatHomeDate(locale, now) {
   const parts = getBeijingParts(now)
-  const weekday = getWeekdayLabels(locale)[parts.weekdayIndex]
-  const template =
-    localize(locale, 'index.todayDateFormat') || '{{month}} 月 {{day}} 日 · {{weekday}}'
-  return template
-    .replace(/\{\{month\}\}/g, String(parts.month))
-    .replace(/\{\{day\}\}/g, String(parts.day))
-    .replace(/\{\{weekday\}\}/g, weekday)
+  const months = readPath(messagesFor(locale), 'home.months')
+  // English writes the month as a word; "12/25" would read as two different dates.
+  const month = locale === 'en' && Array.isArray(months) ? months[parts.month - 1] : parts.month
+  const template = localize(locale, 'index.todayDateFormat') || '{{month}}月{{day}}日'
+  return template.replace('{{month}}', String(month)).replace('{{day}}', String(parts.day))
 }
 
-function formatMoreClassesCount(count, locale) {
-  const n = Number(count) || 0
-  if (n <= 0) {
-    return ''
-  }
-  const key = n === 1 ? 'home.moreClassesOne' : 'home.moreClassesOther'
-  return localize(locale, key, { count: n }) || localize('zh-CN', key, { count: n })
+function formatWeekday(locale, now) {
+  const parts = getBeijingParts(now)
+  const weekdays = readPath(messagesFor(locale), 'home.weekdays')
+  return (
+    (Array.isArray(weekdays) && weekdays[parts.weekdayIndex]) ||
+    getWeekdayLabels(locale)[parts.weekdayIndex]
+  )
 }
 
+/** Sections and teacher; the room has its own place on the card. */
 function formatCourseMetaLine(item, locale) {
-  const parts = []
-  const location = String((item && (item.scheduleLocation || item.location)) || '').trim()
   const teacher = String((item && item.scheduleTeacher) || '').trim()
   const range = formatSectionRange(item)
   const sectionText = range
     ? localize(locale, 'home.sectionPrefix', { range: range }) || '第 ' + range + ' 节'
     : ''
-  if (location) parts.push(location)
-  if (teacher) parts.push(teacher)
-  if (sectionText) parts.push(sectionText)
-  return parts.join(' · ')
+  return [sectionText, teacher].filter(Boolean).join(' · ')
 }
 
 function classesForColumn(scheduleList, columnIndex) {
@@ -366,6 +360,7 @@ function toFirstCourseCard(row, locale, courseTimes) {
     scheduleName: String((row && row.scheduleName) || '').trim(),
     eyebrow: eyebrow,
     metaLine: formatCourseMetaLine(row, locale),
+    roomLabel: row && row.roomPlate ? row.roomPlate.label : '',
     roomCode: row && row.roomPlate ? row.roomPlate.code : '',
     sectionRange: row ? row.sectionRange : ''
   }
@@ -405,7 +400,6 @@ function selectTodayCourseSummary(scheduleList, now, locale, sectionTimes) {
     return {
       firstClass: null,
       otherClasses: [],
-      otherCountText: '',
       todayCount: 0,
       allClassesEnded: false,
       nextReevaluateAt: null,
@@ -445,7 +439,6 @@ function selectTodayCourseSummary(scheduleList, now, locale, sectionTimes) {
       return {
         firstClass: null,
         otherClasses: [],
-        otherCountText: '',
         todayCount: todayRows.length,
         allClassesEnded: true,
         nextReevaluateAt: null,
@@ -461,7 +454,6 @@ function selectTodayCourseSummary(scheduleList, now, locale, sectionTimes) {
     return {
       firstClass: toFirstCourseCard(todayRows[nextIndex], locale, resolvedTimes[nextIndex]),
       otherClasses: upcomingOther,
-      otherCountText: formatMoreClassesCount(upcomingOther.length, locale),
       todayCount: todayRows.length,
       allClassesEnded: false,
       nextReevaluateAt: nextEndInstant,
@@ -477,7 +469,6 @@ function selectTodayCourseSummary(scheduleList, now, locale, sectionTimes) {
   return {
     firstClass: toFirstCourseCard(todayRows[0], locale, null),
     otherClasses: otherClasses,
-    otherCountText: formatMoreClassesCount(otherClasses.length, locale),
     todayCount: todayRows.length,
     allClassesEnded: false,
     nextReevaluateAt: null,
@@ -486,77 +477,11 @@ function selectTodayCourseSummary(scheduleList, now, locale, sectionTimes) {
   }
 }
 
-function formatHomeHeaderParts(now, week, totalWeeks, locale) {
-  const parts = getBeijingParts(now)
-  const months = readPath(messagesFor(locale), 'home.months')
-  const weekdays = readPath(messagesFor(locale), 'home.weekdays')
-  const monthText =
-    Array.isArray(months) && months[parts.month - 1]
-      ? months[parts.month - 1]
-      : String(parts.month) + '月'
-  const weekdayText =
-    Array.isArray(weekdays) && weekdays[parts.weekdayIndex]
-      ? weekdays[parts.weekdayIndex]
-      : getWeekdayLabels(locale)[parts.weekdayIndex]
-  const weekSideText = isWeekKnown(week)
-    ? localize(locale, 'home.weekSideLabel', {
-        week: Number(week),
-        total: totalWeeks || TOTAL_WEEKS
-      }) || '第 ' + Number(week) + ' 周 · 共 ' + (totalWeeks || TOTAL_WEEKS) + ' 周'
-    : ''
-  return {
-    dayText: String(parts.day).padStart(2, '0'),
-    monthText: monthText,
-    weekdayText: weekdayText,
-    weekSideText: weekSideText,
-    dateKey: parts.dateKey
-  }
-}
-
-function buildHomeGreeting(options) {
-  const opts = options || {}
-  const locale = i18n.normalizeLocale(opts.locale || i18n.getCurrentLocale())
-  const parts = getBeijingParts(opts.now)
-  let periodKey = 'home.greetingEvening'
-  if (parts.hour >= 5 && parts.hour < 12) {
-    periodKey = 'home.greetingMorning'
-  } else if (parts.hour >= 12 && parts.hour < 14) {
-    periodKey = 'home.greetingNoon'
-  } else if (parts.hour >= 14 && parts.hour < 18) {
-    periodKey = 'home.greetingAfternoon'
-  }
-  const salutation = localize(locale, periodKey) || '早上好'
-  const cleanName = String(opts.nickname || '').trim()
-  const greetingClause = cleanName
-    ? localize(locale, 'home.greetingWithName', { greeting: salutation, name: cleanName }) ||
-      salutation + '，' + cleanName + '。'
-    : localize(locale, 'home.greetingNoName', { greeting: salutation }) || salutation + '。'
-
-  if (!opts.scheduleLoaded) {
-    return greetingClause
-  }
-
-  const count = Number(opts.todayClassCount) || 0
-  let countClause
-  if (count <= 0) {
-    countClause = localize(locale, 'home.greetingClassesZero') || '今日暂无课程。'
-  } else if (count === 1) {
-    countClause = localize(locale, 'home.greetingClassesOne', { count: 1 }) || '今日有 1 节课。'
-  } else {
-    countClause =
-      localize(locale, 'home.greetingClassesOther', { count: count }) ||
-      '今日有 ' + count + ' 节课。'
-  }
-  const separator = locale === 'en' || locale === 'ko' ? ' ' : ''
-  return greetingClause + separator + countClause
-}
-
 /**
  * Single source for every today-dependent Home v4 field. Pure: callers pass the
  * schedule (a missing/empty list is treated as no classes), the instant, the
- * locale, the known week (0 when unknown), the nickname and whether the schedule
- * is loaded (default true; false yields the empty pre-load state), and get the
- * setData payload back.
+ * locale and whether the schedule is loaded (default true; false yields the empty
+ * pre-load state), and get the setData payload back.
  */
 function buildTodayView(options) {
   const opts = options || {}
@@ -564,29 +489,14 @@ function buildTodayView(options) {
   const list = Array.isArray(opts.scheduleList) ? opts.scheduleList : []
   const loaded = opts.scheduleLoaded !== false
   const summary = selectTodayCourseSummary(loaded ? list : [], opts.now, locale, opts.sectionTimes)
-  const header = formatHomeHeaderParts(opts.now, Number(opts.week) || 0, TOTAL_WEEKS, locale)
   return {
     todayDateText: formatHomeDate(locale, opts.now),
-    todayDayText: header.dayText,
-    todayDateKey: header.dateKey,
-    todayMonthText: header.monthText,
-    todayWeekdayText: header.weekdayText,
-    todayWeekSideText: header.weekSideText,
-    greetingText: buildHomeGreeting({
-      nickname: opts.nickname,
-      todayClassCount: summary.todayCount,
-      scheduleLoaded: loaded,
-      now: opts.now,
-      locale: locale
-    }),
+    todayDateKey: summary.dateKey,
+    todayWeekdayText: formatWeekday(locale, opts.now),
     firstClass: summary.firstClass,
     otherClasses: summary.otherClasses,
-    otherCountText: summary.otherCountText,
     allClassesEnded: summary.allClassesEnded,
-    todayClassCount: summary.todayCount,
-    todayClassCountText: loaded
-      ? localize(locale, 'index.todayClassCount', { count: summary.todayCount })
-      : ''
+    todayClassCount: summary.todayCount
   }
 }
 
@@ -602,15 +512,13 @@ module.exports = Object.assign({}, weeks, {
   splitRoomPlate: splitRoomPlate,
   formatSectionRange: formatSectionRange,
   formatSectionLabel: formatSectionLabel,
-  formatMoreClassesCount: formatMoreClassesCount,
   formatCourseMetaLine: formatCourseMetaLine,
   selectTodayCourseSummary: selectTodayCourseSummary,
-  formatHomeHeaderParts: formatHomeHeaderParts,
-  buildHomeGreeting: buildHomeGreeting,
   buildHeadline: buildHeadline,
   buildWeekRuler: buildWeekRuler,
   getWeekRulerLabel: getWeekRulerLabel,
   enrichScheduleItem: enrichScheduleItem,
   buildAgendaRows: buildAgendaRows,
-  formatHomeDate: formatHomeDate
+  formatHomeDate: formatHomeDate,
+  formatWeekday: formatWeekday
 })

@@ -62,7 +62,7 @@ module.exports = {
         rawItem.firstImageUrl ||
         (rawItem.imageUrls && rawItem.imageUrls.length
           ? rawItem.imageUrls[0]
-          : '/image/photograph.png'),
+          : '/image/cover-empty.svg'),
       likeCount: Number(rawItem.likeCount || 0),
       commentCount: Number(rawItem.commentCount || 0),
       timeText: rawItem.createTime || '',
@@ -90,7 +90,9 @@ module.exports = {
           summary: item.content || '',
           cover:
             item.firstImageUrl ||
-            (item.imageUrls && item.imageUrls.length ? item.imageUrls[0] : '/image/photograph.png'),
+            (item.imageUrls && item.imageUrls.length
+              ? item.imageUrls[0]
+              : '/image/cover-empty.svg'),
           actions: []
         })
       })

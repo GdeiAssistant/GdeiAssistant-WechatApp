@@ -16,8 +16,6 @@
     "delete": "삭제",
     "back": "뒤로",
     "more": "더보기",
-    "noData": "데이터가 없습니다",
-    "networkError": "네트워크 오류, 나중에 다시 시도하세요",
     "networkTimeout": "네트워크 연결 시간이 초과되었습니다. 다시 시도해 주세요",
     "loadFailed": "로딩 실패",
     "serviceUnavailable": "서비스를 일시적으로 이용할 수 없습니다. 잠시 후 다시 시도해 주세요",
@@ -33,7 +31,7 @@
     "button": "로그인",
     "loading": "로그인 중……",
     "appName": "GdeiAssistant",
-    "subtitle": "캠퍼스 서비스 · 시간표 · 성적 · 생활",
+    "subtitle": "시간표, 성적, 학생증을 한곳에.",
     "accountLabel": "계정",
     "showPassword": "비밀번호 표시",
     "hidePassword": "비밀번호 숨기기",
@@ -44,7 +42,6 @@
     "passwordEmpty": "비밀번호를 입력하세요",
     "loginFailed": "로그인 실패",
     "defaultError": "아이디 또는 비밀번호가 올바르지 않습니다",
-    "debugSettings": "데이터 소스 설정",
     "useMockData": "데모 데이터 사용",
     "moreSettings": "추가 설정",
     "campusCredentialConsentText": "저는 캠퍼스 인증, 빠른 인증, 캠퍼스 데이터 조회 및 학교 시스템과의 필요한 세션 동기화를 위해 필요한 범위 내에서 학교 계정 자격정보가 처리되는 것에 별도로 동의합니다. 설정에서 동의를 철회하거나 저장된 자격정보를 삭제하거나 빠른 인증을 끌 수 있음을 이해합니다.",
@@ -76,50 +73,31 @@
     "weekRange": "{{min}}주~{{max}}주",
     "sectionUnit": "교시",
     "room": "강의실",
-    "weekRulerLabel": "{{week}}주차 / 총 {{total}}주",
-    "firstClassToday": "오늘 첫 수업",
     "noClassesToday": "오늘은 수업이 없습니다",
     "allWeeks": "전체 주차",
     "weekUnknown": "현재 주차를 알 수 없음",
     "noClassesAllWeeks": "이 날은 수업이 없습니다",
     "retry": "다시 시도",
-    "unavailable": "시간표를 불러올 수 없습니다",
-    "today": "오늘"
+    "unavailable": "시간표를 불러올 수 없습니다"
   },
   "index": {
     "navTitle": "GdeiAssistant",
     "appName": "GdeiAssistant",
-    "viewProfile": "프로필 보기",
-    "defaultNickname": "GdeiAssistant 사용자",
-    "settingsSection": "설정",
     "logoutTitle": "로그아웃",
     "logoutContent": "정말 로그아웃하시겠습니까?",
-    "unreadFailed": "읽지 않은 메시지를 가져오지 못했습니다",
-    "campusTagline": "광둥제2사범학원 · 캠퍼스 패스",
-    "campusCardTitle": "캠퍼스 카드 · Campus Pass",
-    "cardBalanceLabel": "현재 잔액 (위안)",
-    "cardStatusNormal": "정상",
-    "cardStatusAbnormal": "상태 이상",
-    "cardDetailBtn": "카드 상세",
+    "cardBalanceLabel": "학생증 잔액",
     "weekBadge": "{{week}}주차",
-    "todayAgendaTitle": "오늘의 시간표",
     "todayClassCount": "{{count}}개 강의",
-    "noAgendaToday": "오늘 예정된 강의가 없습니다. 전체 시간표를 확인해 보세요.",
-    "viewFullSchedule": "전체 시간표",
-    "noticeLabel": "공지",
-    "inboxLabel": "알림",
+    "noAgendaToday": "오늘은 수업이 없습니다",
     "footerNote": "광둥제2사범학원 · 캠퍼스 도우미",
     "headlineWithRoom": "오늘 {{count}}개 수업, 첫 수업은 {{room}}",
     "headlineOneWithRoom": "오늘 {{count}}개 수업, 첫 수업은 {{room}}",
     "headlineNoRoom": "오늘 {{count}}개 수업",
     "headlineOneNoRoom": "오늘 {{count}}개 수업",
     "headlineNoClasses": "오늘은 수업이 없습니다",
-    "firstClassToday": "오늘 첫 수업",
     "weekRulerLabel": "{{week}}주차 / 총 {{total}}주",
-    "todayDateFormat": "{{month}}월 {{day}}일 {{weekday}}",
-    "scheduleUnavailable": "시간표를 불러올 수 없습니다",
-    "retry": "다시 시도",
-    "sectionUnit": "교시"
+    "todayDateFormat": "{{month}}월 {{day}}일",
+    "retry": "다시 시도"
   },
   "grade": {
     "navTitle": "성적 조회",
@@ -147,7 +125,7 @@
     "feedback": "도움말"
   },
   "info": {
-    "navTitle": "뉴스",
+    "navTitle": "캠퍼스 뉴스",
     "news": "뉴스",
     "announcement": "공지사항",
     "interaction": "메시지",
@@ -175,8 +153,7 @@
         "type": 4,
         "label": "학술 동향"
       }
-    ],
-    "eyebrow": "뉴스 · 공지 · 소식"
+    ]
   },
   "profilePage": {
     "navTitle": "마이페이지",
@@ -232,27 +209,20 @@
   "cardPage": {
     "navTitle": "학생증",
     "transactionHistory": "거래 내역",
-    "transactionHistoryDesc": "학생증 거래 내역 보기",
     "reportLost": "분실 신고",
-    "reportLostDesc": "카드 이상 시 여기서 즉시 신고",
     "basicInfo": "기본 정보",
     "name": "이름",
     "studentId": "학번",
     "cardNumber": "카드 번호",
-    "balanceInfo": "잔액 정보",
     "balance": "잔액",
     "interimBalance": "임시 잔액",
-    "statusInfo": "상태 정보",
     "freezeStatus": "동결 상태",
     "lostStatus": "분실 상태",
     "queryFailed": "조회 실패",
-    "shareTitle": "학생증",
-    "eyebrow": "잔액 · 거래 내역 · 분실 신고",
-    "actionsTitle": "자주 쓰는 기능"
+    "shareTitle": "학생증"
   },
   "cetPage": {
     "navTitle": "CET 성적 조회",
-    "queryInfo": "조회 정보",
     "ticketNumber": "수험번호",
     "ticketPlaceholder": "15자리 수험번호 입력",
     "name": "이름",
@@ -315,12 +285,10 @@
     "featureDisplayTitle": "홈 모듈 표시 설정",
     "switchSuccess": "전환 완료",
     "switchSuccessContent": "데이터 소스가 전환되었습니다. 다시 로그인해 주세요.",
-    "eyebrow": "설정 · 계정 · 개인정보",
     "preferencesSection": "환경설정"
   },
   "sparePage": {
     "navTitle": "빈 강의실 검색",
-    "queryConditions": "검색 조건",
     "campus": "캠퍼스",
     "roomType": "강의실 유형",
     "weekDay": "요일",
@@ -333,8 +301,6 @@
     "queryResult": "검색 결과",
     "noResult": "조건에 맞는 빈 강의실이 없습니다",
     "roomNumber": "강의실 번호",
-    "roomTypeLabel": "강의실 유형",
-    "campusLabel": "캠퍼스",
     "sectionLabel": "교시",
     "classCapacity": "수업 정원",
     "examCapacity": "시험 정원",
@@ -381,8 +347,7 @@
     "actionSent": "보냄",
     "actionReceived": "받음",
     "actionPosts": "내 게시물",
-    "actionNew": "새 소식",
-    "eyebrow": "알림 · 소통 · 쪽지"
+    "actionNew": "새 소식"
   },
   "appearance": {
     "title": "인터페이스 및 외관",
@@ -402,8 +367,7 @@
     },
     "language": {
       "label": "언어"
-    },
-    "eyebrow": "테마 · 글꼴 크기 · 언어"
+    }
   },
   "mock": {
     "credentialsHint": "Mock 계정: {{username}} / {{password}}"
@@ -466,8 +430,8 @@
       "desc": "교내 부서 연락처 및 위치 조회"
     },
     "news": {
-      "title": "정보 센터",
-      "desc": "캠퍼스 뉴스, 공지사항 및 메시지 확인"
+      "title": "캠퍼스 뉴스",
+      "desc": "학교 소식, 공지사항, 학술 동향 보기"
     },
     "marketplace": {
       "title": "중고거래",
@@ -502,26 +466,9 @@
       "desc": "캠퍼스 사진 보기 및 공유"
     },
     "sections": {
-      "campus": "캠퍼스 서비스",
-      "information": "정보 센터",
-      "community": "캠퍼스 커뮤니티",
       "study": "학업",
       "life": "생활 서비스",
       "social": "캠퍼스 소셜"
-    },
-    "actions": {
-      "appearance": {
-        "title": "인터페이스 및 외관",
-        "desc": "테마, 글꼴 크기, 언어"
-      },
-      "settings": {
-        "title": "기능 설정",
-        "desc": "홈 모듈 관리"
-      },
-      "logout": {
-        "title": "로그아웃",
-        "desc": "현재 계정에서 로그아웃"
-      }
     },
     "pe": {
       "title": "체력 측정",
@@ -571,7 +518,6 @@
   },
   "graduateExamPage": {
     "navTitle": "대학원 시험 조회",
-    "queryInfo": "조회 정보",
     "nameLabel": "이름",
     "namePlaceholder": "이름을 입력하세요",
     "examNumberLabel": "수험번호",
@@ -594,7 +540,6 @@
   },
   "dataPage": {
     "navTitle": "데이터 조회",
-    "selectProject": "조회 항목 선택",
     "electricityQuery": "전기요금 조회",
     "yellowPageQuery": "전화번호부 검색",
     "shareTitle": "데이터 조회",
@@ -610,12 +555,10 @@
     "warning": "주의: 분실 신고 후 카드 발급처에서 재발급 받아야 합니다",
     "successTitle": "신고 완료",
     "successContent": "가능한 빨리 카드 발급처에서 재발급 받으세요",
-    "shareTitle": "분실 신고",
-    "eyebrow": "학생증"
+    "shareTitle": "분실 신고"
   },
   "electricityPage": {
     "navTitle": "전기요금 조회",
-    "queryInfo": "조회 정보",
     "yearLabel": "연도",
     "nameLabel": "이름",
     "namePlaceholder": "이름을 입력하세요",
@@ -635,13 +578,11 @@
     "totalBill": "총 요금",
     "averageBill": "평균 요금",
     "reQuery": "다시 조회",
-    "shareTitle": "전기요금 조회",
-    "eyebrow": "기숙사 전기요금"
+    "shareTitle": "전기요금 조회"
   },
   "collectionPage": {
     "navTitle": "도서관",
     "myLoans": "내 대출",
-    "myLoansDesc": "대출 기록 확인 및 연장",
     "bookNameLabel": "도서명",
     "bookNamePlaceholder": "도서 정보를 입력하세요",
     "bookNameValidation": "검색할 도서명을 입력하세요",
@@ -657,7 +598,6 @@
   "yellowPagePage": {
     "navTitle": "전화번호부 검색",
     "shareTitle": "전화번호부 검색",
-    "eyebrow": "연락처 · 사무실 안내",
     "searchPlaceholder": "부서, 전화번호 또는 위치 검색",
     "categoryAll": "전체",
     "call": "전화",
@@ -682,7 +622,6 @@
   },
   "collectionDetailPage": {
     "basicInfo": "기본 정보",
-    "bookName": "도서명",
     "author": "저자",
     "heading": "표제",
     "responsible": "책임자",
@@ -706,15 +645,12 @@
   },
   "evaluatePage": {
     "navTitle": "수업 평가",
-    "autoSubmitTitle": "자동 제출",
     "autoSubmitLabel": "평가 정보 바로 제출",
     "submitButton": "제출",
     "successTitle": "평가 완료",
     "successWithSubmit": "평가가 완료되어 정보가 제출되었습니다",
     "successWithoutSubmit": "평가가 완료되었습니다. 교무 시스템에 로그인하여 최종 확인하세요",
     "shareTitle": "수업 평가",
-    "modeDirect": "바로 제출",
-    "modeDraft": "임시 저장",
     "modeDirectHint": "활성화하면 미완료 강의 평가가 교무 시스템에 바로 제출됩니다.",
     "modeDraftHint": "비활성화하면 결과만 저장되며 교무 시스템에서 최종 확인할 수 있습니다."
   },
@@ -924,29 +860,29 @@
     },
     "pageTitle": {
       "marketplace": {
-        "center": "마이페이지",
+        "center": "내 중고 거래",
         "detail": "상품 상세",
         "publish": "상품 게시",
         "edit": "상품 편집"
       },
       "lostandfound": {
-        "center": "마이페이지",
-        "detail": "상세",
+        "center": "내 분실물 글",
+        "detail": "분실물 상세",
         "publish": "정보 게시",
         "edit": "정보 편집"
       },
       "secret": {
         "center": "내 비밀",
-        "detail": "익명 상세",
+        "detail": "비밀 상세",
         "publish": "비밀 게시"
       },
       "express": {
-        "center": "내 게시물",
-        "detail": "상세",
+        "center": "내 고백",
+        "detail": "고백 상세",
         "publish": "고백 게시"
       },
       "topic": {
-        "center": "내 게시물",
+        "center": "내 토픽",
         "detail": "토픽 상세",
         "publish": "토픽 게시"
       },
@@ -1045,7 +981,6 @@
       "detail": "상세",
       "productDetail": "상품 상세",
       "lostDetail": "분실물 상세",
-      "workDetail": "작품 상세",
       "lostLocation": "분실 장소",
       "foundLocation": "습득 장소",
       "notFilled": "미입력",
@@ -1054,7 +989,6 @@
       "contactInfo": "연락처",
       "copy": "복사",
       "call": "전화",
-      "publisher": "게시자: ",
       "secretInteraction": "비밀 상호작용",
       "playVoice": "음성 재생",
       "stopVoice": "음성 정지",
@@ -1064,15 +998,15 @@
       "guessPlaceholder": "이름을 추측하세요",
       "guessHint": "{{guessCount}}번 추측, {{correctCount}}번 정답",
       "taskInfo": "작업 정보",
-      "myRole": "내 역할: ",
-      "pickupPoint": "수거 장소: ",
-      "deliveryAddr": "배달 주소: ",
-      "pickupCode": "수거 코드: ",
-      "contactPhone": "전화: ",
-      "errandFee": "수수료: ",
+      "myRole": "내 역할",
+      "pickupPoint": "수거 장소",
+      "deliveryAddr": "배달 주소",
+      "pickupCode": "수거 코드",
+      "contactPhone": "전화",
+      "errandFee": "수수료",
       "acceptOrder": "의뢰 수락",
       "confirmComplete": "완료 확인",
-      "hometown": "고향: ",
+      "hometown": "고향",
       "contactNotVisible": "승인 후 연락처가 표시됩니다",
       "pickPlaceholder": "메시지를 입력하세요 (50자 이내)",
       "sendPick": "보내기",
@@ -1114,7 +1048,9 @@
       "copiedToast": "연락처를 복사했습니다",
       "loadFailedTitle": "상세 정보를 불러오지 못했습니다",
       "noComments": "아직 댓글이 없습니다. 첫 댓글을 남겨 보세요.",
-      "commentsLoadFailed": "댓글을 불러오지 못했습니다. 다시 시도해 주세요."
+      "commentsLoadFailed": "댓글을 불러오지 못했습니다. 다시 시도해 주세요.",
+      "contactQQ": "QQ",
+      "contactWechat": "WeChat"
     },
     "publish": {
       "basicInfo": "기본 정보",
@@ -1127,21 +1063,21 @@
       "editHeroSummary": "게시된 콘텐츠 편집",
       "productName": "상품명",
       "productPrice": "가격",
-      "productCategory": "카테고리: ",
+      "productCategory": "카테고리",
       "tradeLocation": "거래 장소",
       "qqNumber": "QQ 번호",
       "phoneOptional": "전화번호 (선택)",
       "productDesc": "상품 설명",
-      "infoType": "정보 유형: ",
-      "itemCategory": "물품 카테고리: ",
+      "infoType": "정보 유형",
+      "itemCategory": "물품 카테고리",
       "itemName": "물품명",
       "location": "장소",
       "qqOptional": "QQ (선택)",
       "wechatOptional": "WeChat (선택)",
       "phoneOptional2": "전화 (선택)",
       "itemDesc": "물품 설명",
-      "theme": "테마: ",
-      "contentType": "유형: ",
+      "theme": "테마",
+      "contentType": "유형",
       "secretPlaceholder": "마음속 이야기를 적어보세요",
       "startRecording": "녹음 시작",
       "stopRecording": "녹음 정지",
@@ -1150,9 +1086,9 @@
       "stopPreview": "미리 듣기 정지",
       "yourNickname": "닉네임",
       "yourRealname": "실명 (선택)",
-      "yourGender": "성별: ",
+      "yourGender": "성별",
       "targetName": "상대방 이름",
-      "targetGender": "상대방 성별: ",
+      "targetGender": "상대방 성별",
       "confessionContent": "고백 내용",
       "topicKeyword": "토픽 키워드",
       "topicContent": "생각을 공유하세요",
@@ -1163,13 +1099,13 @@
       "errandFee": "수수료",
       "remarksOptional": "비고 (선택)",
       "nickname": "닉네임",
-      "grade": "학년: ",
-      "displayArea": "표시 영역: ",
+      "grade": "학년",
+      "displayArea": "표시 영역",
       "major": "전공",
       "hometown": "고향",
       "roommateIntro": "추천할 룸메이트를 소개하세요",
       "workTitle": "작품 제목",
-      "workType": "작품 유형: ",
+      "workType": "작품 유형",
       "shootingDesc": "촬영 설명 (선택)",
       "imageLimit": "이미지는 최대 {{max}}장입니다",
       "recordingFailed": "녹음 실패",
@@ -1273,11 +1209,9 @@
     },
     "conversations": {
       "searchUsers": "사용자 검색",
-      "navTitle": "쪽지",
       "empty": "쪽지 대화가 없습니다",
       "noMessage": "메시지 없음",
       "imageMessage": "[이미지]",
-      "eyebrow": "알림 · 소통 · 쪽지",
       "openInbox": "받은 편지함",
       "inboxDesc": "공지사항 및 소통 알림"
     },
@@ -1346,15 +1280,8 @@
     "searchLabel": "캠퍼스 메뉴 검색",
     "searchPlaceholder": "캠퍼스 메뉴 검색",
     "searchClear": "검색 지우기",
-    "categoryLabel": "메뉴 분류",
-    "categoryAll": "전체",
-    "categoryService": "캠퍼스 서비스",
-    "categoryLife": "캠퍼스 생활",
     "nextClassTitle": "오늘 첫 수업",
     "sectionPrefix": "{{range}}교시",
-    "otherClasses": "나머지 수업",
-    "moreClassesOne": "외 {{count}}개 수업",
-    "moreClassesOther": "외 {{count}}개 수업",
     "months": [
       "1월",
       "2월",
@@ -1378,50 +1305,24 @@
       "토요일",
       "일요일"
     ],
-    "weekSideLabel": "{{week}}주차 · 총 {{total}}주",
-    "greetingMorning": "좋은 아침입니다",
-    "greetingNoon": "안녕하세요",
-    "greetingAfternoon": "안녕하세요",
-    "greetingEvening": "안녕하세요",
-    "greetingWithName": "{{greeting}}, {{name}}님.",
-    "greetingNoName": "{{greeting}}.",
-    "greetingClassesZero": "오늘 수업이 없습니다.",
-    "greetingClassesOne": "오늘 수업이 {{count}}개 있습니다.",
-    "greetingClassesOther": "오늘 수업이 {{count}}개 있습니다.",
     "openWeek": "주간 시간표",
     "todayUnavailable": "시간표를 불러올 수 없음",
-    "todoTitle": "할 일",
-    "todoCountOne": "{{count}}개",
-    "todoCount": "{{count}}개",
     "todoDelivery": "완료하지 못한 택배 대행",
-    "todoDeliveryMeta": "{{count}}건 진행 중",
-    "todoTagDelivery": "택배 대행",
     "todoInteraction": "읽지 않은 상호작용 메시지",
-    "todoUnread": "{{count}}건 읽지 않음",
-    "todoTagMessage": "메시지",
     "todoService": "읽지 않은 서비스 알림",
     "todoAnnouncements": "읽지 않은 공지",
-    "todoTagNotice": "공지",
-    "todoOpen": "처리하기",
-    "entriesTitle": "자주 쓰는 서비스",
-    "entriesCountOne": "{{count}}개",
-    "entriesCount": "{{count}}개",
+    "entriesTitle": "캠퍼스 기능",
     "entriesEmpty": "일치하는 메뉴가 없습니다",
-    "sectionService": "캠퍼스 서비스",
-    "sectionLife": "캠퍼스 생활",
     "nextClassUpcoming": "다음 수업",
     "nextClassWithTime": "다음 수업 · {{start}}",
     "allClassesEnded": "오늘 수업이 모두 끝났습니다",
     "categoryStudy": "학업",
     "categoryLifeService": "생활 서비스",
     "categorySocial": "캠퍼스 소셜",
-    "entriesEmptyHint": "다른 키워드로 검색하거나 검색 조건을 지워 보세요.",
-    "clearSearchBtn": "검색 조건 지우기",
-    "moreSection": "더 보기"
+    "noticesMore": "전체 보기"
   },
   "pePage": {
     "navTitle": "체력 측정",
-    "eyebrow": "학교 체력 측정 시스템",
     "title": "체력 측정 결과",
     "lead": "체력 측정 결과는 학교 체력 측정 시스템에서 제공되며 위챗에서 열어야 합니다.",
     "hint": "링크를 복사한 뒤 아무 위챗 채팅방에 붙여넣어 열어 주세요.",

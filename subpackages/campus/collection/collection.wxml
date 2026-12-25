@@ -1,15 +1,9 @@
 <view class="v4-page collection-page {{themeClass}}" style="{{fontStyle}}">
-  <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
+  <page-bar landmark="chenjiaci" title="{{t.navTitle}}">
+    <navigator slot="action" url="/subpackages/campus/book/book" class="page-action" hover-class="page-action--active">{{t.myLoans}}</navigator>
+  </page-bar>
 
-  <view class="v4-plaque">
-    <view class="v4-plaque-main">
-      <text class="v4-plaque-eyebrow">{{t.myLoansDesc}}</text>
-      <text class="v4-plaque-title">{{t.navTitle}}</text>
-    </view>
-    <navigator url="/subpackages/campus/book/book" class="v4-plaque-action" hover-class="v4-plaque-action--active">
-      {{t.myLoans}}
-    </navigator>
-  </view>
+  <view class="v4-alert" wx:if="{{errorMessage}}">{{errorMessage}}</view>
 
   <form catchsubmit="formSubmit">
     <view class="v4-field-group">
@@ -58,17 +52,4 @@
     <view wx:if="{{currentPage >= sumPage}}" class="loadmore">{{t.noMoreBooks}}</view>
   </block>
 
-  <view class="collection_loans_section">
-    <section-title title="{{t.myLoans}}" />
-    <view class="ds-list">
-      <navigator url="/subpackages/campus/book/book" class="ds-list-row collection_book_row" hover-class="ds-list-row--active">
-        <view class="v4-book-spine"></view>
-        <view class="collection_book_body">
-          <text class="collection_book_title">{{t.myLoans}}</text>
-          <text class="collection_book_meta">{{t.myLoansDesc}}</text>
-        </view>
-        <text class="v4-chevron" aria-hidden="true">›</text>
-      </navigator>
-    </view>
-  </view>
 </view>

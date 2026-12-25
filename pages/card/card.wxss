@@ -1,32 +1,80 @@
-.card-page {
-  min-height: 100vh;
-}
-
-.card_action_row {
-  align-items: center;
-}
-
-.card_action_body {
+.card_face {
+  position: relative;
   display: flex;
+  min-height: 420rpx;
   flex-direction: column;
-  gap: 6rpx;
-  min-width: 0;
+  overflow: hidden;
+  padding: 40rpx 44rpx 136rpx;
+  border-radius: 24rpx;
+  background-color: var(--color-band);
+  color: var(--color-on-band);
+  box-sizing: border-box;
+}
+
+/* The arcade street runs along the foot of the card like an embossed pattern. */
+.card_street {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  height: 112rpx;
+  opacity: 0.5;
+}
+
+.card_street_tile {
+  width: 169rpx;
+  height: 112rpx;
+  flex: none;
+}
+
+.card_label {
+  color: var(--color-on-band-muted);
+  font-size: calc(28rpx * var(--font-scale, 1));
+  line-height: 1.5;
+}
+
+.card_balance {
+  font-family: var(--font-serif);
+  font-size: calc(96rpx * var(--font-scale, 1));
+  font-weight: 900;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.card_owner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4rpx 24rpx;
+  margin-top: 44rpx;
+  font-size: calc(29rpx * var(--font-scale, 1));
+  line-height: 1.5;
+}
+
+.card_facts {
+  margin-top: 20rpx;
+}
+
+.card_actions {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 40rpx;
+}
+
+.card_action {
+  display: flex;
+  min-height: 92rpx;
   flex: 1;
-}
-
-.card_action_title {
-  color: var(--color-primary-ink);
+  align-items: center;
+  justify-content: center;
+  padding: 12rpx 16rpx;
+  border: 1rpx solid var(--color-border);
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  box-sizing: border-box;
   font-size: calc(30rpx * var(--font-scale, 1));
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.card_action_title--warn {
-  color: var(--color-kapok);
-}
-
-.card_action_desc {
-  color: var(--color-text-secondary);
-  font-size: calc(25rpx * var(--font-scale, 1));
-  line-height: 1.45;
+  line-height: 1.35;
+  text-align: center;
 }
