@@ -64,7 +64,7 @@ flowchart LR
 - 文案存放于 `locales/*.json`，通过脚本生成 `locales/messages.generated.js`；修改后运行 `npm run locales:generate` 和 `npm run locales:check`。
 - 支持 `zh-CN`、`zh-HK`、`zh-TW`、`en`、`ja`、`ko`。
 - 浅色与深色由 `theme.json`、`styles/theme.wxss` 和 `utils/theme.js` 驱动，不要硬编码颜色。
-- 主题变量直接维护在 `theme.json`、`styles/theme.wxss` 和 `utils/theme.js`；主仓设计令牌只作为视觉参考，本端没有生成 `design-tokens.wxss` 的脚本。
+- 颜色来自 `styles/design-tokens.wxss`，由主仓的 `design/tokens.json` 生成后复制过来，不要手改；`styles/theme.wxss` 把它们映射为 `--color-*`。页面规则见 [`design.md`](design.md)。
 
 ## 7. 契约
 
