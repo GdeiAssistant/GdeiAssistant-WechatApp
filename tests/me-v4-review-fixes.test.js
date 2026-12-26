@@ -254,6 +254,7 @@ test('inbox: a stale unread query cannot restore the badge after mark-all-read',
       'services/apis/messages.js': {
         getAnnouncementList: () => new Promise(function () {}),
         getInteractionList: () => new Promise(function () {}),
+        getAnnouncementUnreadCount: () => Promise.resolve({ success: true, data: 0 }),
         getUnreadCount: () => {
           const d = createDeferred()
           unreadQueue.push(d)

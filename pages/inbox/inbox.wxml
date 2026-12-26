@@ -21,6 +21,11 @@
   </view>
 
   <block wx:if="{{activeTab === 'announcement'}}">
+    <view class="inbox_v4_meta" wx:if="{{announcementUnreadCount}}">
+      <text class="inbox_v4_meta_label">{{announcementUnreadCount}} {{t.unreadCount}}</text>
+      <text class="inbox_v4_meta_action" bindtap="markAllAnnouncementsRead" role="button">{{t.markAllRead}}</text>
+    </view>
+
     <view class="v4-retry-banner" wx:if="{{announcementFailed && announcementList.length}}">
       <text class="v4-retry-banner-text">{{announcementError || t.loadFailed}}</text>
       <view

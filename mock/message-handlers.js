@@ -69,6 +69,20 @@ function handleAnnouncementRead(token, path, utils) {
   return utils.resolveWithDelay(utils.buildSuccess(null))
 }
 
+function handleAnnouncementReadAll(token, utils) {
+  var authError = utils.ensureAuthorized(token)
+  if (authError) {
+    return authError
+  }
+
+  var nextState = utils.readState()
+  nextState.announcementReadIds = data.getAnnouncementList(utils.currentLocale && utils.currentLocale()).map(function(item) {
+    return item.id
+  })
+  utils.writeState(nextState)
+  return utils.resolveWithDelay(utils.buildSuccess(null))
+}
+
 function handleInteractionList(token, path, utils) {
   var authError = utils.ensureAuthorized(token)
   if (authError) {
@@ -136,6 +150,7 @@ module.exports = {
   handleAnnouncementDetail: handleAnnouncementDetail,
   handleAnnouncementUnread: handleAnnouncementUnread,
   handleAnnouncementRead: handleAnnouncementRead,
+  handleAnnouncementReadAll: handleAnnouncementReadAll,
   handleInteractionList: handleInteractionList,
   handleUnreadCount: handleUnreadCount,
   handleMessageRead: handleMessageRead,

@@ -25,6 +25,14 @@ function markAnnouncementRead(id) {
   })
 }
 
+function markAllAnnouncementsRead() {
+  return request({
+    url: endpoints.messages.announcementReadAll,
+    method: 'POST',
+    authRequired: true
+  })
+}
+
 function getAnnouncementUnreadCount() {
   return request({
     url: endpoints.messages.announcementUnread,
@@ -70,6 +78,7 @@ module.exports = {
   getAnnouncementDetail,
   markAnnouncementRead,
   getAnnouncementUnreadCount,
+  markAllAnnouncementsRead,
   getInteractionList,
   getUnreadCount,
   markMessageRead,

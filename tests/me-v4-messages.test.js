@@ -141,6 +141,46 @@ test('conversationList: error vs empty, retry banner keeps items, latest-request
   page.onUnload()
 })
 
+test('inbox: marks every announcement read and restores the count when that fails', async function (t) {
+  let serverUnread = 4
+  let writeSucceeds = false
+  const rt = createMeRuntime({
+    stubs: {
+      'services/apis/messages.js': {
+        getAnnouncementList: () => Promise.resolve({ success: true, data: [] }),
+        getAnnouncementUnreadCount: () => Promise.resolve({ success: true, data: serverUnread }),
+        markAllAnnouncementsRead: () => {
+          if (writeSucceeds) serverUnread = 0
+          return Promise.resolve({ success: writeSucceeds, message: 'write failed' })
+        },
+        getUnreadCount: () => Promise.resolve({ success: true, data: 2 })
+      },
+      'services/apis/social.js': {
+        getUnread: () => Promise.resolve({ success: true, data: { total: 0 } })
+      },
+      'services/social-realtime.js': { ensureConnected() {}, on: () => () => {} }
+    }
+  })
+  t.after(rt.restore)
+  const page = rt.mountPage('pages/inbox/inbox.js')
+
+  page.onLoad()
+  page.onShow()
+  await flush()
+  assert.equal(page.data.announcementUnreadCount, 4)
+
+  await page.markAllAnnouncementsRead()
+  assert.equal(page.data.announcementUnreadCount, 4)
+
+  writeSucceeds = true
+  const pending = page.markAllAnnouncementsRead()
+  assert.equal(page.data.announcementUnreadCount, 0)
+  await pending
+  await page.loadAnnouncementMeta()
+  assert.equal(page.data.announcementUnreadCount, 0)
+  assert.equal(page.data.interactionUnreadCount, 2)
+})
+
 test('inbox: unread counts after reading/returning, error vs empty, retry banner and latest-request-wins', async function (t) {
   const annQueue = []
   const intQueue = []
@@ -161,6 +201,7 @@ test('inbox: unread counts after reading/returning, error vs empty, retry banner
           return d.promise
         },
         getUnreadCount: () => Promise.resolve({ success: true, data: serverInteractionUnread }),
+        getAnnouncementUnreadCount: () => Promise.resolve({ success: true, data: 0 }),
         markMessageRead: () => Promise.resolve({ success: true }),
         markAllMessagesRead: () => Promise.resolve({ success: true })
       },

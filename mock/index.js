@@ -398,6 +398,10 @@ function handleRequest(options) {
     return messageHandlers.handleAnnouncementUnread(token, utils)
   }
 
+  if (path === '/api/information/announcement/readall' && method === 'POST') {
+    return messageHandlers.handleAnnouncementReadAll(token, utils)
+  }
+
   if (/^\/api\/information\/announcement\/[^/]+\/read$/.test(path) && method === 'POST') {
     return messageHandlers.handleAnnouncementRead(token, path, utils)
   }

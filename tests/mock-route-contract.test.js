@@ -191,6 +191,7 @@ function buildRouteContracts(endpoints) {
       endpoints.messages.announcementDetail('announcement_001')
     ),
     routeContract('messages.announcementUnread', 'GET', endpoints.messages.announcementUnread),
+    routeContract('messages.announcementReadAll', 'POST', endpoints.messages.announcementReadAll),
     routeContract(
       'messages.announcementRead',
       'POST',

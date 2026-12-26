@@ -71,6 +71,9 @@ function installInboxTestStubs() {
       apiCallLog.push({ method: 'getUnreadCount' })
       return Promise.resolve({ success: true, data: 3 })
     },
+    getAnnouncementUnreadCount: function () {
+      return Promise.resolve({ success: true, data: 0 })
+    },
     markMessageRead: function () {
       return Promise.resolve({ success: true })
     },
