@@ -51,15 +51,6 @@ function successCount(result) {
   return Number.isFinite(value) && value > 0 ? value : 0
 }
 
-function unreadAnnouncementCount(list) {
-  if (!Array.isArray(list)) return 0
-  return list.filter(function (item) {
-    if (!item || typeof item !== 'object') return false
-    if (item.isRead === false || item.read === false || item.unread === true) return true
-    return false
-  }).length
-}
-
 function computeDateState(now) {
   var dateKey = ''
   var weekKey = ''
@@ -410,15 +401,10 @@ Page({
       if (result && result.success === false) errors.service = true
     })
 
-    // Announcements do not always carry a read flag. Count only items the
-    // server explicitly marks unread and never infer a count from the list.
-    var announcementTask = invoke(messagesApi.getAnnouncementList, messagesApi, [0, 50]).then(
+    var announcementTask = invoke(messagesApi.getAnnouncementUnreadCount, messagesApi).then(
       function (result) {
-        if (!result.success) {
-          errors.announcement = true
-          return
-        }
-        counts.announcement = unreadAnnouncementCount(result.data)
+        counts.announcement = successCount(result)
+        errors.announcement = !result.success
       }
     )
 

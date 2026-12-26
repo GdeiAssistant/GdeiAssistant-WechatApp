@@ -298,6 +298,7 @@ test('messages: conversations live only in the Messages tab, and home opens the 
 test('news and newsDetail: latest-request-wins (stale success & failure), error vs empty, and retry banner', async function (t) {
   const newsQueue = []
   const detailQueue = []
+  const readReceipts = []
 
   const rt = createMeRuntime({
     stubs: {
@@ -318,6 +319,10 @@ test('news and newsDetail: latest-request-wins (stale success & failure), error 
           const d = createDeferred()
           detailQueue.push(d)
           return d.promise
+        },
+        markAnnouncementRead: (id) => {
+          readReceipts.push(id)
+          return Promise.reject(new Error('receipt failed'))
         }
       }
     }
@@ -378,6 +383,8 @@ test('news and newsDetail: latest-request-wins (stale success & failure), error 
   await flush()
   assert.equal(detail.data.loadFailed, false)
   assert.equal(detail.data.newsItem.title, '最新公告标题')
+  // Only the announcement actually shown is marked read, and a failed receipt stays silent.
+  assert.deepEqual(readReceipts, ['a1'])
 })
 
 test('chat: bootstrap error & retry, latest-request-wins, failed-send retry reuses clientMessageId, and unsent draft survives', async function (t) {

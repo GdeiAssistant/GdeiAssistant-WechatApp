@@ -31,6 +31,7 @@ function buildDefaultState(locale) {
     ),
     profile: cloneValue(data.buildBaseProfile(normalizedLocale)),
     interactionMessages: cloneValue(data.getInteractionMessages(normalizedLocale)),
+    announcementReadIds: [],
     social: socialData.createDefaultSocialState()
   }
 }
@@ -67,6 +68,7 @@ function readState() {
         campusCredential: state.campusCredential,
         profile: Object.assign({}, cloneValue(data.buildBaseProfile(currentLocale)), state.profile || {}),
         interactionMessages: localizeInteractionMessages(state.interactionMessages, currentLocale),
+        announcementReadIds: Array.isArray(state.announcementReadIds) ? state.announcementReadIds : [],
         community: state.community,
         communityLocale: state.communityLocale || '',
         social: state.social && typeof state.social === 'object'
@@ -386,6 +388,14 @@ function handleRequest(options) {
 
   if (/^\/api\/information\/announcement\/start\/\d+\/size\/\d+$/.test(path) && method === 'GET') {
     return messageHandlers.handleAnnouncementList(token, path, utils)
+  }
+
+  if (path === '/api/information/announcement/unread' && method === 'GET') {
+    return messageHandlers.handleAnnouncementUnread(token, utils)
+  }
+
+  if (/^\/api\/information\/announcement\/[^/]+\/read$/.test(path) && method === 'POST') {
+    return messageHandlers.handleAnnouncementRead(token, path, utils)
   }
 
   if (/^\/api\/information\/announcement\/.+$/.test(path) && method === 'GET') {
