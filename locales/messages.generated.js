@@ -1318,6 +1318,22 @@ module.exports = {
       "copiedToast": "已复制链接",
       "finePrint": "该页面由第三方系统提供，登录时需要微信授权。",
       "shareTitle": "体测成绩"
+    },
+    "report": {
+      "action": "举报",
+      "title": "举报内容",
+      "titleUser": "举报用户",
+      "reasons": {
+        "spam": "广告或刷屏",
+        "abuse": "辱骂或骚扰",
+        "sexual": "色情低俗",
+        "fraud": "欺诈或虚假信息",
+        "privacy": "泄露隐私",
+        "other": "其他"
+      },
+      "detail": "补充说明（选填）",
+      "success": "已收到举报，我们会尽快处理",
+      "failed": "举报没有提交成功，请稍后再试"
     }
   },
   "zh-HK": {
@@ -2638,6 +2654,22 @@ module.exports = {
       "copiedToast": "已複製連結",
       "finePrint": "呢頁由第三方系統提供，登入嗰陣要微信授權。",
       "shareTitle": "體測成績"
+    },
+    "report": {
+      "action": "舉報",
+      "title": "舉報內容",
+      "titleUser": "舉報用戶",
+      "reasons": {
+        "spam": "廣告或者洗版",
+        "abuse": "辱罵或者騷擾",
+        "sexual": "色情內容",
+        "fraud": "詐騙或者虛假資訊",
+        "privacy": "洩露私隱",
+        "other": "其他"
+      },
+      "detail": "補充說明（選填）",
+      "success": "已經收到你嘅舉報，我哋會盡快處理",
+      "failed": "舉報未能提交，請稍後再試"
     }
   },
   "zh-TW": {
@@ -3958,6 +3990,22 @@ module.exports = {
       "copiedToast": "已複製連結",
       "finePrint": "該頁面由第三方系統提供，登入時需要微信授權。",
       "shareTitle": "體測成績"
+    },
+    "report": {
+      "action": "檢舉",
+      "title": "檢舉內容",
+      "titleUser": "檢舉使用者",
+      "reasons": {
+        "spam": "廣告或洗版",
+        "abuse": "辱罵或騷擾",
+        "sexual": "色情內容",
+        "fraud": "詐騙或不實資訊",
+        "privacy": "洩漏隱私",
+        "other": "其他"
+      },
+      "detail": "補充說明（選填）",
+      "success": "已收到檢舉，我們會盡快處理",
+      "failed": "檢舉未送出，請稍後再試"
     }
   },
   "en": {
@@ -5278,6 +5326,22 @@ module.exports = {
       "copiedToast": "Link copied",
       "finePrint": "This page is provided by a third-party system and requires WeChat authorization to sign in.",
       "shareTitle": "PE Results"
+    },
+    "report": {
+      "action": "Report",
+      "title": "Report content",
+      "titleUser": "Report user",
+      "reasons": {
+        "spam": "Advertising or spam",
+        "abuse": "Abuse or harassment",
+        "sexual": "Sexual content",
+        "fraud": "Fraud or false information",
+        "privacy": "Exposes private information",
+        "other": "Something else"
+      },
+      "detail": "Details (optional)",
+      "success": "Report received. We will look into it soon.",
+      "failed": "The report was not sent. Please try again later."
     }
   },
   "ja": {
@@ -6598,6 +6662,22 @@ module.exports = {
       "copiedToast": "リンクをコピーしました",
       "finePrint": "このページは外部システムによって提供されており、ログイン時に WeChat の認証が必要です。",
       "shareTitle": "体力測定"
+    },
+    "report": {
+      "action": "通報",
+      "title": "コンテンツを通報",
+      "titleUser": "ユーザーを通報",
+      "reasons": {
+        "spam": "広告・スパム",
+        "abuse": "暴言・嫌がらせ",
+        "sexual": "性的な内容",
+        "fraud": "詐欺・虚偽の情報",
+        "privacy": "個人情報の公開",
+        "other": "その他"
+      },
+      "detail": "詳細（任意）",
+      "success": "通報を受け付けました。順次確認します。",
+      "failed": "通報を送信できませんでした。しばらくしてからお試しください"
     }
   },
   "ko": {
@@ -7918,6 +7998,22 @@ module.exports = {
       "copiedToast": "링크가 복사되었습니다",
       "finePrint": "이 페이지는 외부 시스템에서 제공되며 로그인 시 위챗 인증이 필요합니다.",
       "shareTitle": "체력 측정"
+    },
+    "report": {
+      "action": "신고",
+      "title": "콘텐츠 신고",
+      "titleUser": "사용자 신고",
+      "reasons": {
+        "spam": "광고 또는 도배",
+        "abuse": "욕설 또는 괴롭힘",
+        "sexual": "음란한 내용",
+        "fraud": "사기 또는 허위 정보",
+        "privacy": "개인정보 노출",
+        "other": "기타"
+      },
+      "detail": "상세 내용(선택)",
+      "success": "신고가 접수되었습니다. 곧 확인하겠습니다.",
+      "failed": "신고를 보내지 못했습니다. 잠시 후 다시 시도해 주세요"
     }
   }
 }

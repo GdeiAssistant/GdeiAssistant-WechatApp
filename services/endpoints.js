@@ -80,6 +80,9 @@ module.exports = {
     },
     markAllRead: '/api/information/message/readall'
   },
+  moderation: {
+    report: '/api/moderation/report'
+  },
   social: {
     me: '/api/social/me',
     users: '/api/social/users',

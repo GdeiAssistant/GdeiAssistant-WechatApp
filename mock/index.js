@@ -390,6 +390,10 @@ function handleRequest(options) {
     return messageHandlers.handleAnnouncementList(token, path, utils)
   }
 
+  if (path === '/api/moderation/report' && method === 'POST') {
+    return utils.ensureAuthorized(token) || utils.resolveWithDelay(utils.buildSuccess(null))
+  }
+
   if (path === '/api/information/announcement/unread' && method === 'GET') {
     return messageHandlers.handleAnnouncementUnread(token, utils)
   }
