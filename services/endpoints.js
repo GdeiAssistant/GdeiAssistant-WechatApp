@@ -71,6 +71,7 @@ module.exports = {
       return `/api/information/announcement/${id}/read`
     },
     announcementUnread: '/api/information/announcement/unread',
+    announcementReadAll: '/api/information/announcement/readall',
     interactionList: function (start, size) {
       return `/api/information/message/interaction/start/${start}/size/${size}`
     },

@@ -1,5 +1,4 @@
 const storageKeys = require('../../constants/storage.js')
-const { normalizeCommunityModuleId } = require('../../constants/community.js')
 const messagesApi = require('../../services/apis/messages.js')
 const socialApi = require('../../services/apis/social.js')
 const socialRealtime = require('../../services/social-realtime.js')
@@ -8,6 +7,7 @@ const pageUtils = require('../../utils/page.js')
 var themeUtil = require('../../utils/theme')
 var tabBarUtil = require('../../utils/tab-bar')
 const i18n = require('../../utils/i18n.js')
+const { normalizeInteractionItem, buildInteractionUrl } = require('./interaction.js')
 
 const PAGE_SIZE = 10
 
@@ -27,127 +27,6 @@ function normalizeAnnouncementItem(item) {
   }
 }
 
-function normalizeInteractionModule(moduleId) {
-  const normalizedModule = normalizeCommunityModuleId(
-    String(moduleId || '')
-      .trim()
-      .toLowerCase()
-  )
-
-  switch (normalizedModule) {
-    case 'lost_found':
-    case 'lostfound':
-      return 'lostandfound'
-    case 'roommate':
-      return 'dating'
-    default:
-      return normalizedModule
-  }
-}
-
-function buildInteractionModuleLabel(moduleId) {
-  switch (moduleId) {
-    case 'marketplace':
-      return i18n.t('inboxPage.moduleMarketplace')
-    case 'lostandfound':
-      return i18n.t('inboxPage.moduleLostFound')
-    case 'secret':
-      return i18n.t('inboxPage.moduleSecret')
-    case 'express':
-      return i18n.t('inboxPage.moduleExpress')
-    case 'topic':
-      return i18n.t('inboxPage.moduleTopic')
-    case 'delivery':
-      return i18n.t('inboxPage.moduleDelivery')
-    case 'dating':
-      return i18n.t('inboxPage.moduleDating')
-    case 'photograph':
-      return i18n.t('inboxPage.modulePhotograph')
-    default:
-      return i18n.t('inboxPage.tabInteraction')
-  }
-}
-
-function buildInteractionActionLabel(item) {
-  const normalizedType = String(item.targetType || item.type || '')
-    .trim()
-    .toLowerCase()
-
-  switch (normalizedType) {
-    case 'comment':
-      return i18n.t('inboxPage.actionComment')
-    case 'like':
-      return i18n.t('inboxPage.actionLike')
-    case 'guess':
-      return i18n.t('inboxPage.actionGuess')
-    case 'published':
-      return i18n.t('inboxPage.actionPublished')
-    case 'accepted':
-      return i18n.t('inboxPage.actionAccepted')
-    case 'sent':
-      return i18n.t('inboxPage.actionSent')
-    case 'received':
-      return i18n.t('inboxPage.actionReceived')
-    case 'posts':
-      return i18n.t('inboxPage.actionPosts')
-    default:
-      return i18n.t('inboxPage.actionNew')
-  }
-}
-
-function normalizeInteractionItem(item) {
-  const moduleId = normalizeInteractionModule(item.module)
-
-  return {
-    id: item.id,
-    moduleId: moduleId,
-    title: item.title || buildInteractionModuleLabel(moduleId),
-    content: item.content || item.message || i18n.t('inboxPage.newInteractionMessage'),
-    createdAt: item.createdAt || '',
-    targetType: item.targetType || '',
-    targetId: item.targetId || '',
-    targetSubId: item.targetSubId || '',
-    isRead: !!item.isRead,
-    moduleLabel: buildInteractionModuleLabel(moduleId),
-    actionLabel: buildInteractionActionLabel(item),
-    readLabel: item.isRead ? i18n.t('inboxPage.read') : i18n.t('inboxPage.unread')
-  }
-}
-
-function buildInteractionUrl(item) {
-  const targetId = String(item.targetId || '').trim()
-
-  switch (item.moduleId) {
-    case 'marketplace':
-    case 'lostandfound':
-    case 'secret':
-    case 'express':
-    case 'topic':
-    case 'photograph':
-      return targetId
-        ? `/pages/communityDetail/communityDetail?module=${item.moduleId}&id=${targetId}`
-        : `/pages/communityList/communityList?module=${item.moduleId}`
-    case 'delivery':
-      return targetId
-        ? `/pages/communityDetail/communityDetail?module=delivery&id=${targetId}`
-        : '/pages/communityList/communityList?module=delivery'
-    case 'dating': {
-      const normalizedTargetType = String(item.targetType || '')
-        .trim()
-        .toLowerCase()
-      const tabKey =
-        normalizedTargetType === 'sent'
-          ? 'sent'
-          : normalizedTargetType === 'posts' || normalizedTargetType === 'published'
-            ? 'posts'
-            : 'received'
-      return `/pages/communityCenter/communityCenter?module=dating&tab=${tabKey}`
-    }
-    default:
-      return ''
-  }
-}
-
 Page({
   data: {
     themeClass: '',
@@ -161,6 +40,7 @@ Page({
     announcementError: '',
     announcementCurrentPage: 1,
     announcementFinished: false,
+    announcementUnreadCount: 0,
     interactionList: [],
     interactionLoading: false,
     interactionFailed: false,
@@ -174,6 +54,7 @@ Page({
   },
 
   _announcementSeq: 0,
+  _announcementMetaSeq: 0,
   _interactionSeq: 0,
   _interactionMetaSeq: 0,
   _directMetaSeq: 0,
@@ -263,6 +144,39 @@ Page({
           announcementError: message
         })
         pageUtils.showTopTips(this, message)
+      })
+  },
+
+  // Only this page shows the count, so a failed request just hides the action.
+  loadAnnouncementMeta: function () {
+    const seq = (this._announcementMetaSeq || 0) + 1
+    this._announcementMetaSeq = seq
+    return messagesApi
+      .getAnnouncementUnreadCount()
+      .then((result) => {
+        if (seq === this._announcementMetaSeq && result && result.success) {
+          this.setData({ announcementUnreadCount: Math.max(0, Number(result.data || 0)) })
+        }
+      })
+      .catch(function () {})
+  },
+
+  markAllAnnouncementsRead: function () {
+    this._announcementMetaSeq = (this._announcementMetaSeq || 0) + 1
+    this.setData({ announcementUnreadCount: 0 })
+    return messagesApi
+      .markAllAnnouncementsRead()
+      .then((result) => {
+        if (!result || !result.success) {
+          throw new Error((result && result.message) || i18n.t('common.loadFailed'))
+        }
+        // Queries started while the write was pending may carry the old count.
+        this._announcementMetaSeq = (this._announcementMetaSeq || 0) + 1
+        this.setData({ announcementUnreadCount: 0 })
+      })
+      .catch((error) => {
+        pageUtils.showTopTips(this, error.message)
+        return this.loadAnnouncementMeta()
       })
   },
 
@@ -509,13 +423,14 @@ Page({
     socialRealtime.ensureConnected()
     this.loadDirectMeta()
     this.loadInteractionMeta()
+    this.loadAnnouncementMeta()
   },
 
   onPullDownRefresh: function () {
     var self = this
     var refreshTask
     if (this.data.activeTab === 'announcement') {
-      refreshTask = this.loadAnnouncementList(1, true)
+      refreshTask = Promise.all([this.loadAnnouncementMeta(), this.loadAnnouncementList(1, true)])
     } else {
       refreshTask = this.refreshInteraction()
         .then(function () {
