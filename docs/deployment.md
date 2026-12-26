@@ -26,8 +26,8 @@ the development dependency tree stays small.
 
 ## Before shipping
 
-- Pages changed recently have not been rendered in WeChat DevTools; the
-  automated checks above do not draw pages. Open them in DevTools before upload.
+- The automated checks above do not draw pages. Open the changed pages in WeChat
+  DevTools before upload.
 - Support for other schools has not been verified against
   a real campus system. The mini program has no school picker and relies on the
   backend serving the account.
