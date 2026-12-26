@@ -141,7 +141,7 @@ test('conversationList: error vs empty, retry banner keeps items, latest-request
   page.onUnload()
 })
 
-test('inbox: marks every announcement read and restores the count when that fails', async function (t) {
+test('inbox: marks every announcement read and keeps the count when that fails', async function (t) {
   let serverUnread = 4
   let writeSucceeds = false
   const rt = createMeRuntime({
@@ -150,8 +150,9 @@ test('inbox: marks every announcement read and restores the count when that fail
         getAnnouncementList: () => Promise.resolve({ success: true, data: [] }),
         getAnnouncementUnreadCount: () => Promise.resolve({ success: true, data: serverUnread }),
         markAllAnnouncementsRead: () => {
-          if (writeSucceeds) serverUnread = 0
-          return Promise.resolve({ success: writeSucceeds, message: 'write failed' })
+          if (!writeSucceeds) return Promise.reject(new Error('offline'))
+          serverUnread = 0
+          return Promise.resolve({ success: true })
         },
         getUnreadCount: () => Promise.resolve({ success: true, data: 2 })
       },
@@ -173,10 +174,7 @@ test('inbox: marks every announcement read and restores the count when that fail
   assert.equal(page.data.announcementUnreadCount, 4)
 
   writeSucceeds = true
-  const pending = page.markAllAnnouncementsRead()
-  assert.equal(page.data.announcementUnreadCount, 0)
-  await pending
-  await page.loadAnnouncementMeta()
+  await page.markAllAnnouncementsRead()
   assert.equal(page.data.announcementUnreadCount, 0)
   assert.equal(page.data.interactionUnreadCount, 2)
 })

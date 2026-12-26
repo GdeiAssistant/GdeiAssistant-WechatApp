@@ -162,8 +162,6 @@ Page({
   },
 
   markAllAnnouncementsRead: function () {
-    this._announcementMetaSeq = (this._announcementMetaSeq || 0) + 1
-    this.setData({ announcementUnreadCount: 0 })
     return messagesApi
       .markAllAnnouncementsRead()
       .then((result) => {
@@ -176,7 +174,6 @@ Page({
       })
       .catch((error) => {
         pageUtils.showTopTips(this, error.message)
-        return this.loadAnnouncementMeta()
       })
   },
 
