@@ -1316,5 +1316,21 @@
     "copiedToast": "已複製連結",
     "finePrint": "呢頁由第三方系統提供，登入嗰陣要微信授權。",
     "shareTitle": "體測成績"
+  },
+  "report": {
+    "action": "舉報",
+    "title": "舉報內容",
+    "titleUser": "舉報用戶",
+    "reasons": {
+      "spam": "廣告或者洗版",
+      "abuse": "辱罵或者騷擾",
+      "sexual": "色情內容",
+      "fraud": "詐騙或者虛假資訊",
+      "privacy": "洩露私隱",
+      "other": "其他"
+    },
+    "detail": "補充說明（選填）",
+    "success": "已經收到你嘅舉報，我哋會盡快處理",
+    "failed": "舉報未能提交，請稍後再試"
   }
 }

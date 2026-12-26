@@ -67,7 +67,8 @@
     "lingnan-scene": "/components/lingnan-scene/lingnan-scene",
     "week-ruler": "/components/week-ruler/week-ruler",
     "section-title": "/components/section-title/section-title",
-    "surface-card": "/components/surface-card/surface-card"
+    "surface-card": "/components/surface-card/surface-card",
+    "report-button": "/components/report-button/report-button"
   },
   "darkmode": true,
   "themeLocation": "theme.json",

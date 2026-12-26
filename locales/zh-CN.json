@@ -1316,5 +1316,21 @@
     "copiedToast": "已复制链接",
     "finePrint": "该页面由第三方系统提供，登录时需要微信授权。",
     "shareTitle": "体测成绩"
+  },
+  "report": {
+    "action": "举报",
+    "title": "举报内容",
+    "titleUser": "举报用户",
+    "reasons": {
+      "spam": "广告或刷屏",
+      "abuse": "辱骂或骚扰",
+      "sexual": "色情低俗",
+      "fraud": "欺诈或虚假信息",
+      "privacy": "泄露隐私",
+      "other": "其他"
+    },
+    "detail": "补充说明（选填）",
+    "success": "已收到举报，我们会尽快处理",
+    "failed": "举报没有提交成功，请稍后再试"
   }
 }

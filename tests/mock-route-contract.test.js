@@ -201,6 +201,9 @@ function buildRouteContracts(endpoints) {
     routeContract('messages.markRead', 'POST', endpoints.messages.markRead('interaction_1')),
     routeContract('messages.markAllRead', 'POST', endpoints.messages.markAllRead),
 
+    routeContract('moderation.report', 'POST', endpoints.moderation.report, {
+      data: { module: 'topic', targetId: '1', reason: 'spam', detail: '' }
+    }),
     routeContract('social.me', 'GET', endpoints.social.me),
     routeContract('social.users', 'GET', endpoints.social.users, {
       data: { query: '阿晴', limit: 20 }

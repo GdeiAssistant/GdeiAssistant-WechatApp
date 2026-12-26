@@ -1,0 +1,1 @@
+<view class="report_button" role="button" bindtap="chooseReason">{{t.action}}</view>

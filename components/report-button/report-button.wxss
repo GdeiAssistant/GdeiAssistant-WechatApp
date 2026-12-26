@@ -1,0 +1,12 @@
+:host {
+  display: block;
+}
+
+.report_button {
+  display: flex;
+  min-height: 88rpx;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+  font-size: calc(26rpx * var(--font-scale, 1));
+}

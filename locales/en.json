@@ -1316,5 +1316,21 @@
     "copiedToast": "Link copied",
     "finePrint": "This page is provided by a third-party system and requires WeChat authorization to sign in.",
     "shareTitle": "PE Results"
+  },
+  "report": {
+    "action": "Report",
+    "title": "Report content",
+    "titleUser": "Report user",
+    "reasons": {
+      "spam": "Advertising or spam",
+      "abuse": "Abuse or harassment",
+      "sexual": "Sexual content",
+      "fraud": "Fraud or false information",
+      "privacy": "Exposes private information",
+      "other": "Something else"
+    },
+    "detail": "Details (optional)",
+    "success": "Report received. We will look into it soon.",
+    "failed": "The report was not sent. Please try again later."
   }
 }

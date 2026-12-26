@@ -71,6 +71,7 @@
     <text class="v4-fine" wx:if="{{!user.canMessage && user.relationship !== 'SELF'}}">
       {{permissionHint}}
     </text>
+    <report-button wx:if="{{user.relationship !== 'SELF'}}" module="social" target-id="{{user.id}}" />
   </block>
 
   <view class="v4-empty-wrap" wx:if="{{!loading && !loadFailed && !user}}">
