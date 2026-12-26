@@ -17,6 +17,22 @@ function getAnnouncementDetail(id) {
   })
 }
 
+function markAnnouncementRead(id) {
+  return request({
+    url: endpoints.messages.announcementRead(id),
+    method: 'POST',
+    authRequired: true
+  })
+}
+
+function getAnnouncementUnreadCount() {
+  return request({
+    url: endpoints.messages.announcementUnread,
+    method: 'GET',
+    authRequired: true
+  })
+}
+
 function getInteractionList(start, size) {
   return request({
     url: endpoints.messages.interactionList(start, size),
@@ -52,6 +68,8 @@ function markAllMessagesRead() {
 module.exports = {
   getAnnouncementList,
   getAnnouncementDetail,
+  markAnnouncementRead,
+  getAnnouncementUnreadCount,
   getInteractionList,
   getUnreadCount,
   markMessageRead,

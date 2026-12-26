@@ -42,6 +42,33 @@ function handleAnnouncementDetail(token, path, utils) {
   return utils.resolveWithDelay(utils.buildSuccess(detail))
 }
 
+function handleAnnouncementUnread(token, utils) {
+  var authError = utils.ensureAuthorized(token)
+  if (authError) {
+    return authError
+  }
+
+  var read = utils.readState().announcementReadIds
+  var unread = data.getAnnouncementList(utils.currentLocale && utils.currentLocale()).filter(function(item) {
+    return read.indexOf(item.id) === -1
+  })
+  return utils.resolveWithDelay(utils.buildSuccess(unread.length))
+}
+
+function handleAnnouncementRead(token, path, utils) {
+  var authError = utils.ensureAuthorized(token)
+  if (authError) {
+    return authError
+  }
+
+  var id = /^\/api\/information\/announcement\/([^/]+)\/read$/.exec(path)[1]
+  var nextState = utils.readState()
+  var read = nextState.announcementReadIds
+  nextState.announcementReadIds = read.indexOf(id) === -1 ? read.concat(id) : read
+  utils.writeState(nextState)
+  return utils.resolveWithDelay(utils.buildSuccess(null))
+}
+
 function handleInteractionList(token, path, utils) {
   var authError = utils.ensureAuthorized(token)
   if (authError) {
@@ -107,6 +134,8 @@ function handleMessageReadAll(token, utils) {
 module.exports = {
   handleAnnouncementList: handleAnnouncementList,
   handleAnnouncementDetail: handleAnnouncementDetail,
+  handleAnnouncementUnread: handleAnnouncementUnread,
+  handleAnnouncementRead: handleAnnouncementRead,
   handleInteractionList: handleInteractionList,
   handleUnreadCount: handleUnreadCount,
   handleMessageRead: handleMessageRead,

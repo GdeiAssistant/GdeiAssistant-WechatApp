@@ -226,6 +226,14 @@ test('mock smoke covers academic, campus, info and message flows', async functio
   )
   assert.ok(announcementDetail.data.title)
 
+  const unreadUrl = '/api/information/announcement/unread'
+  const unreadBefore = await request(router, unreadUrl, { token })
+  const readUrl = `/api/information/announcement/${announcements.data[0].id}/read`
+  await request(router, readUrl, { method: 'POST', token })
+  await request(router, readUrl, { method: 'POST', token })
+  const unreadAfter = await request(router, unreadUrl, { token })
+  assert.equal(unreadAfter.data, unreadBefore.data - 1)
+
   const news = await request(router, '/api/information/news/type/1/start/0/size/10')
   assert.ok(Array.isArray(news.data) && news.data.length > 0)
 

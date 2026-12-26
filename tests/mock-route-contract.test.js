@@ -190,6 +190,12 @@ function buildRouteContracts(endpoints) {
       'GET',
       endpoints.messages.announcementDetail('announcement_001')
     ),
+    routeContract('messages.announcementUnread', 'GET', endpoints.messages.announcementUnread),
+    routeContract(
+      'messages.announcementRead',
+      'POST',
+      endpoints.messages.announcementRead('announcement_001')
+    ),
     routeContract('messages.interactionList', 'GET', endpoints.messages.interactionList(0, 10)),
     routeContract('messages.unreadCount', 'GET', endpoints.messages.unreadCount),
     routeContract('messages.markRead', 'POST', endpoints.messages.markRead('interaction_1')),

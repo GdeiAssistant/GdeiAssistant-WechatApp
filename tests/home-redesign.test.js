@@ -120,14 +120,8 @@ function setup() {
     getUnreadCount() {
       return Promise.resolve({ success: true, data: 3 })
     },
-    getAnnouncementList() {
-      return Promise.resolve({
-        success: true,
-        data: [
-          { id: 'a1', isRead: false },
-          { id: 'a2', isRead: true }
-        ]
-      })
+    getAnnouncementUnreadCount() {
+      return Promise.resolve({ success: true, data: 1 })
     }
   })
   stubModule(path.join(ROOT, 'services/apis/social.js'), {

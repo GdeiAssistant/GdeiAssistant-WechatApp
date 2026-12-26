@@ -86,6 +86,10 @@ Page({
           loadError: '',
           errorMessage: null
         })
+        if (mode === 'announcement') {
+          // A failed receipt only leaves the unread count as it was.
+          messagesApi.markAnnouncementRead(id).catch(function () {})
+        }
       })
       .catch((error) => {
         if (seq !== this._detailSeq) {
