@@ -45,12 +45,12 @@ npm run smoke
 
 ## 提交信息
 
-用能看懂的话写，不要只写「update」：
+标题遵循英文 Conventional Commits（不超过 72 字符），用清晰可追踪的英文说明改动内容：
 
 ```text
-feat: 二手列表支持按价格排序
-fix: 校园卡页面在小程序基础库 2.32 下白屏
-docs: 补充部署步骤
+feat: sort marketplace items by price
+fix: render the card page on base library 2.32
+docs: clarify upload steps
 ```
 
 ## 许可

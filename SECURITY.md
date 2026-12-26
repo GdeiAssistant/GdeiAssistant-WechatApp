@@ -13,7 +13,7 @@ Do not post exploit details, credentials, private sessions or personal data in p
 | 位置 | 风险 |
 | --- | --- |
 | `wx.setStorageSync` 缓存 | 小程序本地缓存未加密，登出时应清理干净 |
-| `config/` | 环境地址写死在生产域，误把开发包指到 prod 会污染真实数据 |
+| `config/` | `staging` 与 `prod` 指向线上服务，误用它们调试会写入线上数据 |
 | 上传密钥与 AppID 配置 | `project.private.config.json` 和上传密钥泄露可导致他人发布「官方」版本 |
 | `services/` 请求层 | 统一注入鉴权头；散落在页面里的请求容易漏掉 401 处理 |
 | 日志 | `console.log` 可能带出校园账号、Cookie、请求体 |
