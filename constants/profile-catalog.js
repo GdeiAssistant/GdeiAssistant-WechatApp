@@ -66,7 +66,7 @@ const LOCALIZED_LABELS = {
     'lostfound.other': '其他', 'lostfound.notice_seek': '寻物启事', 'lostfound.notice_found': '失物招领'
   },
   'zh-HK': {
-    unselected: '未選擇', 'faculty.education': '教育學院', 'faculty.politics_law': '政法系', 'faculty.chinese': '中文系',
+    unselected: '未揀', 'faculty.education': '教育學院', 'faculty.politics_law': '政法系', 'faculty.chinese': '中文系',
     'faculty.mathematics': '數學系', 'faculty.foreign_languages': '外語系', 'faculty.physics_information': '物理與信息工程系',
     'faculty.chemistry': '化學系', 'faculty.biology_food': '生物與食品工程學院', 'faculty.physical_education': '體育學院',
     'faculty.fine_arts': '美術學院', 'faculty.computer_science': '計算機科學系', 'faculty.music': '音樂系',

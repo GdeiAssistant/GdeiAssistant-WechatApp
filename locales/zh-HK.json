@@ -18,7 +18,7 @@
     "more": "更多",
     "networkTimeout": "網絡連接超時，請重試",
     "loadFailed": "載入失敗",
-    "serviceUnavailable": "服務暫不可用，請稍後再試",
+    "serviceUnavailable": "服務暫時用唔到，請等陣再試",
     "publishSuccess": "發佈成功",
     "publishFailed": "發佈失敗",
     "queryFailed": "查詢失敗"
@@ -32,21 +32,21 @@
     "loading": "登入中……",
     "appName": "廣東二師助手",
     "subtitle": "課表、成績、校園卡都喺度。",
-    "accountLabel": "賬號",
+    "accountLabel": "帳號",
     "showPassword": "顯示密碼",
     "hidePassword": "隱藏密碼",
-    "usernamePlaceholder": "請輸入校園網賬號",
+    "usernamePlaceholder": "請輸入校園網帳號",
     "passwordPlaceholder": "請輸入校園網密碼",
-    "fillCredentials": "請填寫校園網賬號信息",
-    "usernameEmpty": "用戶名不能為空",
-    "passwordEmpty": "密碼不能為空",
+    "fillCredentials": "請填寫校園網帳號資料",
+    "usernameEmpty": "用戶名唔可以留空",
+    "passwordEmpty": "密碼唔可以留空",
     "loginFailed": "登入失敗",
-    "defaultError": "賬號或密碼錯誤",
-    "useMockData": "使用示範數據",
+    "defaultError": "帳號或者密碼唔啱",
+    "useMockData": "使用示範資料",
     "moreSettings": "更多功能設定",
-    "campusCredentialConsentText": "我已閱讀並單獨同意平台在必要範圍內處理我的校園賬號憑證，用於校園身份認證、快速認證、校園數據查詢及與學校系統的必要會話同步。我知悉可在設定中撤回授權、刪除已保存憑證或關閉快速認證；關閉或刪除後，部分校園查詢功能可能需要重新登入或重新授權。",
+    "campusCredentialConsentText": "我已閱讀，並單獨同意平台喺必要範圍內處理我嘅校園帳號憑證，用作校園身份認證、快速認證、校園資料查詢，以及同學校系統進行必要嘅會話同步。我知道可以喺設定入面撤回授權、刪除已儲存憑證或者關閉快速認證；關閉或者刪除之後，部分校園查詢功能可能要重新登入或者重新授權。",
     "campusCredentialConsentSummary": "我已閱讀並同意校園憑證單獨授權",
-    "campusCredentialConsentDetailAction": "查看詳情",
+    "campusCredentialConsentDetailAction": "睇詳情",
     "campusCredentialConsentDetailTitle": "校園憑證授權說明",
     "campusCredentialConsentRequired": "請先勾選校園憑證單獨授權後再登入"
   },
@@ -58,7 +58,7 @@
     "loginRequiredError": "未檢測到登入憑證"
   },
   "schedule": {
-    "navTitle": "我的課表",
+    "navTitle": "我嘅課表",
     "title": "課表查詢",
     "tabs": [
       "週一",
@@ -73,28 +73,28 @@
     "weekRange": "第{{min}}週至第{{max}}週",
     "sectionUnit": "節",
     "room": "教室",
-    "noClassesToday": "今天沒有課",
+    "noClassesToday": "今日冇堂",
     "allWeeks": "全部週次",
-    "weekUnknown": "當前教學週未知",
-    "noClassesAllWeeks": "這一天沒有課程安排",
+    "weekUnknown": "現時教學週未知",
+    "noClassesAllWeeks": "嗰日冇堂上",
     "retry": "重試",
-    "unavailable": "課表暫時無法獲取"
+    "unavailable": "課表暫時攞唔到"
   },
   "index": {
     "navTitle": "廣東二師助手",
     "appName": "廣東二師助手",
-    "logoutTitle": "登出賬號",
-    "logoutContent": "你確定要登出而家呢個賬號嗎？",
+    "logoutTitle": "登出帳號",
+    "logoutContent": "你確定要登出而家呢個帳號嗎？",
     "cardBalanceLabel": "校園卡餘額",
     "weekBadge": "第 {{week}} 週",
     "todayClassCount": "{{count}} 堂課",
     "noAgendaToday": "今日冇堂",
     "footerNote": "廣東第二師範學院 · 校園助手",
-    "headlineWithRoom": "今天 {{count}} 節課，第一節在{{room}}",
-    "headlineOneWithRoom": "今天 {{count}} 節課，第一節在{{room}}",
-    "headlineNoRoom": "今天 {{count}} 節課",
-    "headlineOneNoRoom": "今天 {{count}} 節課",
-    "headlineNoClasses": "今天沒有課",
+    "headlineWithRoom": "今日 {{count}} 節課，第一節喺{{room}}",
+    "headlineOneWithRoom": "今日 {{count}} 節課，第一節喺{{room}}",
+    "headlineNoRoom": "今日 {{count}} 節課",
+    "headlineOneNoRoom": "今日 {{count}} 節課",
+    "headlineNoClasses": "今日冇堂",
     "weekRulerLabel": "第 {{week}} 週，共 {{total}} 週",
     "todayDateFormat": "{{month}}月{{day}}日",
     "retry": "重試"
@@ -122,19 +122,19 @@
     "language": "語言",
     "logout": "登出",
     "privacy": "私隱設定",
-    "feedback": "幫助與反饋"
+    "feedback": "幫助同意見"
   },
   "info": {
     "navTitle": "校園新聞",
     "news": "新聞",
     "announcement": "系統公告",
     "interaction": "互動消息",
-    "noNews": "暫無新聞",
-    "noAnnouncement": "暫無系統公告",
-    "noInteraction": "暫無互動消息",
+    "noNews": "暫時冇新聞",
+    "noAnnouncement": "暫時冇系統公告",
+    "noInteraction": "暫時冇互動消息",
     "markAllRead": "全部已讀",
-    "loadingNews": "正在載入新聞",
-    "noMoreNews": "沒有更多新聞了",
+    "loadingNews": "載入緊新聞",
+    "noMoreNews": "冇更多新聞喇",
     "loadNewsFailed": "載入新聞失敗",
     "newsTabs": [
       {
@@ -157,16 +157,16 @@
   },
   "profilePage": {
     "navTitle": "個人中心",
-    "loadingProfile": "正在載入個人資料",
-    "uploading": "上傳中",
+    "loadingProfile": "載入緊個人資料",
+    "uploading": "上載中",
     "changeAvatar": "更換頭像",
     "notFilled": "未填寫",
     "usernameLabel": "用戶名：",
     "ipAreaLabel": "IP 屬地：",
     "empty": "空",
-    "updatingAvatar": "正在更新頭像……",
-    "savingProfile": "正在儲存資料……",
-    "accountInfo": "賬號資料",
+    "updatingAvatar": "更新緊頭像……",
+    "savingProfile": "儲存緊資料……",
+    "accountInfo": "帳號資料",
     "nickname": "暱稱",
     "birthday": "生日",
     "faculty": "院系",
@@ -176,11 +176,11 @@
     "hometown": "家鄉",
     "introduction": "個人簡介",
     "introPlaceholder": "一句話介紹自己",
-    "notSelected": "未選擇",
+    "notSelected": "未揀",
     "saveFailed": "儲存失敗",
-    "nicknameEmpty": "暱稱不能為空",
-    "nicknameTooLong": "暱稱長度不能超過{{max}}個字元",
-    "introTooLong": "個人簡介長度不能超過{{max}}個字元",
+    "nicknameEmpty": "暱稱唔可以留空",
+    "nicknameTooLong": "暱稱長度唔可以超過{{max}}個字元",
+    "introTooLong": "個人簡介長度唔可以超過{{max}}個字元",
     "saveIntroduction": "儲存簡介",
     "saved": "已儲存",
     "loadProfileFailed": "載入個人資料失敗",
@@ -189,21 +189,21 @@
     "avatarUpdated": "頭像已更新",
     "changeAvatarAction": "更換頭像",
     "resetAvatarAction": "恢復預設頭像",
-    "avatarUploadFailed": "頭像上傳失敗",
+    "avatarUploadFailed": "頭像上載失敗",
     "resetAvatarTitle": "恢復預設頭像",
     "resetAvatarConfirm": "確定恢復預設頭像嗎？",
     "resetAvatarFailed": "恢復預設頭像失敗",
     "avatarReset": "已恢復預設頭像",
     "editNicknameTitle": "修改暱稱",
-    "editNicknamePlaceholder": "請輸入新的暱稱",
+    "editNicknamePlaceholder": "請輸入新嘅暱稱",
     "facultyInvalid": "院系選項無效，請重新整理之後再試",
     "shareTitle": "個人中心"
   },
   "upload": {
     "readLocalFileFailed": "讀取本機檔案失敗",
-    "fileUploadFailed": "檔案上傳失敗",
-    "missingFile": "缺少待上傳檔案",
-    "missingPresignedUrl": "未取得上傳地址"
+    "fileUploadFailed": "檔案上載失敗",
+    "missingFile": "缺少待上載檔案",
+    "missingPresignedUrl": "未取得上載地址"
   },
   "cardPage": {
     "navTitle": "校園卡",
@@ -230,7 +230,7 @@
     "captchaPlaceholder": "請輸入驗證碼",
     "refresh": "重新整理",
     "query": "查詢",
-    "saveTicket": "儲存當前考號",
+    "saveTicket": "儲存現時考號",
     "loadSavedTicket": "匯入已儲存考號",
     "examType": "考試類型：",
     "school": "學校：",
@@ -250,14 +250,14 @@
   },
   "settingsPage": {
     "navTitle": "設定",
-    "dataSourceTitle": "數據源",
-    "useMockData": "使用示範數據",
-    "currentMode": "當前模式",
+    "dataSourceTitle": "資料來源",
+    "useMockData": "使用示範資料",
+    "currentMode": "現時模式",
     "campusCredentialTitle": "校園憑證管理",
     "campusCredentialDangerTitle": "危險操作",
-    "campusCredentialLoginFirst": "請先登入後查看校園憑證狀態。",
+    "campusCredentialLoginFirst": "請先登入，再睇校園憑證狀態。",
     "campusCredentialLoadingText": "而家喺度載入校園憑證狀態…",
-    "campusCredentialLoadFailed": "校園憑證狀態載入失敗，請稍後再試。",
+    "campusCredentialLoadFailed": "校園憑證狀態載入失敗，請等陣再試。",
     "campusCredentialAuthStatus": "授權狀態",
     "campusCredentialAuthorized": "已授權",
     "campusCredentialUnauthorized": "未授權",
@@ -265,25 +265,25 @@
     "campusCredentialQuickAuth": "快速認證",
     "campusCredentialConsentedAt": "授權時間",
     "campusCredentialRevokedAt": "撤回時間",
-    "campusCredentialAccount": "校園賬號",
-    "campusCredentialYes": "是",
+    "campusCredentialAccount": "校園帳號",
+    "campusCredentialYes": "係",
     "campusCredentialNo": "否",
     "campusCredentialRevoke": "撤回授權",
     "campusCredentialDelete": "刪除已保存憑證",
-    "campusCredentialRevokeTitle": "撤回校園賬號憑證授權",
-    "campusCredentialRevokeContent": "撤回授權後，將不再使用已保存的校園憑證進行快速認證或會話同步，已保存的憑證也可能被一併刪除。",
-    "campusCredentialDeleteTitle": "刪除已保存的校園憑證",
+    "campusCredentialRevokeTitle": "撤回校園帳號憑證授權",
+    "campusCredentialRevokeContent": "撤回授權之後，會停止用已儲存嘅校園憑證進行快速認證或者會話同步，已儲存嘅憑證亦可能一併刪除。",
+    "campusCredentialDeleteTitle": "刪除已儲存嘅校園憑證",
     "campusCredentialDeleteContent": "刪除之後，課表、成績、校園卡、圖書館等查詢可能要重新登入或者重新授權。",
     "campusCredentialRevokeSuccess": "已撤回校園憑證授權",
-    "campusCredentialDeleteSuccess": "已刪除保存的校園憑證",
+    "campusCredentialDeleteSuccess": "已刪除儲存嘅校園憑證",
     "campusCredentialQuickAuthEnabled": "已開啟快速認證",
     "campusCredentialQuickAuthDisabled": "已關閉快速認證",
     "campusCredentialEnableNeedConsent": "請先完成校園憑證授權，先好開快速認證。",
     "campusCredentialEnableNeedCredential": "未搵到已保存嘅校園憑證，暫時開唔到快速認證。",
-    "campusCredentialActionFailed": "校園憑證操作失敗，請稍後再試。",
+    "campusCredentialActionFailed": "校園憑證操作失敗，請等陣再試。",
     "featureDisplayTitle": "首頁模塊展示設定",
     "switchSuccess": "切換成功",
-    "switchSuccessContent": "數據源已經切換，請重新登入之後再繼續用。",
+    "switchSuccessContent": "資料來源已經切換，請重新登入之後再繼續用。",
     "preferencesSection": "偏好"
   },
   "sparePage": {
@@ -298,13 +298,13 @@
     "optional": "可選",
     "search": "查詢",
     "queryResult": "查詢結果",
-    "noResult": "沒有符合條件的空課室",
+    "noResult": "冇符合條件嘅空課室",
     "roomNumber": "課室編號",
     "sectionLabel": "節次",
     "classCapacity": "上課容量",
     "examCapacity": "考試容量",
     "reSearch": "重新查詢",
-    "seatingError": "最少座位數不能大於最多座位數",
+    "seatingError": "最少座位數唔可以大過最多座位數",
     "shareTitle": "空課室",
     "resultCount": "共有 {{count}} 間",
     "statusFree": "空置"
@@ -313,19 +313,19 @@
     "navTitle": "通知",
     "tabAnnouncement": "系統公告",
     "tabInteraction": "互動消息",
-    "loadingAnnouncement": "正在載入系統公告",
-    "noMoreAnnouncement": "沒有更多系統公告了",
-    "noAnnouncement": "暫無系統公告",
+    "loadingAnnouncement": "載入緊系統公告",
+    "noMoreAnnouncement": "冇更多系統公告喇",
+    "noAnnouncement": "暫時冇系統公告",
     "unreadCount": "條未讀",
     "markAllRead": "全部已讀",
-    "loadingInteraction": "正在載入互動消息",
-    "noMoreInteraction": "沒有更多互動消息了",
-    "noInteraction": "暫無互動消息",
-    "navigationUnsupported": "該互動消息暫不支持跳轉",
+    "loadingInteraction": "載入緊互動消息",
+    "noMoreInteraction": "冇更多互動消息喇",
+    "noInteraction": "暫時冇互動消息",
+    "navigationUnsupported": "呢則互動消息暫時跳轉唔到",
     "shareTitle": "通知",
     "read": "已讀",
     "unread": "未讀",
-    "newInteractionMessage": "你有一條新的互動消息",
+    "newInteractionMessage": "你有一則新嘅互動消息",
     "moduleMarketplace": "二手交易",
     "moduleLostFound": "失物招領",
     "moduleSecret": "樹洞",
@@ -335,17 +335,17 @@
     "moduleDating": "賣室友",
     "modulePhotograph": "拍好校園",
     "actionComment": "評論",
-    "actionLike": "點贊",
+    "actionLike": "點讚",
     "actionGuess": "猜名字",
-    "actionPublished": "我發佈的",
-    "actionAccepted": "我接的",
-    "actionSent": "我發出的",
-    "actionReceived": "我收到的",
-    "actionPosts": "我的發佈",
+    "actionPublished": "我發佈嘅",
+    "actionAccepted": "我接嘅",
+    "actionSent": "我發出嘅",
+    "actionReceived": "我收到嘅",
+    "actionPosts": "我嘅發佈",
     "actionNew": "新動態"
   },
   "appearance": {
-    "title": "介面和外觀",
+    "title": "介面同外觀",
     "theme": {
       "label": "主題",
       "system": "跟隨系統",
@@ -365,20 +365,20 @@
     }
   },
   "mock": {
-    "credentialsHint": "Mock 賬號：{{username}} / {{password}}"
+    "credentialsHint": "Mock 帳號：{{username}} / {{password}}"
   },
   "dataSource": {
-    "mock": "模擬數據",
+    "mock": "模擬資料",
     "remote": "真實接口"
   },
   "features": {
     "grade": {
       "title": "成績查詢",
-      "desc": "查看學年成績與學期成績"
+      "desc": "睇學年成績同學期成績"
     },
     "schedule": {
       "title": "課表查詢",
-      "desc": "查看每週課表安排"
+      "desc": "睇每週課表安排"
     },
     "cet": {
       "title": "四六級查詢",
@@ -390,15 +390,15 @@
     },
     "spare": {
       "title": "課室查詢",
-      "desc": "查詢當前空閒課室"
+      "desc": "查詢現時空閒課室"
     },
     "bill": {
       "title": "校園卡消費",
-      "desc": "查看校園卡消費記錄"
+      "desc": "睇校園卡消費記錄"
     },
     "card": {
       "title": "校園卡",
-      "desc": "查看校園卡資訊與餘額"
+      "desc": "睇校園卡資訊同餘額"
     },
     "cardLost": {
       "title": "校園卡掛失",
@@ -410,11 +410,11 @@
     },
     "collection": {
       "title": "圖書館",
-      "desc": "檢索館藏並進入借閱與續借"
+      "desc": "搵館藏，再去借閱同續借"
     },
     "book": {
-      "title": "我的借閱",
-      "desc": "查看個人借閱記錄並續借"
+      "title": "我嘅借閱",
+      "desc": "睇個人借閱記錄同續借"
     },
     "electricity": {
       "title": "電費",
@@ -430,19 +430,19 @@
     },
     "marketplace": {
       "title": "二手交易",
-      "desc": "瀏覽與發佈校園閒置"
+      "desc": "瀏覽同發佈校園閒置"
     },
     "lostandfound": {
       "title": "失物招領",
-      "desc": "發佈尋物與招領資訊"
+      "desc": "發佈尋物同招領資訊"
     },
     "secret": {
       "title": "樹洞",
-      "desc": "匿名說說心裏話"
+      "desc": "匿名講下心事"
     },
     "express": {
       "title": "表白牆",
-      "desc": "查看與發佈校園表白"
+      "desc": "睇同發佈校園表白"
     },
     "topic": {
       "title": "校園話題",
@@ -450,7 +450,7 @@
     },
     "delivery": {
       "title": "快遞代取",
-      "desc": "發佈與接取校園跑腿"
+      "desc": "發佈同接取校園跑腿"
     },
     "dating": {
       "title": "賣室友",
@@ -458,7 +458,7 @@
     },
     "photograph": {
       "title": "拍好校園",
-      "desc": "查看與分享校園攝影"
+      "desc": "睇同分享校園攝影"
     },
     "sections": {
       "study": "學業",
@@ -472,23 +472,23 @@
   },
   "billPage": {
     "navTitle": "校園卡消費",
-    "selectDateHint": "請選擇查詢日期",
+    "selectDateHint": "請揀查詢日期",
     "dateLabel": "日期",
-    "notSelected": "未選擇",
+    "notSelected": "未揀",
     "queryButton": "查詢",
-    "noRecords": "沒有消費記錄",
+    "noRecords": "冇消費記錄",
     "recordsTitle": "消費記錄",
     "yuan": "元",
     "reQuery": "重新查詢",
     "shareTitle": "校園卡消費"
   },
   "bookPage": {
-    "navTitle": "我的借閱",
+    "navTitle": "我嘅借閱",
     "passwordLabel": "圖書館密碼",
     "passwordPlaceholder": "請輸入圖書館密碼",
     "passwordRequired": "請輸入圖書館密碼",
     "queryFailed": "查詢失敗",
-    "tip": "我的借閱需要先輸入圖書館密碼查詢，續借時會再次校驗密碼。",
+    "tip": "睇我嘅借閱要先輸入圖書館密碼，續借嗰陣會再驗證一次。",
     "refreshBorrow": "刷新借閱",
     "queryBorrow": "查詢借閱",
     "emptyHint": "輸入圖書館密碼之後就可以睇而家嘅借閱記錄。",
@@ -502,7 +502,7 @@
     "renewCount": "續借次數",
     "renewButton": "續借",
     "renewDialogTitle": "圖書續借",
-    "renewDialogMessage": "請輸入圖書館密碼完成續借校驗，密碼只用於本次請求。",
+    "renewDialogMessage": "請輸入圖書館密碼完成續借驗證，密碼只會用喺今次要求。",
     "renewFailed": "續借失敗",
     "renewRefreshFailed": "借閱記錄刷新失敗",
     "renewSuccessTitle": "續借成功",
@@ -537,9 +537,9 @@
     "navTitle": "校園卡掛失",
     "passwordLabel": "密碼",
     "passwordPlaceholder": "請輸入6位校園卡密碼",
-    "passwordValidation": "請輸入正確的校園卡查詢密碼",
+    "passwordValidation": "請輸入啱嘅校園卡查詢密碼",
     "reportButton": "掛失",
-    "warning": "注意：掛失後需要到辦卡處進行補辦校園卡",
+    "warning": "注意：掛失之後要去辦卡處補辦校園卡",
     "successTitle": "掛失成功",
     "successContent": "請儘快前往辦卡處進行校園卡補辦",
     "shareTitle": "校園卡掛失"
@@ -551,8 +551,8 @@
     "namePlaceholder": "請輸入姓名",
     "studentIdLabel": "學號",
     "studentIdPlaceholder": "請輸入學號",
-    "fillAllFields": "請完整填寫姓名和學號",
-    "invalidStudentId": "請輸入正確的學號",
+    "fillAllFields": "請完整填寫姓名同學號",
+    "invalidStudentId": "請輸入啱嘅學號",
     "queryButton": "查詢",
     "resultTitle": "電費資訊",
     "dormitory": "宿舍",
@@ -569,16 +569,16 @@
   },
   "collectionPage": {
     "navTitle": "圖書館",
-    "myLoans": "我的借閱",
+    "myLoans": "我嘅借閱",
     "bookNameLabel": "書名",
     "bookNamePlaceholder": "請輸入圖書資訊",
-    "bookNameValidation": "請填寫要查詢的書名",
+    "bookNameValidation": "請填寫要查詢嘅書名",
     "queryButton": "查詢",
-    "noBooks": "沒有找到對應的圖書資訊",
+    "noBooks": "搵唔到相關圖書資訊",
     "queryResult": "查詢結果",
     "loadMore": "點擊載入更多資訊",
-    "noMoreBooks": "沒有更多圖書資訊",
-    "loadingData": "數據載入中",
+    "noMoreBooks": "冇更多圖書資訊",
+    "loadingData": "資料載入中",
     "shareTitle": "圖書館",
     "resultCount": "{{count}} 項"
   },
@@ -601,9 +601,9 @@
     "directoryEmptyHint": "而家仲未有可以睇到嘅校內部門電話。"
   },
   "newsDetailPage": {
-    "loadingDetail": "正在載入詳情",
+    "loadingDetail": "載入緊詳情",
     "loadFailed": "載入詳情失敗",
-    "noContent": "暫無詳細內容",
+    "noContent": "暫時冇詳細內容",
     "announcement": "系統公告",
     "news": "新聞"
   },
@@ -651,7 +651,7 @@
     },
     "roomType": {
       "any": "不限",
-      "noRoom": "不用課室的課程",
+      "noRoom": "唔使課室嘅課程",
       "playground": "操場",
       "largeMultimedia": "大多媒體",
       "computerLab": "電腦專業機房",
@@ -736,11 +736,11 @@
   "community": {
     "common": {
       "notice": "提示",
-      "unknownModule": "未識別的社區模塊",
+      "unknownModule": "唔識別呢個社區模組",
       "campusCommunity": "校園社區",
       "operationFailed": "操作失敗",
-      "commentUnsupported": "該模組暫不支援評論",
-      "likeUnsupported": "該模組暫不支援點讚"
+      "commentUnsupported": "呢個模組暫時唔支援評論",
+      "likeUnsupported": "呢個模組暫時唔支援點讚"
     },
     "category": {
       "all": "全部",
@@ -810,39 +810,39 @@
     "modules": {
       "marketplace": {
         "title": "二手交易",
-        "summary": "瀏覽與發佈校園閒置物品",
+        "summary": "瀏覽同發佈校園閒置物品",
         "searchPlaceholder": "搜索商品名稱或關鍵詞"
       },
       "lostandfound": {
         "title": "失物招領",
-        "summary": "發佈尋物啟事和失物招領資訊",
+        "summary": "發佈尋物啟事同失物招領資訊",
         "searchPlaceholder": "搜索失物關鍵詞"
       },
       "secret": {
         "title": "樹洞",
-        "summary": "匿名記錄心情，分享不想說出口的話"
+        "summary": "匿名記低心情，分享唔想講出口嘅說話"
       },
       "express": {
         "title": "表白牆",
-        "summary": "給心動的人留下一句悄悄話",
+        "summary": "同心動嘅人留低一句悄悄話",
         "searchPlaceholder": "搜索名字或內容"
       },
       "topic": {
         "title": "校園話題",
-        "summary": "參與熱門討論，看看同學們在聊什麼",
+        "summary": "參與熱門討論，睇下同學傾緊咩",
         "searchPlaceholder": "搜索話題關鍵詞"
       },
       "delivery": {
         "title": "快遞代取",
-        "summary": "代拿快遞與校園跑腿互助"
+        "summary": "代攞速遞同校園跑腿互助"
       },
       "dating": {
         "title": "賣室友",
-        "summary": "查看和發佈室友推薦資訊"
+        "summary": "睇同發佈室友推薦資訊"
       },
       "photograph": {
         "title": "拍好校園",
-        "summary": "分享鏡頭裏的校園瞬間與作品"
+        "summary": "分享鏡頭入面嘅校園瞬間同作品"
       }
     },
     "pageTitle": {
@@ -859,7 +859,7 @@
         "edit": "編輯資訊"
       },
       "secret": {
-        "center": "我的樹洞",
+        "center": "我嘅樹洞",
         "detail": "樹洞詳情",
         "publish": "發佈樹洞"
       },
@@ -884,7 +884,7 @@
         "publish": "發佈資料"
       },
       "photograph": {
-        "center": "我的作品",
+        "center": "我嘅作品",
         "detail": "作品詳情",
         "publish": "發佈作品"
       }
@@ -896,18 +896,18 @@
     "list": {
       "search": "搜索",
       "clear": "清空",
-      "loading": "正在載入",
+      "loading": "載入緊",
       "loadMore": "載入更多",
-      "noMore": "沒有更多數據了",
-      "emptyTitle": "暫無內容",
-      "emptySummary": "換個篩選條件試試，或者發佈一條新的內容。",
-      "like": "點贊",
+      "noMore": "冇更多內容喇",
+      "emptyTitle": "暫時冇內容",
+      "emptySummary": "試下換個篩選條件，或者發佈一條新內容。",
+      "like": "點讚",
       "comment": "評論",
       "publishBtn": "發佈{{title}}",
-      "myBtn": "我的",
+      "myBtn": "我嘅",
       "statPhotos": "作品",
       "statComments": "評論",
-      "statLikes": "點贊",
+      "statLikes": "點讚",
       "autoDelete24h": "24 小時後自動刪除",
       "unnamedProduct": "未命名商品",
       "unnamedItem": "未命名物品",
@@ -917,7 +917,7 @@
       "found": "招領",
       "voiceSecret": "一段語音樹洞",
       "anonSecret": "匿名樹洞",
-      "tapVoiceSecret": "點擊查看語音樹洞內容",
+      "tapVoiceSecret": "撳一下睇語音樹洞內容",
       "anonStudent": "匿名同學",
       "campusTopic": "校園話題",
       "campusErrand": "校園跑腿",
@@ -935,17 +935,17 @@
       "loadMoreFailed": "載入唔到更多，撳呢度再試吓"
     },
     "center": {
-      "tabSelling": "正在出售",
+      "tabSelling": "放售中",
       "tabSold": "已售出",
       "tabOffShelf": "已下架",
       "tabLost": "尋物",
       "tabFound": "招領",
-      "tabRecovered": "已找回",
-      "tabMyPublished": "我發佈的",
-      "tabMyAccepted": "我接的單",
-      "tabReceivedPick": "收到的撩",
-      "tabSentPick": "我發出的",
-      "tabMyPosts": "我的發佈",
+      "tabRecovered": "已搵返",
+      "tabMyPublished": "我發佈嘅",
+      "tabMyAccepted": "我接嘅單",
+      "tabReceivedPick": "收到嘅撩一下",
+      "tabSentPick": "我發出嘅",
+      "tabMyPosts": "我嘅發佈",
       "actionEdit": "編輯",
       "actionOffShelf": "下架",
       "actionSold": "售出",
@@ -956,8 +956,8 @@
       "actionHide": "隱藏",
       "voiceSecret": "語音樹洞",
       "textSecret": "文字樹洞",
-      "tapPlayVoice": "點擊查看詳情播放語音",
-      "emptySummary": "你可以先去發佈一條新的內容。",
+      "tapPlayVoice": "撳一下睇詳情同播放語音",
+      "emptySummary": "你可以先發佈一條新內容。",
       "continuePublish": "繼續發佈",
       "me": "我",
       "contactQQ": "QQ：",
@@ -968,10 +968,10 @@
       "detail": "詳情",
       "productDetail": "商品詳情",
       "lostDetail": "失物詳情",
-      "lostLocation": "丟失地點",
+      "lostLocation": "遺失地點",
       "foundLocation": "拾取地點",
       "notFilled": "未填寫",
-      "voiceSecretDesc": "這是一段語音樹洞，點擊播放收聽。",
+      "voiceSecretDesc": "呢段係語音樹洞，撳一下播放收聽。",
       "publishTime": "發佈時間：",
       "contactInfo": "聯繫資訊",
       "copy": "複製",
@@ -979,13 +979,13 @@
       "secretInteraction": "樹洞互動",
       "playVoice": "播放語音",
       "stopVoice": "停止播放語音",
-      "cancelLike": "取消點贊",
-      "liked": "已點贊",
-      "interactionData": "互動數據",
-      "guessPlaceholder": "輸入你猜的名字",
+      "cancelLike": "取消點讚",
+      "liked": "已點讚",
+      "interactionData": "互動資料",
+      "guessPlaceholder": "輸入你估嘅名",
       "guessHint": "已猜 {{guessCount}} 次，猜中 {{correctCount}} 次",
       "taskInfo": "任務資訊",
-      "myRole": "我的角色",
+      "myRole": "我嘅角色",
       "pickupPoint": "取件點",
       "deliveryAddr": "送達地址",
       "pickupCode": "取件碼",
@@ -995,37 +995,37 @@
       "confirmComplete": "確認完成",
       "hometown": "家鄉",
       "contactNotVisible": "對方同意之後先會顯示聯絡方式",
-      "pickPlaceholder": "說點什麼吧，不超過 50 字",
+      "pickPlaceholder": "講啲嘢啦，唔好超過 50 字",
       "sendPick": "發送撩一下",
       "commentSection": "評論區",
       "postComment": "發表評論",
-      "commentPlaceholder": "寫下你的評論，不超過 50 字",
+      "commentPlaceholder": "寫低你嘅評論，唔好超過 50 字",
       "submitComment": "提交評論",
       "rolePublisher": "發佈者",
       "roleAcceptor": "接單者",
       "roleVisitor": "大廳訪客",
       "deliveryDesc00": "訂單而家等緊同學接單，保持電話暢通就得。",
       "deliveryDesc01": "而家仍然喺大廳度，接單之後先睇到完整取件碼同聯絡方式。",
-      "deliveryDesc10": "已有同學接單，確認收件後可在這裏完成交易。",
-      "deliveryDesc13": "你已成功接單，請及時完成取件並送達。",
-      "deliveryDesc2": "這筆訂單已經完成，可回看記錄。",
+      "deliveryDesc10": "已經有同學接單，確認收件之後可以喺呢度完成交易。",
+      "deliveryDesc13": "你已經接單，請盡快取件同送達。",
+      "deliveryDesc2": "呢張訂單已經完成，可以睇返記錄。",
       "sensitiveHint": "接單之後先可以睇完整取件碼同聯絡方式",
       "contactMaskedHint": "為咗減少敏感資料暴露，而家淨係展示脫敏後嘅聯絡方式同地址。",
-      "incompleteParams": "頁面參數不完整",
-      "commentEmpty": "評論內容不能為空",
-      "commentTooLong": "評論內容不能超過{{max}}個字元",
+      "incompleteParams": "頁面參數唔完整",
+      "commentEmpty": "評論內容唔可以留空",
+      "commentTooLong": "評論內容唔可以超過{{max}}個字元",
       "commentFailed": "評論失敗",
-      "guessEmpty": "請輸入你猜的名字",
-      "guessTooLong": "名字長度不能超過{{max}}個字元",
+      "guessEmpty": "請輸入你估嘅名",
+      "guessTooLong": "個名唔可以超過{{max}}個字元",
       "submitFailed": "提交失敗",
-      "guessCorrect": "猜對了",
-      "guessWrong": "還差一點",
+      "guessCorrect": "估中咗",
+      "guessWrong": "仲差少少",
       "acceptFailed": "接單失敗",
       "acceptSuccess": "接單成功",
       "confirmFailed": "確認失敗",
       "confirmSuccess": "已確認完成",
       "pickEmpty": "請輸入撩一下內容",
-      "pickTooLong": "撩一下內容不能超過{{max}}個字元",
+      "pickTooLong": "撩一下內容唔可以超過{{max}}個字元",
       "sendFailed": "發送失敗",
       "sendSuccess": "發送成功",
       "voicePlayFailed": "語音播放失敗",
@@ -1041,19 +1041,19 @@
     },
     "publish": {
       "basicInfo": "基礎資訊",
-      "loadingExisting": "正在載入已有內容……",
-      "imageUpload": "圖片上傳",
-      "editImageNotSupported": "編輯模式暫不支持修改圖片",
-      "datingImageHint": "賣室友僅展示第一張圖片",
+      "loadingExisting": "載入緊已有內容……",
+      "imageUpload": "圖片上載",
+      "editImageNotSupported": "編輯模式暫時唔支援修改圖片",
+      "datingImageHint": "賣室友只展示第一張圖片",
       "saveChanges": "儲存修改",
       "submitPublish": "提交發佈",
-      "editHeroSummary": "修改當前已發佈內容",
+      "editHeroSummary": "修改已發佈嘅內容",
       "productName": "商品名稱",
       "productPrice": "商品價格",
       "productCategory": "商品分類",
       "tradeLocation": "交易地點",
       "qqNumber": "QQ 號",
-      "phoneOptional": "手機號（可選）",
+      "phoneOptional": "手機號碼（可選）",
       "productDesc": "商品描述",
       "infoType": "資訊類型",
       "itemCategory": "物品分類",
@@ -1065,20 +1065,20 @@
       "itemDesc": "物品描述",
       "theme": "主題",
       "contentType": "內容類型",
-      "secretPlaceholder": "說點心裏話吧",
+      "secretPlaceholder": "講啲心事啦",
       "startRecording": "開始錄音",
       "stopRecording": "結束錄音",
       "recordedDuration": "已錄製語音",
       "previewVoice": "試聽語音",
       "stopPreview": "停止試聽",
-      "yourNickname": "你的暱稱",
-      "yourRealname": "你的真名（可選）",
-      "yourGender": "你的性別",
-      "targetName": "TA 的名字",
-      "targetGender": "TA 的性別",
+      "yourNickname": "你嘅暱稱",
+      "yourRealname": "你嘅真名（可選）",
+      "yourGender": "你嘅性別",
+      "targetName": "TA 嘅名",
+      "targetGender": "TA 嘅性別",
       "confessionContent": "表白內容",
       "topicKeyword": "話題關鍵詞",
-      "topicContent": "聊聊你的想法",
+      "topicContent": "講下你嘅諗法",
       "pickupLocation": "取件地點",
       "pickupCodeOptional": "取件碼（可選）",
       "deliveryAddress": "送達地址",
@@ -1090,85 +1090,85 @@
       "displayArea": "展示區",
       "major": "專業",
       "hometown": "家鄉",
-      "roommateIntro": "介紹一下你想推薦的室友",
+      "roommateIntro": "介紹一下你想推薦嘅室友",
       "workTitle": "作品標題",
       "workType": "作品類型",
       "shootingDesc": "拍攝說明（可選）",
-      "imageLimit": "最多只能上傳 {{max}} 張圖片",
+      "imageLimit": "最多只能上載 {{max}} 張圖片",
       "recordingFailed": "錄音失敗",
       "saveFailed": "儲存失敗",
       "saveSuccess": "儲存成功",
-      "editItemNotFound": "未找到要編輯的內容",
+      "editItemNotFound": "搵唔到要編輯嘅內容",
       "v": {
         "productNameRequired": "請輸入商品名稱",
-        "productNameTooLong": "商品名稱不能超過{{max}}個字元",
+        "productNameTooLong": "商品名稱唔可以超過{{max}}個字元",
         "productDescRequired": "請輸入商品描述",
-        "productDescTooLong": "商品描述不能超過{{max}}個字元",
-        "priceInvalid": "請輸入正確的商品價格",
+        "productDescTooLong": "商品描述唔可以超過{{max}}個字元",
+        "priceInvalid": "請輸入啱嘅商品價格",
         "locationRequired": "請輸入交易地點",
-        "locationTooLong": "交易地點不能超過{{max}}個字元",
+        "locationTooLong": "交易地點唔可以超過{{max}}個字元",
         "qqRequired": "請輸入 QQ 號",
-        "qqTooLong": "QQ 號不能超過{{max}}個字元",
-        "phoneTooLong": "手機號不能超過{{max}}個字元",
-        "imageRequired": "請至少上傳一張圖片",
+        "qqTooLong": "QQ 號唔可以超過{{max}}個字元",
+        "phoneTooLong": "手機號碼唔可以超過{{max}}個字元",
+        "imageRequired": "請至少上載一張圖片",
         "itemNameRequired": "請輸入物品名稱",
-        "itemNameTooLong": "物品名稱不能超過{{max}}個字元",
+        "itemNameTooLong": "物品名稱唔可以超過{{max}}個字元",
         "itemDescRequired": "請輸入物品描述",
-        "itemDescTooLong": "物品描述不能超過{{max}}個字元",
+        "itemDescTooLong": "物品描述唔可以超過{{max}}個字元",
         "locationRequired2": "請輸入地點",
-        "locationTooLong2": "地點不能超過{{max}}個字元",
-        "qqTooLong2": "QQ 不能超過{{max}}個字元",
-        "wechatTooLong": "微信不能超過{{max}}個字元",
-        "phoneTooLong2": "電話不能超過{{max}}個字元",
+        "locationTooLong2": "地點唔可以超過{{max}}個字元",
+        "qqTooLong2": "QQ 唔可以超過{{max}}個字元",
+        "wechatTooLong": "微信唔可以超過{{max}}個字元",
+        "phoneTooLong2": "電話唔可以超過{{max}}個字元",
         "contactRequired": "請至少填寫一種聯繫方式",
         "secretContentRequired": "請輸入樹洞內容",
-        "secretContentTooLong": "樹洞內容不能超過{{max}}個字元",
+        "secretContentTooLong": "樹洞內容唔可以超過{{max}}個字元",
         "voiceRequired": "請先錄製語音",
         "nicknameRequired": "請輸入暱稱",
-        "nicknameTooLong": "暱稱不能超過{{max}}個字元",
-        "realnameTooLong": "真名不能超過{{max}}個字元",
-        "targetNameRequired": "請輸入 TA 的名字",
-        "targetNameTooLong": "TA 的名字不能超過{{max}}個字元",
+        "nicknameTooLong": "暱稱唔可以超過{{max}}個字元",
+        "realnameTooLong": "真名唔可以超過{{max}}個字元",
+        "targetNameRequired": "請輸入 TA 嘅名",
+        "targetNameTooLong": "TA 嘅名唔可以超過{{max}}個字元",
         "confessionRequired": "請輸入表白內容",
-        "confessionTooLong": "表白內容不能超過{{max}}個字元",
+        "confessionTooLong": "表白內容唔可以超過{{max}}個字元",
         "topicRequired": "請輸入話題關鍵詞",
-        "topicTooLong": "話題關鍵詞不能超過{{max}}個字元",
+        "topicTooLong": "話題關鍵詞唔可以超過{{max}}個字元",
         "topicContentRequired": "請輸入話題內容",
-        "topicContentTooLong": "話題內容不能超過{{max}}個字元",
+        "topicContentTooLong": "話題內容唔可以超過{{max}}個字元",
         "pickupRequired": "請輸入取件地點",
-        "pickupTooLong": "取件地點不能超過{{max}}個字元",
+        "pickupTooLong": "取件地點唔可以超過{{max}}個字元",
         "pickupCodeLength": "取件碼長度必須為11個字元",
         "deliveryAddrRequired": "請輸入送達地址",
-        "deliveryAddrTooLong": "送達地址不能超過{{max}}個字元",
+        "deliveryAddrTooLong": "送達地址唔可以超過{{max}}個字元",
         "phoneRequired": "請輸入聯繫人電話",
         "contactPhoneTooLong": "聯絡人電話唔可以超過{{max}}個字元",
-        "remarksTooLong": "備註說明不能超過{{max}}個字元",
-        "rewardInvalid": "請輸入有效的跑腿費",
+        "remarksTooLong": "備註說明唔可以超過{{max}}個字元",
+        "rewardInvalid": "請輸入有效嘅跑腿費",
         "majorRequired": "請輸入專業",
-        "majorTooLong": "專業不能超過{{max}}個字元",
+        "majorTooLong": "專業唔可以超過{{max}}個字元",
         "hometownRequired": "請輸入家鄉",
-        "hometownTooLong": "家鄉不能超過{{max}}個字元",
-        "qqWechatRequired": "QQ 和微信至少填寫一個",
+        "hometownTooLong": "家鄉唔可以超過{{max}}個字元",
+        "qqWechatRequired": "QQ 同微信至少填寫一個",
         "introRequired": "請輸入介紹內容",
-        "introTooLong": "介紹內容不能超過{{max}}個字元",
+        "introTooLong": "介紹內容唔可以超過{{max}}個字元",
         "workTitleRequired": "請輸入作品標題",
-        "workTitleTooLong": "作品標題不能超過{{max}}個字元",
-        "shootingDescTooLong": "拍攝說明不能超過{{max}}個字元",
-        "moduleNotSupported": "暫不支持當前模塊",
-        "editNotSupported": "當前模塊暫不支持編輯"
+        "workTitleTooLong": "作品標題唔可以超過{{max}}個字元",
+        "shootingDescTooLong": "拍攝說明唔可以超過{{max}}個字元",
+        "moduleNotSupported": "暫時唔支援呢個模組",
+        "editNotSupported": "呢個模組暫時唔支援編輯"
       }
     }
   },
   "social": {
     "common": {
-      "noIntro": "暫無簡介",
-      "emptyList": "暫無內容"
+      "noIntro": "暫時冇簡介",
+      "emptyList": "暫時冇內容"
     },
     "search": {
       "hint": "輸入暱稱或公開 ID 搵人",
       "navTitle": "搜索用戶",
       "placeholder": "搜索暱稱或公開 ID",
-      "empty": "沒有找到用戶"
+      "empty": "搵唔到用戶"
     },
     "profile": {
       "navTitle": "用戶主頁"
@@ -1182,7 +1182,7 @@
       "self": "我自己",
       "none": "未關注",
       "following": "已關注",
-      "followedBy": "對方關注了你",
+      "followedBy": "對方關注咗你",
       "mutual": "互相關注"
     },
     "actions": {
@@ -1191,26 +1191,26 @@
       "message": "私信",
       "block": "拉黑",
       "unblock": "解除拉黑",
-      "blockConfirm": "拉黑後雙方將取消關注，且無法再互相關注或私信。",
-      "unblockConfirm": "解除拉黑後不會自動恢復之前的關注關係。"
+      "blockConfirm": "封鎖之後雙方會取消關注，亦唔可以再互相關注或者私訊。",
+      "unblockConfirm": "解除封鎖之後，唔會自動恢復之前嘅關注關係。"
     },
     "conversations": {
       "searchUsers": "搜尋用戶",
-      "empty": "暫無私信會話",
-      "noMessage": "暫無消息",
+      "empty": "暫時冇私信會話",
+      "noMessage": "暫時冇消息",
       "imageMessage": "[圖片]",
       "openInbox": "通知",
       "inboxDesc": "系統公告同互動消息"
     },
     "chat": {
-      "navTitle": "聊天",
+      "navTitle": "傾偈",
       "loadEarlier": "加載更早消息",
       "inputPlaceholder": "輸入文字消息",
       "send": "傳送",
       "image": "圖片",
       "imageLoading": "圖片載入中",
-      "imageTooLarge": "圖片不能超過 5MB",
-      "imageTypeInvalid": "僅支持 JPEG/PNG 圖片",
+      "imageTooLarge": "圖片唔可以超過 5MB",
+      "imageTypeInvalid": "只支援 JPEG/PNG 圖片",
       "imageDisabled": "圖片私信暫未啟用",
       "pending": "發送中",
       "sent": "已發送",
@@ -1242,16 +1242,16 @@
       "searchUsers": "搜索用戶",
       "privacy": "私訊設定",
       "blocks": "黑名單",
-      "authorProfile": "查看主頁"
+      "authorProfile": "睇主頁"
     },
     "errors": {
       "userNotFound": "搵唔到呢位用戶",
       "conversationNotFound": "搵唔到呢個對話",
       "contactUnavailable": "暫時聯絡唔到呢位用戶",
       "privacyRestricted": "對方嘅私訊設定唔允許傳送",
-      "invalidRequest": "請求無效",
+      "invalidRequest": "要求唔啱",
       "clientMessageConflict": "訊息有衝突，請改完再傳送",
-      "invalidImage": "圖片格式無效",
+      "invalidImage": "圖片格式唔啱",
       "imageMessagingDisabled": "圖片私訊暫時未開通"
     }
   },
@@ -1292,8 +1292,8 @@
       "星期日"
     ],
     "openWeek": "整週課表",
-    "todayUnavailable": "課表暫時無法取得",
-    "todoDelivery": "待完成的快遞代取",
+    "todayUnavailable": "課表暫時攞唔到",
+    "todoDelivery": "未完成嘅速遞代取",
     "todoInteraction": "未讀互動訊息",
     "todoService": "未讀服務通知",
     "todoAnnouncements": "未讀公告",
@@ -1331,6 +1331,6 @@
     },
     "detail": "補充說明（選填）",
     "success": "已經收到你嘅舉報，我哋會盡快處理",
-    "failed": "舉報未能提交，請稍後再試"
+    "failed": "舉報提交唔到，請等陣再試"
   }
 }
