@@ -13,5 +13,11 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
+      - name: Structural checks
+        if: github.event_name == 'pull_request'
+        uses: CodeGovernanceLab/PrGovernance/pr-governance@c8d33634638b820c300cf849b74077dc4efd3fb3
+        with:
+          mode: ratchet
       - uses: GdeiAssistant/.github/actions/repository-hygiene@6d342d39a5a3c8aa74120c51911d0461aa8fc747
