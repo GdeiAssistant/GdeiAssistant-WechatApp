@@ -17,7 +17,7 @@ jobs:
           persist-credentials: false
       - name: Structural checks
         if: github.event_name == 'pull_request'
-        uses: CodeGovernanceLab/PrGovernance/pr-governance@c8d33634638b820c300cf849b74077dc4efd3fb3
+        uses: CodeGovernanceLab/PrGovernance/pr-governance@006fef89b608e74da434e9f1b3838d2113fb4558 # v3.15.0
         with:
           mode: ratchet
       - uses: GdeiAssistant/.github/actions/repository-hygiene@6d342d39a5a3c8aa74120c51911d0461aa8fc747
