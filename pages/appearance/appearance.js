@@ -1,5 +1,6 @@
 var themeUtil = require('../../utils/theme')
 var i18n = require('../../utils/i18n')
+const translation = require('../../utils/machine-translation.js')
 
 Page({
   data: {
@@ -82,6 +83,7 @@ Page({
   onLocaleSelect: function (e) {
     var code = e.currentTarget.dataset.code
     i18n.setLocale(code)
+    translation.resetAll()
     this.setData({ currentLocale: code })
     this.refreshI18n()
     wx.setNavigationBarTitle({ title: i18n.t('appearance.title') })

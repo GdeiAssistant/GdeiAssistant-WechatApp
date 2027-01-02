@@ -64,6 +64,11 @@ Page({
     })
   },
 
+  // Called by the switch between translation and original.
+  reloadContent: function () {
+    return this.data.result ? this.submit() : undefined
+  },
+
   bindDateChange: function(event) {
     this.setData({ date: event.detail.value })
   },

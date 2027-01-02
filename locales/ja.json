@@ -4,6 +4,12 @@
     "messages": "メッセージ",
     "profile": "マイページ"
   },
+  "translation": {
+    "machine": "機械翻訳（参考用）",
+    "showOriginal": "原文を表示",
+    "original": "原文を表示しています",
+    "showTranslation": "翻訳を表示"
+  },
   "common": {
     "copyright": "Copyright © 2016 - 2026 GdeiAssistant",
     "rightsReserved": "All rights reserved",

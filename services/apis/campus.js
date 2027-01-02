@@ -89,6 +89,7 @@ function getCardBill(year, month, date) {
   return request({
     url: endpoints.campus.cardBill,
     method: 'POST',
+    readsContent: true,
     authRequired: true,
     data: { year, month, date }
   })

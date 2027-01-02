@@ -31,6 +31,7 @@
     <view class="page_bar_text" style="{{view.textStyle}}">
       <view class="page_bar_title" role="heading">{{title}}</view>
       <view class="page_bar_subtitle" wx:if="{{subtitle}}">{{subtitle}}</view>
+      <translation-notice />
       <slot name="action"></slot>
     </view>
   </view>

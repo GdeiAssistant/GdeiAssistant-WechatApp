@@ -1,0 +1,4 @@
+<view class="translation_notice" wx:if="{{visible}}">
+  <text class="translation_notice_label">{{label}}</text>
+  <text class="translation_notice_action" hover-class="translation_notice_action--active" bindtap="toggle" role="button">{{action}}</text>
+</view>

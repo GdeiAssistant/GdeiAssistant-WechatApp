@@ -293,6 +293,11 @@ Page({
     this.getDataList()
   },
 
+  // Called by the switch between translation and original.
+  reloadContent: function () {
+    return this.getDataList()
+  },
+
   onUnload: function () {
     this.unloaded = true
     this.requestGeneration = (this.requestGeneration || 0) + 1

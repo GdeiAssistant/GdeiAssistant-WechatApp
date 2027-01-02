@@ -5,6 +5,7 @@ const { normalizePayload, pickMessage } = require('./response.js')
 const { generateRequestId } = require('./request-id.js')
 const i18n = require('../utils/i18n.js')
 const navLoading = require('../utils/nav-loading.js')
+const translation = require('../utils/machine-translation.js')
 
 const loadNodeModule =
   typeof module !== 'undefined' && typeof module.require === 'function'
@@ -45,8 +46,11 @@ function request(options) {
     authRequired = false,
     contentType = 'application/json',
     showLoading = false,
+    // A query that is sent as POST but only reads content, such as card records.
+    readsContent = method === 'GET',
     loadingTitle = i18n.t('common.loading')
   } = options
+  const scope = translation.beginRequest()
 
   const execute = (sessionToken) =>
     new Promise((resolve, reject) => {
@@ -58,8 +62,10 @@ function request(options) {
         Object.assign(header, auth.buildAuthHeader(sessionToken))
       }
       const app = getApp()
-      header['Accept-Language'] = i18n.normalizeLocale(
-        (app && app.globalData && app.globalData.locale) || 'zh-CN'
+      header['Accept-Language'] = translation.languageFor(
+        scope,
+        i18n.normalizeLocale((app && app.globalData && app.globalData.locale) || 'zh-CN'),
+        readsContent
       )
       header['X-Device-ID'] = getDeviceId()
       header['X-Request-ID'] = options.requestId || generateRequestId()
@@ -159,6 +165,7 @@ function request(options) {
           )
 
           if (res.statusCode >= 200 && res.statusCode < 300) {
+            translation.noteResponse(scope, res.header)
             resolvePayload(res.statusCode === 204 ? { success: true, data: null } : res.data)
           } else if (res.statusCode === 401) {
             reject(unauthorizedError())

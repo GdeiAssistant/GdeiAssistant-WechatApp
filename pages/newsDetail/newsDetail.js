@@ -111,6 +111,11 @@ Page({
     return this.loadDetail(id, this.data.mode)
   },
 
+  // Called by the switch between translation and original.
+  reloadContent: function () {
+    return this.retryLoad()
+  },
+
   onLoad: function (options) {
     const newsItem = wx.getStorageSync(storageKeys.newsDetailItem)
     const mode = options && options.mode === 'announcement' ? 'announcement' : 'news'
