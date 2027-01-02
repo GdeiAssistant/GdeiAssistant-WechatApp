@@ -154,6 +154,8 @@ Page({
   },
 
   loadYellowPage: function () {
+    const generation = (this.requestGeneration || 0) + 1
+    this.requestGeneration = generation
     this.setData({
       loadFailed: false,
       loadErrorText: '',
@@ -164,6 +166,7 @@ Page({
         return dataApi.getYellowPage()
       })
       .then((result) => {
+        if (generation !== this.requestGeneration) return
         if (result && result.success && result.data) {
           const grouped = groupYellowPage(result.data)
           this.setData({
@@ -186,6 +189,7 @@ Page({
         }
       })
       .catch((error) => {
+        if (generation !== this.requestGeneration) return
         const message = (error && error.message) || i18n.t('yellowPagePage.loadFailedHint')
         this.setData({
           loaded: false,

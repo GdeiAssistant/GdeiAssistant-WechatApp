@@ -410,6 +410,28 @@ function mountYellowPage({ locale = 'zh-CN', getYellowPage }) {
   return { page, phoneCalls, copied, toasts, topTips }
 }
 
+test('yellow pages keep the newest load when the answers arrive in the wrong order', async () => {
+  const answers = []
+  const { page } = mountYellowPage({
+    locale: 'zh-CN',
+    getYellowPage: () => new Promise((resolve) => answers.push(resolve))
+  })
+  const result = (section) => ({
+    success: true,
+    data: { type: [{ typeCode: 1, typeName: 'x' }], data: [{ typeCode: 1, section }] }
+  })
+
+  page.loadYellowPage()
+  page.reloadContent()
+  await flush()
+  answers[1](result('newest'))
+  await flush()
+  answers[0](result('stale'))
+  await flush()
+
+  assert.equal(page.data.filteredGroups[0].items[0].section, 'newest')
+})
+
 test('yellow pages supports search, category filtering, keyword no-results copy, and secondary phone call/copy', async () => {
   const yellowPagePayload = {
     type: [

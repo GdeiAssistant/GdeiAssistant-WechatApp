@@ -11,6 +11,7 @@ const translation = require('../utils/machine-translation.js')
 let pages = []
 let sent = []
 let headers = {}
+let answer = null
 
 function setup() {
   pages = [
@@ -24,6 +25,8 @@ function setup() {
   ]
   sent = []
   headers = { 'x-machine-translated': 'true' }
+  answer = (options) =>
+    options.success({ statusCode: 200, header: headers, data: { success: true, data: [] } })
   global.getCurrentPages = () => pages
   global.getApp = () => ({ globalData: { locale: 'en' } })
   global.wx = {
@@ -32,7 +35,7 @@ function setup() {
     setStorageSync: () => {},
     request: (options) => {
       sent.push(options.header['Accept-Language'])
-      options.success({ statusCode: 200, header: headers, data: { success: true, data: [] } })
+      answer(options)
     }
   }
   stubModule(path.join(ROOT, 'config/index.js'), {
@@ -87,6 +90,47 @@ test('an answer counts for the page that asked, and not after the switch', async
   translation.toggleOriginal(second)
   translation.noteResponse(early, headers)
   assert.equal(translation.stateOf(second).translated, false)
+})
+
+test('a failed switch goes back to what the page still shows', async () => {
+  const request = setup()
+  const url = '/api/information/news/1'
+  const state = translation.stateOf(pages[0])
+  await request({ url })
+  const succeed = answer
+
+  translation.toggleOriginal(pages[0])
+  answer = (options) => options.fail()
+  await assert.rejects(request({ url }))
+  assert.equal(state.original, false)
+
+  translation.toggleOriginal(pages[0])
+  answer = (options) =>
+    options.success({ statusCode: 200, header: {}, data: { success: false, message: 'x' } })
+  await request({ url }).catch(() => {})
+  assert.equal(state.original, false)
+
+  translation.toggleOriginal(pages[0])
+  answer = (options) => options.fail()
+  await assert.rejects(request({ url: '/api/other' }))
+  assert.equal(state.original, true)
+  answer = succeed
+  headers = {}
+  await request({ url })
+  answer = (options) => options.fail()
+  await assert.rejects(request({ url }))
+  assert.equal(state.original, true)
+})
+
+test('a switched page keeps its language when the reader leaves before the request', async () => {
+  const request = setup()
+  await request({ url: '/api/information/news/1' })
+  translation.toggleOriginal(pages[0])
+  pages.push({ route: 'pages/settings/settings' })
+  sent = []
+  await request({ url: '/api/information/news/1' })
+  await request({ url: '/api/other' })
+  assert.deepEqual(sent, ['zh-CN', 'en'])
 })
 
 test('a new language clears the state of pages that stay alive', async () => {

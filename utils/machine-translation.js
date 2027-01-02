@@ -12,7 +12,7 @@ function currentPage() {
 }
 
 function stateOf(page) {
-  const fresh = { translated: false, original: false, view: 0, epoch: epoch }
+  const fresh = { translated: false, original: false, view: 0, epoch: epoch, urls: [], awaited: [] }
   if (!page) return fresh
   if (!page[STATE_KEY] || page[STATE_KEY].epoch !== epoch) page[STATE_KEY] = fresh
   return page[STATE_KEY]
@@ -24,10 +24,21 @@ function notify(page) {
   })
 }
 
+/** The open page, or the one that waits for this answer after a switch. */
+function requestingPage(url) {
+  const pages = typeof getCurrentPages === 'function' ? getCurrentPages() : []
+  const open = currentPage()
+  if (stateOf(open).urls.indexOf(url) !== -1) return open
+  const waiting = pages.find(function (page) {
+    return stateOf(page).awaited.indexOf(url) !== -1
+  })
+  return waiting || open
+}
+
 /** Remembers the page a request belongs to; its answer may arrive when another page is open. */
-function beginRequest() {
-  const page = currentPage()
-  return { page: page, view: stateOf(page).view, epoch: epoch }
+function beginRequest(url) {
+  const page = requestingPage(url)
+  return { page: page, url: url, view: stateOf(page).view, epoch: epoch }
 }
 
 /** The original is what Simplified Chinese gets. Writes keep messages in the user's language. */
@@ -40,9 +51,22 @@ function noteResponse(scope, headers) {
     return key.toLowerCase() === 'x-machine-translated'
   })
   const state = stateOf(scope.page)
-  if (!name || headers[name] !== 'true' || state.translated) return
+  if (!name || headers[name] !== 'true') return
   if (state.view !== scope.view || epoch !== scope.epoch) return
+  if (state.urls.indexOf(scope.url) === -1) state.urls.push(scope.url)
+  if (state.translated) return
   state.translated = true
+  notify(scope.page)
+}
+
+/** The first answer decides a switch: after a failure the page still shows its earlier texts. */
+function noteAnswer(scope, succeeded) {
+  const state = stateOf(scope.page)
+  if (state.view !== scope.view || epoch !== scope.epoch) return
+  if (state.awaited.indexOf(scope.url) === -1) return
+  state.awaited = []
+  if (succeeded) return
+  state.original = !state.original
   notify(scope.page)
 }
 
@@ -55,6 +79,7 @@ function toggleOriginal(page, reload) {
   const state = stateOf(page)
   state.view += 1
   state.original = !state.original
+  state.awaited = state.urls.slice()
   notify(page)
   page[method]()
 }
@@ -78,6 +103,7 @@ module.exports = {
   beginRequest,
   languageFor,
   noteResponse,
+  noteAnswer,
   toggleOriginal,
   resetAll,
   subscribe

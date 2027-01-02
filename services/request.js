@@ -50,7 +50,7 @@ function request(options) {
     readsContent = method === 'GET',
     loadingTitle = i18n.t('common.loading')
   } = options
-  const scope = translation.beginRequest()
+  const scope = translation.beginRequest(url)
 
   const execute = (sessionToken) =>
     new Promise((resolve, reject) => {
@@ -189,11 +189,19 @@ function request(options) {
       })
     })
 
-  if (!authRequired) {
-    return execute(auth.getSessionToken())
-  }
-
-  return auth.ensureSessionToken().then((token) => execute(token))
+  const answer = authRequired
+    ? auth.ensureSessionToken().then((token) => execute(token))
+    : execute(auth.getSessionToken())
+  return answer.then(
+    (payload) => {
+      translation.noteAnswer(scope, !(payload && payload.success === false))
+      return payload
+    },
+    (error) => {
+      translation.noteAnswer(scope, false)
+      throw error
+    }
+  )
 }
 
 module.exports = {
