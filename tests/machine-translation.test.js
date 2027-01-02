@@ -122,6 +122,34 @@ test('a failed switch goes back to what the page still shows', async () => {
   assert.equal(state.original, true)
 })
 
+test('when a switched page is refreshed at once, only the newer load decides', async () => {
+  const request = setup()
+  const url = '/api/information/news/1'
+  const state = translation.stateOf(pages[0])
+  await request({ url })
+  const waiting = []
+  answer = (options) => waiting.push(options)
+  const succeed = (options) =>
+    options.success({ statusCode: 200, header: {}, data: { success: true, data: [] } })
+
+  translation.toggleOriginal(pages[0])
+  let loads = [request({ url }), request({ url })]
+  waiting[0].fail()
+  await assert.rejects(loads[0])
+  succeed(waiting[1])
+  await loads[1]
+  assert.equal(state.original, true)
+
+  waiting.length = 0
+  translation.toggleOriginal(pages[0])
+  loads = [request({ url }), request({ url })]
+  succeed(waiting[0])
+  await loads[0]
+  waiting[1].fail()
+  await assert.rejects(loads[1])
+  assert.equal(state.original, true)
+})
+
 test('a switched page keeps its language when the reader leaves before the request', async () => {
   const request = setup()
   await request({ url: '/api/information/news/1' })
