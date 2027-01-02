@@ -4,6 +4,12 @@
     "messages": "Messages",
     "profile": "Profile"
   },
+  "translation": {
+    "machine": "Machine translation",
+    "showOriginal": "Show original",
+    "original": "Showing the original",
+    "showTranslation": "Show translation"
+  },
   "common": {
     "copyright": "Copyright © 2016 - 2026 GdeiAssistant",
     "rightsReserved": "All rights reserved",

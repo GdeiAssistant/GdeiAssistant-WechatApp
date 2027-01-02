@@ -177,6 +177,11 @@ Page({
       })
   },
 
+  // Called by the switch between translation and original.
+  reloadContent: function () {
+    return this.loadAnnouncementList(1, true)
+  },
+
   retryAnnouncement: function () {
     return this.loadAnnouncementList(1, true)
   },

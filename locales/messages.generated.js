@@ -6,6 +6,12 @@ module.exports = {
       "messages": "消息",
       "profile": "我的"
     },
+    "translation": {
+      "machine": "机器翻译，仅供参考",
+      "showOriginal": "查看原文",
+      "original": "正在显示原文",
+      "showTranslation": "查看译文"
+    },
     "common": {
       "copyright": "Copyright © 2016 - 2026 GdeiAssistant",
       "rightsReserved": "版权所有",
@@ -1341,6 +1347,12 @@ module.exports = {
       "home": "首頁",
       "messages": "訊息",
       "profile": "我嘅"
+    },
+    "translation": {
+      "machine": "機器翻譯，只供參考",
+      "showOriginal": "睇原文",
+      "original": "而家顯示緊原文",
+      "showTranslation": "睇譯文"
     },
     "common": {
       "copyright": "Copyright © 2016 - 2026 GdeiAssistant",
@@ -2678,6 +2690,12 @@ module.exports = {
       "messages": "訊息",
       "profile": "我的"
     },
+    "translation": {
+      "machine": "機器翻譯，僅供參考",
+      "showOriginal": "查看原文",
+      "original": "目前顯示原文",
+      "showTranslation": "查看譯文"
+    },
     "common": {
       "copyright": "Copyright © 2016 - 2026 GdeiAssistant",
       "rightsReserved": "版權所有",
@@ -4013,6 +4031,12 @@ module.exports = {
       "home": "Home",
       "messages": "Messages",
       "profile": "Profile"
+    },
+    "translation": {
+      "machine": "Machine translation",
+      "showOriginal": "Show original",
+      "original": "Showing the original",
+      "showTranslation": "Show translation"
     },
     "common": {
       "copyright": "Copyright © 2016 - 2026 GdeiAssistant",
@@ -5350,6 +5374,12 @@ module.exports = {
       "messages": "メッセージ",
       "profile": "マイページ"
     },
+    "translation": {
+      "machine": "機械翻訳（参考用）",
+      "showOriginal": "原文を表示",
+      "original": "原文を表示しています",
+      "showTranslation": "翻訳を表示"
+    },
     "common": {
       "copyright": "Copyright © 2016 - 2026 GdeiAssistant",
       "rightsReserved": "All rights reserved",
@@ -6685,6 +6715,12 @@ module.exports = {
       "home": "홈",
       "messages": "메시지",
       "profile": "내 정보"
+    },
+    "translation": {
+      "machine": "기계 번역(참고용)",
+      "showOriginal": "원문 보기",
+      "original": "원문을 표시하고 있습니다",
+      "showTranslation": "번역 보기"
     },
     "common": {
       "copyright": "Copyright © 2016 - 2026 GdeiAssistant",

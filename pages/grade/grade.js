@@ -173,6 +173,11 @@ Page({
       })
   },
 
+  // Called by the switch between translation and original.
+  reloadContent: function () {
+    return this.getGrade()
+  },
+
   onUnload: function () {
     this.unloaded = true
     this.requestGeneration = (this.requestGeneration || 0) + 1

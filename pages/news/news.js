@@ -107,6 +107,11 @@ Page({
       })
   },
 
+  // Called by the switch between translation and original.
+  reloadContent: function () {
+    return this.loadNews(1, true)
+  },
+
   retryLoad: function () {
     return this.loadNews(1, true)
   },

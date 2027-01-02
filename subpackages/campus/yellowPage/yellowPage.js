@@ -198,6 +198,11 @@ Page({
       })
   },
 
+  // Called by the switch between translation and original.
+  reloadContent: function () {
+    return this.loadYellowPage()
+  },
+
   retryLoad: function () {
     return this.loadYellowPage()
   },

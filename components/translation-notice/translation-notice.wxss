@@ -1,0 +1,26 @@
+:host {
+  display: block;
+}
+
+.translation_notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: calc(26rpx * var(--font-scale, 1));
+  line-height: 1.5;
+}
+
+.translation_notice_label {
+  margin-right: 24rpx;
+  color: var(--color-text-secondary);
+}
+
+.translation_notice_action {
+  padding: 20rpx 0;
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.translation_notice_action--active {
+  opacity: 0.5;
+}

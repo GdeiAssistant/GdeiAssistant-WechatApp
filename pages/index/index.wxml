@@ -57,6 +57,8 @@
       </view>
     </view>
 
+    <translation-notice reload="loadEditorialSummary" />
+
     <!-- What is waiting right now. A failed or empty source simply has no number here. -->
     <view class="home_counts" wx:if="{{todoLoading && !checklist.length}}">
       <view class="home_count" wx:for="{{skeletonRows}}" wx:key="*this">
